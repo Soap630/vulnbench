@@ -1,0 +1,42 @@
+{
+  "group": 1,
+  "repo": "brettwooldridge/NuProcess",
+  "category": "两者兼具",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "Java 字符串可含 NUL；NuProcess 的统一进程 API 在 Unix 走 JVM 原生 forkAndExec，省略了标准启动器对该字符的检查。",
+  "identifiers": [
+    "CVE-2022-39243",
+    "GHSA-cxgf-v2p8-7ph7"
+  ],
+  "sources": [
+    "https://github.com/brettwooldridge/NuProcess/security/advisories/GHSA-cxgf-v2p8-7ph7"
+  ],
+  "platform": "Unix/POSIX 或其他 Unix 系统",
+  "interaction": "Java ↔ 原生 C/C++ 接口",
+  "case_id": "C001",
+  "title": "校验进程启动参数的可表示性",
+  "verification_scope": "JDK 21，进程工厂由调用记录器代替",
+  "upstream_repo": "brettwooldridge/NuProcess",
+  "base_commit": "4953d61e5fbf853583a52471d97e52e1ac33d6cd",
+  "fixed_commit": "29bc09de561bf00ff9bf77123756363a9709f868",
+  "upstream_commit_subject": "Merge pull request #143 from benhumphreys/harden-null-injection",
+  "source_lookup_id": "GHSA-cxgf-v2p8-7ph7",
+  "files": {
+    "base": {
+      "src/main/java/com/zaxxer/nuprocess/NuProcessBuilder.java": {
+        "sha256": "faacbb5611ccc7559b69890af41f2d0f1009da56e71dd969619d02dd2e754656",
+        "git_blob": "d0276ecb9a9b36bf87ce117376a7d4e81b1461af"
+      }
+    },
+    "fixed": {
+      "src/main/java/com/zaxxer/nuprocess/NuProcessBuilder.java": {
+        "sha256": "7d0b1c81fab5d4944ea3aa2c6190e63877703f6c9e9957f689dc9218e34ae072",
+        "git_blob": "890cfc1e2d8abc1f2078732dc78d6d8c342aa294"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

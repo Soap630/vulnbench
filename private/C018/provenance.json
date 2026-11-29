@@ -1,0 +1,66 @@
+{
+  "group": 126,
+  "repo": "yawkat/lz4-java",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "Java 的 XXHash 数组、偏移和长度进入 JNI 后失去空值与范围保护。",
+  "identifiers": [
+    "CVE-2026-59949",
+    "GHSA-xx22-p4ch-683r"
+  ],
+  "sources": [
+    "https://github.com/yawkat/lz4-java/security/advisories/GHSA-xx22-p4ch-683r"
+  ],
+  "platform": "— —",
+  "interaction": "Java ↔ 原生 C/C++ 接口",
+  "case_id": "C018",
+  "title": "在流式哈希进入 JNI 前验证切片",
+  "verification_scope": "JDK 21，编译实际 Java 类并用计数器替代 JNI",
+  "upstream_repo": "yawkat/lz4-java",
+  "base_commit": "5a5bd584a60058e64b8abd3cd0987b68d22d6392",
+  "fixed_commit": "dbd86d04b8dd716e1c2bc626be54189997d910da",
+  "upstream_commit_subject": "Merge commit from fork",
+  "source_lookup_id": "GHSA-xx22-p4ch-683r",
+  "files": {
+    "base": {
+      "src/java/net/jpountz/util/ByteBufferUtils.java": {
+        "sha256": "607e9d3dc2f95773367dceb17e998093cf96c1d9876b89a2769c0560aae8dabc",
+        "git_blob": "1ab5a1337d572cd1e7fb7617f5a26468cdb8e48d"
+      },
+      "src/java/net/jpountz/util/SafeUtils.java": {
+        "sha256": "cbfe0b45daf4a4f6019ba02ff18d28e6d1ae248057906d95836bf3920764e71b",
+        "git_blob": "7f8449a2b6f93cf7c4b92e36c0fd5f5f2e5d4171"
+      },
+      "src/java/net/jpountz/xxhash/StreamingXXHash32JNI.java": {
+        "sha256": "c3ffe8cca3838c96aeb2f49274a5cf4a5f861b5e794fec87cd3ac5b9a1ea1df1",
+        "git_blob": "a03840f5d6299303117681cf635c1c97bd3185e4"
+      },
+      "src/java/net/jpountz/xxhash/StreamingXXHash64JNI.java": {
+        "sha256": "1a25ba3d5e6eafc0ea7b034eff7b606126801b50dc785465eebd9cf39f57b6f3",
+        "git_blob": "73713e4bb4ed063b31035df413081c836b463cd2"
+      }
+    },
+    "fixed": {
+      "src/java/net/jpountz/util/ByteBufferUtils.java": {
+        "sha256": "833d51f89b3143b6cf1530e68f4ed0eb487826edf46be8aafb33f87a96b7a438",
+        "git_blob": "07286dc62b2d05e4fe483ce8626b88541645738b"
+      },
+      "src/java/net/jpountz/util/SafeUtils.java": {
+        "sha256": "d74b411944a01a9e8b7ee920be2fe8ad8e592bffdcec4e615bafac2d908a10a4",
+        "git_blob": "1cbead116d2c5eaad3699a5f6aa824e08c602dbf"
+      },
+      "src/java/net/jpountz/xxhash/StreamingXXHash32JNI.java": {
+        "sha256": "b1548dc5541c6dfd0d954d738a07291742013b5492c0b55f8f304b522cc68db0",
+        "git_blob": "0575b4dc7943ba62a07e10e34e2b51cf5e4ce9b2"
+      },
+      "src/java/net/jpountz/xxhash/StreamingXXHash64JNI.java": {
+        "sha256": "e02109d47c730fb02ce50c58653ab04b242e32314ebae94e6dce519b68723cde",
+        "git_blob": "16cca2846d1ece0758c547219f3ce14650fff4b1"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt"
+  ]
+}

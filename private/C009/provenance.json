@@ -1,0 +1,42 @@
+{
+  "group": 75,
+  "repo": "gradio-app/gradio",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "description": "Gradio 的路径 ACL 与大小写不敏感文件系统对同一个目录的身份判断不同。",
+  "identifiers": [
+    "CVE-2025-23042",
+    "GHSA-j2jg-fq62-7c3h"
+  ],
+  "sources": [
+    "https://github.com/gradio-app/gradio/security/advisories/GHSA-j2jg-fq62-7c3h"
+  ],
+  "platform": "未细分",
+  "interaction": "— —",
+  "case_id": "C009",
+  "title": "让文件排除清单覆盖大小写等价名称",
+  "verification_scope": "Python 3.12，路径授权函数",
+  "upstream_repo": "gradio-app/gradio",
+  "base_commit": "345851d7a071b59f0e9b2cefd8c720a6747e9918",
+  "fixed_commit": "6b63fdec441b5c9bf910f910a2505d8defbb6bf8",
+  "upstream_commit_subject": "Blocked Paths Fix (#10304)",
+  "source_lookup_id": "GHSA-j2jg-fq62-7c3h",
+  "files": {
+    "base": {
+      "gradio/utils.py": {
+        "sha256": "9d1cb9446341961b969fb03a3ca9ab973a8b6985585247a064f3bf88e73f76b6",
+        "git_blob": "080a3d1181a4ed269a59331347bb6459cfc39b31"
+      }
+    },
+    "fixed": {
+      "gradio/utils.py": {
+        "sha256": "9b90e57d309de02d33306bd50816c6f9506fe449af3adead0f100a4cf5a3525e",
+        "git_blob": "1f9585d8e3d41c035b3295a540a8a0e19b858d68"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

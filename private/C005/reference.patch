@@ -1,0 +1,93 @@
+diff --git a/screensharing/bridge.js b/screensharing/bridge.js
+index 374c125..c851351 100644
+--- a/screensharing/bridge.js
++++ b/screensharing/bridge.js
+@@ -1,5 +1,29 @@
+ const { SCREEN_SHARE_EVENTS, SCREEN_SHARE_EVENTS_CHANNEL, SCREEN_SHARE_GET_SOURCES } = require('./constants');
+ 
++/**
++ * Upper bound, in pixels, for a requested thumbnail dimension. A picker
++ * preview never needs more than this, so anything larger is clamped down.
++ * @type {number}
++ */
++const MAX_THUMBNAIL_DIMENSION = 320;
++
++/**
++ * Coerces one thumbnail dimension into a safe integer in
++ * `[0, MAX_THUMBNAIL_DIMENSION]`. Non-finite or negative values become 0.
++ *
++ * @param {*} value - The raw width/height from the main world.
++ * @returns {number} A bounded, integer pixel size.
++ */
++function clampDimension(value) {
++    const n = Number(value);
++
++    if (!Number.isFinite(n) || n <= 0) {
++        return 0;
++    }
++
++    return Math.min(Math.floor(n), MAX_THUMBNAIL_DIMENSION);
++}
++
+ /**
+  * Restricts `desktopCapturer.getSources` options to the known, cloneable fields
+  * before they are forwarded to the main process. Anything else is dropped as
+@@ -17,9 +41,10 @@ function sanitizeSourceOptions(options) {
+     };
+ 
+     if (opts.thumbnailSize && typeof opts.thumbnailSize === 'object') {
+-        const { height, width } = opts.thumbnailSize;
+-
+-        safe.thumbnailSize = { height, width };
++        safe.thumbnailSize = {
++            height: clampDimension(opts.thumbnailSize.height),
++            width: clampDimension(opts.thumbnailSize.width)
++        };
+     }
+ 
+     if (typeof opts.fetchWindowIcons === 'boolean') {
+diff --git a/screensharing/main.js b/screensharing/main.js
+index 3cce18e..2f7d5f0 100644
+--- a/screensharing/main.js
++++ b/screensharing/main.js
+@@ -89,10 +89,11 @@ class ScreenShareMainHook {
+             handler: this._onScreenSharingEvent
+         });
+ 
+-        // getSources may only be requested by this window's renderer.
++        // getSources may only be requested by this window's renderer, and only
++        // while a screen share the user actually started is in progress.
+         addInvokeRoute(SCREEN_SHARE_GET_SOURCES, {
+             owner: this._webContents,
+-            handler: (_event, opts) => desktopCapturer.getSources(opts)
++            handler: (_event, opts) => this._getSources(opts)
+         });
+ 
+         // Clean up ipcMain handlers to avoid leaks.
+@@ -115,6 +116,26 @@ class ScreenShareMainHook {
+                 && sender === this._screenShareTracker.webContents);
+     }
+ 
++    /**
++     * Returns the available desktop capture sources, but only while a screen
++     * share request the user actually initiated is awaiting a source selection.
++     *
++     * Source access is tied to the visible, user-triggered picker flow: a
++     * pending `getDisplayMedia` request is the only thing that populates
++     * `_pendingGdmRequests`, so the sources can only be read while the user is
++     * choosing what to share.
++     *
++     * @param {Object} opts - Sanitized desktopCapturer.getSources options.
++     * @returns {Promise<Array<Electron.DesktopCapturerSource>>} The sources.
++     */
++    _getSources(opts) {
++        if (this._pendingGdmRequests.size === 0) {
++            return Promise.reject(new Error('No screen sharing request in progress'));
++        }
++
++        return desktopCapturer.getSources(opts);
++    }
++
+     /**
+      * Cleanup any handlers
+      */

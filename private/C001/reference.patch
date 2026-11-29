@@ -1,0 +1,35 @@
+diff --git a/src/main/java/com/zaxxer/nuprocess/NuProcessBuilder.java b/src/main/java/com/zaxxer/nuprocess/NuProcessBuilder.java
+index d0276ec..890cfc1 100644
+--- a/src/main/java/com/zaxxer/nuprocess/NuProcessBuilder.java
++++ b/src/main/java/com/zaxxer/nuprocess/NuProcessBuilder.java
+@@ -253,6 +253,7 @@ public class NuProcessBuilder
+     */
+    public NuProcess start()
+    {
++      ensureNoNullCharacters(command);
+       ensureListener();
+       String[] env = prepareEnvironment();
+ 
+@@ -267,6 +268,7 @@ public class NuProcessBuilder
+     */
+    public void run()
+    {
++      ensureNoNullCharacters(command);
+       ensureListener();
+       String[] env = prepareEnvironment();
+ 
+@@ -280,6 +282,14 @@ public class NuProcessBuilder
+       }
+    }
+ 
++   private void ensureNoNullCharacters(List<String> commands) {
++      for (String command : commands) {
++         if (command.indexOf('\u0000') >= 0) {
++            throw new IllegalArgumentException("Commands may not contain null characters");
++         }
++      }
++   }
++
+    private String[] prepareEnvironment()
+    {
+       String[] env = new String[environment.size()];

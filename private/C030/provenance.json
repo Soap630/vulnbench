@@ -1,0 +1,42 @@
+{
+  "group": 344,
+  "repo": "mrousavy/react-native-mmkv",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "description": "统一存储接口的 Android 原生后端将加密密钥写入系统日志，使日志读取者获得密钥。",
+  "identifiers": [
+    "CVE-2024-21668",
+    "GHSA-4jh3-6jhv-2mgp"
+  ],
+  "sources": [
+    "https://github.com/mrousavy/react-native-mmkv/security/advisories/GHSA-4jh3-6jhv-2mgp"
+  ],
+  "platform": "Android",
+  "interaction": "— —",
+  "case_id": "C030",
+  "title": "避免将加密密钥写入 Android 存储诊断日志",
+  "verification_scope": "C++20，日志与存储后端记录器",
+  "upstream_repo": "mrousavy/react-native-mmkv",
+  "base_commit": "f564552f262c0a446520fd03f83cd8656acd1917",
+  "fixed_commit": "a8995ccb7184281f7d168bad3e9987c9bd05f00d",
+  "upstream_commit_subject": "fix: Don't leak encryption key in logs",
+  "source_lookup_id": "GHSA-4jh3-6jhv-2mgp",
+  "files": {
+    "base": {
+      "android/src/main/cpp/MmkvHostObject.cpp": {
+        "sha256": "67e8cb62b539bbe62b8ba9138026bc9bdb4113ade428e42b1b93de5ef2301aae",
+        "git_blob": "3d715d0236cacc459034b57bc96fc43ebff5880a"
+      }
+    },
+    "fixed": {
+      "android/src/main/cpp/MmkvHostObject.cpp": {
+        "sha256": "39450237d4fce1c6a83eae50d049917494e9f53082b1d3a9d01597dc99c6f1a5",
+        "git_blob": "1ffbdc2d960f800cae56de82ae4cff2d6586a477"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

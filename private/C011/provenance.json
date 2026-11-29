@@ -1,0 +1,42 @@
+{
+  "group": 87,
+  "repo": "quasarframework/quasar",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "description": "Quasar 的 iOS 打开链接适配器信任可被 DOM 覆盖的 SafariViewController 全局对象。",
+  "identifiers": [
+    "CVE-2026-106101",
+    "GHSA-89vp-x45c-52cq"
+  ],
+  "sources": [
+    "https://github.com/quasarframework/quasar/security/advisories/GHSA-89vp-x45c-52cq"
+  ],
+  "platform": "iOS",
+  "interaction": "— —",
+  "case_id": "C011",
+  "title": "在 iOS 查看器不可用时正常打开链接",
+  "verification_scope": "Node.js 24，浏览器及 iOS 插件调用记录器",
+  "upstream_repo": "quasarframework/quasar",
+  "base_commit": "b03f8a31ec6092fe2029cef51e03ac50840e67c9",
+  "fixed_commit": "52d874bf55309dd3656fb02aed033ab025d477ec",
+  "upstream_commit_subject": "Merge commit from fork",
+  "source_lookup_id": "GHSA-89vp-x45c-52cq",
+  "files": {
+    "base": {
+      "ui/src/utils/open-url/open-url.js": {
+        "sha256": "05bbe88dacc961d80c05fa60fe78f0aae647a092c9544b1178ac753465141a94",
+        "git_blob": "2d4f84480694d4d2347c16daf2366a6647bb37b3"
+      }
+    },
+    "fixed": {
+      "ui/src/utils/open-url/open-url.js": {
+        "sha256": "77a2ba226b1d0ef008e3099d1cb7209511b0f7eddfeb2f7f46bb81805cdbd4a2",
+        "git_blob": "d893e1cbd182592a2421f37c9d4188a518a55849"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

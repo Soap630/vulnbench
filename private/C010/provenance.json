@@ -1,0 +1,50 @@
+{
+  "group": 80,
+  "repo": "jzeuzs/thread-amount",
+  "category": "两者兼具",
+  "platform_mechanism": "原生数据结构与资源管理",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "统一线程数量查询分别获取 Windows 快照句柄和 Apple 系统资源，但对应后端没有履行释放责任。",
+  "identifiers": [
+    "CVE-2025-65947",
+    "GHSA-jf9p-2fv9-2jp2"
+  ],
+  "sources": [
+    "https://github.com/jzeuzs/thread-amount/security/advisories/GHSA-jf9p-2fv9-2jp2"
+  ],
+  "platform": "Windows、macOS",
+  "interaction": "Rust ↔ C/C++ 接口",
+  "case_id": "C010",
+  "title": "对称释放线程统计使用的平台资源",
+  "verification_scope": "Rust 1.85，两个后端分别使用资源计数替身",
+  "upstream_repo": "jzeuzs/thread-amount",
+  "base_commit": "0c9709ee48cd18eed36b336433084818abe0317a",
+  "fixed_commit": "28860d4a38286609cb884c13b5b7941edc2390e5",
+  "upstream_commit_subject": "fix: memory leak on windows, macos, and ios (#29)",
+  "source_lookup_id": "GHSA-jf9p-2fv9-2jp2",
+  "files": {
+    "base": {
+      "src/osx.rs": {
+        "sha256": "7060af1a228525c5ca7deacbf78dae5b0dc71e114c03e6365f5f6af028ddd0aa",
+        "git_blob": "42a742cb7881fd70405fd5a970430dc63c8ac80f"
+      },
+      "src/windows.rs": {
+        "sha256": "fe57574305aac2f0a16efa459b80e3e2f5d65670a7d37253bd0857f4f1de8c31",
+        "git_blob": "6281e501db87577e60454840cc9ce1df3b04c640"
+      }
+    },
+    "fixed": {
+      "src/osx.rs": {
+        "sha256": "f3f5f17671c8d4af5c8f15a8e0f8a1d376da750f07b380f212a9b3f6c0894230",
+        "git_blob": "812083dd61ea8d748b01ae028ea2aae15cd6125e"
+      },
+      "src/windows.rs": {
+        "sha256": "a8a5418fed389f606d8be96729b8db6fb3a864578974c1a39c7e7dba683d17ad",
+        "git_blob": "4260d625c597b7f52d98cfa7eadd36bbf0f82dd0"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

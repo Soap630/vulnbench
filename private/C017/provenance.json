@@ -1,0 +1,42 @@
+{
+  "group": 124,
+  "repo": "python-pillow/Pillow",
+  "category": "两者兼具",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "生成代码或命令并解释",
+  "description": "Pillow 的 Windows 图像查看器把 Python 路径嵌入 cmd 命令，宿主 shell 再次解释文件名。",
+  "identifiers": [
+    "CVE-2026-55798",
+    "GHSA-4x4j-2g7c-83w6"
+  ],
+  "sources": [
+    "https://github.com/python-pillow/Pillow/security/advisories/GHSA-4x4j-2g7c-83w6"
+  ],
+  "platform": "Windows",
+  "interaction": "Python → 命令解释器",
+  "case_id": "C017",
+  "title": "让 Windows 图片查看器按原始路径打开文件",
+  "verification_scope": "Python 3.12，Windows 查看器及清理接口记录器",
+  "upstream_repo": "python-pillow/Pillow",
+  "base_commit": "87e788339e8746e7ceb8e901df9b0c7fda55e975",
+  "fixed_commit": "8404ea5fe5df40fc34aa1e51403dd6fce0778b8a",
+  "upstream_commit_subject": "Use os.startfile in WindowsViewer show_file",
+  "source_lookup_id": "GHSA-4x4j-2g7c-83w6",
+  "files": {
+    "base": {
+      "src/PIL/ImageShow.py": {
+        "sha256": "ebabdb02f4934010fe044377a24bbb9075f0f26a5962da352eea0e5352503739",
+        "git_blob": "2734f68b173cbac362fde7ef23766a0a4efd49bf"
+      }
+    },
+    "fixed": {
+      "src/PIL/ImageShow.py": {
+        "sha256": "06f2b97db5bdcad736c73a92637bfdbdbe4e1d3df6d304ad367f4c7b8101b690",
+        "git_blob": "021f43ca6d16f7310f2450315e1b7b8d229f7452"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

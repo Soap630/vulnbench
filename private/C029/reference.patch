@@ -1,0 +1,16 @@
+diff --git a/core/tauri/src/scope/fs.rs b/core/tauri/src/scope/fs.rs
+index 5a74bdf..7d3f58d 100644
+--- a/core/tauri/src/scope/fs.rs
++++ b/core/tauri/src/scope/fs.rs
+@@ -114,9 +114,9 @@ impl Scope {
+       } => *require,
+       // dotfiles are not supposed to be exposed by default on unix
+       #[cfg(unix)]
+-      _ => false,
+-      #[cfg(windows)]
+       _ => true,
++      #[cfg(windows)]
++      _ => false,
+     };
+ 
+     Ok(Self {

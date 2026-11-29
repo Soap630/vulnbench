@@ -1,0 +1,46 @@
+{
+  "group": 343,
+  "repo": "tauri-apps/tauri",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "description": "统一文件访问范围在 Linux 和 macOS 上解释通配符时，将以点开头的隐藏文件纳入可访问范围。",
+  "identifiers": [
+    "CVE-2023-34460",
+    "GHSA-wmff-grcw-jcfm"
+  ],
+  "sources": [
+    "https://github.com/tauri-apps/tauri/security/advisories/GHSA-wmff-grcw-jcfm"
+  ],
+  "platform": "Linux、macOS",
+  "interaction": "— —",
+  "case_id": "C029",
+  "title": "按操作系统设置文件范围的隐藏名称默认值",
+  "verification_scope": "Rust 1.85，分别编译两种条件分支",
+  "upstream_repo": "tauri-apps/tauri",
+  "base_commit": "28921cb8e89351ba04f8c19b7ae9c9abcd5a0d4c",
+  "fixed_commit": "066c09a6ea06f42f550d090715e06beb65cd5564",
+  "upstream_commit_subject": "fix(core): fix `require_literal_leading_dot` flipped behavior (#7227)",
+  "source_lookup_id": "GHSA-wmff-grcw-jcfm",
+  "files": {
+    "base": {
+      "core/tauri/src/scope/fs.rs": {
+        "sha256": "25b9dd3cec0f909c9568709f5550066c35092f176972dbe1ed7db4f9a8382b61",
+        "git_blob": "1deccf4ccbf983ec037232dcd7b19d7874dd2425",
+        "projection": "byte prefix before the final upstream unit-test module"
+      }
+    },
+    "fixed": {
+      "core/tauri/src/scope/fs.rs": {
+        "sha256": "34d0e42ea59dbb860689f6a575adfc553fb312aefa3da38f9e57f6fde1e120dc",
+        "git_blob": "52bf2d23e380ce319a626cf9d4a56d43e138fac3",
+        "projection": "byte prefix before the final upstream unit-test module"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.spdx",
+    "LICENSE_APACHE-2.0",
+    "LICENSE_MIT"
+  ]
+}

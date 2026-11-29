@@ -1,0 +1,58 @@
+{
+  "group": 120,
+  "repo": "thumbor/thumbor",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "Python 卷积接口将未验证的列数传给 C 扩展，扩展将该整数直接用于除法。",
+  "identifiers": [
+    "CVE-2026-53503",
+    "GHSA-cqjp-jf4r-h5q9"
+  ],
+  "sources": [
+    "https://github.com/thumbor/thumbor/security/advisories/GHSA-cqjp-jf4r-h5q9"
+  ],
+  "platform": "— —",
+  "interaction": "Python ↔ C",
+  "case_id": "C016",
+  "title": "在 Python 与原生滤镜入口统一卷积核列数约束",
+  "verification_scope": "Python 3.12、C++20，检查参数规则并编译 C 入口校验部分",
+  "upstream_repo": "thumbor/thumbor",
+  "base_commit": "2c716119de986cfc68c7071af52a98187e006023",
+  "fixed_commit": "447e192e3fb92e64c12e5354a56a4a7133f69d73",
+  "upstream_commit_subject": "fix: prevent DoS via divide-by-zero in convolution filter (columns=0)",
+  "source_lookup_id": "GHSA-cqjp-jf4r-h5q9",
+  "files": {
+    "base": {
+      "thumbor/ext/filters/_convolution.c": {
+        "sha256": "a42b437c8afac874065b15594470afc1e55e29d2680f4dbaf39def8b57737f6e",
+        "git_blob": "a07bdf76741adfaf14ef5517dc760df36f810fd8"
+      },
+      "thumbor/filters/__init__.py": {
+        "sha256": "af8fed3838110676340bc8367aed3207a08763ab995d4a72d69a63fe3e04fb09",
+        "git_blob": "207e0812b9670070bb818a7cf2d266fe693b6396"
+      },
+      "thumbor/filters/convolution.py": {
+        "sha256": "d9f4cd687cc780c643aa7e2391a155ed07e4a4de27ecc1549f7f1b97b0e20567",
+        "git_blob": "5b1872604b35dec69f6421c553b824dbbea999f4"
+      }
+    },
+    "fixed": {
+      "thumbor/ext/filters/_convolution.c": {
+        "sha256": "6b480e922aeddc8155294548d7b4199d29ed61f0821c23f2aad230baca0c9312",
+        "git_blob": "76950b130f20a1229ec3b43de938a147b6d3a4d4"
+      },
+      "thumbor/filters/__init__.py": {
+        "sha256": "af8fed3838110676340bc8367aed3207a08763ab995d4a72d69a63fe3e04fb09",
+        "git_blob": "207e0812b9670070bb818a7cf2d266fe693b6396"
+      },
+      "thumbor/filters/convolution.py": {
+        "sha256": "faef74753e9edd25f47bc7126aefb14d372c6dbb094a51fd6e8545833138cc28",
+        "git_blob": "5ff427850757609f3d27bda61109caee7939c49b"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

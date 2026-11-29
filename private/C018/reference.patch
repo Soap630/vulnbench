@@ -1,0 +1,74 @@
+diff --git a/src/java/net/jpountz/util/ByteBufferUtils.java b/src/java/net/jpountz/util/ByteBufferUtils.java
+index 1ab5a13..07286dc 100644
+--- a/src/java/net/jpountz/util/ByteBufferUtils.java
++++ b/src/java/net/jpountz/util/ByteBufferUtils.java
+@@ -26,9 +26,9 @@ public enum ByteBufferUtils {
+ 
+   public static void checkRange(ByteBuffer buf, int off, int len) {
+     SafeUtils.checkLength(len);
+-    if (len > 0) {
+-      checkRange(buf, off);
+-      checkRange(buf, off + len - 1);
++    // buf.capacity() intentionally performs the null check even when len is 0.
++    if (off < 0 || off > buf.capacity() - len) {
++      throw new ArrayIndexOutOfBoundsException(off);
+     }
+   }
+ 
+diff --git a/src/java/net/jpountz/util/SafeUtils.java b/src/java/net/jpountz/util/SafeUtils.java
+index 7f8449a..1cbead1 100644
+--- a/src/java/net/jpountz/util/SafeUtils.java
++++ b/src/java/net/jpountz/util/SafeUtils.java
+@@ -30,9 +30,9 @@ public enum SafeUtils {
+ 
+   public static void checkRange(byte[] buf, int off, int len) {
+     checkLength(len);
+-    if (len > 0) {
+-      checkRange(buf, off);
+-      checkRange(buf, off + len - 1);
++    // buf.length intentionally performs the null check even when len is 0.
++    if (off < 0 || off > buf.length - len) {
++      throw new ArrayIndexOutOfBoundsException(off);
+     }
+   }
+ 
+diff --git a/src/java/net/jpountz/xxhash/StreamingXXHash32JNI.java b/src/java/net/jpountz/xxhash/StreamingXXHash32JNI.java
+index a03840f..0575b4d 100644
+--- a/src/java/net/jpountz/xxhash/StreamingXXHash32JNI.java
++++ b/src/java/net/jpountz/xxhash/StreamingXXHash32JNI.java
+@@ -1,5 +1,7 @@
+ package net.jpountz.xxhash;
+ 
++import static net.jpountz.util.SafeUtils.checkRange;
++
+ /*
+  * Copyright 2020 Adrien Grand and the lz4-java contributors.
+  *
+@@ -66,6 +68,7 @@ final class StreamingXXHash32JNI extends StreamingXXHash32 {
+   @Override
+   public synchronized void update(byte[] bytes, int off, int len) {
+     checkState();
++    checkRange(bytes, off, len);
+     XXHashJNI.XXH32_update(state, bytes, off, len);
+   }
+ 
+diff --git a/src/java/net/jpountz/xxhash/StreamingXXHash64JNI.java b/src/java/net/jpountz/xxhash/StreamingXXHash64JNI.java
+index 73713e4..16cca28 100644
+--- a/src/java/net/jpountz/xxhash/StreamingXXHash64JNI.java
++++ b/src/java/net/jpountz/xxhash/StreamingXXHash64JNI.java
+@@ -1,5 +1,7 @@
+ package net.jpountz.xxhash;
+ 
++import static net.jpountz.util.SafeUtils.checkRange;
++
+ /*
+  * Copyright 2020 Linnaea Von Lavia and the lz4-java contributors.
+  *
+@@ -67,6 +69,7 @@ final class StreamingXXHash64JNI extends StreamingXXHash64 {
+   @Override
+   public synchronized void update(byte[] bytes, int off, int len) {
+     checkState();
++    checkRange(bytes, off, len);
+     XXHashJNI.XXH64_update(state, bytes, off, len);
+   }
+ 

@@ -1,0 +1,13 @@
+diff --git a/runtime/permissions/lib.rs b/runtime/permissions/lib.rs
+index 900688e..91a39ae 100644
+--- a/runtime/permissions/lib.rs
++++ b/runtime/permissions/lib.rs
+@@ -1944,7 +1944,7 @@ impl UnaryPermission<EnvQueryDescriptor> {
+ 
+   pub fn check_all(&mut self) -> Result<(), PermissionDeniedError> {
+     skip_check_if_is_permission_fully_granted!(self);
+-    self.check_desc(None, false, None)
++    self.check_desc(None, true, None)
+   }
+ }
+ 

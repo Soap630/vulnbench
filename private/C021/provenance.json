@@ -1,0 +1,50 @@
+{
+  "group": 193,
+  "repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "description": "WASIp1 的描述符表已重编号，宿主管理的底层资源表却没有同步关闭旧描述符。",
+  "identifiers": [
+    "CVE-2026-54786",
+    "GHSA-3p27-qvp9-27qf"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3p27-qvp9-27qf"
+  ],
+  "platform": "— —",
+  "interaction": "Wasm 客体或组件 ↔ 宿主或组件",
+  "case_id": "C021",
+  "title": "重编号时释放原目标描述符的资源",
+  "verification_scope": "Rust 1.85，内存描述符表",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "base_commit": "d02210b714962f2c66891a8ee9d5d034bfb626f1",
+  "fixed_commit": "100bfe27253d2ce5154ddddf66d06e30f3fa6824",
+  "upstream_commit_subject": "[44.0.x] Fix leak in `fd_renumber` (#13647)",
+  "source_lookup_id": "GHSA-3p27-qvp9-27qf",
+  "files": {
+    "base": {
+      "crates/wasi/src/p0.rs": {
+        "sha256": "db56d257a55234824ab1ebff963b36a5b04ae228de5bd28a90602472ff846ad5",
+        "git_blob": "5d610f0ae557c740565cfe36fa289f329f9f45a5"
+      },
+      "crates/wasi/src/p1.rs": {
+        "sha256": "6d30e4da5f3e2ea2eb3c0be6fbf692c098e625a170480756f63706bdc216d1c9",
+        "git_blob": "b063aa7a9aae08d2424d51e2e78934e9e994f476"
+      }
+    },
+    "fixed": {
+      "crates/wasi/src/p0.rs": {
+        "sha256": "d914e60f61c73580d3068da88b374f5bd772897983f0a52c82f90d48d1289f55",
+        "git_blob": "f9d3f904d6efdcf3817d03864082b73c16721d3f"
+      },
+      "crates/wasi/src/p1.rs": {
+        "sha256": "58424da7182c72bf05282b695ddc7012a2a66901cbd3aa3362efac1df4fb1c9f",
+        "git_blob": "7c044d1a3cccd4c6b0dc71b609e343e96a16343c"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

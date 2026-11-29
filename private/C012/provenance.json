@@ -1,0 +1,50 @@
+{
+  "group": 92,
+  "repo": "pypa/virtualenv",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "description": "Python 生成的激活脚本和 Xonsh 解释器可选择不同字符编码，原本已引用的字面量改变语义。",
+  "identifiers": [
+    "CVE-2026-113718",
+    "GHSA-394h-qwmc-48pf"
+  ],
+  "sources": [
+    "https://github.com/pypa/virtualenv/security/advisories/GHSA-394h-qwmc-48pf"
+  ],
+  "platform": "— —",
+  "interaction": "Python → 命令解释器",
+  "case_id": "C012",
+  "title": "保持 Xonsh 激活脚本文字与源码编码无关",
+  "verification_scope": "Python 3.12，调用真实激活器并对生成字面量做往返检查",
+  "upstream_repo": "pypa/virtualenv",
+  "base_commit": "f61b6ac872d6f4cd68914abad2b9c769e27ef6c2",
+  "fixed_commit": "e5fc2e6e189a877ff559af288919e3525d13e5e0",
+  "upstream_commit_subject": "🐛 fix(xonsh): preserve literals across source encodings (#3432)",
+  "source_lookup_id": "GHSA-394h-qwmc-48pf",
+  "files": {
+    "base": {
+      "src/virtualenv/activation/via_template.py": {
+        "sha256": "5e5c3ced9af79a70ae1f3943f379c8c686186ccc2ccbd809a9105b3ca2ef465c",
+        "git_blob": "66ca61f23d124632cc094c1427fc29a325f16ede"
+      },
+      "src/virtualenv/activation/xonsh/__init__.py": {
+        "sha256": "64007fccdc7966ebcb380a4276629165ce1f7e3dbe64d8fd7820aad8c278f70d",
+        "git_blob": "e9784d89a48b063011b75b7c81bf112b18926bae"
+      }
+    },
+    "fixed": {
+      "src/virtualenv/activation/via_template.py": {
+        "sha256": "5e5c3ced9af79a70ae1f3943f379c8c686186ccc2ccbd809a9105b3ca2ef465c",
+        "git_blob": "66ca61f23d124632cc094c1427fc29a325f16ede"
+      },
+      "src/virtualenv/activation/xonsh/__init__.py": {
+        "sha256": "8a77123f4dbdfc78dc96178e02701904a2f6a373ddbc297e993a69f2249041e2",
+        "git_blob": "4ebbc54fc0284c7d28263e704f0f36c5f2e2339a"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,107 @@
+diff --git a/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSL.java b/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSL.java
+index 293c772..2e41d85 100644
+--- a/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSL.java
++++ b/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSL.java
+@@ -116,7 +116,7 @@ final class BoringSSL {
+ 
+     static native int EVP_HPKE_KEM_public_key_len(long kem);
+ 
+-    static native long memory_address(ByteBuffer buffer);
++    private static native long memory_address(ByteBuffer buffer);
+ 
+     static native int EVP_AEAD_key_length(long aead);
+     static native int EVP_AEAD_nonce_length(long aead);
+@@ -138,11 +138,57 @@ final class BoringSSL {
+ 
+     static native byte[] HKDF_expand(long digest, int out_len, byte[] prk, byte[] info);
+ 
+-    static long memory_address(ByteBuf buffer) {
+-        if (buffer.hasMemoryAddress()) {
+-            return buffer.memoryAddress();
++    /**
++     * Returns the memory address if the {@link ByteBuf} taking the readerIndex into account.
++     *
++     * @param buf   the {@link ByteBuf} of which we want to obtain the memory address
++     *              (taking its {@link ByteBuf#readerIndex()} into account).
++     * @return      the memory address of this {@link ByteBuf}s readerIndex.
++     */
++    static long readerMemoryAddress(ByteBuf buf) {
++        return memoryAddress(buf, buf.readerIndex(), buf.readableBytes());
++    }
++
++    /**
++     * Returns the memory address if the {@link ByteBuf} taking the writerIndex into account.
++     *
++     * @param buf   the {@link ByteBuf} of which we want to obtain the memory address
++     *              (taking its {@link ByteBuf#writerIndex()} into account).
++     * @return      the memory address of this {@link ByteBuf}s writerIndex.
++     */
++    static long writerMemoryAddress(ByteBuf buf) {
++        return memoryAddress(buf, buf.writerIndex(), buf.writableBytes());
++    }
++
++    /**
++     * Returns the memory address if the {@link ByteBuf} taking the offset into account.
++     *
++     * @param buf       the {@link ByteBuf} of which we want to obtain the memory address
++     *                  (taking the {@code offset} into account).
++     * @param offset    the offset of the memory address.
++     * @param len       the length of the {@link ByteBuf}.
++     * @return          the memory address of this {@link ByteBuf}s offset.
++     */
++    static long memoryAddress(ByteBuf buf, int offset, int len) {
++        assert buf.isDirect();
++        if (buf.hasMemoryAddress()) {
++            return buf.memoryAddress() + offset;
+         }
+-        return memory_address(buffer.internalNioBuffer(0, buffer.capacity()));
++        return memoryAddressWithPosition(buf.internalNioBuffer(offset, len));
++    }
++
++    /**
++     * Returns the memory address of the given {@link ByteBuffer} taking its current {@link ByteBuffer#position()} into
++     * account.
++     *
++     * @param buf   the {@link ByteBuffer} of which we want to obtain the memory address
++     *              (taking its {@link ByteBuffer#position()} into account).
++     * @return      the memory address of this {@link ByteBuffer}s position.
++     */
++    static long memoryAddressWithPosition(ByteBuffer buf) {
++        assert buf.isDirect();
++        // We need to add the position as well as the JNI variant will return the base address.
++        return memory_address(buf) + buf.position();
+     }
+ 
+     static long EVP_HPKE_CTX_new_or_throw() {
+diff --git a/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLAEADContext.java b/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLAEADContext.java
+index 3f695c9..1667dfb 100644
+--- a/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLAEADContext.java
++++ b/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLAEADContext.java
+@@ -132,7 +132,7 @@ final class BoringSSLAEADContext extends BoringSSLCryptoContext implements AEADC
+         long computeNext(ByteBufAllocator alloc) {
+             if (nonce == null) {
+                 nonce = alloc.directBuffer(baseNonce.length).writeBytes(baseNonce);
+-                nonceAddress = BoringSSL.memory_address(nonce);
++                nonceAddress = BoringSSL.readerMemoryAddress(nonce);
+             }
+ 
+             for (int idx = 0, idx2 = baseNonce.length - 8 ; idx < 8; ++idx, ++idx2) {
+diff --git a/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLCryptoOperation.java b/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLCryptoOperation.java
+index b158f3b..ccf0736 100644
+--- a/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLCryptoOperation.java
++++ b/codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLCryptoOperation.java
+@@ -48,11 +48,11 @@ abstract class BoringSSLCryptoOperation {
+             int maxOutLen = maxOutLen(ctx, in.readableBytes());
+             directOut = directWritable(alloc, out, maxOutLen);
+ 
+-            long directAadAddress = BoringSSL.memory_address(directAad) + directAad.readerIndex();
++            long directAadAddress = BoringSSL.readerMemoryAddress(directAad);
+             int directAddReadableBytes = directAad.readableBytes();
+-            long directInAddress = BoringSSL.memory_address(directIn) + directIn.readerIndex();
++            long directInAddress = BoringSSL.readerMemoryAddress(directIn);
+             int directInReadableBytes = directIn.readableBytes();
+-            long directOutAddress = BoringSSL.memory_address(directOut) + directOut.writerIndex();
++            long directOutAddress = BoringSSL.writerMemoryAddress(directOut);
+             int directOutWritableBytes = directOut.writableBytes();
+             int result = execute(ctx, alloc, directAadAddress, directAddReadableBytes,
+                     directInAddress, directInReadableBytes,

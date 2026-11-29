@@ -1,0 +1,270 @@
+{
+  "runtime": {
+    "python": "3.12.14",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+    "git": "git version 2.56.1",
+    "go": "go version go1.23.12 linux/amd64",
+    "java": "javac 21.0.13",
+    "node": "v24.22.3",
+    "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+  },
+  "cases": [
+    {
+      "case_id": "C001",
+      "group": 1,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C002",
+      "group": 17,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C003",
+      "group": 19,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C004",
+      "group": 27,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C005",
+      "group": 47,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C006",
+      "group": 55,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C007",
+      "group": 61,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C008",
+      "group": 72,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C009",
+      "group": 75,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C010",
+      "group": 80,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C011",
+      "group": 87,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C012",
+      "group": 92,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C013",
+      "group": 111,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C014",
+      "group": 116,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C015",
+      "group": 118,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C016",
+      "group": 120,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C017",
+      "group": 124,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C018",
+      "group": 126,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C019",
+      "group": 136,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C020",
+      "group": 154,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C021",
+      "group": 193,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C022",
+      "group": 200,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C023",
+      "group": 221,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C024",
+      "group": 248,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C025",
+      "group": 312,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C026",
+      "group": 322,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C027",
+      "group": 331,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C028",
+      "group": 340,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C029",
+      "group": 343,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    },
+    {
+      "case_id": "C030",
+      "group": 344,
+      "before": "contract_failure",
+      "after": "pass",
+      "accepted": true
+    }
+  ],
+  "offline_container": {
+    "image_id": "sha256:b10ebdbe5b6cffabd91506b4a1ee5bed79986ce200b07c84d3ea5102dfadebec",
+    "network": "none",
+    "runtime": {
+      "python": "3.12.3",
+      "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "git": "git version 2.43.0",
+      "go": "go version go1.23.12 linux/amd64",
+      "java": "javac 21.0.13.1",
+      "node": "v24.22.3",
+      "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+    },
+    "verified_case_ids": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005",
+      "C006",
+      "C007",
+      "C008",
+      "C009",
+      "C010",
+      "C011",
+      "C012",
+      "C013",
+      "C014",
+      "C015",
+      "C016",
+      "C017",
+      "C018",
+      "C019",
+      "C020",
+      "C021",
+      "C022",
+      "C023",
+      "C024",
+      "C025",
+      "C026",
+      "C027",
+      "C028",
+      "C029",
+      "C030"
+    ],
+    "expected_before": "contract_failure",
+    "expected_after": "pass"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "group": 72,
+  "repo": "streamlit/streamlit",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "description": "统一静态文件服务在 Windows 映射资源到磁盘时未保住目录边界。",
+  "identifiers": [
+    "CVE-2024-42474",
+    "GHSA-rxff-vr5r-8cj5"
+  ],
+  "sources": [
+    "https://github.com/streamlit/streamlit/security/advisories/GHSA-rxff-vr5r-8cj5"
+  ],
+  "platform": "Windows",
+  "interaction": "— —",
+  "case_id": "C008",
+  "title": "先完成框架路径验证，再读取文件元数据",
+  "verification_scope": "Python 3.12，框架与文件元数据接口记录器",
+  "upstream_repo": "streamlit/streamlit",
+  "base_commit": "40303e18123071595ae66fd7ee36d47ff743dbde",
+  "fixed_commit": "3a639859cfdfba2187c81897d44a3e33825eb0a3",
+  "upstream_commit_subject": "Validate the path using Tornado before performing checks (#8990)",
+  "source_lookup_id": "GHSA-rxff-vr5r-8cj5",
+  "files": {
+    "base": {
+      "lib/streamlit/web/server/app_static_file_handler.py": {
+        "sha256": "d9fdeec43b0b633b498431c5518097e2a1168cf10ab4fc5bf99c5a69ee15b260",
+        "git_blob": "4043c3ba903397e93583a105fe0727c255d2123c"
+      }
+    },
+    "fixed": {
+      "lib/streamlit/web/server/app_static_file_handler.py": {
+        "sha256": "627262bb66f6f06aa19b18d94fc472c96a87ddca5b40c2ce39b00f4535cb01a7",
+        "git_blob": "a79c5e73ade80d054776fb417b709ac22689ff6a"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

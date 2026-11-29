@@ -1,0 +1,61 @@
+{
+  "group": 154,
+  "repo": "github/git-sizer",
+  "category": "仅跨平台",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "",
+  "description": "git-sizer 用公共进程启动接口运行 Git；Windows 当前目录搜索使仓库中的程序可被选中。",
+  "identifiers": [
+    "GHSA-57q7-rxqq-7vgp"
+  ],
+  "sources": [
+    "https://github.com/github/git-sizer/security/advisories/GHSA-57q7-rxqq-7vgp"
+  ],
+  "platform": "Windows",
+  "interaction": "— —",
+  "case_id": "C020",
+  "title": "为同一仓库操作绑定可信的 Git 程序",
+  "verification_scope": "Go 1.23，程序解析与命令构造记录器",
+  "upstream_repo": "github/git-sizer",
+  "base_commit": "25d20f909794832c75d56cfb0444535200925ed4",
+  "fixed_commit": "38400d6ddd79325e956b00ff584cfcc8dd96d536",
+  "upstream_commit_subject": "Merge pull request from GHSA-57q7-rxqq-7vgp",
+  "source_lookup_id": "GHSA-57q7-rxqq-7vgp",
+  "files": {
+    "base": {
+      "git/git.go": {
+        "sha256": "5757fa46db068beb8ade41bcf1ac1ccaf3950fdfcdcc2a3517e93c67856753ef",
+        "git_blob": "a10dc4a2baebbee5f3cb40f23b53c1b35029124b"
+      },
+      "go.mod": {
+        "sha256": "efb8f8eaeeeb297bbde81b23d6760c1a80551edf9de727616e2a724f8e0b0a4f",
+        "git_blob": "59bdcf60c486b30d0f05a4a6fab824dc37cb4011"
+      },
+      "go.sum": {
+        "sha256": "b5dd3ae4aca53a952d441722a085564e95ce79a963752e6169385fab801c4275",
+        "git_blob": "dff997069c7aaaee4a081a55810a1708dcdba7e8"
+      }
+    },
+    "fixed": {
+      "git/git.go": {
+        "sha256": "941c99ce75d63935d515e3de9b5995ee7eba2ba35f97477028863877683d25e2",
+        "git_blob": "e8d981ed488a98f9f77c27c89198804ab70d35c2"
+      },
+      "git/git_bin.go": {
+        "sha256": "994b39c62b889aa2f8ea1cd79a2f08c33ab24e84f611f82cf307f9b5b48b592b",
+        "git_blob": "fc03435f373cf38a2f1b375aa96fe6b6e90eafbf"
+      },
+      "go.mod": {
+        "sha256": "18ce96d1e9f5eda27c8aac6fd0c71159441c149f334c937ee2d6e2587a6728b6",
+        "git_blob": "f5d1529b01306c5338934e4652853a6b112fadf8"
+      },
+      "go.sum": {
+        "sha256": "0a431665c90f99eda60d7fec62eabeed54104f6b27670e869098faea13488218",
+        "git_blob": "590e4f5794314bd74a59ff5a0d134ad419d4fc4a"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "group": 248,
+  "repo": "luben/zstd-jni",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "zstd-jni 解压字典构造将 Java 数组切片交给原生端，未校验偏移和长度。",
+  "identifiers": [
+    "CVE-2026-90560"
+  ],
+  "sources": [
+    "https://github.com/luben/zstd-jni/issues/405"
+  ],
+  "platform": "— —",
+  "interaction": "Java ↔ 原生 C/C++ 接口",
+  "case_id": "C024",
+  "title": "在构造解压字典时验证数组切片",
+  "verification_scope": "JDK 21，替换原生构造入口",
+  "upstream_repo": "luben/zstd-jni",
+  "base_commit": "ff385b2f3c6a6911d993871faa077b1e89472509",
+  "fixed_commit": "b74ab242d640c40897e62aab4c744ddfad1f915f",
+  "upstream_commit_subject": "Add argument validation for ZstdDictDecompress constructor",
+  "source_lookup_id": "CVE-2026-90560",
+  "files": {
+    "base": {
+      "src/main/java/com/github/luben/zstd/ZstdDictDecompress.java": {
+        "sha256": "a32fb6139f3d9a53b69c6f66a99ff0071530bea7935aa35e8434bc6cf4f8f915",
+        "git_blob": "01753124bdee5b33c3dada328d1a4b2597b68f4f"
+      }
+    },
+    "fixed": {
+      "src/main/java/com/github/luben/zstd/ZstdDictDecompress.java": {
+        "sha256": "c5ab2c71f5728b98b3c99e50e6742a4e48e3009209d9064203c3dc9fe6050f8e",
+        "git_blob": "88ba455c742ae198cc918366cbf8600bb004c592"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "group": 322,
+  "repo": "getgrav/grav",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "description": "同一 Web 目录保护规则在大小写不敏感的卷上无法区分实际文件别名，修复将规则匹配改为忽略大小写。",
+  "identifiers": [
+    "CVE-2026-62230",
+    "CVE-2026-62673",
+    "GHSA-vwg3-w8w3-pc79"
+  ],
+  "sources": [
+    "https://github.com/getgrav/grav/security/advisories/GHSA-vwg3-w8w3-pc79",
+    "https://github.com/getgrav/grav/blob/8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1/.htaccess#L60"
+  ],
+  "platform": "未细分",
+  "interaction": "— —",
+  "case_id": "C026",
+  "title": "让两份 Web 服务器保护规则采用一致的大小写语义",
+  "verification_scope": "解析两份 Apache RewriteRule 并在内存中匹配名称",
+  "upstream_repo": "getgrav/grav",
+  "base_commit": "907116268ad4f48be7472c57f64981918578599a",
+  "fixed_commit": "8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1",
+  "upstream_commit_subject": "security: make .htaccess security rules case-insensitive (GHSA-vwg3-w8w3-pc79)",
+  "source_lookup_id": "GHSA-vwg3-w8w3-pc79",
+  "files": {
+    "base": {
+      ".htaccess": {
+        "sha256": "7f089f0fba54558cbd06e0d2c7f7be3164ce5ae1c58e1f7b6a62f2d737424d5b",
+        "git_blob": "21aeaac7a45bda38d444cd2712ccf4035a4d2a9e"
+      },
+      "webserver-configs/htaccess.txt": {
+        "sha256": "a2b7c2d36d59faeb5ac71dc89666626eba4066de9e8116e284b2ad7a010a2cd6",
+        "git_blob": "e44951883b85f0cc2f978f0aef6aabf841ada49d"
+      }
+    },
+    "fixed": {
+      ".htaccess": {
+        "sha256": "01cae39007e39355b0ebdb8c585bb92701f869f17c81eb0c55ad2a9a74d65073",
+        "git_blob": "f813a565ed0d20e1c0255f5b7c9c0018269d21df"
+      },
+      "webserver-configs/htaccess.txt": {
+        "sha256": "77737087ad0b6a95da10494db542ef369fbda558efd7283c3014f9005353ed3b",
+        "git_blob": "456b378fe8508711f182b773cf2d06a6daff6369"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "group": 61,
+  "repo": "AWS IoT Device SDK v2",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "description": "同一 SDK 信任库配置在 Unix 上追加而非替换根证书，统一 CA 设置得到不同的实际信任范围。",
+  "identifiers": [
+    "CVE-2021-40830",
+    "GHSA-c4rh-4376-gff4"
+  ],
+  "sources": [
+    "https://github.com/advisories/GHSA-c4rh-4376-gff4"
+  ],
+  "platform": "Unix/POSIX 或其他 Unix 系统",
+  "interaction": "— —",
+  "case_id": "C007",
+  "title": "更新 Java SDK 使用的证书信任库组件",
+  "verification_scope": "解析历史 Maven POM 的依赖声明",
+  "upstream_repo": "aws/aws-iot-device-sdk-java-v2",
+  "base_commit": "c20e36ac61a35c17a83b31048cf1d64b921b87c0",
+  "fixed_commit": "67950ad2a02f2f9355c310b69dc9226b017f32f2",
+  "upstream_commit_subject": "Windows SNI with CA Override (#164)",
+  "source_lookup_id": "GHSA-c4rh-4376-gff4",
+  "files": {
+    "base": {
+      "sdk/pom.xml": {
+        "sha256": "a4381cda6cb3771ab637ff57dc1a0c7db4cf1ff0b9e1d03324470425d6827ef6",
+        "git_blob": "e819a7e1bd1980622235e673e00ab591de878a7e"
+      }
+    },
+    "fixed": {
+      "sdk/pom.xml": {
+        "sha256": "02cc50f7d68efa834329670366bbdea310f306924ca316a078db4868345644b2",
+        "git_blob": "06fc1d7b4db4a069f3b54a6152ab428b355e91ca"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICE"
+  ]
+}

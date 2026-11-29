@@ -1,0 +1,59 @@
+{
+  "group": 116,
+  "repo": "netty/netty-incubator-codec-ohttp",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "Netty 向 BoringSSL 传递池化 Java 缓冲区时，JNI 派生的本机指针与缓冲区实际范围不符。",
+  "identifiers": [
+    "CVE-2026-48040",
+    "GHSA-32hf-8jw3-v4qq"
+  ],
+  "sources": [
+    "https://github.com/netty/netty-incubator-codec-ohttp/security/advisories/GHSA-32hf-8jw3-v4qq"
+  ],
+  "platform": "— —",
+  "interaction": "Java ↔ 原生 C/C++ 接口",
+  "case_id": "C014",
+  "title": "为池化缓冲区计算正确的原生视图位置",
+  "verification_scope": "JDK 21，地址用整数标签表示，编译生产换算逻辑",
+  "upstream_repo": "netty/netty-incubator-codec-ohttp",
+  "base_commit": "28f977f293591a4e837bd59ceb441f9f70349915",
+  "fixed_commit": "7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9",
+  "upstream_commit_subject": "Merge commit from fork",
+  "source_lookup_id": "GHSA-32hf-8jw3-v4qq",
+  "files": {
+    "base": {
+      "codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSL.java": {
+        "sha256": "0a22b16247d91ff013a9932921fdacf0a058fdba7572ab9088542f5b96c85799",
+        "git_blob": "293c77209afa0ea3b7bd4f76980dbd49133d629b"
+      },
+      "codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLAEADContext.java": {
+        "sha256": "f0c0d2101c3896ff0bc420af99aebbf0a80644a4bea9d4c776b8c2c62b4a8652",
+        "git_blob": "3f695c922e012fa7942c8c923b65ff39cba5cb1e"
+      },
+      "codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLCryptoOperation.java": {
+        "sha256": "24cc0852b0adadadc8d1338ff47bd9c506c3b2d179bbeadacfe2a08b7a12e88f",
+        "git_blob": "b158f3bd1938f82f37b3d6f3f7ec569be4997851"
+      }
+    },
+    "fixed": {
+      "codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSL.java": {
+        "sha256": "388f95db99759315cbf0e7d0abf8d47934727df730cc5891e5d99214b9321353",
+        "git_blob": "2e41d85621444887b50650e85240c9c2c2f4b88e"
+      },
+      "codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLAEADContext.java": {
+        "sha256": "96110a2492eafb4d7fd1e2c4d7e421e5d629fa85a061546e8239b6162e4b6a5b",
+        "git_blob": "1667dfb2098b701b8694aef2cefb87b32217e1eb"
+      },
+      "codec-ohttp-hpke-classes-boringssl/src/main/java/io/netty/incubator/codec/hpke/boringssl/BoringSSLCryptoOperation.java": {
+        "sha256": "1b374064197f9a2e231f846a54bf0e1c41190e8b46a25d1b3c40c0127d37b7b1",
+        "git_blob": "ccf07369d9b9cbabc637c2f7be0ec529d3aacd4a"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt",
+    "NOTICE.txt"
+  ]
+}

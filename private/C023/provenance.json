@@ -1,0 +1,57 @@
+{
+  "group": 221,
+  "repo": "harfbuzz/harfbuzz",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "description": "Wasm 字形回调声明与宿主 WAMR 导入签名不一致，原生写入使用了错误的参数契约。",
+  "identifiers": [
+    "CVE-2026-113679"
+  ],
+  "sources": [
+    "https://github.com/harfbuzz/harfbuzz/pull/6414"
+  ],
+  "platform": "— —",
+  "interaction": "Wasm 客体或组件 ↔ 宿主或组件",
+  "case_id": "C023",
+  "title": "统一字形名称写入接口的 Wasm 签名",
+  "verification_scope": "C++20，导入表检查和宿主回调替身",
+  "upstream_repo": "harfbuzz/harfbuzz",
+  "base_commit": "e0f6fbfadc9eab8008226c9324e9df8ed6c182e8",
+  "fixed_commit": "5e821de8256d01780566b5c8ab7886fae4c93da8",
+  "upstream_commit_subject": "[wasm] Validate font_glyph_to_string output buffer",
+  "source_lookup_id": "CVE-2026-113679",
+  "files": {
+    "base": {
+      "src/hb-wasm-api-font.hh": {
+        "sha256": "0241dc3cb9859d6ea852c46b2dc3b84c3129deb40f0002bd4d11141e01f10a9a",
+        "git_blob": "2d85db4aac7b6ce009a19a46f61af3fe69342e77"
+      },
+      "src/hb-wasm-api-list.hh": {
+        "sha256": "668af92f3b29eaac5c54365a0bbe2e8bfcfa5045b46b3a78f289d858cacb1a46",
+        "git_blob": "62e3bc655be639b44158b68065b14d28d566cbe8"
+      },
+      "src/hb-wasm-api.h": {
+        "sha256": "cec9d1ff0587d082f6422ad7c812d3a2a9c71c9df589774ed3d175bdc2eb338b",
+        "git_blob": "71afea27b9175488728420bb7ccb82508498e15e"
+      }
+    },
+    "fixed": {
+      "src/hb-wasm-api-font.hh": {
+        "sha256": "58d2aa05609247014e2f616c37706dd663f9c076f488f6df72f36563766d1244",
+        "git_blob": "8dbeda0bb44681d5c18c53cc5c3231f8a6572303"
+      },
+      "src/hb-wasm-api-list.hh": {
+        "sha256": "eadee7b0b72038c5f6cb9a8ae912162a42f6d2745bc1f4e1da34bee67b93c700",
+        "git_blob": "8948e463ff8abce7b8a36f12dc01fa0a4f2fcfb8"
+      },
+      "src/hb-wasm-api.h": {
+        "sha256": "52d298c89ce12cad48ae682d4734261638171be35b3f6183bf2be0f18225d2e6",
+        "git_blob": "544dcecd40ca0b0e246c0ea0a2fb98e6ce986541"
+      }
+    }
+  },
+  "licenses": [
+    "COPYING"
+  ]
+}

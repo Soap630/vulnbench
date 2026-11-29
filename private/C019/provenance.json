@@ -1,0 +1,42 @@
+{
+  "group": 136,
+  "repo": "electron/electron",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "description": "开发者工具的“在文件管理器显示”被映射成宿主“打开文件”，将查看路径变成执行动作。",
+  "identifiers": [
+    "CVE-2026-70611",
+    "GHSA-f2r8-jv7c-xqmp"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/security/advisories/GHSA-f2r8-jv7c-xqmp"
+  ],
+  "platform": "未细分",
+  "interaction": "— —",
+  "case_id": "C019",
+  "title": "让开发者工具中的“在文件夹显示”遵守工作区范围",
+  "verification_scope": "C++20，偏好设置与文件管理器使用记录器",
+  "upstream_repo": "electron/electron",
+  "base_commit": "4bd7aa8d98036a149ba745570c4644e04528a858",
+  "fixed_commit": "10fb5b39c5287f70c4bbcab4c24197f3871ec322",
+  "upstream_commit_subject": "fix: use ShowItemInFolder for devtools showItemInFolder embedder message (#50938)",
+  "source_lookup_id": "GHSA-f2r8-jv7c-xqmp",
+  "files": {
+    "base": {
+      "shell/browser/ui/inspectable_web_contents.cc": {
+        "sha256": "d1ae61579c3da867d42e696472a4529cd5513b003a88c7909f014a9962b196f0",
+        "git_blob": "c9e0613d4d308954695352e0345f4c9b4be845d7"
+      }
+    },
+    "fixed": {
+      "shell/browser/ui/inspectable_web_contents.cc": {
+        "sha256": "f5278f5b6d408f2b178ce9cd623988123c9f38ce0b9bf1e612c9936c54af74b6",
+        "git_blob": "a2da3fa1f8698739669fc36df089b800ba71c0a1"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

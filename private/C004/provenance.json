@@ -1,0 +1,42 @@
+{
+  "group": 27,
+  "repo": "electerm/electerm",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "description": "Node 文件操作包装器把远程文件名拼入 shell 语句，shell 重新解释原本的数据。",
+  "identifiers": [
+    "CVE-2026-49255",
+    "GHSA-v5ff-xmfp-p245"
+  ],
+  "sources": [
+    "https://github.com/electerm/electerm/security/advisories/GHSA-v5ff-xmfp-p245"
+  ],
+  "platform": "— —",
+  "interaction": "JavaScript/TypeScript → 命令解释器",
+  "case_id": "C004",
+  "title": "通过文件接口执行复制、移动与删除",
+  "verification_scope": "Node.js 24，内存文件接口记录器",
+  "upstream_repo": "electerm/electerm",
+  "base_commit": "fde153d677a170c5816368f6586647f3af4ef284",
+  "fixed_commit": "aa778818843b9c083bd711cd04644d102fcb5a42",
+  "upstream_commit_subject": "security: replace shell commands with fs.promises methods for rm, cp, and mv operations",
+  "source_lookup_id": "GHSA-v5ff-xmfp-p245",
+  "files": {
+    "base": {
+      "src/app/lib/fs.js": {
+        "sha256": "97b438fd4d7e696299023a44d0398b01d7ec41fe6ab905732c16b0224a30ee0a",
+        "git_blob": "f3761f4ac537e7d6e90ed6513e730aeb48c0ff4b"
+      }
+    },
+    "fixed": {
+      "src/app/lib/fs.js": {
+        "sha256": "ab6a536b26bdf953eacbe9e3e1f19148cffdf82ba758b8d1dc75a765f4c23604",
+        "git_blob": "1d5a177b35a516e0a639028fff83a340ba1e411f"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

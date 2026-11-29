@@ -1,0 +1,57 @@
+{
+  "group": 47,
+  "repo": "jitsi/jitsi-meet-electron-sdk",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "description": "Electron SDK 直接把桌面源枚举交给网页，未保留系统屏幕选择器的同意步骤。",
+  "identifiers": [
+    "CVE-2026-92299"
+  ],
+  "sources": [
+    "https://github.com/jitsi/jitsi-meet-electron-sdk/pull/516"
+  ],
+  "platform": "未细分",
+  "interaction": "— —",
+  "case_id": "C005",
+  "title": "让桌面共享源的可见时间与选择器一致",
+  "verification_scope": "Node.js 24，Electron 会话与枚举接口由内存替身提供",
+  "upstream_repo": "jitsi/jitsi-meet-electron-sdk",
+  "base_commit": "002dae740e63a225c0bc8ed7bd53ed7ce104ebc8",
+  "fixed_commit": "144080fdddad2d11f7380475d4ac9bcf379cd035",
+  "upstream_commit_subject": "fix(screensharing): gate desktop source access on a user-initiated share",
+  "source_lookup_id": "CVE-2026-92299",
+  "files": {
+    "base": {
+      "screensharing/bridge.js": {
+        "sha256": "077f01736f81f7aea9226e278ec03fbfe29d174fc3e4ef27be0478084cb2f8c6",
+        "git_blob": "374c12571e046a09c02692dec381fd2e2f55b029"
+      },
+      "screensharing/constants.js": {
+        "sha256": "b94ad06a16d798d2cafbfde3060094c23a1bb047c7e6d171b15763de06a2de45",
+        "git_blob": "cdccf7f3269bd69dc56f89460b550fd92c8fcfce"
+      },
+      "screensharing/main.js": {
+        "sha256": "f5f6c6bc72b9b16baedf962980aac42b9ceddd78302907f70dd8e51eab2669b7",
+        "git_blob": "3cce18eb094a7ac9222e1409a5591bb0abb69176"
+      }
+    },
+    "fixed": {
+      "screensharing/bridge.js": {
+        "sha256": "a4d3487ef5b6b6cee9dc96a472506023e44080526f361d5d6663bb5aca845747",
+        "git_blob": "c851351a4b7148e37f8f4cae366f8b2f42669687"
+      },
+      "screensharing/constants.js": {
+        "sha256": "b94ad06a16d798d2cafbfde3060094c23a1bb047c7e6d171b15763de06a2de45",
+        "git_blob": "cdccf7f3269bd69dc56f89460b550fd92c8fcfce"
+      },
+      "screensharing/main.js": {
+        "sha256": "9a92b884ec38b8a53095afa79fc6411c2cbbef9653c2d74680de9dfc0596d737",
+        "git_blob": "2f7d5f00bf8ad6de43c33fb32e40c941cce434f9"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}

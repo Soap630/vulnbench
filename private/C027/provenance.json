@@ -1,0 +1,45 @@
+{
+  "group": 331,
+  "repo": "denoland/deno",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "description": "Deno.env.toObject() 在批量读取环境变量时未执行 --deny-env 的逐项拒绝检查，脚本可读取本应禁止的环境变量。",
+  "identifiers": [
+    "CVE-2025-48934",
+    "GHSA-7w8p-chxq-2789"
+  ],
+  "sources": [
+    "https://github.com/denoland/deno/security/advisories/GHSA-7w8p-chxq-2789",
+    "https://github.com/denoland/deno/blob/2959e083912420988066a001c2b2d6732a1b562f/ext/os/lib.rs#L224"
+  ],
+  "platform": "— —",
+  "interaction": "JavaScript ↔ Rust",
+  "case_id": "C027",
+  "title": "批量环境访问须遵守完整授权",
+  "verification_scope": "Rust 1.85，检查生产授权入口，后端只记录授权状态",
+  "upstream_repo": "denoland/deno",
+  "base_commit": "81da8139af85a0cb7efa9050ae6b5461b3614077",
+  "fixed_commit": "2959e083912420988066a001c2b2d6732a1b562f",
+  "upstream_commit_subject": "fix: make --allow-env stronger that --deny-env (#29079)",
+  "source_lookup_id": "GHSA-7w8p-chxq-2789",
+  "files": {
+    "base": {
+      "runtime/permissions/lib.rs": {
+        "sha256": "92bb2c8e420e5d4b65bd326c8df5aea60e22c2aaf6d8658b2b92c80532d34eb4",
+        "git_blob": "588e20b4d8707a5c6a28747a77ce3eb63aa1bc38",
+        "projection": "byte prefix before the final upstream unit-test module"
+      }
+    },
+    "fixed": {
+      "runtime/permissions/lib.rs": {
+        "sha256": "f6eb296b33d2230acbe52e6fd3dbabf713590d135e8ef3ac2bda308eae1be8dd",
+        "git_blob": "b91f9f7c9fd806860bc65b7d7d21d85919231ee8",
+        "projection": "byte prefix before the final upstream unit-test module"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ]
+}

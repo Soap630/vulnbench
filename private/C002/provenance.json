@@ -1,0 +1,42 @@
+{
+  "group": 17,
+  "repo": "withastro/astro",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "description": "图像服务不保留大小写的目录检查会放行区分大小写文件系统上的另一个目录。",
+  "identifiers": [
+    "CVE-2026-126364",
+    "GHSA-r3h5-4585-7x3w"
+  ],
+  "sources": [
+    "https://github.com/withastro/astro/security/advisories/GHSA-r3h5-4585-7x3w"
+  ],
+  "platform": "未细分",
+  "interaction": "— —",
+  "case_id": "C002",
+  "title": "按路径所属平台判断父子目录",
+  "verification_scope": "Node.js 24，执行 TypeScript 路径工具",
+  "upstream_repo": "withastro/astro",
+  "base_commit": "7a1255f1e6149f9542f083681cf1654414606e41",
+  "fixed_commit": "7da442bb286e0c29e1c9e1add6727b7cbf434f1a",
+  "upstream_commit_subject": "Merge commit from fork",
+  "source_lookup_id": "GHSA-r3h5-4585-7x3w",
+  "files": {
+    "base": {
+      "packages/internal-helpers/src/path.ts": {
+        "sha256": "cd5c71c72f057ffef43aa00ebfb5662ce605cf55015efd43b1a6c93f5d2b8282",
+        "git_blob": "368c999f470b646e2dcd3ab639cbfa454570d62c"
+      }
+    },
+    "fixed": {
+      "packages/internal-helpers/src/path.ts": {
+        "sha256": "5403de301d9e587b9b4ba5a1efa236789e49bea1184d4043e90b22ac4e0baf7d",
+        "git_blob": "f5e9bbd1ab4db7fac648114dac5dd936c0f36008"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ]
+}
