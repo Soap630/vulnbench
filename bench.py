@@ -15,9 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CASES = {p.name: p for p in sorted((ROOT / "cases").glob("C[0-9][0-9][0-9]"))}
 NATIVE = {120, 136, 165, 221, 222, 344}
-RUST = {55, 80, 193, 331, 343}
+RUST = {55, 80, 150, 193, 331, 343}
 JAVA = {1, 116, 126, 248}
-NODE = {17, 19, 27, 47, 87}
+NODE = {17, 19, 27, 47, 85, 87, 143, 349}
 FULL = {"git", "node", "rustc", "g++", "go", "java"}
 
 

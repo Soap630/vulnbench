@@ -1,0 +1,53 @@
+{
+  "group": 153,
+  "repo": "eddie772tw/FH6-HorizonTuner",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "description": "Tauri 的远端来源通配与窗口能力配置相组合，把本应属于本地窗口的桌面能力授予远端内容。来源为项目记录。",
+  "identifiers": [],
+  "sources": [
+    "https://github.com/eddie772tw/FH6-HorizonTuner/pull/704",
+    "https://github.com/eddie772tw/FH6-HorizonTuner/commit/16444d0a298bbc796ca74eddb54ba63982337d32"
+  ],
+  "platform": "未细分",
+  "interaction": "— —",
+  "case_id": "C037",
+  "title": "把桌面窗口能力限定在本地主窗口",
+  "verification_scope": "Python 解析历史 Tauri 2 配置，离线检查内联能力声明",
+  "upstream_repo": "eddie772tw/FH6-HorizonTuner",
+  "base_commit": "fd5ce12215f447b86667ee1fe761e733ab48100b",
+  "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
+  "upstream_commit_subject": "Merge pull request #704 from eddie772tw/security/sentinel-20261121-tauri-overlay-capability-isolation",
+  "source_lookup_id": "https://github.com/eddie772tw/FH6-HorizonTuner/pull/704",
+  "files": {
+    "base": {
+      "frontend/src-tauri/tauri.conf.json": {
+        "sha256": "d4d807f51a7e1a56db60218570e12559d2b239484341247fea9ad56a63d63fa7",
+        "git_blob": "62f4c5d6cb9fdcf362e59cee8da2d063eca6023f",
+        "upstream_lines": [
+          [
+            1,
+            76
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "frontend/src-tauri/tauri.conf.json": {
+        "sha256": "17173d4999cfd41a31d797642710f9cadc293e279dc473156d1952ec2c61804d",
+        "git_blob": "0b48f3684f586b46f4ac38f28aa60268faa2d1ba",
+        "upstream_lines": [
+          [
+            1,
+            73
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+}

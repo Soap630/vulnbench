@@ -86,8 +86,10 @@ def run(args):
         case_ids = {row["case_id"] for row in csv.DictReader(f)}
     if args.case not in case_ids:
         raise ValueError(f"Case {args.case!r} is absent from the selected release")
-    batch = (
-        "batch2" if (bench.parent / "acceptance-batch2.json").is_file() else "batch1"
+    batch = next(
+        (tag for tag in ("batch3", "batch2")
+         if (bench.parent / f"acceptance-{tag}.json").is_file()),
+        "batch1",
     )
     grader = args.grader or f"vulnbench-repair:{batch}"
     out = args.out.resolve()

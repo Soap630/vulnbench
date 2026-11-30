@@ -4,6 +4,7 @@ import sys
 import traceback
 from pathlib import Path
 
+import batch3_checks
 import batch2_checks
 import config_checks as config
 import go_checks
@@ -14,6 +15,11 @@ import rust_checks as rust
 from support import ContractFailure, run_process
 
 CHECKS = {
+    349: batch3_checks.packaging_fuses,
+    85: batch3_checks.worker_preferences,
+    143: batch3_checks.window_preferences,
+    150: batch3_checks.apple_timezone,
+    153: batch3_checks.main_window_capability,
     165: batch2_checks.externref,
     222: batch2_checks.mediaformat,
     332: batch2_checks.resolver_lifetime,

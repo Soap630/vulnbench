@@ -33,3 +33,8 @@ C031,165,让 C++ 外部引用随对象复制、移动与析构正确管理根,by
 C032,222,明确 Android 媒体格式缓冲区的存储所有权,FFmpeg/FFmpeg,仅跨语言,,原生函数接口与 ABI,— —,Java ↔ 原生 C/C++ 接口,C++20 兼容编译选取的 C 写入函数与 JNI 注册表；JNI 和分配由内存替身模拟,d65fd5581d7e28dc063a35ccb7ef88ee0b7417f5,e5d295b3cd467fc713300e208ba2dacc7ff603a0
 C033,332,让异步主机名查询在回调结束前持有所属通道,saghul/pycares,仅跨语言,,原生函数接口与 ABI,— —,Python ↔ C,Python 3.12，执行查询登记和主机结果回调，使用内存队列代替 c-ares,ca0a4c9c59ec193630a5cac6f3f753d10dcbb8b5,ebfd7d71eb8e74bc1057a361ea79a5906db510d4
 C034,342,限定 Android 生物识别 Activity 的注册范围,NiklasMerz/cordova-plugin-fingerprint-aio,仅跨平台,身份、权限与沙箱,,Android,— —,解析历史 Cordova plugin.xml 中注入 Android 应用清单的配置,7d2b89449763cad5445e9e7ff38ccce9d1048e1c,48d1c067f85003d36729e7b3d2e5c624206cc201
+C035,143,子窗口应继承缺省的网页首选项,electron/electron,仅跨平台,网页与宿主权限,,未细分,— —,Node.js，运行生产选项合并函数，输入为普通对象,8ebd0ce1b18435f90f5f2e64a1d982d396e0d278,519a02d8d4d28e8a467acb40fb26172a80c9454f
+C036,150,读取 Apple 时区名称时保持对象所有权,strawlab/iana-time-zone,仅跨语言,,原生函数接口与 ABI,— —,Rust ↔ C 或 C ABI,Rust，Core Foundation 由常驻内存记录器代替,7a3b109cde1576d766acbf04019b8a15bb6fa838,46ac3438179013e20d6da0706b421eb402cce48e
+C037,153,把桌面窗口能力限定在本地主窗口,eddie772tw/FH6-HorizonTuner,仅跨平台,网页与宿主权限,,未细分,— —,Python 解析历史 Tauri 2 配置，离线检查内联能力声明,fd5ce12215f447b86667ee1fe761e733ab48100b,16444d0a298bbc796ca74eddb54ba63982337d32
+C038,85,子窗口的配置应保留宿主显式关闭的 worker 集成,electron/electron,仅跨平台,网页与宿主权限,,未细分,— —,Node.js 24，运行两个生产 TypeScript 配置合并函数，宿主偏好由内存对象提供,d9c621587ac3d0d6f9369b64b05582e6e60f28b0,6462a2e1dc4e6adffd3b7d9b9be1474c45dcbbe2
+C039,349,桌面应用打包后写入 Electron 安全开关,jupyterlab/jupyterlab-desktop,仅跨平台,身份、权限与沙箱,,macOS,— —,Node.js 24，通过内存记录器检查生产打包钩子请求写入的开关与目标程序,b6af5d7b28cfbb0652df81122d96ba257aa87f8a,5ea4bf3323b0b7acc943a867522819a7064bec38

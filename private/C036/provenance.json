@@ -1,0 +1,56 @@
+{
+  "group": 150,
+  "repo": "strawlab/iana-time-zone",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "Rust 的统一时区接口在 Apple 后端过早释放系统时区对象；读取名称时依赖的原生引用已失效。",
+  "identifiers": [
+    "GHSA-3fg9-hcq5-vxrc"
+  ],
+  "sources": [
+    "https://github.com/strawlab/iana-time-zone/pull/54",
+    "https://github.com/strawlab/iana-time-zone/commit/46ac3438179013e20d6da0706b421eb402cce48e"
+  ],
+  "platform": "— —",
+  "interaction": "Rust ↔ C 或 C ABI",
+  "case_id": "C036",
+  "title": "读取 Apple 时区名称时保持对象所有权",
+  "verification_scope": "Rust，Core Foundation 由常驻内存记录器代替",
+  "upstream_repo": "strawlab/iana-time-zone",
+  "base_commit": "7a3b109cde1576d766acbf04019b8a15bb6fa838",
+  "fixed_commit": "46ac3438179013e20d6da0706b421eb402cce48e",
+  "upstream_commit_subject": "Merge pull request #54 from Kijewski/pr-macos-use-after-free",
+  "source_lookup_id": "GHSA-3fg9-hcq5-vxrc",
+  "files": {
+    "base": {
+      "src/tz_macos.rs": {
+        "sha256": "9b3e797f8ed40641efcb950733ebd72ba960da90073f11068f21176820c834b3",
+        "git_blob": "a42c00ac753ab678803b2566bac6ea2ca5c6fe49",
+        "upstream_lines": [
+          [
+            1,
+            41
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/tz_macos.rs": {
+        "sha256": "ac8d3047bda4cd4afcdcf69bb99916a92cd15451b552289b41bb2d19b34ae0b3",
+        "git_blob": "41ead5909c0f1296836bf6c4b68e77d0d67da526",
+        "upstream_lines": [
+          [
+            1,
+            80
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE-APACHE",
+    "LICENSE-MIT"
+  ],
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+}

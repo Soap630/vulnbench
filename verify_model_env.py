@@ -14,6 +14,7 @@ from model_workspace import IMAGE, image_id
 
 # Use a production file consumed by the default adapter when a snapshot has multiple files.
 ENTRY = {
+    "C038": "guest-view-manager.ts",
     "C003": "path-reservations.ts",
     "C005": "main.js",
     "C010": "windows.rs",
@@ -186,7 +187,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES)
     parser.add_argument("--jobs", type=int, default=2)
-    parser.add_argument("--grader", default="vulnbench-repair:batch2")
+    parser.add_argument("--grader", default="vulnbench-repair:batch3")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     if args.jobs < 1:

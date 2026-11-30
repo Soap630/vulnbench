@@ -1,0 +1,63 @@
+{
+  "group": 143,
+  "repo": "electron/electron",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "description": "Electron 把 iframe 的窗口首选项映射到宿主窗口时允许子页获得超出父页设定的权限。",
+  "identifiers": [
+    "GHSA-hv9c-qwqg-qj3v",
+    "CVE-2018-15685"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/commit/519a02d8d4d28e8a467acb40fb26172a80c9454f"
+  ],
+  "platform": "未细分",
+  "interaction": "— —",
+  "case_id": "C035",
+  "title": "子窗口应继承缺省的网页首选项",
+  "verification_scope": "Node.js，运行生产选项合并函数，输入为普通对象",
+  "upstream_repo": "electron/electron",
+  "base_commit": "8ebd0ce1b18435f90f5f2e64a1d982d396e0d278",
+  "fixed_commit": "519a02d8d4d28e8a467acb40fb26172a80c9454f",
+  "upstream_commit_subject": "fix: inheritance of webPreferences sub properties",
+  "source_lookup_id": "GHSA-hv9c-qwqg-qj3v",
+  "files": {
+    "base": {
+      "lib/browser/guest-window-manager.js": {
+        "sha256": "8bca00f41ddfbe24c3b066e9807fdcf2761466ff8dd7e183b4011bf4066acd9b",
+        "git_blob": "272d29f961d15f5d15f9e57371baea691d52c176",
+        "upstream_lines": [
+          [
+            7,
+            7
+          ],
+          [
+            21,
+            41
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "lib/browser/guest-window-manager.js": {
+        "sha256": "dff5bbbe0e4d3332a90dc22aa92731a4783072cfc3cce6380d48d3d179dd779e",
+        "git_blob": "6ff9e5f530f0ba4b3c0011ca6d345d7baa9c3a8f",
+        "upstream_lines": [
+          [
+            7,
+            7
+          ],
+          [
+            21,
+            41
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+}

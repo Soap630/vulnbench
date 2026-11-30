@@ -1,0 +1,65 @@
+{
+  "group": 349,
+  "repo": "jupyterlab/jupyterlab-desktop",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "description": "macOS 上的桌面应用允许以 Node 方式启动，执行的代码继承应用已有的隐私权限。",
+  "identifiers": [
+    "CVE-2025-55002",
+    "GHSA-5c3f-5gj7-p9xh"
+  ],
+  "sources": [
+    "https://github.com/jupyterlab/jupyterlab-desktop/security/advisories/GHSA-5c3f-5gj7-p9xh"
+  ],
+  "platform": "macOS",
+  "interaction": "— —",
+  "case_id": "C039",
+  "title": "桌面应用打包后写入 Electron 安全开关",
+  "verification_scope": "Node.js 24，通过内存记录器检查生产打包钩子请求写入的开关与目标程序",
+  "upstream_repo": "jupyterlab/jupyterlab-desktop",
+  "base_commit": "b6af5d7b28cfbb0652df81122d96ba257aa87f8a",
+  "fixed_commit": "5ea4bf3323b0b7acc943a867522819a7064bec38",
+  "upstream_commit_subject": "Merge commit from fork",
+  "source_lookup_id": "GHSA-5c3f-5gj7-p9xh",
+  "licenses": [
+    "LICENSE"
+  ],
+  "files": {
+    "base": {
+      "package.json": {
+        "sha256": "8f27de014f0c19ae9a40cf0b80eca79c45d44151dd97d36a959c33613840414b",
+        "git_blob": "b34f3798e6dd810d5b57f11ba03e1053534fa3ad",
+        "upstream_lines": [
+          [
+            1,
+            231
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "package.json": {
+        "sha256": "cc446bd4e4349b67938dc2c733018e3b35ba1e12d4fc71b0446a54d7a64a5cc1",
+        "git_blob": "070774a776b9511895eab315f3dd565a3d84a2ff",
+        "upstream_lines": [
+          [
+            1,
+            233
+          ]
+        ]
+      },
+      "scripts/afterPack.js": {
+        "sha256": "76bc797dbb415f007b84a3375d0c19c0fbf35e96773ef787f414e190d3e413f4",
+        "git_blob": "701f5b0c34aeb6197d4cc11a31b34bc825302170",
+        "upstream_lines": [
+          [
+            1,
+            44
+          ]
+        ]
+      }
+    }
+  },
+  "projection": "保留所列上游生产文件的完整字节；打包钩子在修复提交中新增。"
+}
