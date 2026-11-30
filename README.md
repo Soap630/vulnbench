@@ -11,7 +11,44 @@
 
 本仓库公开完整评测套件。目录名 `private/` 表示维护者材料，其内容在 GitHub 上公开可读。做盲测时，请将单题导出到独立工作区，并限制答题模型访问含答案的仓库。
 
-## 发题
+## 在独立环境中作答
+
+维护者在 Linux x86_64 主机上使用 Python 3、Git 和 Docker。首次构建时下载工具链，此后同一套本地镜像可供 30 题复用。每次作答使用一个新目录，模型的命令执行工具只连接该题容器。
+
+以下示例准备 C010。第一组命令由维护者在仓库根目录执行。
+
+```sh
+python3 bench.py build-model-image
+python3 bench.py prepare C010 /tmp/vulnbench-C010
+python3 bench.py shell /tmp/vulnbench-C010
+```
+
+进入容器后，工作目录为 `/task`。先阅读题面和本题开发说明，然后编译、运行示例。可在 `source/` 修改生产源码，在 `scratch/` 写自己的调用程序。每次执行 `dev/build` 或 `dev/run` 都读取当前工作区源码，编译器和解释器的诊断直接返回给模型。
+
+```sh
+cat ISSUE.md dev/README.md
+dev/build windows
+dev/run windows scratch/Try.rs
+dev/run apple scratch/Try.rs
+git -C source diff
+```
+
+程序化调用可使用 `python3 bench.py shell /tmp/vulnbench-C010 -- dev/build apple`。再次打开同一目录可继续之前的修改；重新开始一次独立作答时，使用 `prepare` 创建另一个新目录。交互结束后，维护者在宿主机收集生产源码的新增、修改及删除。草稿、构建产物的临时目录和 Git 历史不进入提交。
+
+```sh
+python3 bench.py collect /tmp/vulnbench-C010 --out /tmp/C010.patch
+docker build --target grader -t vulnbench-repair:batch1 .
+chmod a+r /tmp/C010.patch
+docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --tmpfs /tmp:exec,size=1g --mount type=bind,src=/tmp/C010.patch,dst=/submission.patch,readonly \
+  vulnbench-repair:batch1 grade C010 --patch /submission.patch
+```
+
+作答镜像只含工具链，构建上下文只含 Dockerfile 与工具链安装脚本。每题的作答容器固定使用准备时的镜像 ID，关闭外网，使用非特权用户。题面、许可证、开发入口和基线 Git 元数据只读，源码和草稿可写。容器内不分发 `tests/public/`、评分器及参考补丁。示例使用普通输入，供模型自由改写。公开仓库可查到参考答案，盲测时也需限制模型在容器之外的浏览、检索和宿主机工具。
+
+[逐题开发说明](model_env/cases/)记录每道题可以调用的接口。涉及操作系统、设备或 JNI 的组件使用本地替身；声明类题目提供解析入口。C006、C010、C028、C029 提供显式分支参数。构建机器使用机构 HTTPS 代理时，模型镜像命令支持 `--ca-file /etc/ssl/certs/ca-certificates.crt`。
+
+## 仅导出题目文件
 
 模型只接收自己的一个题目目录。目录内含中文 Issue、提交约定、上游生产源码及许可证。所有隐藏检查、上游修复、版本对应表及验收报告均位于题目目录之外。
 
@@ -43,6 +80,16 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 
 `verify` 逐题核验源码哈希、执行旧版、重新从旧版应用参考补丁、核验修复后哈希，再运行同一组隐藏检查。旧版必须在目标行为或配置断言上失败；缺少依赖或编译失败不能作为成功验收的证据。`verify --case C001` 可复查单题，`verify --report run.json` 可保存一次运行。
 
+### 复验作答和提交流程
+
+构建上述作答镜像和评分镜像后，维护者可以从零复验 30 题。
+
+```sh
+python3 verify_model_env.py --jobs 2 --report run-model.json
+```
+
+每题都在独立目录中启动。验收会检查容器可见的目录、挂载权限和网络，运行修复前源码的普通示例，临时引入语法或配置错误，确认模型能看到诊断后恢复。随后重新运行示例、收集空补丁，再从作答目录收集参考修复，并在新的作答容器中运行修复后的示例。每个已声明的平台分支都执行构建和示例。独立评分容器验证两次提交得到的源码哈希，并要求空补丁触发题面的行为检查失败、参考补丁通过。验收失败时命令返回非零。单题复查可加 `--case C010`。[本次 30 题验收记录](model-environment-acceptance.json)
+
 ## 组件与平台覆盖
 
 26 题会执行选取的生产函数或方法，其中涉及 JNI、文件管理器、进程启动及宿主资源的部分接入内存替身。4 题直接检查产生运行行为的声明，包括 Maven 依赖、Android Activity 属性、Apache 目录保护规则和 NSIS 安装分支。每题的实际验证范围列在 `cases.csv`。
@@ -55,7 +102,9 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 
 | 路径 | 用途 |
 |---|---|
-| `cases/Cxxx/` | 独立模型工作区 |
+| `cases/Cxxx/` | 单题题面、历史生产源码与许可证，供 `prepare` 和 `export` 读取 |
+| `model_env/cases/Cxxx/` | 各题的开发入口、平台替身、示例及使用说明 |
+| `verify_model_env.py`、`model-environment-acceptance.json` | 作答环境验收命令与逐题实测结果 |
 | `cases.csv` | 30 题与附件组号、项目、平台、机制、验收范围及提交号的对应表 |
 | `inventory-302.csv` | 附件 302 组候选台账，标出首批 30 组 |
 | `private/Cxxx/provenance.json` | 原始公告、上游仓库、修复提交与父提交、两版文件的 Git blob 及分发内容 SHA-256 |

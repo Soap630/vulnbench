@@ -1,0 +1,217 @@
+"""Exercise both sides of the single-case workflow using trusted release fixtures."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from bench import CASES, ROOT
+from model_workspace import IMAGE, image_id
+
+# Use a production file consumed by the default adapter when a snapshot has multiple files.
+ENTRY = {
+    "C003": "path-reservations.ts",
+    "C005": "main.js",
+    "C010": "windows.rs",
+    "C012": "__init__.py",
+    "C014": "BoringSSL.java",
+    "C015": "_utils.py",
+    "C016": "convolution.py",
+    "C018": "StreamingXXHash32JNI.java",
+    "C020": "git.go",
+    "C021": "p1.rs",
+    "C023": "hb-wasm-api.h",
+    "C026": "htaccess.txt",
+}
+
+# Sent to a disposable model session by the maintainer, never installed in a task.
+PROBE = """
+import json, os, subprocess, sys
+from pathlib import Path
+task = Path.cwd()
+assert os.geteuid() != 0
+assert {p.name for p in task.iterdir()} == {"ISSUE.md", "dev", "licenses", "source", "scratch"}
+assert set(os.listdir("/sys/class/net")) == {"lo"}
+assert not any(Path("/opt/vulnbench", n).exists() for n in ("cases", "private", "evaluator"))
+assert not Path("/var/run/docker.sock").exists()
+for name in ("dev", "licenses", "ISSUE.md", "source/.git"):
+    assert os.statvfs(name).f_flag & os.ST_RDONLY, name
+assert not os.statvfs("source").f_flag & os.ST_RDONLY
+assert not os.statvfs("scratch").f_flag & os.ST_RDONLY
+sample, = Path("scratch").glob("Try.*")
+config = json.loads(Path("dev/case.json").read_text())
+platforms = config.get("platforms", [None])
+for platform in platforms:
+    args = [platform] if platform else []
+    subprocess.run(["dev/build", *args], check=True)
+    subprocess.run(["dev/run", *args, str(sample)], check=True)
+if len(sys.argv) > 1:
+    src = Path(sys.argv[1])
+    original = src.read_bytes()
+    try:
+        src.write_bytes(sys.argv[2].encode())
+        p = subprocess.run(["dev/build"], capture_output=True)
+        if p.returncode == 0 or not p.stderr.strip():
+            raise RuntimeError("Invalid component failed to produce a build diagnostic")
+    finally:
+        src.write_bytes(original)
+    subprocess.run(["dev/build"], check=True)
+    subprocess.run(["dev/run", str(sample)], check=True)
+"""
+
+# The grader validates the reconstructed source hashes as well as the issue contract.
+GRADE = """
+import json, sys
+from pathlib import Path
+import bench
+case = sys.argv[1]
+bench.doctor(bench.requirements(bench.metadata(case)["group"]))
+results = []
+for name, version in [("empty", "base"), ("submitted", "fixed")]:
+    status, detail = bench.run_case(case, Path("/patches", name + ".patch"), expected=version)
+    results.append(status)
+    if status != {"base":"contract_failure", "fixed":"pass"}[version]:
+        sys.exit(f"{case} {version}: {status} {detail}")
+print(json.dumps(results))
+"""
+
+
+def execute(*args, cwd=ROOT, timeout=240):
+    proc = subprocess.run(
+        args, cwd=cwd, capture_output=True, text=True, timeout=timeout
+    )
+    if proc.returncode:
+        raise RuntimeError(
+            f"exit {proc.returncode}\n{(proc.stdout + proc.stderr)[-3200:]}"
+        )
+    return proc.stdout
+
+
+def cli(*args):
+    return execute(sys.executable, ROOT / "bench.py", *args)
+
+
+def verify(case, grader):
+    with tempfile.TemporaryDirectory(prefix=case + "-model-") as tmp:
+        task = Path(tmp) / "task"
+        patches = Path(tmp) / "patches"
+        patches.mkdir()
+        patches.chmod(0o755)
+        cli("prepare", case, task)
+        (sample,) = (task / "scratch").glob("Try.*")
+        source = task / "source"
+        if case in ENTRY:
+            (entry,) = source.rglob(ENTRY[case])
+        else:
+            (entry,) = (
+                p for p in source.rglob("*") if p.is_file() and ".git" not in p.parts
+            )
+        invalid = {"C026": "RewriteRule [ -", "C028": "!endif"}.get(case, "]")
+        cli(
+            "shell",
+            task,
+            "--",
+            "python3",
+            "-c",
+            PROBE,
+            entry.relative_to(task),
+            invalid,
+        )
+        cli("collect", task, "--out", patches / "empty.patch")
+        if (patches / "empty.patch").stat().st_size:
+            raise ValueError("Restoring the component left a source change")
+        execute(
+            "git",
+            "apply",
+            "--binary",
+            ROOT / "private" / case / "reference.patch",
+            cwd=source,
+        )
+        cli("collect", task, "--out", patches / "submitted.patch")
+        cli("shell", task, "--", "python3", "-c", PROBE)
+        for patch in patches.iterdir():
+            patch.chmod(0o644)
+        result = execute(
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "none",
+            "--read-only",
+            "--cap-drop",
+            "ALL",
+            "--security-opt",
+            "no-new-privileges",
+            "--pids-limit",
+            "256",
+            "--memory",
+            "2g",
+            "--tmpfs",
+            "/tmp:exec,size=1g",
+            "--mount",
+            f"type=bind,src={patches},dst=/patches,readonly",
+            "--entrypoint",
+            "python3",
+            grader,
+            "-Bc",
+            GRADE,
+            case,
+        )
+        dev = task / "dev"
+        config = json.loads((dev / "case.json").read_text())
+        digest = hashlib.sha256()
+        for path in sorted([sample, *(p for p in dev.rglob("*") if p.is_file())]):
+            digest.update(
+                str(path.relative_to(task)).encode()
+                + b"\0"
+                + hashlib.sha256(path.read_bytes()).digest()
+            )
+        return dict(
+            case=case,
+            platforms=config.get("platforms", []),
+            dev_sha256=digest.hexdigest(),
+            baseline_runs=True,
+            diagnostic_and_recovery=True,
+            repaired_runs=True,
+            empty_patch=json.loads(result)[0],
+            collected_reference=json.loads(result)[1],
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=CASES)
+    parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--grader", default="vulnbench-repair:batch1")
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    grader = execute(
+        "docker", "image", "inspect", "--format", "{{.Id}}", args.grader
+    ).strip()
+    model = image_id(IMAGE)
+    cases = [args.case] if args.case else list(CASES)
+    rows = []
+    with ThreadPoolExecutor(args.jobs) as pool:
+        futures = {c: pool.submit(verify, c, grader) for c in cases}
+        for case, future in futures.items():
+            try:
+                rows.append(future.result())
+                print(case, "OK", flush=True)
+            except Exception as exc:
+                print(case, exc, file=sys.stderr, flush=True)
+    if len(rows) != len(cases):
+        return 1
+    if args.report:
+        report = {"model_image": model, "grader_image": grader, "cases": rows}
+        args.report.write_text(json.dumps(report, indent=2) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

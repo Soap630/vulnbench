@@ -185,7 +185,30 @@ def main():
     verify = sub.add_parser("verify")
     verify.add_argument("--case", choices=CASES)
     verify.add_argument("--report", type=Path)
+    build = sub.add_parser("build-model-image")
+    build.add_argument("--ca-file", type=Path)
+    prepare = sub.add_parser("prepare")
+    prepare.add_argument("case", choices=CASES)
+    prepare.add_argument("dest", type=Path)
+    shell = sub.add_parser("shell")
+    shell.add_argument("task", type=Path)
+    shell.add_argument("command", nargs=argparse.REMAINDER)
+    collect = sub.add_parser("collect")
+    collect.add_argument("task", type=Path)
+    collect.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
+    if args.cmd in {"build-model-image", "prepare", "shell", "collect"}:
+        import model_workspace as model
+
+        if args.cmd == "build-model-image":
+            model.build_image(args.ca_file)
+        elif args.cmd == "prepare":
+            model.prepare(args.case, args.dest)
+        elif args.cmd == "shell":
+            return model.shell(args.task, args.command)
+        else:
+            model.collect(args.task, args.out)
+        return 0
     if args.cmd == "doctor":
         print(json.dumps(doctor(FULL), ensure_ascii=False, indent=2))
         return 0
