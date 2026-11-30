@@ -1,4 +1,4 @@
-"""Historical component repair benchmark, batch 1."""
+"""Historical component repair benchmark."""
 
 import argparse
 import hashlib
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CASES = {p.name: p for p in sorted((ROOT / "cases").glob("C[0-9][0-9][0-9]"))}
-NATIVE = {120, 136, 221, 344}
+NATIVE = {120, 136, 165, 221, 222, 344}
 RUST = {55, 80, 193, 331, 343}
 JAVA = {1, 116, 126, 248}
 NODE = {17, 19, 27, 47, 87}

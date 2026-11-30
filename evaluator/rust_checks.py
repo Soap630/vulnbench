@@ -10,7 +10,7 @@ def rust(code, flags=()):
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
         (wd / "probe.rs").write_text(code)
-        run_process(["rustc", "--edition=2021", "-Awarnings", *flags, "probe.rs"], wd)
+        run_process(["rustc", "--edition=2021", "-Awarnings", *flags, "probe.rs"], wd, compiling=True)
         run_process([str(wd / "probe")], wd)
 
 

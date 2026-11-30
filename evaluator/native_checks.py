@@ -9,7 +9,7 @@ def cpp(program):
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
         (wd / "probe.cc").write_text(program)
-        run_process(["g++", "-std=c++20", "probe.cc", "-o", "probe"], wd)
+        run_process(["g++", "-std=c++20", "probe.cc", "-o", "probe"], wd, compiling=True)
         run_process([str(wd / "probe")], wd)
 
 

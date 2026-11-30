@@ -29,3 +29,7 @@ C027,331,批量环境访问须遵守完整授权,denoland/deno,仅跨语言,,多
 C028,340,固定当前用户安装模式调用的系统解释器,electron-userland/electron-builder,仅跨平台,进程启动与外部程序调用,,Windows,— —,离线解析 NSIS 当前用户安装分支,89656087d683dbe53240c920a684092b70d638db,8f4acff3c2d45c1cb07779bb3fe79644408ee387
 C029,343,按操作系统设置文件范围的隐藏名称默认值,tauri-apps/tauri,仅跨平台,文件路径与资源定位,,Linux、macOS,— —,Rust 1.85，分别编译两种条件分支,28921cb8e89351ba04f8c19b7ae9c9abcd5a0d4c,066c09a6ea06f42f550d090715e06beb65cd5564
 C030,344,避免将加密密钥写入 Android 存储诊断日志,mrousavy/react-native-mmkv,仅跨平台,身份、权限与沙箱,,Android,— —,C++20，日志与存储后端记录器,f564552f262c0a446520fd03f83cd8656acd1917,a8995ccb7184281f7d168bad3e9987c9bd05f00d
+C031,165,让 C++ 外部引用随对象复制、移动与析构正确管理根,bytecodealliance/wasmtime,仅跨语言,,原生函数接口与 ABI,— —,C/C++ API ↔ Wasm 引用,C++20，执行生产 ExternRef 包装类；由内存句柄表记录引用所有权,7129b4b9a0bd0b3bfa4cb6c128e3735864b52103,adff9d9d0f09569203709d5687e5a7dc8e1ad0a3
+C032,222,明确 Android 媒体格式缓冲区的存储所有权,FFmpeg/FFmpeg,仅跨语言,,原生函数接口与 ABI,— —,Java ↔ 原生 C/C++ 接口,C++20 兼容编译选取的 C 写入函数与 JNI 注册表；JNI 和分配由内存替身模拟,d65fd5581d7e28dc063a35ccb7ef88ee0b7417f5,e5d295b3cd467fc713300e208ba2dacc7ff603a0
+C033,332,让异步主机名查询在回调结束前持有所属通道,saghul/pycares,仅跨语言,,原生函数接口与 ABI,— —,Python ↔ C,Python 3.12，执行查询登记和主机结果回调，使用内存队列代替 c-ares,ca0a4c9c59ec193630a5cac6f3f753d10dcbb8b5,ebfd7d71eb8e74bc1057a361ea79a5906db510d4
+C034,342,限定 Android 生物识别 Activity 的注册范围,NiklasMerz/cordova-plugin-fingerprint-aio,仅跨平台,身份、权限与沙箱,,Android,— —,解析历史 Cordova plugin.xml 中注入 Android 应用清单的配置,7d2b89449763cad5445e9e7ff38ccce9d1048e1c,48d1c067f85003d36729e7b3d2e5c624206cc201

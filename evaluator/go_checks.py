@@ -48,4 +48,5 @@ func LookPath(name string)(string,error){return "/tools/"+name,nil}
             target = wd / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content)
-        run_process(["go", "run", "."], wd)
+        run_process(["go", "build", "-o", "probe", "."], wd, compiling=True)
+        run_process([str(wd / "probe")], wd)

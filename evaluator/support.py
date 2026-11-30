@@ -11,10 +11,10 @@ def require(value, message):
         raise ContractFailure(message)
 
 
-def run_process(command, cwd):
+def run_process(command, cwd, *, compiling=False):
     p = subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=30)
     if p.returncode:
         detail = (p.stderr or p.stdout)[-1600:]
-        if "CONTRACT:" in detail:
+        if not compiling and "CONTRACT:" in detail:
             raise ContractFailure(detail)
         raise RuntimeError(f"Component failed to compile or run: {detail}")

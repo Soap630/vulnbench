@@ -4,6 +4,7 @@ import sys
 import traceback
 from pathlib import Path
 
+import batch2_checks
 import config_checks as config
 import go_checks
 import java_checks as java
@@ -13,6 +14,10 @@ import rust_checks as rust
 from support import ContractFailure, run_process
 
 CHECKS = {
+    165: batch2_checks.externref,
+    222: batch2_checks.mediaformat,
+    332: batch2_checks.resolver_lifetime,
+    342: batch2_checks.biometric_activity,
     1: java.process_arguments,
     55: rust.account_layout,
     61: config.sdk_dependency,

@@ -1,0 +1,55 @@
+{
+  "group": 165,
+  "repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "C/C++ API 向 Wasm 引用类型转换时没有正确归还所有权，引用计数泄漏。",
+  "identifiers": [
+    "CVE-2025-61670",
+    "GHSA-vvp9-h8p2-xwfc"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-vvp9-h8p2-xwfc"
+  ],
+  "platform": "— —",
+  "interaction": "C/C++ API ↔ Wasm 引用",
+  "case_id": "C031",
+  "title": "让 C++ 外部引用随对象复制、移动与析构正确管理根",
+  "verification_scope": "C++20，执行生产 ExternRef 包装类；由内存句柄表记录引用所有权",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "base_commit": "7129b4b9a0bd0b3bfa4cb6c128e3735864b52103",
+  "fixed_commit": "adff9d9d0f09569203709d5687e5a7dc8e1ad0a3",
+  "upstream_commit_subject": "Fix externref/anyref ownership in C/C++ API (#11799)",
+  "source_lookup_id": "GHSA-vvp9-h8p2-xwfc",
+  "files": {
+    "base": {
+      "crates/c-api/include/wasmtime/val.hh": {
+        "sha256": "03befe4e1be1e809d5af4293b9cbea12fa9dc17f0eaaa31357b211be6d5e97b6",
+        "git_blob": "1f029f23e2c45cc9291e34c214f5dcbeed1237d2",
+        "upstream_lines": [
+          [
+            28,
+            75
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "crates/c-api/include/wasmtime/val.hh": {
+        "sha256": "30391f3625ff353e8743381d2c578087fba5c435381130925fb674ce665ab051",
+        "git_blob": "6e0b692e95b084f88c0fe3530ecab360f31fc5e9",
+        "upstream_lines": [
+          [
+            28,
+            100
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+}

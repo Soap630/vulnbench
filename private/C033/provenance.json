@@ -1,0 +1,108 @@
+{
+  "group": 332,
+  "repo": "saghul/pycares",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "description": "Python Channel 被回收时 C 库的异步查询可能仍持有句柄；源码以句柄维持 Python 对象的寿命。",
+  "identifiers": [
+    "CVE-2025-48945",
+    "GHSA-5qpg-rh4j-qp35"
+  ],
+  "sources": [
+    "https://github.com/saghul/pycares/security/advisories/GHSA-5qpg-rh4j-qp35",
+    "https://github.com/saghul/pycares/blob/ebfd7d71eb8e74bc1057a361ea79a5906db510d4/src/pycares/__init__.py#L547"
+  ],
+  "platform": "— —",
+  "interaction": "Python ↔ C",
+  "case_id": "C033",
+  "title": "让异步主机名查询在回调结束前持有所属通道",
+  "verification_scope": "Python 3.12，执行查询登记和主机结果回调，使用内存队列代替 c-ares",
+  "upstream_repo": "saghul/pycares",
+  "base_commit": "ca0a4c9c59ec193630a5cac6f3f753d10dcbb8b5",
+  "fixed_commit": "ebfd7d71eb8e74bc1057a361ea79a5906db510d4",
+  "upstream_commit_subject": "Fix shutdown race",
+  "source_lookup_id": "GHSA-5qpg-rh4j-qp35",
+  "files": {
+    "base": {
+      "src/pycares/__init__.py": {
+        "sha256": "b76222cb4b507ae372abdfefac0ea40005197feeca7c62596198109d8518489a",
+        "git_blob": "5f75aa4b8302a64204b0dca37620ced41b9ef861",
+        "upstream_lines": [
+          [
+            12,
+            12
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            85,
+            85
+          ],
+          [
+            92,
+            103
+          ],
+          [
+            317,
+            317
+          ],
+          [
+            538,
+            544
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/pycares/__init__.py": {
+        "sha256": "ef5c53d5a2afe82eaaff23347375507aa2014ece7124db6d5f89d39ed67124d8",
+        "git_blob": "54f153161ee3b81c00d1064c6eb7d1c6cfd2d5e5",
+        "upstream_lines": [
+          [
+            12,
+            12
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            88,
+            88
+          ],
+          [
+            100,
+            115
+          ],
+          [
+            388,
+            388
+          ],
+          [
+            525,
+            548
+          ],
+          [
+            652,
+            657
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+}

@@ -17,12 +17,15 @@ WORKDIR /task
 USER 65534:65534
 CMD ["/bin/bash"]
 
-FROM toolchain AS grader
-COPY bench.py .
+FROM scratch AS grading_files
+COPY bench.py /
 COPY evaluator/ evaluator/
 COPY cases/ cases/
 COPY private/ private/
-RUN chmod -R a+rX bench.py cases private evaluator
+COPY model_env/cases/ model_env/cases/
+FROM toolchain AS grader
+COPY --from=grading_files / /opt/vulnbench/
+RUN chmod -R a+rX bench.py cases private evaluator model_env
 USER 65534:65534
 ENV HOME=/tmp GOCACHE=/tmp/go-cache PYTHONDONTWRITEBYTECODE=1
 ENTRYPOINT ["python3", "-B", "bench.py"]

@@ -1,0 +1,66 @@
+diff --git a/src/pycares/__init__.py b/src/pycares/__init__.py
+index a9d402e..0de0fe4 100644
+--- a/src/pycares/__init__.py
++++ b/src/pycares/__init__.py
+@@ -2,14 +2,17 @@ import socket
+ 
+ from collections.abc import Callable, Iterable
+ 
+-from typing import Any, Optional, Union
++from typing import Any, Callable, Optional, Dict, Union
+ 
+-_global_set = set()
++_handle_to_channel: Dict[Any, "Channel"] = {}  # Maps handle to channel to prevent use-after-free
+ 
+ @_ffi.def_extern()
+ def _host_cb(arg, status, timeouts, hostent):
++    # Get callback data without removing the reference yet
++    if _ffi is None or arg not in _handle_to_channel:
++        return
++
+     callback = _ffi.from_handle(arg)
+-    _global_set.discard(arg)
+ 
+     if status != _lib.ARES_SUCCESS:
+         result = None
+@@ -18,13 +21,38 @@ def _host_cb(arg, status, timeouts, hostent):
+         status = None
+ 
+     callback(result, status)
++    _handle_to_channel.pop(arg, None)
+ 
+ class Channel:
+ 
++    def _create_callback_handle(self, callback_data):
++        """
++        Create a callback handle and register it for tracking.
++
++        This ensures that:
++        1. The callback data is wrapped in a CFFI handle
++        2. The handle is mapped to this channel to keep it alive
++
++        Args:
++            callback_data: The data to pass to the callback (usually a callable or tuple)
++
++        Returns:
++            The CFFI handle that can be passed to C functions
++
++        Raises:
++            RuntimeError: If the channel is destroyed
++
++        """
++        if self._channel is None:
++            raise RuntimeError("Channel is destroyed, no new queries allowed")
++
++        userdata = _ffi.new_handle(callback_data)
++        _handle_to_channel[userdata] = self
++        return userdata
++
+     def gethostbyname(self, name: str, family: socket.AddressFamily, callback: Callable[[Any, int], None]) -> None:
+         if not callable(callback):
+             raise TypeError("a callable is required")
+ 
+-        userdata = _ffi.new_handle(callback)
+-        _global_set.add(userdata)
++        userdata = self._create_callback_handle(callback)
+         _lib.ares_gethostbyname(self._channel[0], parse_name(name), family, _lib._host_cb, userdata)

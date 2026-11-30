@@ -13,6 +13,7 @@ def compile_probe(files, main):
         run_process(
             ["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-d", ".", *files],
             root,
+            compiling=True,
         )
         run_process(["java", "-ea", "-cp", ".", main], root)
 
