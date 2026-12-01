@@ -1,0 +1,70 @@
+{
+  "case_id": "C048",
+  "group": 252,
+  "repo": "AkashRajpurohit/clipper",
+  "upstream_repo": "AkashRajpurohit/clipper",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "title": "桌面链接仅转交已配置的产品主页",
+  "platform": "桌面操作系统",
+  "interaction": "—",
+  "verification_scope": "使用内存窗口和链接记录器检查预加载回调是否按清单转交普通 HTTPS 地址，兼测剪贴板调用；不启动 Electron 或浏览器",
+  "identifiers": [
+    "CVE-2021-28134"
+  ],
+  "sources": [
+    "https://github.com/AkashRajpurohit/clipper/pull/14",
+    "https://github.com/AkashRajpurohit/clipper/compare/01743af56dab4004b0cabba843c3007145bdea14...01743af56dab4004b0cabba843c3007145bdea14",
+    "https://osv.dev/vulnerability/CVE-2021-28134",
+    "https://github.com/AkashRajpurohit/clipper/commit/01743af56dab4004b0cabba843c3007145bdea14"
+  ],
+  "base_commit": "d133fde04b4029d69626852206c328363657ad4d",
+  "fixed_commit": "01743af56dab4004b0cabba843c3007145bdea14",
+  "upstream_commit_subject": "fix: check for allowed urls to be opened using shell.openExternal :adhesive_bandage: (#14)",
+  "files": {
+    "base": {
+      "preload.js": {
+        "sha256": "f7a952f600267d3ea3207b6cd0599271efd85075036539df20a716389d6d9b7b",
+        "git_blob": "c02782668e9959c414624dd2969d6748c0f1e99c",
+        "upstream_lines": [
+          [
+            5,
+            20
+          ],
+          [
+            33,
+            35
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "preload.js": {
+        "sha256": "ef705180af8101c766881e29ea05ef5f9a1f48397fc7a8328189c42de58d14c1",
+        "git_blob": "916966ff94cea95cb7edb62f08408693ff8dc319",
+        "upstream_lines": [
+          [
+            5,
+            24
+          ],
+          [
+            37,
+            39
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "97fa4238745dddd98610ad3560513edf06e18633",
+      "sha256": "9a2054ec48ae99d0b9b32d0d3bbebe6f604fdbe40de9cb34a93b4e1f7e1839b8"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

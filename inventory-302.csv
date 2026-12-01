@@ -6,7 +6,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 7,bytecodealliance/wasmtime,两者兼具,文件路径与资源定位,多语言运行时与组件接口,,候选，未验收,CVE-2026-118688 / GHSA-m9f7-9w4p-gv38,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m9f7-9w4p-gv38
 8,Electron,仅跨平台,进程启动与外部程序调用,,,候选，未验收,CVE-2018-1000006 / GHSA-w222-53c6-c86p,https://github.com/advisories/GHSA-w222-53c6-c86p
 9,npm/node-tar,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2021-37701 / GHSA-9r2w-394v-53qc,https://github.com/npm/node-tar/security/advisories/GHSA-9r2w-394v-53qc
-10,npm/node-tar,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2021-37712 / GHSA-qq89-hq3f-393p,https://github.com/npm/node-tar/security/advisories/GHSA-qq89-hq3f-393p
+10,npm/node-tar,仅跨平台,文件路径与资源定位,,C039,第四批入选,CVE-2021-37712 / GHSA-qq89-hq3f-393p,https://github.com/npm/node-tar/security/advisories/GHSA-qq89-hq3f-393p
 11,electron/electron,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2023-44402 / GHSA-7m48-wc93-9g85,https://github.com/electron/electron/security/advisories/GHSA-7m48-wc93-9g85
 12,sebhildebrandt/systeminformation,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,,候选，未验收,CVE-2025-68154 / GHSA-wphj-fx3q-84ch,https://github.com/sebhildebrandt/systeminformation/security/advisories/GHSA-wphj-fx3q-84ch
 14,jupyterlab/jupyterlab-desktop,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-102530 / GHSA-vrj4-r4fw-9rfh,https://github.com/jupyterlab/jupyterlab-desktop/security/advisories/GHSA-vrj4-r4fw-9rfh
@@ -60,7 +60,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 71,electron-userland/electron-builder,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,,候选，未验收,CVE-2024-39698 / GHSA-9jxc-qjr9-vjxq,https://github.com/electron-userland/electron-builder/security/advisories/GHSA-9jxc-qjr9-vjxq
 72,streamlit/streamlit,仅跨平台,文件路径与资源定位,,C008,本批入选,CVE-2024-42474 / GHSA-rxff-vr5r-8cj5,https://github.com/streamlit/streamlit/security/advisories/GHSA-rxff-vr5r-8cj5
 73,NixOS/nix,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2024-51481 / GHSA-wf4c-57rh-9pjg,https://github.com/NixOS/nix/security/advisories/GHSA-wf4c-57rh-9pjg
-74,rust-lang/rust,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2025-11233,https://github.com/rust-lang/rust/pull/141864
+74,rust-lang/rust,仅跨平台,文件路径与资源定位,,C035,第三批入选,CVE-2025-11233,https://github.com/rust-lang/rust/pull/141864
 75,gradio-app/gradio,仅跨平台,文件路径与资源定位,,C009,本批入选,CVE-2025-23042 / GHSA-j2jg-fq62-7c3h,https://github.com/gradio-app/gradio/security/advisories/GHSA-j2jg-fq62-7c3h
 76,GitoxideLabs/gitoxide,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2025-24890 / GHSA-7rhf-42qf-vrvc,https://github.com/GitoxideLabs/gitoxide/security/advisories/GHSA-7rhf-42qf-vrvc
 79,electron/electron,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2025-55305 / GHSA-vmqv-hx8q-j7mg,https://github.com/electron/electron/security/advisories/GHSA-vmqv-hx8q-j7mg
@@ -71,8 +71,8 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 85,electron/electron,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-102676 / GHSA-9qh4-3jw8-366w,https://github.com/electron/electron/security/advisories/GHSA-9qh4-3jw8-366w
 86,sqlalchemy/mako,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-102991 / GHSA-5639-2j2p-m4mx,https://github.com/sqlalchemy/mako/security/advisories/GHSA-5639-2j2p-m4mx
 87,quasarframework/quasar,仅跨平台,网页与宿主权限,,C011,本批入选,CVE-2026-106101 / GHSA-89vp-x45c-52cq,https://github.com/quasarframework/quasar/security/advisories/GHSA-89vp-x45c-52cq
-89,tox-dev/filelock,仅跨平台,原生数据结构与资源管理,,,候选，未验收,CVE-2026-112907 / GHSA-567q-5qvw-pf92,https://github.com/tox-dev/filelock/security/advisories/GHSA-567q-5qvw-pf92
-91,tox-dev/filelock,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2026-112910 / GHSA-8mx5-7m5m-r77g,https://github.com/tox-dev/filelock/security/advisories/GHSA-8mx5-7m5m-r77g
+89,tox-dev/filelock,仅跨平台,原生数据结构与资源管理,,C040,第四批入选,CVE-2026-112907 / GHSA-567q-5qvw-pf92,https://github.com/tox-dev/filelock/security/advisories/GHSA-567q-5qvw-pf92
+91,tox-dev/filelock,仅跨平台,身份、权限与沙箱,,C041,第四批入选,CVE-2026-112910 / GHSA-8mx5-7m5m-r77g,https://github.com/tox-dev/filelock/security/advisories/GHSA-8mx5-7m5m-r77g
 92,pypa/virtualenv,仅跨语言,,生成代码或命令并解释,C012,本批入选,CVE-2026-113718 / GHSA-394h-qwmc-48pf,https://github.com/pypa/virtualenv/security/advisories/GHSA-394h-qwmc-48pf
 93,pypa/virtualenv,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,,候选，未验收,CVE-2026-113722 / GHSA-c978-59m8-c77v,https://github.com/pypa/virtualenv/security/advisories/GHSA-c978-59m8-c77v
 94,electron/electron,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-113796 / GHSA-2p8c-gr87-2676,https://github.com/electron/electron/security/advisories/GHSA-2p8c-gr87-2676
@@ -84,7 +84,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 103,zuke-build/zuke,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,,候选，未验收,CVE-2026-119288 / GHSA-7h34-cmvx-hg95,https://github.com/zuke-build/zuke/security/advisories/GHSA-7h34-cmvx-hg95
 104,theupdateframework/python-tuf,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-123806 / GHSA-qp9x-wp8f-qgjj,https://github.com/theupdateframework/python-tuf/security/advisories/GHSA-qp9x-wp8f-qgjj
 106,streamlit/streamlit,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-33682 / GHSA-7p48-42j8-8846,https://github.com/streamlit/streamlit/security/advisories/GHSA-7p48-42j8-8846
-109,uutils/coreutils,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-35362 / GHSA-w6xc-g9qj-vp32,https://github.com/uutils/coreutils/security/advisories/GHSA-w6xc-g9qj-vp32
+109,uutils/coreutils,仅跨平台,文件路径与资源定位,,C038,第三批入选,CVE-2026-35362 / GHSA-w6xc-g9qj-vp32,https://github.com/uutils/coreutils/security/advisories/GHSA-w6xc-g9qj-vp32
 110,openclaw/openclaw,仅跨语言,,通信与网页原生桥,,候选，未验收,CVE-2026-35643 / GHSA-cxmw-p77q-wchg,https://github.com/openclaw/openclaw/security/advisories/GHSA-cxmw-p77q-wchg
 111,zauberzeug/nicegui,仅跨平台,文件路径与资源定位,,C013,本批入选,CVE-2026-39844 / GHSA-w8wv-vfpc-hw2w,https://github.com/zauberzeug/nicegui/security/advisories/GHSA-w8wv-vfpc-hw2w
 112,jelmer/dulwich,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-42305 / GHSA-897w-fcg9-f6xj,https://github.com/jelmer/dulwich/security/advisories/GHSA-897w-fcg9-f6xj
@@ -98,21 +98,21 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 120,thumbor/thumbor,仅跨语言,,原生函数接口与 ABI,C016,本批入选,CVE-2026-53503 / GHSA-cqjp-jf4r-h5q9,https://github.com/thumbor/thumbor/security/advisories/GHSA-cqjp-jf4r-h5q9
 121,filebrowser/filebrowser,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-54093 / GHSA-gxjx-7m74-hcq8,https://github.com/filebrowser/filebrowser/security/advisories/GHSA-gxjx-7m74-hcq8
 122,jupyterlab/jupyterlab-git,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-54528 / GHSA-436q-jwfr-rm2h,https://github.com/jupyterlab/jupyterlab-git/security/advisories/GHSA-436q-jwfr-rm2h
-123,yamcs/yamcs,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-55511 / GHSA-3g44-3m7x-cgg2,https://github.com/yamcs/yamcs/security/advisories/GHSA-3g44-3m7x-cgg2
+123,yamcs/yamcs,仅跨语言,,生成代码或命令并解释,C049,第五批入选,CVE-2026-55511 / GHSA-3g44-3m7x-cgg2,https://github.com/yamcs/yamcs/security/advisories/GHSA-3g44-3m7x-cgg2
 124,python-pillow/Pillow,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,C017,本批入选,CVE-2026-55798 / GHSA-4x4j-2g7c-83w6,https://github.com/python-pillow/Pillow/security/advisories/GHSA-4x4j-2g7c-83w6
 125,ankitects/anki,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-58266 / GHSA-cw6h-ffmh-x6vh,https://github.com/ankitects/anki/security/advisories/GHSA-cw6h-ffmh-x6vh
 126,yawkat/lz4-java,仅跨语言,,原生函数接口与 ABI,C018,本批入选,CVE-2026-59949 / GHSA-xx22-p4ch-683r,https://github.com/yawkat/lz4-java/security/advisories/GHSA-xx22-p4ch-683r
 127,filebrowser/filebrowser,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-62843 / GHSA-83xp-526h-j3ww,https://github.com/filebrowser/filebrowser/security/advisories/GHSA-83xp-526h-j3ww
 129,ArcadeData/arcadedb,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-65831 / GHSA-48qw-824m-86pr,https://github.com/ArcadeData/arcadedb/security/advisories/GHSA-48qw-824m-86pr
 130,FlowiseAI/Flowise,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-69255 / GHSA-vmv7-4m6c-3cg5 / CVE-2026-69264 / GHSA-4j8x-x6v7-w9rq,https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-vmv7-4m6c-3cg5
-132,electron/electron,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2026-70597 / GHSA-jm7p-cc5g-qwxx,https://github.com/electron/electron/security/advisories/GHSA-jm7p-cc5g-qwxx
-134,electron/electron,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-70599 / GHSA-9pf5-hg6p-4pwp,https://github.com/electron/electron/security/advisories/GHSA-9pf5-hg6p-4pwp
+132,electron/electron,仅跨平台,身份、权限与沙箱,,C045,第五批入选,CVE-2026-70597 / GHSA-jm7p-cc5g-qwxx,https://github.com/electron/electron/security/advisories/GHSA-jm7p-cc5g-qwxx
+134,electron/electron,仅跨平台,网页与宿主权限,,C044,第四批入选,CVE-2026-70599 / GHSA-9pf5-hg6p-4pwp,https://github.com/electron/electron/security/advisories/GHSA-9pf5-hg6p-4pwp
 135,electron/electron,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-70608 / GHSA-9f4c-93c8-jc8g,https://github.com/electron/electron/security/advisories/GHSA-9f4c-93c8-jc8g
 136,electron/electron,仅跨平台,网页与宿主权限,,C019,本批入选,CVE-2026-70611 / GHSA-f2r8-jv7c-xqmp,https://github.com/electron/electron/security/advisories/GHSA-f2r8-jv7c-xqmp
 137,electron/electron,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-70612 / GHSA-p2rr-rvmm-c5fp,https://github.com/electron/electron/security/advisories/GHSA-p2rr-rvmm-c5fp
 138,Eugeny/tabby,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-72903 / GHSA-59p9-8gwf-v9v7,https://github.com/Eugeny/tabby/security/advisories/GHSA-59p9-8gwf-v9v7
 139,erlang/otp,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-73270 / GHSA-mh78-93cr-jx8f,https://github.com/erlang/otp/security/advisories/GHSA-mh78-93cr-jx8f
-140,nltk/nltk,仅跨平台,进程启动与外部程序调用,,,候选，未验收,CVE-2026-78680 / GHSA-6hwm-xvph-95vm,https://github.com/nltk/nltk/security/advisories/GHSA-6hwm-xvph-95vm
+140,nltk/nltk,仅跨平台,进程启动与外部程序调用,,C046,第五批入选,CVE-2026-78680 / GHSA-6hwm-xvph-95vm,https://github.com/nltk/nltk/security/advisories/GHSA-6hwm-xvph-95vm
 142,python-pillow/Pillow,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-96644 / GHSA-9v9v-9qvf-h2hj,https://github.com/python-pillow/Pillow/security/advisories/GHSA-9v9v-9qvf-h2hj
 143,electron/electron,仅跨平台,网页与宿主权限,,,候选，未验收,GHSA-hv9c-qwqg-qj3v / CVE-2018-15685,https://github.com/electron/electron/commit/519a02d8d4d28e8a467acb40fb26172a80c9454f
 144,microsoft/Git-Credential-Manager-Core,仅跨平台,进程启动与外部程序调用,,,候选，未验收,CVE-2020-26233 / GHSA-2gq7-ww4j-3m76,https://github.com/microsoft/Git-Credential-Manager-Core/security/advisories/GHSA-2gq7-ww4j-3m76
@@ -216,7 +216,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 249,fastify/fastify-static,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-90982 / GHSA-r799-r9gc-m956,https://github.com/fastify/fastify-static/security/advisories/GHSA-r799-r9gc-m956
 250,cordova-plugin-ionic-webview,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2018-16202 / GHSA-xwjh-cp99-cj8q,https://github.com/advisories/GHSA-xwjh-cp99-cj8q
 251,electron/electron,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2020-4075 / GHSA-f9mq-jph6-9mhm,https://github.com/electron/electron/security/advisories/GHSA-f9mq-jph6-9mhm
-252,AkashRajpurohit/clipper,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2021-28134,https://github.com/AkashRajpurohit/clipper/pull/14
+252,AkashRajpurohit/clipper,仅跨平台,网页与宿主权限,,C048,第五批入选,CVE-2021-28134,https://github.com/AkashRajpurohit/clipper/pull/14
 253,usebruno/bruno,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2024-48463,https://github.com/usebruno/bruno/pull/3122
 254,Input Leap,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-100230,https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/100xxx/CVE-2026-100230.json
 255,Docker Desktop,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2026-112917,https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/112xxx/CVE-2026-112917.json
@@ -241,7 +241,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 277,koodo-reader/koodo-reader,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-55408 / GHSA-mjr7-w4jq-2rq9,https://github.com/koodo-reader/koodo-reader/security/advisories/GHSA-mjr7-w4jq-2rq9
 278,xerial/snappy-java,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-90559,https://github.com/xerial/snappy-java/issues/728
 279,xerial/snappy-java,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-93452,https://github.com/xerial/snappy-java/issues/732
-281,tw93/Pake,两者兼具,网页与宿主权限,通信与网页原生桥,,候选，未验收,CVE-2026-96454,https://github.com/tw93/Pake/blob/main/src-tauri/capabilities/default.json
+281,tw93/Pake,两者兼具,网页与宿主权限,通信与网页原生桥,C036,第三批入选,CVE-2026-96454,https://github.com/tw93/Pake/blob/main/src-tauri/capabilities/default.json
 283,mikeperac-cyber/DeskPaper,仅跨平台,网页与宿主权限,,,候选，未验收,,https://github.com/mikeperac-cyber/DeskPaper/pull/13
 284,nulang-org/nulang,仅跨语言,,原生函数接口与 ABI,,候选，未验收,,https://github.com/nulang-org/nulang/pull/2622
 286,lvkv/pam-rs,仅跨语言,,原生函数接口与 ABI,,候选，未验收,,https://github.com/lvkv/pam-rs/issues/16
@@ -261,11 +261,11 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 307,aws/aws-cdk,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-11417 / GHSA-999r-qq7v-r334,https://github.com/aws/aws-cdk/security/advisories/GHSA-999r-qq7v-r334
 309,BurntSushi/ripgrep,仅跨平台,进程启动与外部程序调用,,,候选，未验收,CVE-2021-3013 / GHSA-g4xg-fxmg-vcg5,https://github.com/BurntSushi/ripgrep/issues/1773
 310,pyinstaller/pyinstaller,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2019-16784 / GHSA-7fcj-pq9j-wh2r,https://github.com/pyinstaller/pyinstaller/security/advisories/GHSA-7fcj-pq9j-wh2r
-311,stripe/stripe-cli,仅跨平台,进程启动与外部程序调用,,,候选，未验收,CVE-2022-24753 / GHSA-4cx6-fj7j-pjx9,https://github.com/stripe/stripe-cli/security/advisories/GHSA-4cx6-fj7j-pjx9
+311,stripe/stripe-cli,仅跨平台,进程启动与外部程序调用,,C047,第五批入选,CVE-2022-24753 / GHSA-4cx6-fj7j-pjx9,https://github.com/stripe/stripe-cli/security/advisories/GHSA-4cx6-fj7j-pjx9
 312,AzureAD/microsoft-authentication-library-for-dotnet,仅跨平台,身份、权限与沙箱,,C025,本批入选,CVE-2024-27086 / GHSA-x674-v45j-fwxw,https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/security/advisories/GHSA-x674-v45j-fwxw
 313,comex/rust-shlex,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2024-58266 / GHSA-r7qv-8r2h-pg27,https://github.com/comex/rust-shlex/security/advisories/GHSA-r7qv-8r2h-pg27
-314,tox-dev/filelock,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-112909 / GHSA-69hj-f68j-2879,https://github.com/tox-dev/filelock/security/advisories/GHSA-69hj-f68j-2879
-315,tox-dev/filelock,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-112913 / GHSA-9vhv-jxww-xfm5,https://github.com/tox-dev/filelock/security/advisories/GHSA-9vhv-jxww-xfm5
+314,tox-dev/filelock,仅跨平台,文件路径与资源定位,,C042,第四批入选,CVE-2026-112909 / GHSA-69hj-f68j-2879,https://github.com/tox-dev/filelock/security/advisories/GHSA-69hj-f68j-2879
+315,tox-dev/filelock,仅跨平台,文件路径与资源定位,,C043,第四批入选,CVE-2026-112913 / GHSA-9vhv-jxww-xfm5,https://github.com/tox-dev/filelock/security/advisories/GHSA-9vhv-jxww-xfm5
 317,bigcat88/pillow_heif,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-28231 / GHSA-5gjj-6r7v-ph3x,https://github.com/bigcat88/pillow_heif/security/advisories/GHSA-5gjj-6r7v-ph3x
 318,nuclio/nuclio,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-29042 / GHSA-95fj-3w7g-4r27,https://github.com/nuclio/nuclio/security/advisories/GHSA-95fj-3w7g-4r27
 319,gotenberg/gotenberg,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-44829 / GHSA-hwc4-gmrw-5222,https://github.com/gotenberg/gotenberg/security/advisories/GHSA-hwc4-gmrw-5222
@@ -277,7 +277,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 325,jenkinsci/matrix-project-plugin,仅跨语言,,多语言运行时与组件接口,,候选，未验收,GHSA-qxf8-8837-hq7w / CVE-2019-1003031,https://github.com/jenkinsci/matrix-project-plugin/commit/765fc39694b31f8dd6e3d27cf51d1708b5df2be7
 326,n8n-io/n8n,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2026-65590 / GHSA-fpg6-x68q-5793,https://github.com/n8n-io/n8n/security/advisories/GHSA-fpg6-x68q-5793
 327,jenkinsci/script-security-plugin,仅跨语言,,多语言运行时与组件接口,,候选，未验收,GHSA-784j-h234-m56x / CVE-2019-1003000,https://github.com/jenkinsci/script-security-plugin/commit/2c5122e50742dd16492f9424992deb21cc07837c
-328,jenkinsci/script-security-plugin,仅跨语言,,多语言运行时与组件接口,,候选，未验收,GHSA-gqhm-4h93-rrhg / CVE-2018-1000866,https://github.com/jenkinsci/script-security-plugin/commit/16c862ae9d4038a3edbd8bdfb0fd1401a509d56b
+328,jenkinsci/script-security-plugin,仅跨语言,,多语言运行时与组件接口,C037,第三批入选,GHSA-gqhm-4h93-rrhg / CVE-2018-1000866,https://github.com/jenkinsci/script-security-plugin/commit/16c862ae9d4038a3edbd8bdfb0fd1401a509d56b
 329,jenkinsci/script-security-plugin,仅跨语言,,多语言运行时与组件接口,,候选，未验收,GHSA-qvhf-3567-pc4v / CVE-2020-2135,https://github.com/jenkinsci/script-security-plugin/commit/5b1969e0bdf5cde04a165b847144756b28495788
 330,bytecodealliance/wasm-micro-runtime,两者兼具,文件路径与资源定位,多语言运行时与组件接口,,候选，未验收,CVE-2025-43853 / GHSA-8fc8-4g25-c8m7,https://github.com/bytecodealliance/wasm-micro-runtime/security/advisories/GHSA-8fc8-4g25-c8m7
 331,denoland/deno,仅跨语言,,多语言运行时与组件接口,C027,本批入选,CVE-2025-48934 / GHSA-7w8p-chxq-2789,https://github.com/denoland/deno/security/advisories/GHSA-7w8p-chxq-2789

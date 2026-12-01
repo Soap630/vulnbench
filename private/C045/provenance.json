@@ -1,0 +1,123 @@
+{
+  "case_id": "C045",
+  "group": 132,
+  "repo": "electron/electron",
+  "upstream_repo": "electron/electron",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "title": "使用父进程审计令牌查询签名",
+  "platform": "macOS",
+  "interaction": "—",
+  "verification_scope": "在内存 Mach 与 Security 接口上编译历史身份采集和签名查询，核对查询属性、错误处理和端口释放",
+  "identifiers": [
+    "CVE-2026-70597",
+    "GHSA-jm7p-cc5g-qwxx"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/security/advisories/GHSA-jm7p-cc5g-qwxx",
+    "https://github.com/electron/electron/compare/0a6291a97d210db3733689e70a51f5711e38ed35...c0435f7a9fc498b1ece041d209c6c74d4a7e201b",
+    "https://osv.dev/vulnerability/GHSA-jm7p-cc5g-qwxx",
+    "https://github.com/electron/electron/commit/0a6291a97d210db3733689e70a51f5711e38ed35"
+  ],
+  "base_commit": "aa9129c7673e8afc152225d9e7f92dc8d7bff677",
+  "fixed_commit": "0a6291a97d210db3733689e70a51f5711e38ed35",
+  "upstream_commit_subject": "fix: use audit token instead of PID for parent code-signature check (#50933)",
+  "files": {
+    "base": {
+      "shell/common/mac/codesign_util.cc": {
+        "sha256": "c73b27d6e8f659e3fdf98dc953ba52f5876320e83e5a2290910bc030b91f2788",
+        "git_blob": "d40275d897f505a1912be585f5eb86bae0e1f051",
+        "upstream_lines": [
+          [
+            62,
+            116
+          ]
+        ]
+      },
+      "shell/app/node_main.cc": {
+        "sha256": "36b9f69b13c18eabf604ae0c7cec3d77cb344823d4bb2d550541a67af4256db6",
+        "git_blob": "ddc61c0257631d5ebecea3834d92221a8f7928ed",
+        "upstream_lines": [
+          [
+            134,
+            134
+          ],
+          [
+            145,
+            149
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "shell/common/mac/codesign_util.cc": {
+        "sha256": "0c62bcff5e6b87fe0f0423365995b0e5b1dfdf2ec0d2399da3b86aa93ec618ff",
+        "git_blob": "cb720692c276cb8a87283ea108b8a15a22a54f94",
+        "upstream_lines": [
+          [
+            69,
+            71
+          ],
+          [
+            75,
+            113
+          ],
+          [
+            118,
+            154
+          ]
+        ]
+      },
+      "shell/app/node_main.cc": {
+        "sha256": "dba4985854481bc6812c7fcb4bb141a9fd980e4a049682da4eedff0b3583c8ce",
+        "git_blob": "24f02889cb34880684f3dc7f5837bb9876070efa",
+        "upstream_lines": [
+          [
+            136,
+            139
+          ],
+          [
+            150,
+            154
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "node_main-notice.txt",
+    "codesign_util-notice.txt"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    },
+    "node_main-notice.txt": {
+      "path": "shell/app/node_main.cc",
+      "base_git_blob": "ddc61c0257631d5ebecea3834d92221a8f7928ed",
+      "upstream_lines": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sha256": "39381247c7ea406e04c0e2b941a92d9f68c8ecc702937b013f915b913a264b7a"
+    },
+    "codesign_util-notice.txt": {
+      "path": "shell/common/mac/codesign_util.cc",
+      "base_git_blob": "d40275d897f505a1912be585f5eb86bae0e1f051",
+      "upstream_lines": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sha256": "8f015bfb260bcf9e03b0e43912c63d4d14ee3a160a43c907097bece2e2ffaa70"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

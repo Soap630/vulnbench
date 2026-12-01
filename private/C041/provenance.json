@@ -1,0 +1,106 @@
+{
+  "case_id": "C041",
+  "group": 91,
+  "repo": "tox-dev/filelock",
+  "upstream_repo": "tox-dev/filelock",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "title": "将 Windows 锁文件的创建模式传给本机接口",
+  "platform": "Windows",
+  "interaction": "—",
+  "verification_scope": "运行锁文件创建参数的生产代码，由内存后端记录传给创建接口的权限描述符和属性",
+  "identifiers": [
+    "CVE-2026-112910",
+    "GHSA-8mx5-7m5m-r77g"
+  ],
+  "sources": [
+    "https://github.com/tox-dev/filelock/security/advisories/GHSA-8mx5-7m5m-r77g",
+    "https://osv.dev/vulnerability/GHSA-8mx5-7m5m-r77g",
+    "https://github.com/tox-dev/filelock/commit/5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d"
+  ],
+  "base_commit": "bfa066d65a1ba9106f86ee9d027f7588b9c77e03",
+  "fixed_commit": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
+  "upstream_commit_subject": "🐛 fix(read-write): keep SQLite off shared names, bound schema (#834)",
+  "files": {
+    "base": {
+      "src/filelock/_windows.py": {
+        "sha256": "fbb5781efc5abf490cfd09b14e532515603d81fee836783e15f5857a7572d788",
+        "git_blob": "d894f220b31c515e35f983d674fa65ff8168072b",
+        "upstream_lines": [
+          [
+            48,
+            48
+          ],
+          [
+            233,
+            233
+          ],
+          [
+            266,
+            296
+          ],
+          [
+            361,
+            361
+          ],
+          [
+            363,
+            364
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/filelock/_windows.py": {
+        "sha256": "335f1b8833607a432876951450af62f4a20dd911f73e5cfa288713f608955978",
+        "git_blob": "4be2876662a53c26f55d2a615e06253e10d84c48",
+        "upstream_lines": [
+          [
+            53,
+            54
+          ],
+          [
+            57,
+            58
+          ],
+          [
+            304,
+            304
+          ],
+          [
+            339,
+            370
+          ],
+          [
+            435,
+            435
+          ],
+          [
+            441,
+            445
+          ],
+          [
+            447,
+            448
+          ],
+          [
+            450,
+            455
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "291919c0b6f41d014767f6c877af9f7595fcff99",
+      "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

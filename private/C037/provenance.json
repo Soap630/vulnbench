@@ -1,0 +1,62 @@
+{
+  "case_id": "C037",
+  "group": 328,
+  "repo": "jenkinsci/script-security-plugin",
+  "upstream_repo": "jenkinsci/script-security-plugin",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "title": "更新 Jenkins 插件使用的 Groovy 沙箱依赖",
+  "platform": "JVM",
+  "interaction": "Java ↔ Groovy",
+  "verification_scope": "解析历史插件 POM 中编译期及运行期生效的 groovy-sandbox 依赖和 Groovy 排除项",
+  "identifiers": [
+    "GHSA-gqhm-4h93-rrhg",
+    "CVE-2018-1000866"
+  ],
+  "sources": [
+    "https://github.com/jenkinsci/script-security-plugin/commit/16c862ae9d4038a3edbd8bdfb0fd1401a509d56b",
+    "https://github.com/jenkinsci/script-security-plugin/blob/16c862ae9d4038a3edbd8bdfb0fd1401a509d56b/src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovySandbox.java#L121",
+    "https://www.jenkins.io/security/advisory/2018-10-29/#SECURITY-1186"
+  ],
+  "base_commit": "7bc8d0640f1ef5467b11ae52cf3341d98792ada0",
+  "fixed_commit": "16c862ae9d4038a3edbd8bdfb0fd1401a509d56b",
+  "upstream_commit_subject": "[SECURITY-1186] Integration tests.",
+  "files": {
+    "base": {
+      "pom.xml": {
+        "sha256": "9a6ff069b539d1a2129abe987a3fbde8d93e2c10f5e610ed13b98a82c21d3d5d",
+        "git_blob": "2df518640adc0759e5f0c0a34f52aab1606c0237",
+        "upstream_lines": [
+          [
+            1,
+            62
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "pom.xml": {
+        "sha256": "c87504d031eb70bbe5d8c8d4cf9638bb3edccc5fec2a695ea43ceb667bbb2a8b",
+        "git_blob": "b8ee359352617e7996cf1d4efa596e070bb0be7a",
+        "upstream_lines": [
+          [
+            1,
+            62
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "MIT-notice.txt"
+  ],
+  "license_sources": {
+    "MIT-notice.txt": {
+      "path": "src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovySandbox.java",
+      "base_git_blob": "44334b922947d7363930e5a3d06ded4321f29261",
+      "sha256": "7c181546752aa306ddd6bd13a81f3c49ab56acc95e42263bad5e839135e2d987"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

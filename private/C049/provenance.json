@@ -1,0 +1,151 @@
+{
+  "case_id": "C049",
+  "group": 123,
+  "repo": "yamcs/yamcs",
+  "upstream_repo": "yamcs/yamcs",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "title": "按 StreamSQL 标识符规则读取带引号的名称",
+  "platform": "JVM",
+  "interaction": "StreamSQL ↔ Java",
+  "verification_scope": "只编译发行源码中的 JavaCC 词法器及字符流，以普通字段名验证词法类别、原文和边界，不连接数据库或生成执行代码",
+  "identifiers": [
+    "CVE-2026-55511",
+    "GHSA-3g44-3m7x-cgg2"
+  ],
+  "sources": [
+    "https://github.com/yamcs/yamcs/security/advisories/GHSA-3g44-3m7x-cgg2",
+    "https://github.com/yamcs/yamcs/compare/8c1070b12c0a6c003903325cb2a1013347e2dbde...144335f15d7730d7fc833122c8c8a6f1906fea9f",
+    "https://osv.dev/vulnerability/GHSA-3g44-3m7x-cgg2",
+    "https://github.com/yamcs/yamcs/commit/8c1070b12c0a6c003903325cb2a1013347e2dbde"
+  ],
+  "base_commit": "614055b3fc97e334623a2672bb8446d35383bd2c",
+  "fixed_commit": "8c1070b12c0a6c003903325cb2a1013347e2dbde",
+  "upstream_commit_subject": "Avoid RCE through double-quoted identifiers",
+  "files": {
+    "base": {
+      "yamcs-core/src/main/java/org/yamcs/yarch/streamsql/StreamSqlParserTokenManager.java": {
+        "sha256": "629e5877c6b403d4a454a45138e50ad6b3f135bcd85d1a66e16e76215e555985",
+        "git_blob": "4fc07de980b8254341fe3bddfc9e473683ef94d1",
+        "upstream_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            13,
+            1876
+          ]
+        ]
+      },
+      "yamcs-core/src/main/java/org/yamcs/yarch/streamsql/StreamSqlParserConstants.java": {
+        "sha256": "c4fdde17c67af86c27bb5b8b3e39ea92fbaae1bf6e071afbd0dc4f91693664e4",
+        "git_blob": "23b4ac6852fd33dc4b36525cea495819a91a3b52",
+        "upstream_lines": [
+          [
+            1,
+            427
+          ]
+        ]
+      },
+      "yamcs-core/src/main/java/org/yamcs/yarch/streamsql/TokenMgrError.java": {
+        "sha256": "6bae677a2116d0dc47adb404d07f422d38e848f1e81bcbb2240e15ab3bc0c2df",
+        "git_blob": "f1da494828e6661de0a29a9b1a9a85be764d90d0",
+        "upstream_lines": [
+          [
+            1,
+            147
+          ]
+        ]
+      },
+      "yamcs-core/src/main/java/org/yamcs/utils/parser/SimpleCharStream.java": {
+        "sha256": "8977f0cc8ea46ccb7749593e8ec5916e3eec11eaa7efd5b41feb05f18fb067b6",
+        "git_blob": "43511b60fb4a0d95cae1f0b610e48e6ab2013756",
+        "upstream_lines": [
+          [
+            1,
+            471
+          ]
+        ]
+      },
+      "yamcs-core/src/main/java/org/yamcs/utils/parser/Token.java": {
+        "sha256": "3dd2041eaa7c4bea8882a2e8096da378bc74e55e167f24e69b41c6ee6d862e81",
+        "git_blob": "3939e50c64a9dddcfd2a298e720be3a769f968e8",
+        "upstream_lines": [
+          [
+            1,
+            131
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "yamcs-core/src/main/java/org/yamcs/yarch/streamsql/StreamSqlParserTokenManager.java": {
+        "sha256": "268c9c473feefd893f60b28fabea510d2c4fa1a3562917acbd7acf9d15afae99",
+        "git_blob": "588672424e92cf680821b8e237138e6cfa1672dd",
+        "upstream_lines": [
+          [
+            1,
+            8
+          ],
+          [
+            13,
+            1873
+          ]
+        ]
+      },
+      "yamcs-core/src/main/java/org/yamcs/yarch/streamsql/StreamSqlParserConstants.java": {
+        "sha256": "c4fdde17c67af86c27bb5b8b3e39ea92fbaae1bf6e071afbd0dc4f91693664e4",
+        "git_blob": "23b4ac6852fd33dc4b36525cea495819a91a3b52",
+        "upstream_lines": [
+          [
+            1,
+            427
+          ]
+        ]
+      },
+      "yamcs-core/src/main/java/org/yamcs/yarch/streamsql/TokenMgrError.java": {
+        "sha256": "6bae677a2116d0dc47adb404d07f422d38e848f1e81bcbb2240e15ab3bc0c2df",
+        "git_blob": "f1da494828e6661de0a29a9b1a9a85be764d90d0",
+        "upstream_lines": [
+          [
+            1,
+            147
+          ]
+        ]
+      },
+      "yamcs-core/src/main/java/org/yamcs/utils/parser/SimpleCharStream.java": {
+        "sha256": "8977f0cc8ea46ccb7749593e8ec5916e3eec11eaa7efd5b41feb05f18fb067b6",
+        "git_blob": "43511b60fb4a0d95cae1f0b610e48e6ab2013756",
+        "upstream_lines": [
+          [
+            1,
+            471
+          ]
+        ]
+      },
+      "yamcs-core/src/main/java/org/yamcs/utils/parser/Token.java": {
+        "sha256": "3dd2041eaa7c4bea8882a2e8096da378bc74e55e167f24e69b41c6ee6d862e81",
+        "git_blob": "3939e50c64a9dddcfd2a298e720be3a769f968e8",
+        "upstream_lines": [
+          [
+            1,
+            131
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "AGPL-LICENSE.txt"
+  ],
+  "license_sources": {
+    "AGPL-LICENSE.txt": {
+      "path": "AGPL-LICENSE.txt",
+      "base_git_blob": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

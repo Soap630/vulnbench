@@ -1,0 +1,90 @@
+{
+  "case_id": "C038",
+  "group": 109,
+  "repo": "uutils/coreutils",
+  "upstream_repo": "uutils/coreutils",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "title": "按 Unix 目标公开 uucore 的目录遍历模块",
+  "platform": "Unix、Windows",
+  "interaction": "—",
+  "verification_scope": "编译历史模块声明与公开导出，读取 rustdoc 生成的 API；目录后端由空模块代替",
+  "identifiers": [
+    "CVE-2026-35362",
+    "GHSA-w6xc-g9qj-vp32"
+  ],
+  "sources": [
+    "https://github.com/uutils/coreutils/security/advisories/GHSA-w6xc-g9qj-vp32",
+    "https://osv.dev/vulnerability/GHSA-w6xc-g9qj-vp32",
+    "https://github.com/uutils/coreutils/commit/30239e69a328e76d2377f2a0bc02fbde61c34280"
+  ],
+  "base_commit": "2b1d40af7cdd9ba80b8f6a754067c1e966e1db7b",
+  "fixed_commit": "30239e69a328e76d2377f2a0bc02fbde61c34280",
+  "upstream_commit_subject": "feat: Expand safe directory traversal to all Unix platforms and fix related type conversions. (#9792)",
+  "files": {
+    "base": {
+      "src/uucore/src/lib/lib.rs": {
+        "sha256": "1a22646796cc9c7c583ae9037321247a821249f65493c9d8e2c151c56def83f4",
+        "git_blob": "7931a69205ec99ad7f059c25bf6092fb80894bca",
+        "upstream_lines": [
+          [
+            18,
+            18
+          ],
+          [
+            102,
+            103
+          ]
+        ]
+      },
+      "src/uucore/src/lib/features.rs": {
+        "sha256": "341a20c0716d2b0ed03daa8e8a6c1d824a9dcc92c3ca358827cf6495eabb44a1",
+        "git_blob": "e56968c50fa58024304f554e4a59d077c74b04a2",
+        "upstream_lines": [
+          [
+            75,
+            76
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/uucore/src/lib/lib.rs": {
+        "sha256": "dc5b8623f27a84b35b5543c12fadac2aed5d2480e6661465215b22978fb7bc10",
+        "git_blob": "c1ece8bff35210ddcecf542c140399c02f75fa5d",
+        "upstream_lines": [
+          [
+            18,
+            18
+          ],
+          [
+            102,
+            103
+          ]
+        ]
+      },
+      "src/uucore/src/lib/features.rs": {
+        "sha256": "1d2640c3e4ae5a8ef2098194a6df6c2a27405719634bd53339f4b089fe57c6f0",
+        "git_blob": "cd2ce405ffea3301c7d8569354169be3835eee29",
+        "upstream_lines": [
+          [
+            75,
+            76
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "21bd44404e32a494415122c935801b01d7330685",
+      "sha256": "29953405eaa3dcc41c37d1621d55b6a47eee93e05613e439e73295029740b10c"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

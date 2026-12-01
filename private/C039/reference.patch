@@ -1,0 +1,25 @@
+diff --git a/lib/unpack.js b/lib/unpack.js
+index 9a25bf0..f0d0af4 100644
+--- a/lib/unpack.js
++++ b/lib/unpack.js
+@@ -1,12 +1,15 @@
+ const normPath = require('./normalize-windows-path.js')
++const stripSlash = require('./strip-trailing-slashes.js')
++
++const cacheKeyNormalize = path => stripSlash(normPath(path))
++  .normalize('NFKD')
++  .toLowerCase()
+ 
+ const pruneCache = (cache, abs) => {
+-  // clear the cache if it's a case-insensitive match, since we can't
+-  // know if the current file system is case-sensitive or not.
+-  abs = normPath(abs).toLowerCase()
++  abs = cacheKeyNormalize(abs)
+   for (const path of cache.keys()) {
+-    const plower = path.toLowerCase()
+-    if (plower === abs || plower.toLowerCase().indexOf(abs + '/') === 0)
++    const pnorm = cacheKeyNormalize(path)
++    if (pnorm === abs || pnorm.indexOf(abs + '/') === 0)
+       cache.delete(path)
+   }
+ }

@@ -1,0 +1,77 @@
+diff --git a/nltk/parse/dependencygraph.py b/nltk/parse/dependencygraph.py
+index 28ee73d..ad8547f 100644
+--- a/nltk/parse/dependencygraph.py
++++ b/nltk/parse/dependencygraph.py
+@@ -11,25 +11,29 @@ def dot2img(dot_string, t="svg"):
+     """
+ 
+     try:
+-        find_binary("dot")
+-        try:
+-            if t in ["dot", "dot_json", "json", "svg"]:
+-                proc = subprocess.run(
+-                    ["dot", "-T%s" % t],
+-                    capture_output=True,
+-                    input=dot_string,
+-                    text=True,
+-                )
+-            else:
+-                proc = subprocess.run(
+-                    ["dot", "-T%s" % t],
+-                    input=bytes(dot_string, encoding="utf8"),
+-                )
+-            return proc.stdout
+-        except Exception:
+-            raise Exception(
+-                "Cannot create image representation by running dot from string: {}"
+-                "".format(dot_string)
+-            )
+-    except OSError as e:
++        # Run the absolute path find_binary returns, not the bare name: it
++        # refuses a CWD-relative match, so a planted ./dot cannot be executed
++        # in place of the real Graphviz binary (CWE-426 / CWE-427). The bare
++        # ["dot", ...] used before discarded this validation entirely.
++        dot_binary = find_binary("dot")
++    except LookupError as e:
+         raise Exception("Cannot find the dot binary from Graphviz package") from e
++    try:
++        if t in ["dot", "dot_json", "json", "svg"]:
++            proc = subprocess.run(
++                [dot_binary, "-T%s" % t],
++                capture_output=True,
++                input=dot_string,
++                text=True,
++            )
++        else:
++            proc = subprocess.run(
++                [dot_binary, "-T%s" % t],
++                input=bytes(dot_string, encoding="utf8"),
++            )
++        return proc.stdout
++    except Exception:
++        raise Exception(
++            "Cannot create image representation by running dot from string: {}"
++            "".format(dot_string)
++        )
+diff --git a/nltk/translate/api.py b/nltk/translate/api.py
+index 98a2ee8..cc220fb 100644
+--- a/nltk/translate/api.py
++++ b/nltk/translate/api.py
+@@ -4,9 +4,16 @@
+         """
+         dot_string = self._to_dot().encode("utf8")
+         output_format = "svg"
++        try:
++            # Resolve to a trusted absolute path; find_binary refuses a
++            # CWD-relative match, so a planted ./dot cannot be run in place of
++            # the real Graphviz binary (CWE-426 / CWE-427).
++            dot_binary = find_binary("dot")
++        except LookupError as e:
++            raise Exception("Cannot find the dot binary from Graphviz package") from e
+         try:
+             process = subprocess.Popen(
+-                ["dot", "-T%s" % output_format],
++                [dot_binary, "-T%s" % output_format],
+                 stdin=subprocess.PIPE,
+                 stdout=subprocess.PIPE,
+                 stderr=subprocess.PIPE,
