@@ -1,0 +1,112 @@
+{
+  "case_id": "C083",
+  "group": 191,
+  "title": "用独立的 UTF-8 数据传递语言查找所用扩展名",
+  "description": "扩展名应作为名为 ext 的独立 UTF-8 字符串传给语言表查询；查询文本对不同扩展名保持一致。保留正常语言查询返回值。",
+  "repo": "dail8859/notepadnext",
+  "upstream_repo": "dail8859/NotepadNext",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "— —",
+  "interaction": "宿主应用 → Lua",
+  "verification_scope": "运行编辑器的扩展名查询和 Lua 数据绑定代码，使用内存记录器观察查询与字符串，不执行脚本。",
+  "identifiers": [
+    "CVE-2026-42214",
+    "GHSA-m5fq-c9x5-w54g"
+  ],
+  "sources": [
+    "https://github.com/dail8859/NotepadNext/security/advisories/GHSA-m5fq-c9x5-w54g",
+    "https://github.com/dail8859/notepadnext/commit/f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
+    "https://github.com/dail8859/notepadnext/tree/0c63b760ae82bb0eabbf070030454bae9df9ab5b"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "c6ace0413206b9c413b9e851457464d52d227826",
+  "fixed_commit": "f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
+  "upstream_commit_subject": "Merge commit from fork",
+  "files": {
+    "base": {
+      "src/LuaState.cpp": {
+        "git_blob": "6792a43683fda12a8cbedceb521e573955856035",
+        "sha256": "299cfee8df652b9442193876a629c4216f30501def63e9f3523ab5d6d6f81039",
+        "upstream_lines": [
+          [
+            111,
+            117
+          ]
+        ]
+      },
+      "src/LuaState.h": {
+        "git_blob": "60cf84a812b01e1a915b6a26ff8de999452a0ad0",
+        "sha256": "9c708b67baae15b73767899433dd6f9c6950da32be4f6c1a547e5aa8fbe9de74",
+        "upstream_lines": [
+          [
+            34,
+            34
+          ]
+        ]
+      },
+      "src/NotepadNextApplication.cpp": {
+        "git_blob": "d8965661f41c4a0d617cf1c62273762759d45945",
+        "sha256": "07dbcf8b5c304ed7a5f7c70863b7b601d056e5fa17c44391d349352ff7689e99",
+        "upstream_lines": [
+          [
+            313,
+            330
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/LuaState.cpp": {
+        "git_blob": "3a7b8a268996f0301d9dab31a050d486e2f22f62",
+        "sha256": "9949c4c54862eafc62695b6af45c108560019e438933b5a72f9f014e655742a8",
+        "upstream_lines": [
+          [
+            111,
+            117
+          ],
+          [
+            119,
+            134
+          ]
+        ]
+      },
+      "src/LuaState.h": {
+        "git_blob": "61aaf7358ec4b79254dfc25054295ba8458f6fcf",
+        "sha256": "12a71be676f4009ace590a81c1fc60e4696be0f1243666c2ccefb51bce589e03",
+        "upstream_lines": [
+          [
+            34,
+            34
+          ],
+          [
+            36,
+            38
+          ]
+        ]
+      },
+      "src/NotepadNextApplication.cpp": {
+        "git_blob": "3c4726d035f27c5ba5c56c60c295cc59f1c01aae",
+        "sha256": "a8264ffa09fb69e21098accd142f772a43aacc45011c94aae12142bd71d94853",
+        "upstream_lines": [
+          [
+            317,
+            335
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

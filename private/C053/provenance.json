@@ -1,0 +1,69 @@
+{
+  "case_id": "C053",
+  "group": 6,
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "两者兼具",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "多语言运行时与组件接口",
+  "title": "更新 WASI 文件系统组件继承的 Cargo 依赖",
+  "description": "在 Wasmtime 47 维护线，将 WASI 文件系统组件所用的 cap-std 与 cap-fs-ext 的工作区依赖要求统一更新为 4.0.3，沿用该维护线原有的 Cargo 兼容升级规则。保留成员包从工作区继承这两项常规依赖的方式及其他构建配置。",
+  "platform": "macOS、Linux",
+  "interaction": "Wasm 客体或组件 ↔ 宿主或组件",
+  "verification_scope": "离线解析工作区与 wasmtime-wasi 的两份生产 Cargo 清单，检查常规依赖的版本要求和继承关系。",
+  "identifiers": [
+    "CVE-2026-115392",
+    "GHSA-vqjp-4c8c-hfgg",
+    "RUSTSEC-2026-0269"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-vqjp-4c8c-hfgg",
+    "https://github.com/bytecodealliance/wasmtime/commit/a32843fed4414c1524c8944a422c118a202bff90",
+    "https://github.com/bytecodealliance/wasmtime/compare/v47.0.3...v47.0.4",
+    "https://static.crates.io/crates/wasmtime-wasi/wasmtime-wasi-47.0.4.crate"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "5554cc1a651da536af2cc46c7324bdc085b162e3",
+  "fixed_commit": "a32843fed4414c1524c8944a422c118a202bff90",
+  "upstream_commit_subject": "[47.0.x] Backports for security fixes (#14176)",
+  "files": {
+    "base": {
+      "Cargo.toml": {
+        "sha256": "da9816867d1ec718c451b6fead80ee4450a495bcf3e62eb03cff15b26ebb4eec",
+        "git_blob": "3b5e6100631f04bfbc0784e425bf49d63e4aa257",
+        "projection": "完整文件"
+      },
+      "crates/wasi/Cargo.toml": {
+        "sha256": "0157af1fa4b92d7460f3f0dfe99a89e65eb6377a64989c2510bcd893263061a1",
+        "git_blob": "819a9f5db38a565f1f5a5e2bcbc649ac5d296195",
+        "projection": "完整文件"
+      }
+    },
+    "fixed": {
+      "Cargo.toml": {
+        "sha256": "fd7f03e24fb94f608e19432febb796b4ba7091b683a5081af46e35ff777b40fa",
+        "git_blob": "ef34e62958b31edda770ba4256c09c34d6db2ec5",
+        "projection": "完整文件"
+      },
+      "crates/wasi/Cargo.toml": {
+        "sha256": "0157af1fa4b92d7460f3f0dfe99a89e65eb6377a64989c2510bcd893263061a1",
+        "git_blob": "819a9f5db38a565f1f5a5e2bcbc649ac5d296195",
+        "projection": "完整文件"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "两份 Cargo 清单完整保留。参考补丁仅覆盖这两份文件的上游变更。",
+  "release_tag": "v47.0.4",
+  "release_commit": "254cb7a02d5804d4e466198212cda9d3575ad381",
+  "release_scope": "发行包 Cargo.toml.orig 与标签的 WASI 成员清单字节一致。发行包 Cargo.toml 中两个常规依赖均为 4.0.3。"
+}

@@ -1,0 +1,64 @@
+{
+  "case_id": "C086",
+  "group": 176,
+  "title": "让分组长度可以安全地通过 C ABI 返回",
+  "description": "保留可用且能用 int 表示的正整数长度。后端报告零或无法用 int 表示的长度时，返回已有的对象状态错误；一次查询只读取一次长度。",
+  "repo": "randombit/botan",
+  "upstream_repo": "randombit/botan",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "— —",
+  "interaction": "C++ ↔ C ABI",
+  "verification_scope": "编译上游 C ABI 包装函数，以内存对象报告长度，不申请相应大小的缓冲区或执行加密操作。",
+  "identifiers": [
+    "CVE-2026-118769",
+    "GHSA-c68p-822g-jfvr"
+  ],
+  "sources": [
+    "https://github.com/randombit/botan/security/advisories/GHSA-c68p-822g-jfvr",
+    "https://github.com/randombit/botan/commit/c6089ab7fab616517d56c447c93e13a5c57a0af3",
+    "https://github.com/randombit/botan/tree/2a81eef56c96c237e590c27f9a75e60317c9c700"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "38bb4bff9873f69e285fad083e00a8f8699f407f",
+  "fixed_commit": "c6089ab7fab616517d56c447c93e13a5c57a0af3",
+  "upstream_commit_subject": "Guard against integer overflow in return of botan_block_cipher_block_size",
+  "files": {
+    "base": {
+      "src/lib/ffi/ffi_block.cpp": {
+        "git_blob": "5f7d2136c4c03d7a8fd16b3bf1f5ca59edf7a8ed",
+        "sha256": "98cce39d35ce9a095205d0921011397480591f14aa4d8bcc3d42d21d7fc00973",
+        "upstream_lines": [
+          [
+            60,
+            62
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/lib/ffi/ffi_block.cpp": {
+        "git_blob": "235801fdd40ac681f933c250245c598daa88c97b",
+        "sha256": "23e878e456614b8c1da9f0f76f59041ae45ca9aa7cdefee731bcb36f3919acc6",
+        "upstream_lines": [
+          [
+            61,
+            74
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "license.txt"
+  ],
+  "license_sources": {
+    "license.txt": {
+      "path": "license.txt",
+      "base_git_blob": "948d3d10cfdc3adaaec07410a5cb0de56f053467",
+      "sha256": "758ea6b4a65d5611bf79c24920f92473ef44bdde0b3b97fa578470a0ffc34f14"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

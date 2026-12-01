@@ -1,0 +1,76 @@
+{
+  "case_id": "C064",
+  "group": 157,
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "title": "在最终寄存器元数据中解析引用寄存器别名",
+  "description": "构建 VCode 时让引用寄存器使用操作数收集后的规范编号。处理无别名、多级别名与重复引用，保持引用顺序、方向相关处理、前驱计算和调试标记排序。",
+  "platform": "— —",
+  "interaction": "Wasm 客体或组件 ↔ 宿主或组件",
+  "verification_scope": "编译历史 VCodeBuilder::build 与别名解析方法，使用整数编号及内存构建阶段记录。",
+  "identifiers": [
+    "CVE-2022-31146",
+    "GHSA-5fhj-g3p3-pq9g",
+    "RUSTSEC-2022-0100"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5fhj-g3p3-pq9g",
+    "https://github.com/bytecodealliance/wasmtime/commit/0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
+    "https://github.com/bytecodealliance/wasmtime/tree/486c88be11d5e51ede4e6f271efc4a530c3d82b1"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "df193d4501c20af7b31f713ba378231e954ba0ba",
+  "fixed_commit": "0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
+  "upstream_commit_subject": "Merge pull request from GHSA-5fhj-g3p3-pq9g",
+  "projection": "闭区间保留原始字节，段间插入一个换行。未列区间的文件完整保留。",
+  "files": {
+    "base": {
+      "cranelift/codegen/src/machinst/vcode.rs": {
+        "git_blob": "68a0549d791a90b1aa926c23555782b52787d570",
+        "sha256": "4d7906cc9e1dd13cb26e22c53ddbd7d13e88a96d577fcf99769f984664919405",
+        "upstream_lines": [
+          [
+            432,
+            451
+          ],
+          [
+            599,
+            608
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "cranelift/codegen/src/machinst/vcode.rs": {
+        "git_blob": "66ab06009c77dc8160809673bcaf9b6e11a6b099",
+        "sha256": "ff873c5b9ae387cc6df74748010c65dd0fb072884cb0bcc505d341cb50165b05",
+        "upstream_lines": [
+          [
+            432,
+            451
+          ],
+          [
+            599,
+            617
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465"
+    }
+  },
+  "release_tag": "v0.38.2",
+  "release_commit": "486c88be11d5e51ede4e6f271efc4a530c3d82b1",
+  "release_scope": "发行标签包含所选生产修复。以下完整文件与修复提交字节一致：cranelift/codegen/src/machinst/vcode.rs。"
+}

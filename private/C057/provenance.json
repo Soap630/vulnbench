@@ -1,0 +1,99 @@
+{
+  "case_id": "C057",
+  "group": 325,
+  "repo": "jenkinsci/matrix-project-plugin",
+  "upstream_repo": "jenkinsci/matrix-project-plugin",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "title": "在矩阵过滤器求值时绑定当次上下文",
+  "description": "解析非空表达式时保存文本，求值时用本次 Binding、安全类加载器和编译配置创建 shell，再将 shell、原文本和白名单一起交给 GroovySandbox.run。保留空白表达式的默认过滤器、布尔返回与拒绝回调，更新生产 POM 以使用历史维护线支持该调用约定的 script-security 1.54。",
+  "platform": "— —",
+  "interaction": "Groovy ↔ Java",
+  "verification_scope": "运行历史 parse、evaluate 与声明。内存后端记录普通表达式的生命周期，不解释 Groovy。",
+  "identifiers": [
+    "GHSA-qxf8-8837-hq7w",
+    "CVE-2019-1003031"
+  ],
+  "sources": [
+    "https://github.com/jenkinsci/matrix-project-plugin/commit/765fc39694b31f8dd6e3d27cf51d1708b5df2be7",
+    "https://github.com/jenkinsci/matrix-project-plugin/commit/765fc39694b31f8dd6e3d27cf51d1708b5df2be7",
+    "https://github.com/jenkinsci/matrix-project-plugin/tree/c6d987245515c54a9ecc28576ec10c9744152087"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "c6d6d277180bd5a2b19d665c91dbf18bd0778e66",
+  "fixed_commit": "765fc39694b31f8dd6e3d27cf51d1708b5df2be7",
+  "upstream_commit_subject": "[SECURITY-1339] Prevent unsandboxed invocation of constructors",
+  "projection": "闭区间保留原始字节，段间插入一个换行。未列区间的文件完整保留。",
+  "files": {
+    "base": {
+      "src/main/java/hudson/matrix/FilterScript.java": {
+        "git_blob": "002cf5edac392f64cc227e71e82cec4276f2387a",
+        "sha256": "3204139c52f9cb8c1a9995c3394d55dd397f80848ff892e0cabe4ba20357d980",
+        "upstream_lines": [
+          [
+            31,
+            49
+          ],
+          [
+            108,
+            118
+          ],
+          [
+            149,
+            149
+          ]
+        ]
+      },
+      "pom.xml": {
+        "git_blob": "d1edfceed3161395ebe392780bba3d26ddf6480b",
+        "sha256": "222815bada953a1d134bee43fd4d58f1143c534c46d2a063683c00d63b733912",
+        "projection": "完整文件"
+      }
+    },
+    "fixed": {
+      "src/main/java/hudson/matrix/FilterScript.java": {
+        "git_blob": "dd5a93f30ecd7ff6e4ba368cef006090ee4f6b5d",
+        "sha256": "a8953763c214226504d1cba3d5297f1ae6309ded885706c86667831d47cce024",
+        "upstream_lines": [
+          [
+            31,
+            49
+          ],
+          [
+            108,
+            116
+          ],
+          [
+            147,
+            147
+          ]
+        ]
+      },
+      "pom.xml": {
+        "git_blob": "a96abb0ea45aecac0faa9c52312ba2a7a9ba0125",
+        "sha256": "56c1dded424154cf90a5c590e423098e1146b9c8a2d0ee6c4c2b4d599de38d8a",
+        "projection": "完整文件"
+      }
+    }
+  },
+  "licenses": [
+    "MIT-notice.txt"
+  ],
+  "license_sources": {
+    "MIT-notice.txt": {
+      "path": "src/main/java/hudson/matrix/MatrixProject.java",
+      "sha256": "39074811abd4d38b609882f0e176b0218bcbf6637ac38a649c32b89a7bde7780",
+      "base_git_blob": "6100b538c7c2681a769ad35329ca4c49abea8828",
+      "upstream_lines": [
+        [
+          1,
+          24
+        ]
+      ]
+    }
+  },
+  "release_tag": "matrix-project-1.14",
+  "release_commit": "c6d987245515c54a9ecc28576ec10c9744152087",
+  "release_scope": "发行标签包含所选生产修复。以下完整文件与修复提交字节一致：src/main/java/hudson/matrix/FilterScript.java。"
+}

@@ -1,0 +1,101 @@
+{
+  "case_id": "C059",
+  "group": 346,
+  "repo": "tauri-apps/plugins-workspace",
+  "upstream_repo": "tauri-apps/plugins-workspace",
+  "category": "两者兼具",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "通信与网页原生桥",
+  "title": "为省略的桌面链接配置选择默认验证规则",
+  "description": "省略 open 配置时采用与显式启用相同的默认验证规则，同时保留显式关闭和自定义规则两种状态。自定义规则仍按完整字符串匹配。",
+  "platform": "Windows、Linux、macOS",
+  "interaction": "JavaScript ↔ Rust",
+  "verification_scope": "编译历史配置枚举、Default 实现与 open_scope，观察交给规则构造器的模式。",
+  "identifiers": [
+    "CVE-2025-31477",
+    "GHSA-c9pr-q8gx-3mgp"
+  ],
+  "sources": [
+    "https://github.com/tauri-apps/plugins-workspace/security/advisories/GHSA-c9pr-q8gx-3mgp",
+    "https://github.com/tauri-apps/plugins-workspace/commit/9cf0390a52497e273db1a1b613a0e26827aa327c",
+    "https://github.com/tauri-apps/plugins-workspace/tree/8b39aefb1b036d251350ae144b7975b170d8735b"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "4dd5c5143641be5af3cab7c1014b236ec597c166",
+  "fixed_commit": "9cf0390a52497e273db1a1b613a0e26827aa327c",
+  "upstream_commit_subject": "Merge commit from fork",
+  "projection": "闭区间保留原始字节，段间插入一个换行。未列区间的文件完整保留。",
+  "files": {
+    "base": {
+      "plugins/shell/src/config.rs": {
+        "git_blob": "cad267a264373eda0bf89b8be154818e75fffbe8",
+        "sha256": "64566624d8d2c719fbfada24772a1ceddbc53241b9d2059c2b02690628be2db1",
+        "upstream_lines": [
+          [
+            1,
+            3
+          ],
+          [
+            20,
+            40
+          ]
+        ]
+      },
+      "plugins/shell/src/lib.rs": {
+        "git_blob": "3dffc50be205a8d1b14341de6b50becd43d50d06",
+        "sha256": "941aa7b6b77f7894e898f4aa7ddd42475165080b31b6f8cba6f858cde87e8531",
+        "upstream_lines": [
+          [
+            147,
+            164
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "plugins/shell/src/config.rs": {
+        "git_blob": "69a92ee1574169b2e0e02bf220dd8a87408b4848",
+        "sha256": "9b70d782390bb04e22adcf81e2b8440281ac2d9cec172fdff22c5b03cda3721b",
+        "upstream_lines": [
+          [
+            1,
+            3
+          ],
+          [
+            20,
+            43
+          ]
+        ]
+      },
+      "plugins/shell/src/lib.rs": {
+        "git_blob": "c9503731ae19124a59ca6d912dc17a1d00352073",
+        "sha256": "67095c95584212a6534130d172c982341ccdb9b66a10ce8495a6dfbc91affabd",
+        "upstream_lines": [
+          [
+            147,
+            165
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE_MIT",
+    "LICENSE_APACHE-2.0"
+  ],
+  "license_sources": {
+    "LICENSE_MIT": {
+      "path": "LICENSE_MIT",
+      "sha256": "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607",
+      "base_git_blob": "4d75472566358fac0eed03625b37d1837a33dfe2"
+    },
+    "LICENSE_APACHE-2.0": {
+      "path": "LICENSE_APACHE-2.0",
+      "sha256": "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9",
+      "base_git_blob": "4947287f7b5ccb5d1e8b7b2d3aa5d89f322c160d"
+    }
+  },
+  "release_tag": "shell-v2.2.1",
+  "release_commit": "8b39aefb1b036d251350ae144b7975b170d8735b",
+  "release_scope": "发行标签包含所选生产修复。以下完整文件与修复提交字节一致：plugins/shell/src/config.rs、plugins/shell/src/lib.rs。"
+}

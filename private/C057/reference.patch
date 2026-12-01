@@ -1,0 +1,59 @@
+--- a/src/main/java/hudson/matrix/FilterScript.java
++++ b/src/main/java/hudson/matrix/FilterScript.java
+@@ -1,7 +1,7 @@
+ class FilterScript {
+-    private final Script script;
++    private final String script;
+ 
+-    FilterScript(Script script) {
++    FilterScript(String script) {
+         this.script = script;
+     }
+ 
+@@ -10,9 +10,9 @@
+      *      Variables the script will see.
+      */
+     private boolean evaluate(Binding context) {
+-        script.setBinding(context);
+         try {
+-            return TRUE.equals(GroovySandbox.run(script, Whitelist.all()));
++            GroovyShell shell = new GroovyShell(GroovySandbox.createSecureClassLoader(FilterScript.class.getClassLoader()), context, GroovySandbox.createSecureCompilerConfiguration());
++            return TRUE.equals(GroovySandbox.run(shell, script, Whitelist.all()));
+         } catch (RejectedAccessException x) {
+             throw ScriptApproval.get().accessRejected(x, ApprovalContext.create());
+         }
+@@ -25,9 +25,7 @@
+         if (Util.fixEmptyAndTrim(expression)==null)
+             return defaultScript;
+ 
+-        GroovyShell shell = new GroovyShell(GroovySandbox.createSecureClassLoader(FilterScript.class.getClassLoader()), new Binding(), GroovySandbox.createSecureCompilerConfiguration());
+-
+-        return new FilterScript(shell.parse(expression));
++        return new FilterScript(expression);
+     }
+ 
+ }
+--- a/pom.xml
++++ b/pom.xml
+@@ -13,9 +13,10 @@
+     <description>Multi-configuration (matrix) project type.</description>
+     <url>https://wiki.jenkins-ci.org/display/JENKINS/Matrix+Project+Plugin</url>
+     <properties>
+-      <jenkins.version>1.609</jenkins.version>
+-      <java.level>6</java.level>
++      <jenkins.version>2.7.3</jenkins.version>
++      <java.level>7</java.level>
+       <hpi-plugin.version>2.2</hpi-plugin.version> <!-- https://github.com/jenkinsci/maven-hpi-plugin/pull/63 -->
++      <findbugs.skip>true</findbugs.skip> <!-- Clean up redundant null check warnings and re-enable after SECURITY-1339 is released -->
+     </properties>
+     <licenses>
+         <license>
+@@ -56,7 +57,7 @@
+         <dependency>
+             <groupId>org.jenkins-ci.plugins</groupId>
+             <artifactId>script-security</artifactId>
+-            <version>1.13</version>
++            <version>1.54</version>
+         </dependency>
+ 
+         <dependency>

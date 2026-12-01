@@ -1,0 +1,49 @@
+--- a/qt/aqt/mediasrv.py
++++ b/qt/aqt/mediasrv.py
+@@ -7,6 +7,22 @@
+     root: str
+     # path to file relative to root folder
+     path: str
++    # collection media is untrusted user content; add-on web exports are not
++    untrusted: bool = True
++
++UNTRUSTED_MEDIA_CSP = "; ".join(
++    (
++        "default-src 'none'",
++        "script-src 'none'",
++        "connect-src 'none'",
++        "object-src 'none'",
++        "frame-src 'none'",
++        "child-src 'none'",
++        "base-uri 'none'",
++        "form-action 'none'",
++        "sandbox",
++    )
++)
+ 
+ def _handle_local_file_request(request: LocalFileRequest) -> Response:
+     directory = request.root
+@@ -45,10 +61,9 @@
+                 max_age=max_age,
+                 download_name="foo",  # type: ignore[call-arg]
+             )
+-            # Prevent iframes from accessing our internal API
+-            response.headers["Content-Security-Policy"] = (
+-                "connect-src https: wss: blob: data:"
+-            )
++            if request.untrusted:
++                # Prevent user-provided HTML/SVG from running as an active document.
++                response.headers["Content-Security-Policy"] = UNTRUSTED_MEDIA_CSP
+             return response
+         else:
+             print(f"Not found: {path}")
+@@ -93,6 +108,8 @@
+         return None
+ 
+     if re.fullmatch(pattern, sub_path):
+-        return LocalFileRequest(root=manager.addonsFolder(), path=addon_path)
++        return LocalFileRequest(
++            root=manager.addonsFolder(), path=addon_path, untrusted=False
++        )
+ 
+     return NotFound(message=f"couldn't locate item in add-on folder {path}")

@@ -1,0 +1,24 @@
+--- a/pkg/modules/api/context.go
++++ b/pkg/modules/api/context.go
+@@ -1,5 +1,18 @@
+-				filename = norm.NFC.String(filepath.Base(filename))
++				filename = sanitizeFilename(filename)
+ 
+-		filename := norm.NFC.String(filepath.Base(fh.Filename))
++		filename := sanitizeFilename(fh.Filename)
+ 
+-			filename := norm.NFC.String(filepath.Base(fh.Filename))
++			filename := sanitizeFilename(fh.Filename)
++
++func sanitizeFilename(name string) string {
++	if i := strings.LastIndexAny(name, `/\`); i >= 0 {
++		name = name[i+1:]
++	}
++	name = strings.Map(func(r rune) rune {
++		if r < 0x20 || r == 0x7f {
++			return -1
++		}
++		return r
++	}, name)
++	return norm.NFC.String(name)
++}

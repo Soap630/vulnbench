@@ -1,0 +1,76 @@
+{
+  "case_id": "C082",
+  "group": 127,
+  "title": "保留归档目录层级并编码普通文件名中的分隔符",
+  "description": "在内存中构造归档成员名。普通 POSIX 文件名中的反斜杠应成为下划线，保留真实子目录。遇到需要进一步清理的成员名时返回错误。",
+  "repo": "filebrowser/filebrowser",
+  "upstream_repo": "filebrowser/filebrowser",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Unix/POSIX 或其他 Unix 系统",
+  "interaction": "— —",
+  "verification_scope": "运行生产名称转换与规范形式检查，使用普通文件名；不创建或解包归档。",
+  "identifiers": [
+    "CVE-2026-62843",
+    "GHSA-83xp-526h-j3ww"
+  ],
+  "sources": [
+    "https://github.com/filebrowser/filebrowser/security/advisories/GHSA-83xp-526h-j3ww",
+    "https://github.com/filebrowser/filebrowser/commit/8503ba61ff51d48a7313896483d130eb6a5abfe0",
+    "https://github.com/filebrowser/filebrowser/tree/d76b7d161099853f17e71b1327ce4545a30c27a2"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "1fb05d65de98f8dc341409f40d382297ca75bcf0",
+  "fixed_commit": "8503ba61ff51d48a7313896483d130eb6a5abfe0",
+  "upstream_commit_subject": "fix(raw): neutralize backslashes in archive entry names (GHSA-83xp-526h-j3ww)",
+  "files": {
+    "base": {
+      "http/raw.go": {
+        "git_blob": "860d6aa71f4c7e2368f0049260588f8348d52f1c",
+        "sha256": "1612d4dd615f1b68188fd2cf45a584c4bedbc0b090ffd68b2f831c335043d09b",
+        "upstream_lines": [
+          [
+            125,
+            127
+          ],
+          [
+            133,
+            133
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "http/raw.go": {
+        "git_blob": "8f8c575118b162d1819f0642d5455903a5baad6d",
+        "sha256": "49adbcd5f043a2a9c2c10aef3bc1450a7e20453f132f926fd2da5b6533bccc3b",
+        "upstream_lines": [
+          [
+            126,
+            128
+          ],
+          [
+            135,
+            135
+          ],
+          [
+            139,
+            141
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "c8db89a2f32e02982f9756d0c55ee4e21e10e9e8",
+      "sha256": "4a1946819f24b20b3144360151a4dc1ed1b8e407bfb11045a74884abd6816100"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

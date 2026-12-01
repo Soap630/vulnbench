@@ -1,0 +1,91 @@
+{
+  "case_id": "C065",
+  "group": 238,
+  "repo": "LadybirdBrowser/ladybird",
+  "upstream_repo": "LadybirdBrowser/ladybird",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "title": "为宿主回调保留注册时的签名快照",
+  "description": "让宿主回调使用注册时的参数类型快照，同时保留原有 realm 和函数对象身份、参数顺序及函数索引。普通整数参数经过内存转换记录器，函数返回空结果。",
+  "platform": "— —",
+  "interaction": "Wasm ↔ JavaScript",
+  "verification_scope": "编译历史宿主函数工厂的参数转换和空返回分支，所有签名和对象在整个检查期均存活。",
+  "identifiers": [
+    "CVE-2026-58592"
+  ],
+  "sources": [
+    "https://github.com/LadybirdBrowser/ladybird/issues/11569",
+    "https://github.com/LadybirdBrowser/ladybird/commit/2f9dc7e9f35eed67dde3f9e8567d390dc4f0c665",
+    "https://github.com/LadybirdBrowser/ladybird/tree/0be55a57cc07ed258362c631a13a10bb4f6d707a",
+    "https://api.github.com/repos/LadybirdBrowser/ladybird/compare/2f9dc7e9f35eed67dde3f9e8567d390dc4f0c665...2026.47.8?per_page=1"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "90ef2d42baef5310e79915786d0166188b0a379a",
+  "fixed_commit": "2f9dc7e9f35eed67dde3f9e8567d390dc4f0c665",
+  "upstream_commit_subject": "LibWeb: Avoid UAF on ESM Wasm Host functions",
+  "projection": "闭区间保留原始字节，段间插入一个换行。未列区间的文件完整保留。",
+  "files": {
+    "base": {
+      "Libraries/LibWeb/WebAssembly/WebAssembly.cpp": {
+        "git_blob": "3d5cf27fff3069a17ec0cebb6e5d8b8a27bc56be",
+        "sha256": "1973bd114b87e8bfaf7670b953d42521bf5115560fc54f644d8a7eefb3d51f93",
+        "upstream_lines": [
+          [
+            1,
+            6
+          ],
+          [
+            250,
+            262
+          ],
+          [
+            264,
+            264
+          ],
+          [
+            286,
+            290
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "Libraries/LibWeb/WebAssembly/WebAssembly.cpp": {
+        "git_blob": "3a75611d59f1b17eca0a3901896af24406a9b439",
+        "sha256": "82305bc9f9e2c2c551782b3662fb773834aebedb29c3da06469b6d26c8c73a63",
+        "upstream_lines": [
+          [
+            1,
+            6
+          ],
+          [
+            250,
+            263
+          ],
+          [
+            265,
+            265
+          ],
+          [
+            287,
+            291
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "275f18944ac7ba41acabbb468387c1c9e8e2f81f7d49e6442dafe37c25ffeea7",
+      "base_git_blob": "e6ea97f9739333c4320a3a2e42be50ccaf8626a6"
+    }
+  },
+  "release_tag": "2026.47.8",
+  "release_commit": "0be55a57cc07ed258362c631a13a10bb4f6d707a",
+  "release_scope": "上游比较记录确认该修复是 2026.47.8 标签的祖先。采用初次修复及其父提交的历史组件。"
+}

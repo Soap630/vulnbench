@@ -1,0 +1,73 @@
+{
+  "case_id": "C069",
+  "group": 338,
+  "title": "统一两条 FreeMarker 配置入口的类解析策略",
+  "description": "实例配置与静态 SQL 定位入口创建默认 FreeMarker 配置时均应选用禁止类解析的内建策略。保留类路径加载器、数值格式与调用者提供的配置。",
+  "repo": "jdbi/jdbi",
+  "upstream_repo": "jdbi/jdbi",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "— —",
+  "interaction": "FreeMarker 模板 ↔ Java",
+  "verification_scope": "编译两个生产类，通过普通查询名称观察实际传递的配置对象。内存模板后端不解释模板。",
+  "identifiers": [
+    "GHSA-mggx-p7jf-jgw4"
+  ],
+  "sources": [
+    "https://github.com/jdbi/jdbi/security/advisories/GHSA-mggx-p7jf-jgw4",
+    "https://github.com/jdbi/jdbi/blob/v3.53.0/freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerSqlLocator.java#L41",
+    "https://github.com/jdbi/jdbi/commit/1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
+    "https://github.com/jdbi/jdbi/tree/536184080c2460bc9bf26886256fa7ddd4b156af"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "83465acdbb9b4caff2ece46c938f4ce0d1b1a004",
+  "fixed_commit": "1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
+  "upstream_commit_subject": "freemarker: disable template class resolution",
+  "files": {
+    "base": {
+      "freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerConfig.java": {
+        "git_blob": "1b3e6715c1691617910aac34f843a9949ee0af6e",
+        "sha256": "712a2d76364373122dbd63e67d7c8e2d75defb96fe954c01310b2ce23ec571c4",
+        "projection": "完整文件"
+      },
+      "freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerSqlLocator.java": {
+        "git_blob": "a892cc6222652685fa35e5c3eef99a4230c13c7a",
+        "sha256": "f663f2ce6b24352c68d2783b66e32b95b1304f0fdad36150cc03b334913c6c5e",
+        "projection": "完整文件"
+      }
+    },
+    "fixed": {
+      "freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerConfig.java": {
+        "git_blob": "991623f8bc0fa153e228d258f7d0e26178940001",
+        "sha256": "57352baec27691d799b2d1052aeb10c5d9bc9c1556de14e185db586ac319c237",
+        "projection": "完整文件"
+      },
+      "freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerSqlLocator.java": {
+        "git_blob": "f78100336bc8caad90dfd1812da4562395e7b286",
+        "sha256": "bb17214b9001c8a77423ee01cd5264968dc11458b0ee8e1d6dcfac570b9494d0",
+        "projection": "完整文件"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "COPYRIGHT.md"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "COPYRIGHT.md": {
+      "path": "COPYRIGHT.md",
+      "base_git_blob": "15664f07532b362fa380fd10ef499970fec201dc",
+      "sha256": "d4e28ca2ef54a126d46b3a07e8f706217cf50921042ed33bbdd5fe6876f65dbc"
+    }
+  },
+  "projection": "分发所列完整文件。",
+  "release_tag": "v3.53.0",
+  "release_commit": "536184080c2460bc9bf26886256fa7ddd4b156af",
+  "release_scope": "发行点包含选定提交，所选生产源码与修复版逐字节相同。"
+}

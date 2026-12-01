@@ -1,0 +1,80 @@
+{
+  "case_id": "C075",
+  "group": 122,
+  "title": "按 Unicode 大小写折叠匹配 Git 服务的排除规则",
+  "description": "在 Git 请求准备阶段对路径及排除模式执行 Unicode 大小写折叠。命中规则时返回 404，未提供路径时保留父类的准备流程。",
+  "repo": "jupyterlab/jupyterlab-git",
+  "upstream_repo": "jupyterlab/jupyterlab-git",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "未细分",
+  "interaction": "— —",
+  "verification_scope": "运行生产 prepare 方法，使用内存请求与普通项目名。",
+  "identifiers": [
+    "CVE-2026-54528",
+    "GHSA-436q-jwfr-rm2h"
+  ],
+  "sources": [
+    "https://github.com/jupyterlab/jupyterlab-git/security/advisories/GHSA-436q-jwfr-rm2h",
+    "https://github.com/jupyterlab/jupyterlab-git/commit/460035275b5963dc96e364e60ba6a73717fbd033",
+    "https://github.com/jupyterlab/jupyterlab-git/tree/ccbf077d2149c6b2ed35eae8a7123ae129c022aa"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "c6d37b88f36aa59aee317930b95e427fb9d6b09b",
+  "fixed_commit": "460035275b5963dc96e364e60ba6a73717fbd033",
+  "upstream_commit_subject": "Merge commit from fork",
+  "files": {
+    "base": {
+      "packages/jupyterlab/jupyterlab_git/handlers.py": {
+        "git_blob": "31671135240a933d49ffe968d40c3359100d82a8",
+        "sha256": "fae15d2e85356f69438e589448a7a39388e89867a58419502ab6e45667464e84",
+        "upstream_lines": [
+          [
+            5,
+            5
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            84,
+            92
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "packages/jupyterlab/jupyterlab_git/handlers.py": {
+        "git_blob": "64e1239055f09c0ed5786d43bbeb1095ba7f5c8f",
+        "sha256": "3a452768aadc32af425a2f68abb3c7e7673053629f15da2e0ed160a8858ee9b3",
+        "upstream_lines": [
+          [
+            5,
+            5
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            84,
+            92
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "484330abad38fcf13d5cdbcbeba5ec470228fe4a",
+      "sha256": "02d9996e2b906345b3aaf80f1aaad5bf5994aa908336788eb092c4c393c7db08"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

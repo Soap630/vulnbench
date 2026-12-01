@@ -1,0 +1,18 @@
+--- a/cranelift/codegen/src/machinst/vcode.rs
++++ b/cranelift/codegen/src/machinst/vcode.rs
+@@ -25,6 +25,15 @@
+             self.reverse_and_finalize();
+         }
+         self.collect_operands();
++
++        // Apply register aliases to the `reftyped_vregs` list since this list
++        // will be returned directly to `regalloc2` eventually and all
++        // operands/results of instructions will use the alias-resolved vregs
++        // from `regalloc2`'s perspective.
++        for reg in self.vcode.reftyped_vregs.iter_mut() {
++            *reg = Self::resolve_vreg_alias_impl(&self.vcode.vreg_aliases, *reg);
++        }
++
+         self.compute_preds_from_succs();
+         self.vcode.debug_value_labels.sort_unstable();
+         self.vcode

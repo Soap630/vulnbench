@@ -1,0 +1,89 @@
+{
+  "case_id": "C058",
+  "group": 327,
+  "repo": "jenkinsci/script-security-plugin",
+  "upstream_repo": "jenkinsci/script-security-plugin",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "title": "创建含基础保护的 Groovy 编译配置",
+  "description": "使 createSecureCompilerConfiguration 每次返回独立配置。基础配置安装 RejectASTTransformsCustomizer，并登记禁用的全局转换 GrabAnnotationTransformation。安全配置在此基础上另外安装 SandboxTransformer，保留独立可调用的基础配置工厂。",
+  "platform": "— —",
+  "interaction": "Groovy ↔ Java",
+  "verification_scope": "编译两个历史配置工厂，对内存编译器记录注册顺序、禁用集合和配置独立性。",
+  "identifiers": [
+    "GHSA-784j-h234-m56x",
+    "CVE-2019-1003000"
+  ],
+  "sources": [
+    "https://github.com/jenkinsci/script-security-plugin/commit/2c5122e50742dd16492f9424992deb21cc07837c",
+    "https://github.com/jenkinsci/script-security-plugin/commit/2c5122e50742dd16492f9424992deb21cc07837c",
+    "https://github.com/jenkinsci/script-security-plugin/tree/6c00be4d72699adaa9cc7cd05187a80bad497ed3"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "a5590611108ac40c77c5d3c37d51007de17438e1",
+  "fixed_commit": "2c5122e50742dd16492f9424992deb21cc07837c",
+  "upstream_commit_subject": "[SECURITY-1266] Block problematic AST transforms from sandbox",
+  "projection": "闭区间保留原始字节，段间插入一个换行。未列区间的文件完整保留。",
+  "files": {
+    "base": {
+      "src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovySandbox.java": {
+        "git_blob": "44334b922947d7363930e5a3d06ded4321f29261",
+        "sha256": "b5a853b7bd0e7748a02012e1b110aa949e91576dfb7c3d3d69627f7e37503021",
+        "upstream_lines": [
+          [
+            43,
+            43
+          ],
+          [
+            60,
+            64
+          ],
+          [
+            149,
+            149
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovySandbox.java": {
+        "git_blob": "45b0d7c8fb366a0ba96c68c2c8b64b0538aed4f8",
+        "sha256": "0ed716cd856dfb535c881ae135a2368f0632c6fc870c45a7fc907b598b5f3b0c",
+        "upstream_lines": [
+          [
+            46,
+            46
+          ],
+          [
+            63,
+            77
+          ],
+          [
+            162,
+            162
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "MIT-notice.txt"
+  ],
+  "license_sources": {
+    "MIT-notice.txt": {
+      "path": "src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovySandbox.java",
+      "sha256": "7c181546752aa306ddd6bd13a81f3c49ab56acc95e42263bad5e839135e2d987",
+      "base_git_blob": "44334b922947d7363930e5a3d06ded4321f29261",
+      "upstream_lines": [
+        [
+          1,
+          23
+        ]
+      ]
+    }
+  },
+  "release_tag": "script-security-1.50",
+  "release_commit": "6c00be4d72699adaa9cc7cd05187a80bad497ed3",
+  "release_scope": "发行标签包含所选生产修复。以下完整文件与修复提交字节一致：src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovySandbox.java。"
+}

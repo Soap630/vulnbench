@@ -1,0 +1,173 @@
+{
+  "case_id": "C060",
+  "group": 130,
+  "repo": "FlowiseAI/Flowise",
+  "upstream_repo": "FlowiseAI/Flowise",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "title": "从组件包下架已停止支持的两个代理",
+  "description": "从历史组件包下架 CSV Agent 与 Airtable Agent 的注册入口，并移除未再使用的 Pyodide 常规依赖和 pythonCodeValidator 导出。保留 Tool Agent 的注册标识、展示名、现有包依赖以及相邻公共导出。",
+  "platform": "— —",
+  "interaction": "TypeScript → Python",
+  "verification_scope": "检查发布用包清单、公共导出和三个生产节点的注册元数据。适配器只加载元数据，不解释 CSV 或运行节点。",
+  "identifiers": [
+    "CVE-2026-69255",
+    "GHSA-vmv7-4m6c-3cg5",
+    "CVE-2026-69264",
+    "GHSA-4j8x-x6v7-w9rq"
+  ],
+  "sources": [
+    "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-vmv7-4m6c-3cg5",
+    "https://github.com/FlowiseAI/Flowise/commit/f4e2794f6a576b94578f2fdafbf49c2fb304626c",
+    "https://github.com/FlowiseAI/Flowise/tree/09f099dbfda179e439ec677d06ad737375899eef"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "42d593f8ca854471059051a7fdd89bf8d8ab7c12",
+  "fixed_commit": "f4e2794f6a576b94578f2fdafbf49c2fb304626c",
+  "upstream_commit_subject": "Fix Flowise 606 (#6499)",
+  "projection": "闭区间保留原始字节，段间插入一个换行。未列区间的文件完整保留。",
+  "files": {
+    "base": {
+      "packages/components/package.json": {
+        "git_blob": "bebf3c06f3ee3065b22c500ff81cd76627e332b0",
+        "sha256": "1e87dbedecf789ae075663aab56b87b3b348df2d7a17293ac0550a21d3fe9f7b",
+        "projection": "完整文件"
+      },
+      "packages/components/src/index.ts": {
+        "git_blob": "8f39316c83833a8de96be769de27b2ab998ffc95",
+        "sha256": "9ea0f13a3fe672a09d59718e100738986aa730d7f5986bb9b356cbede82bbfd0",
+        "projection": "完整文件"
+      },
+      "packages/components/nodes/agents/CSVAgent/CSVAgent.ts": {
+        "git_blob": "f896f3fa9f2524ef68deb9802ea604a254843a96",
+        "sha256": "59ab93217bf0bb5e4db0b4fe41258d64877d0d559d3702ea66f6f405c1708008",
+        "upstream_lines": [
+          [
+            13,
+            13
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            241,
+            241
+          ],
+          [
+            243,
+            243
+          ]
+        ]
+      },
+      "packages/components/nodes/agents/AirtableAgent/AirtableAgent.ts": {
+        "git_blob": "438ee6b2664f667dbbff2bb6c3f4c487a76df98b",
+        "sha256": "2347fe105df6cfb507327e7ad74958bdccbc457e7d530ff281651b1de1218d5c",
+        "upstream_lines": [
+          [
+            13,
+            13
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            91,
+            91
+          ],
+          [
+            227,
+            227
+          ],
+          [
+            277,
+            277
+          ]
+        ]
+      },
+      "packages/components/nodes/agents/ToolAgent/ToolAgent.ts": {
+        "git_blob": "81ea2a95c7e351ba35ddfe48928a4ba96019468f",
+        "sha256": "71ab977dcbaee4bf15037dc74a3adec756039c19c1eccd0d38e5de5aff6f63bd",
+        "upstream_lines": [
+          [
+            24,
+            24
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            107,
+            107
+          ],
+          [
+            257,
+            257
+          ],
+          [
+            366,
+            366
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "packages/components/package.json": {
+        "git_blob": "f712fb1804b1fc97caead38b5e6d61f41a95c7b5",
+        "sha256": "7305ef0606f7aa099ab9835ab8b6362630ffe981c1825d74cbf49aee45c8dab5",
+        "projection": "完整文件"
+      },
+      "packages/components/src/index.ts": {
+        "git_blob": "19c44ef2226c5c33c897ac0caa544b1b980a5234",
+        "sha256": "bc8fcddc43d5a200b0e49ed7f74aeededf96967a3ef96c9419881aa337ebfbf1",
+        "projection": "完整文件"
+      },
+      "packages/components/nodes/agents/ToolAgent/ToolAgent.ts": {
+        "git_blob": "81ea2a95c7e351ba35ddfe48928a4ba96019468f",
+        "sha256": "71ab977dcbaee4bf15037dc74a3adec756039c19c1eccd0d38e5de5aff6f63bd",
+        "upstream_lines": [
+          [
+            24,
+            24
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            107,
+            107
+          ],
+          [
+            257,
+            257
+          ],
+          [
+            366,
+            366
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "sha256": "eb8cc244c81eb4a556f9ac22edc3033ac4fa12f7ef7a8899bb5ddc4578c2dd73",
+      "base_git_blob": "68314426eaf58acf21727cdada2d8047797058e7"
+    }
+  },
+  "release_tag": "flowise@3.1.3",
+  "release_commit": "09f099dbfda179e439ec677d06ad737375899eef",
+  "release_scope": "发行标签包含所选生产修复。以下完整文件与修复提交字节一致：packages/components/nodes/agents/ToolAgent/ToolAgent.ts。"
+}

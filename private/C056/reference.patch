@@ -1,0 +1,13 @@
+--- a/crates/wasi-http/src/types_impl.rs
++++ b/crates/wasi-http/src/types_impl.rs
+@@ -1,8 +1,9 @@
+     fn new(&mut self) -> wasmtime::Result<Resource<HostFields>> {
++        let limit = self.ctx().field_size_limit;
+         let id = self
+             .table()
+             .push(HostFields::Owned {
+-                fields: hyper::HeaderMap::new(),
++                fields: FieldMap::empty(limit),
+             })
+             .context("[new_fields] pushing fields")?;
+ 

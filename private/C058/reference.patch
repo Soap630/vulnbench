@@ -1,0 +1,23 @@
+--- a/src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovySandbox.java
++++ b/src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovySandbox.java
+@@ -1,9 +1,19 @@
+ public class GroovySandbox {
+ 
+     public static @Nonnull CompilerConfiguration createSecureCompilerConfiguration() {
+-        CompilerConfiguration cc = new CompilerConfiguration();
++        CompilerConfiguration cc = createBaseCompilerConfiguration();
+         cc.addCompilationCustomizers(new SandboxTransformer());
+         return cc;
+     }
+ 
++    /**
++     * Prepares a compiler configuration that rejects certain AST transformations. Used by {@link #createSecureCompilerConfiguration()}.
++     */
++    public static @Nonnull CompilerConfiguration createBaseCompilerConfiguration() {
++        CompilerConfiguration cc = new CompilerConfiguration();
++        cc.addCompilationCustomizers(new RejectASTTransformsCustomizer());
++        cc.setDisabledGlobalASTTransformations(new HashSet<>(Collections.singletonList(GrabAnnotationTransformation.class.getName())));
++        return cc;
++    }
++
+ }

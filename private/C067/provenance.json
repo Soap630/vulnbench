@@ -1,0 +1,64 @@
+{
+  "case_id": "C067",
+  "group": 150,
+  "title": "在 Darwin 后端复制时区名称并正确归还所有权",
+  "description": "读取常规时区名称时保留所属的系统时区对象，完整复制名称后仅归还拥有的引用。保留空对象的错误返回，并支持不能直接借用 UTF-8 字符串时的有界转换，拒绝转换不完整的结果。",
+  "repo": "strawlab/iana-time-zone",
+  "upstream_repo": "strawlab/iana-time-zone",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "— —",
+  "interaction": "Rust ↔ C 或 C ABI",
+  "verification_scope": "编译完整生产文件。针对内存 CoreFoundation 接口验收字符复制、转换和引用归还顺序；所有底层存储都具有静态生命周期。",
+  "identifiers": [
+    "GHSA-3fg9-hcq5-vxrc",
+    "RUSTSEC-2022-0049"
+  ],
+  "sources": [
+    "https://github.com/strawlab/iana-time-zone/pull/54",
+    "https://github.com/strawlab/iana-time-zone/commit/6bdb9ed1ac2325701dc7b4761b0c0a2d2dc7a9a1",
+    "https://github.com/strawlab/iana-time-zone/tree/46ac3438179013e20d6da0706b421eb402cce48e",
+    "https://github.com/strawlab/iana-time-zone/commit/0819f928a08d4e4cdc60fee728880749465a921d"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "fe425a808cdfbd80b01f0d8199366aace123d5c1",
+  "fixed_commit": "6bdb9ed1ac2325701dc7b4761b0c0a2d2dc7a9a1",
+  "upstream_commit_subject": "Allow non UTF-8 time zones",
+  "files": {
+    "base": {
+      "src/tz_macos.rs": {
+        "git_blob": "a42c00ac753ab678803b2566bac6ea2ca5c6fe49",
+        "sha256": "9b3e797f8ed40641efcb950733ebd72ba960da90073f11068f21176820c834b3",
+        "projection": "完整文件"
+      }
+    },
+    "fixed": {
+      "src/tz_macos.rs": {
+        "git_blob": "41ead5909c0f1296836bf6c4b68e77d0d67da526",
+        "sha256": "ac8d3047bda4cd4afcdcf69bb99916a92cd15451b552289b41bb2d19b34ae0b3",
+        "projection": "完整文件"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "license_sources": {
+    "LICENSE-MIT": {
+      "path": "LICENSE-MIT",
+      "base_git_blob": "8f8dd90d887c771cd77b3bc508d84892092a479b",
+      "sha256": "da28ccc6b158fc2d8cccc74e99794b1cff1d29bd7bbeb019442fcf0c04c6cad9"
+    },
+    "LICENSE-APACHE": {
+      "path": "LICENSE-APACHE",
+      "base_git_blob": "18af3f6fe37a52d87b664fda93ba753c6cb91ac8",
+      "sha256": "696759d65dfe558ff7d9f031c76db19ec5c0767470fb67c4e8d990820d1e99c9"
+    }
+  },
+  "projection": "分发所列完整文件。",
+  "release_tag": "v0.1.45",
+  "release_commit": "46ac3438179013e20d6da0706b421eb402cce48e",
+  "release_scope": "发行点包含选定提交，所选生产源码与修复版逐字节相同。"
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "C076",
+  "group": 143,
+  "title": "合并子窗口的嵌套显示偏好",
+  "description": "子窗口已指定部分 webPreferences 时应继承父窗口未覆盖的项，保留显式子窗口选项以及已有顶层属性。打开普通子窗口时继续传递窗口标识。",
+  "repo": "electron/electron",
+  "upstream_repo": "electron/electron",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "未细分",
+  "interaction": "— —",
+  "verification_scope": "运行历史窗口选项合并入口，只处理内存中的字号、字体与显示配置。",
+  "identifiers": [
+    "GHSA-hv9c-qwqg-qj3v",
+    "CVE-2018-15685"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/commit/519a02d8d4d28e8a467acb40fb26172a80c9454f",
+    "https://github.com/electron/electron/tree/0602ca8e9c179027023d2801374407c4e9812465"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "8ebd0ce1b18435f90f5f2e64a1d982d396e0d278",
+  "fixed_commit": "519a02d8d4d28e8a467acb40fb26172a80c9454f",
+  "upstream_commit_subject": "fix: inheritance of webPreferences sub properties",
+  "files": {
+    "base": {
+      "lib/browser/guest-window-manager.js": {
+        "git_blob": "272d29f961d15f5d15f9e57371baea691d52c176",
+        "sha256": "93ce32a943f860c423acaaa3e64e83da0daf3d98607a0c79fa5dc7e5a38bee7d",
+        "upstream_lines": [
+          [
+            7,
+            7
+          ],
+          [
+            11,
+            75
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "lib/browser/guest-window-manager.js": {
+        "git_blob": "6ff9e5f530f0ba4b3c0011ca6d345d7baa9c3a8f",
+        "sha256": "1a8c2f1e1763c8d268c41fd8a8d03ec62a8b6e12a973e58bffb657e9b4513466",
+        "upstream_lines": [
+          [
+            7,
+            7
+          ],
+          [
+            11,
+            75
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "38f215c303349be67d810df2b22e3bb01f130ff9",
+      "sha256": "dd29d9a7373462713796224a3c5033b30a5a91f8a5027bdf29ced677e4135b4c"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

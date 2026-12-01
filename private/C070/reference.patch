@@ -1,0 +1,14 @@
+--- a/frontend/src-tauri/tauri.conf.json
++++ b/frontend/src-tauri/tauri.conf.json
+@@ -24,10 +24,7 @@
+       "capabilities": [
+         {
+           "identifier": "main-capability",
+-          "windows": ["main", "overlay"],
+-          "remote": {
+-            "urls": ["http://127.0.0.1:*", "http://localhost:*"]
+-          },
++          "windows": ["main"],
+           "permissions": [
+             "core:window:allow-set-position",
+             "core:window:allow-set-size",

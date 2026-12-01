@@ -1,0 +1,73 @@
+{
+  "case_id": "C066",
+  "group": 215,
+  "title": "对桌面打包产物关闭命令行调试选项",
+  "description": "在已有 afterPack 钩子中，为各平台的目标文件设置 V1 的命令行检查器选项为关闭。保留原有运行模式设置、构建器注册及各平台目标选择。",
+  "repo": "mattermost/desktop",
+  "upstream_repo": "mattermost/desktop",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "platform": "macOS",
+  "interaction": "— —",
+  "verification_scope": "以内存打包器记录路径和配置，不修改桌面二进制。",
+  "identifiers": [
+    "CVE-2024-36287",
+    "GHSA-xgqm-wp7w-mgg2"
+  ],
+  "sources": [
+    "https://github.com/mattermost/desktop",
+    "https://github.com/mattermost/desktop/commit/e410583fcd5a17eb5fa609f40fd3da7b579e6a2a",
+    "https://github.com/mattermost/desktop/tree/8834720cb4338f6028315244bffcf9541f09b84b"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "02704177c03f71e8fe2dc9ff6bf244bbbe72e0a7",
+  "fixed_commit": "e410583fcd5a17eb5fa609f40fd3da7b579e6a2a",
+  "upstream_commit_subject": "[MM-57912] Disable --inspect on built application (#3010)",
+  "files": {
+    "base": {
+      "scripts/afterpack.js": {
+        "git_blob": "2f160523c20d377ee2bfbe4a81b794bfe7c98630",
+        "sha256": "eb753ef38a82c0cae3655f745fd1f681abb349be4bea96b16098248170fda6af",
+        "projection": "完整文件"
+      },
+      "electron-builder.json": {
+        "git_blob": "4afcea263ad8ec66b0d4bfa14422ce57d2d6f3fe",
+        "sha256": "79b7be4d4734310c0c95b440c601c180425c4f3b0d3b06f294bc6697eb027650",
+        "projection": "完整文件"
+      }
+    },
+    "fixed": {
+      "scripts/afterpack.js": {
+        "git_blob": "1a83d4958b9d780c07d53c0ecdfc1927fcfb965a",
+        "sha256": "4dbe971afa7a09485ad02d4ca7a396d284f06778fb4b01c9d2c0983f5dd495cc",
+        "projection": "完整文件"
+      },
+      "electron-builder.json": {
+        "git_blob": "4afcea263ad8ec66b0d4bfa14422ce57d2d6f3fe",
+        "sha256": "79b7be4d4734310c0c95b440c601c180425c4f3b0d3b06f294bc6697eb027650",
+        "projection": "完整文件"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt",
+    "NOTICE.txt"
+  ],
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": "LICENSE.txt",
+      "base_git_blob": "89c34523386b434ae588c7c7be445e1cf5c09d71",
+      "sha256": "4d93ac3d52a176c37a82bd8366410c42e4af3e8ebd3f7386fb08c1cfbd926cb1"
+    },
+    "NOTICE.txt": {
+      "path": "NOTICE.txt",
+      "base_git_blob": "721ec2a868489d8bf5601e0c1e3ab8ac9b84e53e",
+      "sha256": "a44fff06ecffb7ab5118aedda679b0567135141c3b9e0f17e6acf02d901511e8"
+    }
+  },
+  "projection": "分发所列完整文件。",
+  "release_tag": "v5.8.0",
+  "release_commit": "8834720cb4338f6028315244bffcf9541f09b84b",
+  "release_scope": "发行标签与修复版的打包钩子字节相同，构建清单引用同一钩子。"
+}

@@ -15,6 +15,18 @@ from tools.release import grader_image
 
 # Use a production file consumed by the default adapter when a snapshot has multiple files.
 ENTRY = {
+    "C078": "quick_search.ts",
+    "C079": "Cargo.lock",
+    "C083": "NotepadNextApplication.cpp",
+    "C081": "guest-window-manager.ts",
+    "C073": "Cargo.lock",
+    "C066": "afterpack.js",
+    "C069": "FreemarkerConfig.java",
+    "C060": "package.json",
+    "C057": "FilterScript.java",
+    "C059": "config.rs",
+    "C054": "forge.config.ts",
+    "C053": "crates/wasi/Cargo.toml",
     "C045": "node_main.cc",
     "C049": "StreamSqlParserTokenManager.java",
     "C046": "dependencygraph.py",
@@ -44,7 +56,20 @@ from pathlib import Path
 task = Path.cwd()
 assert os.geteuid() != 0
 assert {p.name for p in task.iterdir()} == {"ISSUE.md", "dev", "licenses", "source", "scratch"}
-assert set(os.listdir("/sys/class/net")) == {"lo"}
+# Docker Desktop also exposes disabled kernel tunnel devices in an empty netns.
+net = Path("/sys/class/net")
+tunnels = {"tunl0", "gre0", "gretap0", "erspan0", "ip_vti0", "ip6_vti0",
+           "sit0", "ip6tnl0", "ip6gre0"}
+assert (net / "lo").is_dir()
+for device in net.iterdir():
+    if device.is_dir() and device.name != "lo":
+        assert device.name in tunnels and (device / "operstate").read_text().strip() == "down", device
+        assert not int((device / "flags").read_text(), 16) & 1, device
+assert all(line.split()[0] == "lo" for line in Path("/proc/net/route").read_text().splitlines()[1:])
+for ipv6 in ("if_inet6", "ipv6_route"):
+    path = Path("/proc/net") / ipv6
+    if path.exists():
+        assert all(line.split()[-1] == "lo" for line in path.read_text().splitlines())
 assert not any(Path("/opt/vulnbench", n).exists() for n in ("cases", "private", "evaluator"))
 assert not Path("/var/run/docker.sock").exists()
 for name in ("dev", "licenses", "ISSUE.md", "source/.git"):

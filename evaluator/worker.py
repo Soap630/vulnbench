@@ -4,12 +4,17 @@ import sys
 import traceback
 from pathlib import Path
 
+import batch10_checks
 import batch2_checks
 import batch3_checks
 import batch4_checks
 import batch5_checks
+import batch9_checks
+import batch8_checks
 import batch6_checks
+import cargo_checks
 import config_checks as config
+import forge_plugins
 import go_checks
 import java_checks as java
 import native_checks as native
@@ -18,6 +23,40 @@ import rust_checks as rust
 from support import ContractFailure, run_process
 
 CHECKS = {
+    104: batch10_checks.delegation,
+    122: batch10_checks.git_request,
+    143: batch10_checks.window_merge,
+    125: batch10_checks.anki_media,
+    192: batch10_checks.icon_text,
+    177: batch10_checks.http_dependency,
+    319: batch10_checks.file_labels,
+    117: batch10_checks.static_lookup,
+    176: batch10_checks.cipher_length,
+    35: batch10_checks.vault_filter,
+    127: batch10_checks.archive_names,
+    191: batch10_checks.extension_lookup,
+    85: batch10_checks.worker_preferences,
+    161: cargo_checks.capability_lock,
+    153: batch9_checks.horizon_window_scope,
+    164: batch9_checks.capture_fuses,
+    349: batch9_checks.jupyter_fuses,
+    150: batch9_checks.timezone,
+    215: batch9_checks.packaging,
+    230: batch9_checks.host_id,
+    338: batch9_checks.template_defaults,
+    157: batch8_checks.reference_registers,
+    238: batch8_checks.host_signature,
+    324: batch8_checks.mail_templates,
+    130: batch8_checks.component_catalog,
+    82: batch8_checks.window_options,
+    65: batch8_checks.runtime_callbacks,
+    11: batch8_checks.archive_lookup,
+    186: batch8_checks.field_budget,
+    325: batch8_checks.matrix_filter,
+    327: batch8_checks.compiler_settings,
+    346: batch8_checks.link_settings,
+    272: forge_plugins.desktop_fuses,
+    6: cargo_checks.wasi_dependencies,
     18: batch6_checks.package_index,
     22: batch6_checks.member_names,
     115: batch6_checks.log_names,

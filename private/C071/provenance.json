@@ -1,0 +1,67 @@
+{
+  "case_id": "C071",
+  "group": 164,
+  "title": "在打包钩子中配置桌面程序的 Electron Fuses",
+  "description": "给现有打包器注册 afterPack 钩子并加入版本范围为 ^2.0.0 的 Fuses 开发依赖。针对各平台的实际产物路径设置 V1 选项。关闭 RunAsNode、Node 环境选项和命令行调试，开启 Cookie 加密。保持原有 ASAR、V8 快照与 file 协议的兼容设置。若对应产物缺失，应跳过这一步。",
+  "repo": "steveseguin/electroncapture",
+  "upstream_repo": "steveseguin/electroncapture",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "platform": "macOS",
+  "interaction": "— —",
+  "verification_scope": "在内存记录 macOS、Windows 和 Linux 三种产物路径、缺失产物的处理与八项配置，保留签名钩子。",
+  "identifiers": [
+    "CVE-2025-54871",
+    "GHSA-8849-p3j4-jq4h"
+  ],
+  "sources": [
+    "https://github.com/steveseguin/electroncapture/security/advisories/GHSA-8849-p3j4-jq4h",
+    "https://github.com/steveseguin/electroncapture/commit/3837f54e75911bb99fa45cfa138a5e401d16f531",
+    "https://github.com/steveseguin/electroncapture/tree/4d4cb9faa7dfed0b5176a8572c6dd2929d6b800b"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "2f1be92ca6928a909552c3f2440dd17b72de1b87",
+  "fixed_commit": "3837f54e75911bb99fa45cfa138a5e401d16f531",
+  "upstream_commit_subject": "fix: Disable dangerous Electron fuses to prevent TCC bypass vulnerability",
+  "files": {
+    "base": {
+      "package.json": {
+        "sha256": "9ff580de8d41c11fc0675ce5452e1243473aa5a324ca135a76ad83a6e50f9581",
+        "git_blob": "eeb67b3f2dc9042c9020dfccf573407a0942a016",
+        "projection": "完整文件"
+      }
+    },
+    "fixed": {
+      "afterPackHook.js": {
+        "sha256": "3f9dcf347a61e7dd2ff9cff1060d9efc06c9099a7ab8856847ebea2f752494b8",
+        "git_blob": "cf6d5e06d460689d2b18a54dc5cf5e5323b5c72e",
+        "projection": "完整文件"
+      },
+      "setFuses.js": {
+        "sha256": "51b7c612ff5ecbcee0f51d7bf9cc6866230b9bed9c869c3feb6e6b5ce1f34092",
+        "git_blob": "891712a90f60f3e25f306e8709b3d02bae42997e",
+        "projection": "完整文件"
+      },
+      "package.json": {
+        "sha256": "943d061269100819d9e091e944f56960d9483bd3af4884a9fef8948e2f4be194",
+        "git_blob": "d9ccfb5eb3663c7b2c4395e0b0e41a45c97cf3f9",
+        "projection": "完整文件"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "projection": "所列生产文件保持完整，新建钩子由参考补丁加入。",
+  "release_tag": "2.20.0",
+  "release_commit": "4d4cb9faa7dfed0b5176a8572c6dd2929d6b800b",
+  "release_scope": "发行点包含修复且与该题相关的能力或打包配置一致。"
+}

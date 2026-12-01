@@ -1,0 +1,12 @@
+--- a/http/raw.go
++++ b/http/raw.go
+@@ -2,4 +2,8 @@
+ 		nameInArchive = strings.TrimPrefix(nameInArchive, string(filepath.Separator))
+ 		nameInArchive = filepath.ToSlash(nameInArchive)
+ 
+-		nameInArchive = strings.ReplaceAll(nameInArchive, "\\", "/")
++		nameInArchive = strings.ReplaceAll(nameInArchive, "\\", "_")
++
++		if cleaned := gopath.Clean("/" + nameInArchive); cleaned != "/"+nameInArchive {
++			return nil, fmt.Errorf("refusing unsafe archive entry name: %q", nameInArchive)
++		}

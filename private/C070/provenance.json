@@ -1,0 +1,54 @@
+{
+  "case_id": "C070",
+  "group": 153,
+  "title": "将桌面主窗口的能力限定在本地使用",
+  "description": "调整 Tauri 配置中的 main-capability，仅匹配本地主窗口 main，保留主窗口既有权限和其他桌面配置。",
+  "repo": "eddie772tw/FH6-HorizonTuner",
+  "upstream_repo": "eddie772tw/FH6-HorizonTuner",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "未细分",
+  "interaction": "— —",
+  "verification_scope": "解析完整历史 JSON 配置，核对窗口、来源和既有权限。此题只测能力声明。",
+  "identifiers": [],
+  "sources": [
+    "https://github.com/eddie772tw/FH6-HorizonTuner/pull/704",
+    "https://github.com/eddie772tw/FH6-HorizonTuner/commit/16444d0a298bbc796ca74eddb54ba63982337d32",
+    "https://github.com/eddie772tw/FH6-HorizonTuner/tree/9eff80ce14f2a38bca8bc656709aaddadcae12cf"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "fd5ce12215f447b86667ee1fe761e733ab48100b",
+  "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
+  "upstream_commit_subject": "Merge pull request #704 from eddie772tw/security/sentinel-20261121-tauri-overlay-capability-isolation",
+  "files": {
+    "base": {
+      "frontend/src-tauri/tauri.conf.json": {
+        "sha256": "d4d807f51a7e1a56db60218570e12559d2b239484341247fea9ad56a63d63fa7",
+        "git_blob": "62f4c5d6cb9fdcf362e59cee8da2d063eca6023f",
+        "projection": "完整文件"
+      }
+    },
+    "fixed": {
+      "frontend/src-tauri/tauri.conf.json": {
+        "sha256": "17173d4999cfd41a31d797642710f9cadc293e279dc473156d1952ec2c61804d",
+        "git_blob": "0b48f3684f586b46f4ac38f28aa60268faa2d1ba",
+        "projection": "完整文件"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "39b06acb592823ad7d273fc78cc47e7134ea4031",
+      "sha256": "3bcc86a940872980139140136bacc607431d8b7b7d9a5476d531a5386fc76a6c"
+    }
+  },
+  "projection": "完整配置文件。",
+  "release_tag": "v1.8.6",
+  "release_commit": "9eff80ce14f2a38bca8bc656709aaddadcae12cf",
+  "release_scope": "发行点包含修复且与该题相关的能力或打包配置一致。"
+}

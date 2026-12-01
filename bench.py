@@ -14,10 +14,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CASES = {p.name: p for p in sorted((ROOT / "cases").glob("C[0-9][0-9][0-9]"))}
-NATIVE = {120, 132, 134, 136, 165, 221, 222, 344}
-RUST = {55, 74, 80, 109, 193, 331, 343}
-JAVA = {1, 22, 116, 123, 126, 248}
-NODE = {10, 17, 18, 19, 27, 47, 87, 252}
+NATIVE = {176, 238, 65, 120, 132, 134, 136, 165, 221, 222, 344}
+RUST = {150, 157, 186, 346, 55, 74, 80, 109, 193, 331, 343}
+JAVA = {338, 324, 325, 327, 1, 22, 116, 123, 126, 248}
+NODE = {35, 143, 192, 85, 164, 215, 349, 82, 130, 11, 272, 10, 17, 18, 19, 27, 47, 87, 252}
 FULL = {"git", "node", "rustc", "rustdoc", "g++", "go", "java"}
 
 
@@ -97,7 +97,7 @@ def hashes(source):
 
 
 def requirements(group):
-    return {"git"} | ({"rustdoc"} if group == 109 else set()) | (
+    return {"git"} | ({"g++"} if group in {85, 191} else set()) | ({"rustdoc"} if group == 109 else set()) | (
         {"g++"}
         if group in NATIVE
         else {"rustc"}
@@ -107,7 +107,7 @@ def requirements(group):
         else {"node"}
         if group in NODE
         else {"go"}
-        if group in {154, 311}
+        if group in {127, 154, 230, 311, 319}
         else set()
     )
 

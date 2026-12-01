@@ -23,6 +23,7 @@ COPY evaluator/ evaluator/
 COPY cases/ cases/
 COPY private/ private/
 COPY model_env/cases/ model_env/cases/
+COPY model_env/common/node.cjs model_env/common/node.cjs
 FROM toolchain AS grader
 COPY --from=grading_files / /opt/vulnbench/
 RUN chmod -R a+rX bench.py cases private evaluator model_env

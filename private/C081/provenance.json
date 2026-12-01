@@ -1,0 +1,104 @@
+{
+  "case_id": "C081",
+  "group": 85,
+  "title": "在子视图和子窗口继承工作线程偏好",
+  "description": "在上游保存的浏览器偏好中登记工作线程选项，并在子视图及窗口的现有继承配置中加入该项的关闭值。保留已有选项、显式宿主覆盖与其他常规偏好。",
+  "repo": "electron/electron",
+  "upstream_repo": "electron/electron",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "未细分",
+  "interaction": "— —",
+  "verification_scope": "核对 C++ 偏好快照条目，运行两条历史 TypeScript 配置路径，使用内存布尔值。",
+  "identifiers": [
+    "CVE-2026-102676",
+    "GHSA-9qh4-3jw8-366w"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/security/advisories/GHSA-9qh4-3jw8-366w",
+    "https://github.com/electron/electron/commit/6462a2e1dc4e6adffd3b7d9b9be1474c45dcbbe2",
+    "https://github.com/electron/electron/tree/832e70a551348f2b6b2e004b4f09b9eb6ca038c0"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "d9c621587ac3d0d6f9369b64b05582e6e60f28b0",
+  "fixed_commit": "6462a2e1dc4e6adffd3b7d9b9be1474c45dcbbe2",
+  "upstream_commit_subject": "fix: inherit nodeIntegrationInWorker from the embedder for <webview> and window.open (#52829)",
+  "files": {
+    "base": {
+      "lib/browser/guest-view-manager.ts": {
+        "git_blob": "8a73db2c76763a260340a5f29306e6bf92179017",
+        "sha256": "383e15cc9e046883b39c9e9fc3d9c023e4455b86153a00a47ffbf7a1a08a0da2",
+        "upstream_lines": [
+          [
+            30,
+            72
+          ]
+        ]
+      },
+      "lib/browser/guest-window-manager.ts": {
+        "git_blob": "6103d0f0b35f2e3116ccd9eaf4420d59a3f26817",
+        "sha256": "d86b2d8d4f393fe801ff3a0cfb96d72df2dbb702f0d3fb255b9abcd3d0f24e76",
+        "upstream_lines": [
+          [
+            151,
+            189
+          ]
+        ]
+      },
+      "shell/browser/web_contents_preferences.cc": {
+        "git_blob": "da2fe80b8aa5b4578e020705d25f14a41359f49b",
+        "sha256": "01d98aac90140995434c781bc94502c8e208a6336e74bf90bdcdb85d22d7c541",
+        "upstream_lines": [
+          [
+            355,
+            357
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "lib/browser/guest-view-manager.ts": {
+        "git_blob": "a1d557c310a10409304e1fe60a39f07a2972b9e2",
+        "sha256": "edf25d70178ffce7c3bde409372bc5b3b21c8abb0f9bf00a90eb692c8ff3b250",
+        "upstream_lines": [
+          [
+            30,
+            73
+          ]
+        ]
+      },
+      "lib/browser/guest-window-manager.ts": {
+        "git_blob": "57320c884f8d94f1b57accdd8782aa5cb1a799eb",
+        "sha256": "bf61f6c60e2f636935093f9dca29a1e5e4e899a880d71c4001ad7b81a47d17cf",
+        "upstream_lines": [
+          [
+            151,
+            190
+          ]
+        ]
+      },
+      "shell/browser/web_contents_preferences.cc": {
+        "git_blob": "dcd3b60f6f5b65bca420dd6746deb93689aef94b",
+        "sha256": "6ed0b1ee9af0670d8fa775d304a8a81662483a7c5a1301ff003e7d9702205143",
+        "upstream_lines": [
+          [
+            355,
+            358
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

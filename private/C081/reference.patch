@@ -1,0 +1,27 @@
+--- a/lib/browser/guest-view-manager.ts
++++ b/lib/browser/guest-view-manager.ts
+@@ -26,6 +26,7 @@
+     ['contextIsolation', true],
+     ['javascript', false],
+     ['nodeIntegration', false],
++    ['nodeIntegrationInWorker', false],
+     ['sandbox', true],
+     ['nodeIntegrationInSubFrames', false],
+     ['enableWebSQL', false]
+--- a/lib/browser/guest-window-manager.ts
++++ b/lib/browser/guest-window-manager.ts
+@@ -2,6 +2,7 @@
+   contextIsolation: true,
+   javascript: false,
+   nodeIntegration: false,
++  nodeIntegrationInWorker: false,
+   sandbox: true,
+   webviewTag: false,
+   nodeIntegrationInSubFrames: false,
+--- a/shell/browser/web_contents_preferences.cc
++++ b/shell/browser/web_contents_preferences.cc
+@@ -1,3 +1,4 @@
+   dict.Set(options::kNodeIntegration, node_integration_);
++  dict.Set(options::kNodeIntegrationInWorker, node_integration_in_worker_);
+   dict.Set(options::kNodeIntegrationInSubFrames,
+            node_integration_in_sub_frames_);

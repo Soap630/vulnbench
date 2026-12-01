@@ -1,0 +1,22 @@
+--- a/src/main/java/hudson/plugins/emailext/plugins/content/ScriptContent.java
++++ b/src/main/java/hudson/plugins/emailext/plugins/content/ScriptContent.java
+@@ -1,10 +1,16 @@
+-            SimpleTemplateEngine engine = new SimpleTemplateEngine(shell);
++            TemplateEngine engine;
++            if (!approvedScript) {
++                engine = new hudson.plugins.emailext.groovy.sandbox.SimpleTemplateEngine(shell, true);
++            } else {
++                engine = new SimpleTemplateEngine(shell);
++            }
+             Template tmpl;
+             synchronized (templateCache) {
+-                Reference<Template> templateR = templateCache.get(text);
++                final String key = text + ":" + approvedScript;
++                Reference<Template> templateR = templateCache.get(key);
+                 tmpl = templateR == null ? null : templateR.get();
+                 if (tmpl == null) {
+                     tmpl = engine.createTemplate(text);
+-                    templateCache.put(text, new SoftReference<>(tmpl));
++                    templateCache.put(key, new SoftReference<>(tmpl));
+                 }
+             }

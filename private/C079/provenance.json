@@ -1,0 +1,77 @@
+{
+  "case_id": "C079",
+  "group": 177,
+  "title": "同步 WASI HTTP 的工作区依赖与锁定版本",
+  "description": "将工作区 http 依赖的兼容下限升级到 1.5.0，保留 WASI HTTP 成员的工作区继承，按登记清单更新 http 的直接依赖，保留其他依赖边。在 Cargo.lock 中同步包版本与官方校验和，离线登记见 dev/registry.json。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "— —",
+  "interaction": "Wasm 客体或组件 ↔ 宿主或组件",
+  "verification_scope": "解析两份 Cargo 清单及锁文件，并独立核对 crates.io 校验和。",
+  "identifiers": [
+    "CVE-2026-119131",
+    "GHSA-w36r-2hch-9xp9",
+    "RUSTSEC-2026-0351"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w36r-2hch-9xp9",
+    "https://github.com/bytecodealliance/wasmtime/commit/61959b2774ad31ba37e0009ba966ce36e1ae954d",
+    "https://github.com/bytecodealliance/wasmtime/tree/f96eabaa11a06086e4fb779ed1c1688481067ab9",
+    "https://index.crates.io/ht/tp/http",
+    "https://github.com/bytecodealliance/wasmtime/pull/14728"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "8ffaab77ce3a5635d11750c96109bf804f36a784",
+  "fixed_commit": "61959b2774ad31ba37e0009ba966ce36e1ae954d",
+  "upstream_commit_subject": "[49.0.x] Combined backports for today's security release (#14721)",
+  "files": {
+    "base": {
+      "Cargo.lock": {
+        "git_blob": "5c95776f9e86e194a789c9de8c1f9e40b6b03320",
+        "sha256": "8d101c4b678ed2a178820a60be3726fcd15de1351b3320ce7f1e59266004521b",
+        "projection": "完整历史文件"
+      },
+      "Cargo.toml": {
+        "git_blob": "e62867360fc188fa2610edde87357478a966c513",
+        "sha256": "0f05226a128a86a9185c3d79e2571f17350c74196cd64c9c34a06eebd39e4444",
+        "projection": "完整历史文件"
+      },
+      "crates/wasi-http/Cargo.toml": {
+        "git_blob": "664269d316f54146b3f16edca7dc843098c983e6",
+        "sha256": "7e3792db9fbf1b26f409f1adeae2ad2412f38c75a71792cd770a3b262410fc4d",
+        "projection": "完整历史文件"
+      }
+    },
+    "fixed": {
+      "Cargo.lock": {
+        "git_blob": "afb248b29f0f88a603a33466efe3f8317fe03e62",
+        "sha256": "6f5d7d54dbbcda4428a216793606215fb52f83215a2b919f76ebc6dec6be5b2a",
+        "projection": "完整历史文件"
+      },
+      "Cargo.toml": {
+        "git_blob": "309d59cdb7289621773f072ce7ebac826a3b7a64",
+        "sha256": "127fa950271c8f7610516e63d0965e72a0d697b3410a87d11989465ecedde05f",
+        "projection": "完整历史文件"
+      },
+      "crates/wasi-http/Cargo.toml": {
+        "git_blob": "664269d316f54146b3f16edca7dc843098c983e6",
+        "sha256": "7e3792db9fbf1b26f409f1adeae2ad2412f38c75a71792cd770a3b262410fc4d",
+        "projection": "完整历史文件"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

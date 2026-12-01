@@ -1,0 +1,19 @@
+--- a/apps/client/src/services/note_autocomplete.ts
++++ b/apps/client/src/services/note_autocomplete.ts
+@@ -12,6 +12,6 @@
+ 
+                         // Simplified HTML structure without nested divs
+                         let html = `<div class="note-suggestion ${actionClass}">`;
+-                        html += `<span class="icon ${iconClass}"></span>`;
++                        html += `<span class="icon ${escapeHtml(iconClass)}"></span>`;
+                         html += `<span class="text">`;
+                         html += `<span class="search-result-title">${suggestion.highlightedNotePathTitle}</span>`;
+--- a/apps/client/src/widgets/quick_search.ts
++++ b/apps/client/src/widgets/quick_search.ts
+@@ -1,5 +1,5 @@
+                 let itemHtml = `<div class="quick-search-item">
+                     <div class="quick-search-item-header">
+-                        <span class="quick-search-item-icon ${result.icon}"></span>
++                        <span class="quick-search-item-icon ${utils.escapeHtml(result.icon)}"></span>
+                         <span class="search-result-title">${result.highlightedNotePathTitle}</span>
+                     </div>`;

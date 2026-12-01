@@ -1,0 +1,67 @@
+{
+  "case_id": "C063",
+  "group": 324,
+  "repo": "jenkinsci/email-ext-plugin",
+  "upstream_repo": "jenkinsci/email-ext-plugin",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "title": "按邮件模板的审批状态选择引擎并缓存",
+  "description": "为已审批模板保留原有模板引擎，为其余模板选择插件的受限模板引擎并开启限制模式。相同文本在同一审批模式下复用模板；两种模式各自缓存。保留软引用被回收后重新创建的行为。",
+  "platform": "— —",
+  "interaction": "Groovy ↔ Java",
+  "verification_scope": "用普通邮件标题和内存引擎标记观察模板创建、缓存命中和回收。",
+  "identifiers": [
+    "GHSA-c9c2-wcxh-3w5j",
+    "CVE-2023-25765"
+  ],
+  "sources": [
+    "https://github.com/jenkinsci/email-ext-plugin/commit/ffe44a4c1c1830325787d7ef5e9e19ebf9a936f9",
+    "https://github.com/jenkinsci/email-ext-plugin/commit/ffe44a4c1c1830325787d7ef5e9e19ebf9a936f9",
+    "https://github.com/jenkinsci/email-ext-plugin/tree/54a6079a59e787a58dd878b1679c7e177511907f"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "ebfb97475ec6491f28b88a8b5acbb99ff36f4d7f",
+  "fixed_commit": "ffe44a4c1c1830325787d7ef5e9e19ebf9a936f9",
+  "upstream_commit_subject": "SECURITY-2939",
+  "projection": "闭区间保留原始字节，段间插入一个换行。未列区间的文件完整保留。",
+  "files": {
+    "base": {
+      "src/main/java/hudson/plugins/emailext/plugins/content/ScriptContent.java": {
+        "git_blob": "6512e61462b4ceec405acba48106e0b7660cb113",
+        "sha256": "d22143f325efba3a7a36c474fb730b4dc1227557936b9e8a144b9bd977102de7",
+        "upstream_lines": [
+          [
+            142,
+            151
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/main/java/hudson/plugins/emailext/plugins/content/ScriptContent.java": {
+        "git_blob": "4a55917ba6f687982feb1ced21fae7be845ebe61",
+        "sha256": "4a898bb2927aa368534f93c6334b8d2aa02610b044ab00314530a2f8a1b2346d",
+        "upstream_lines": [
+          [
+            143,
+            158
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "04cfe4b3056d38eb0e3a0f82b1e0f53eb44d43beb232750f47772603ae829135",
+      "base_git_blob": "5ec9d96342f1559be955bde6e5795679b3ae6200"
+    }
+  },
+  "release_tag": "email-ext-2.94",
+  "release_commit": "54a6079a59e787a58dd878b1679c7e177511907f",
+  "release_scope": "发行标签包含所选生产修复。以下完整文件与修复提交字节一致：src/main/java/hudson/plugins/emailext/plugins/content/ScriptContent.java。"
+}

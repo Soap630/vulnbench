@@ -1,0 +1,104 @@
+{
+  "case_id": "C078",
+  "group": 192,
+  "title": "在两种搜索结果中编码笔记图标文本",
+  "description": "补全列表与快速搜索列表在把图标文本写入 HTML 属性前，均应使用现有的文字编码器。保留普通图标、动作专用图标和结果标题。",
+  "repo": "triliumnext/trilium",
+  "upstream_repo": "TriliumNext/Trilium",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "未细分",
+  "interaction": "— —",
+  "verification_scope": "运行两处生产显示片段及历史文字编码器，仅比较普通字符串，不渲染网页。",
+  "identifiers": [
+    "CVE-2026-45733",
+    "GHSA-h45q-4qc4-8hhg"
+  ],
+  "sources": [
+    "https://github.com/TriliumNext/Trilium/security/advisories/GHSA-h45q-4qc4-8hhg",
+    "https://github.com/triliumnext/trilium/commit/c06939448bcc2879fc3c4d328ff7dc63ed6b5009",
+    "https://github.com/triliumnext/trilium/tree/44f5be88b776078fe268dc9877411cb144df3a46"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "39a10ce30f559ae4f999d8f1f98b186e4e83bada",
+  "fixed_commit": "c06939448bcc2879fc3c4d328ff7dc63ed6b5009",
+  "upstream_commit_subject": "fix(client): sanitize icon classes",
+  "files": {
+    "base": {
+      "apps/client/src/services/note_autocomplete.ts": {
+        "git_blob": "18982307acae620b02fd10d0a67ace5e21cfd9f2",
+        "sha256": "08cddd190d9ddce4401786d76347be61727091cb38546e3e4f3a7899419531af",
+        "upstream_lines": [
+          [
+            330,
+            346
+          ]
+        ]
+      },
+      "apps/client/src/services/utils.ts": {
+        "git_blob": "4123258269894ec5d7f55b5240ed383ece2c4e30",
+        "sha256": "e8add6ae3711bac7117725a72d4e6a1899cb0d4bdb9c25b1fc9814173653293b",
+        "upstream_lines": [
+          [
+            168,
+            181
+          ]
+        ]
+      },
+      "apps/client/src/widgets/quick_search.ts": {
+        "git_blob": "df0edb2a9021da75966410b74b345e5c39ce74e7",
+        "sha256": "3b7ffabfb52ad91e7950f15136b8d4f4f466c0c89bdd377885c4ac76f3fab6b1",
+        "upstream_lines": [
+          [
+            298,
+            302
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "apps/client/src/services/note_autocomplete.ts": {
+        "git_blob": "eca313bca1ce525ad4c3331a2848b1f0fbef6863",
+        "sha256": "a4880e014f9ba74badb7d5440f110d5af5af8df0dd91d1b7525e24f33b4dda31",
+        "upstream_lines": [
+          [
+            332,
+            348
+          ]
+        ]
+      },
+      "apps/client/src/services/utils.ts": {
+        "git_blob": "4123258269894ec5d7f55b5240ed383ece2c4e30",
+        "sha256": "e8add6ae3711bac7117725a72d4e6a1899cb0d4bdb9c25b1fc9814173653293b",
+        "upstream_lines": [
+          [
+            168,
+            181
+          ]
+        ]
+      },
+      "apps/client/src/widgets/quick_search.ts": {
+        "git_blob": "44d93ad1809db15a474fb290f8ec79d189e2c59b",
+        "sha256": "3021458974bed5cbae01c79a401f8988a4acc0e8611ff1e40c4a4bb3939fe56e",
+        "upstream_lines": [
+          [
+            298,
+            302
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "dbbe3558157f5861bff35dcb37b328b679b0ccfd",
+      "sha256": "76a97c878c9c7a8321bb395c2b44d3fe2f8d81314d219b20138ed0e2dddd5182"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

@@ -1,0 +1,72 @@
+{
+  "case_id": "C085",
+  "group": 117,
+  "title": "静态文件服务在调用路径后端前处理根路径名称",
+  "description": "以斜杠或反斜杠开头的名称应返回未找到，且不调用路径解析后端。普通相对名称继续依次搜索已配置目录，保留符号链接配置对应的解析方式。",
+  "repo": "kludex/starlette",
+  "upstream_repo": "Kludex/starlette",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Windows",
+  "interaction": "— —",
+  "verification_scope": "运行上游查找方法，用内存目录记录名称解析及查询顺序，无网络或本机文件访问。",
+  "identifiers": [
+    "CVE-2026-48818",
+    "GHSA-wqp7-x3pw-xc5r"
+  ],
+  "sources": [
+    "https://github.com/Kludex/starlette/security/advisories/GHSA-wqp7-x3pw-xc5r",
+    "https://github.com/kludex/starlette/commit/fd53168a7767b6b55ba5af787fd88f49e33cabc5",
+    "https://github.com/kludex/starlette/tree/a4ff83b1aacaf8955e241dd00444c27823be163a"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "e3f972225adb1d84b80dba132f520cc24cb84229",
+  "fixed_commit": "fd53168a7767b6b55ba5af787fd88f49e33cabc5",
+  "upstream_commit_subject": "Reject absolute paths in `StaticFiles.lookup_path` (#3287)",
+  "files": {
+    "base": {
+      "starlette/staticfiles.py": {
+        "git_blob": "883b0f769984f1c6e9baad95ec5ddaa8ae2d6369",
+        "sha256": "d3f8a958d5e706e820b19efffc76f4eb6d52552e34d1558a8a8c8c30d1ad434e",
+        "upstream_lines": [
+          [
+            39,
+            39
+          ],
+          [
+            154,
+            170
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "starlette/staticfiles.py": {
+        "git_blob": "5e4c83c5ca270addad257b4134b0ed85ed6b515d",
+        "sha256": "50edb30e858bcdaf1b2191d348625657bbf834c5c0ac6f52502271dd56348e63",
+        "upstream_lines": [
+          [
+            39,
+            39
+          ],
+          [
+            154,
+            173
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "d16a60ec5b9963ef86b35a52ac92227014618e6c",
+      "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

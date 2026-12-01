@@ -1,0 +1,67 @@
+{
+  "case_id": "C055",
+  "group": 11,
+  "repo": "electron/electron",
+  "upstream_repo": "electron/electron",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "title": "按启动配置选择应用清单",
+  "description": "启动查找使用 appSearchPaths 的顺序。启用 appSearchPathsOnlyLoadASAR 时先通过启动器提供的 _getOrCreateArchive 确认候选归档，再读取其清单。保留普通查找模式、首个可用清单及加载错误后的继续查找，用过的临时助手应从进程对象移除。",
+  "platform": "macOS",
+  "interaction": "— —",
+  "verification_scope": "内存候选目录上的启动清单选择和助手生命周期，止于清单读取。",
+  "identifiers": [
+    "CVE-2023-44402",
+    "GHSA-7m48-wc93-9g85"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/security/advisories/GHSA-7m48-wc93-9g85",
+    "https://github.com/electron/electron/commit/6ecae84da38526c289ef18edb20dcac5534bc752",
+    "https://github.com/electron/electron/tree/4e9c583230a9454508ea9116432c7929644d2612"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "8d8751106b3af0393f06c6419c730b21d12ffac5",
+  "fixed_commit": "6ecae84da38526c289ef18edb20dcac5534bc752",
+  "upstream_commit_subject": "fix: ensure app load is limited to real asar files when appropriate (#39808)",
+  "projection": "闭区间保留原始字节，段间插入一个换行。未列区间的文件完整保留。",
+  "files": {
+    "base": {
+      "lib/browser/init.ts": {
+        "git_blob": "db29322a5e6dd3487e783967c6ddf04031ea9f54",
+        "sha256": "2df06755f5857ba1b547fd4a728a0340712d3e86b0657120ffb5e7773f233a0e",
+        "upstream_lines": [
+          [
+            82,
+            98
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "lib/browser/init.ts": {
+        "git_blob": "d2331dcc0eafef9ba5e7b920938e51186ee1e16b",
+        "sha256": "28843e4cfa10ef5b151f3b96c26d0e08c7357898e19002fa512e614a45239b19",
+        "upstream_lines": [
+          [
+            82,
+            107
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+      "base_git_blob": "536d54efc3fd36ff7e079f82ce55f82c887758cd"
+    }
+  },
+  "release_tag": "v26.2.1",
+  "release_commit": "4e9c583230a9454508ea9116432c7929644d2612",
+  "release_scope": "发行标签包含所选生产修复。以下完整文件与修复提交字节一致：lib/browser/init.ts。"
+}

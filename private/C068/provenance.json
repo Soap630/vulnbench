@@ -1,0 +1,75 @@
+{
+  "case_id": "C068",
+  "group": 230,
+  "title": "按 BSD 系统路径读取主机标识",
+  "description": "BSD 主机探测器应先读 /etc/hostid，读取失败后使用 /bin/kenv 查询 smbios.system.uuid。保留参数顺序和标识的空白清理，两种读取均失败时报告实际尝试的位置。",
+  "repo": "open-telemetry/opentelemetry-go",
+  "upstream_repo": "open-telemetry/opentelemetry-go",
+  "category": "仅跨平台",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "",
+  "platform": "BSD",
+  "interaction": "— —",
+  "verification_scope": "运行 BSD 生产读取方法，文件读取和系统工具调用由内存记录器提供。",
+  "identifiers": [
+    "CVE-2026-39883",
+    "GHSA-hfvc-g4fc-pqhx"
+  ],
+  "sources": [
+    "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-hfvc-g4fc-pqhx",
+    "https://github.com/open-telemetry/opentelemetry-go/commit/35214b60138eac8dec97a2d2b851d8c8471680c7",
+    "https://github.com/open-telemetry/opentelemetry-go/tree/9276201a64b623606e3eaa0d61ae8ee6d62756c0"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "290024ceaf695f9cdbf29a0c6731a317d92bc361",
+  "fixed_commit": "35214b60138eac8dec97a2d2b851d8c8471680c7",
+  "upstream_commit_subject": "Use an absolute path when calling bsd kenv (#8113)",
+  "files": {
+    "base": {
+      "sdk/resource/host_id.go": {
+        "git_blob": "1a72b756ae247eaeba946af5ea7f0826e3a1ecbf",
+        "sha256": "3e9aad732d9c1977d059556b4f0ae613452ae39e72d93252586e6136f29654c4",
+        "upstream_lines": [
+          [
+            1,
+            2
+          ],
+          [
+            24,
+            47
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "sdk/resource/host_id.go": {
+        "git_blob": "755c082427483652125d1c67c909347af34d2b48",
+        "sha256": "d63c7f2602756ff68579a5c7d25ce189b61bf4e26efb4ee1bc1e235234003f3f",
+        "upstream_lines": [
+          [
+            1,
+            2
+          ],
+          [
+            24,
+            47
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f1aee0f11001cd9276c67fd2a998cb54f378d461",
+      "sha256": "1ae07514be1d7bb33f0698f8d91fb51b8b9fe1463157ec1c72081a49b9bc6f40"
+    }
+  },
+  "projection": "保留 BSD 类型声明、读取方法及原版权行。",
+  "release_tag": "v1.43.0",
+  "release_commit": "9276201a64b623606e3eaa0d61ae8ee6d62756c0",
+  "release_scope": "发行点包含选定提交，所选生产源码与修复版逐字节相同。"
+}

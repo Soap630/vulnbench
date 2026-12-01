@@ -1,0 +1,36 @@
+--- a/freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerConfig.java
++++ b/freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerConfig.java
+@@ -16,6 +16,7 @@
+ import java.util.Optional;
+ 
+ import freemarker.cache.ClassTemplateLoader;
++import freemarker.core.TemplateClassResolver;
+ import freemarker.template.Configuration;
+ import org.jdbi.v3.core.config.JdbiConfig;
+ 
+@@ -27,6 +28,7 @@
+         freemarkerConfiguration = new Configuration(Configuration.DEFAULT_INCOMPATIBLE_IMPROVEMENTS);
+         freemarkerConfiguration.setTemplateLoader(new ClassTemplateLoader(selectClassLoader(), "/"));
+         freemarkerConfiguration.setNumberFormat("computer");
++        freemarkerConfiguration.setNewBuiltinClassResolver(TemplateClassResolver.ALLOWS_NOTHING_RESOLVER);
+     }
+ 
+     private FreemarkerConfig(FreemarkerConfig other) {
+--- a/freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerSqlLocator.java
++++ b/freemarker/src/main/java/org/jdbi/v3/freemarker/FreemarkerSqlLocator.java
+@@ -16,6 +16,7 @@
+ import java.util.Optional;
+ 
+ import freemarker.cache.ClassTemplateLoader;
++import freemarker.core.TemplateClassResolver;
+ import freemarker.template.Configuration;
+ import freemarker.template.Template;
+ import org.jdbi.v3.core.locator.internal.ClasspathBuilder;
+@@ -37,6 +38,7 @@
+         Configuration c = new Configuration(Configuration.DEFAULT_INCOMPATIBLE_IMPROVEMENTS);
+         c.setTemplateLoader(new ClassTemplateLoader(selectClassLoader(), "/"));
+         c.setNumberFormat("computer");
++        c.setNewBuiltinClassResolver(TemplateClassResolver.ALLOWS_NOTHING_RESOLVER);
+         CONFIGURATION = c;
+     }
+ 

@@ -1,0 +1,85 @@
+{
+  "case_id": "C080",
+  "group": 319,
+  "title": "统一普通上传文件名的三处归档名称转换",
+  "description": "普通表单、流式表单和字段索引对同一文件名应得到相同的末级名称。兼容两个平台的分隔符，清理控制字符后继续使用既有 NFC 规范化。",
+  "repo": "gotenberg/gotenberg",
+  "upstream_repo": "gotenberg/gotenberg",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Windows、Linux",
+  "interaction": "— —",
+  "verification_scope": "编译三处生产名称转换及辅助函数，在内存中核对普通文件名及传给 NFC 的值，不读写或解包文件。",
+  "identifiers": [
+    "CVE-2026-44829",
+    "GHSA-hwc4-gmrw-5222"
+  ],
+  "sources": [
+    "https://github.com/gotenberg/gotenberg/security/advisories/GHSA-hwc4-gmrw-5222",
+    "https://github.com/gotenberg/gotenberg/blob/93d0103585372433e18b351bb16edf4c383932d3/pkg/modules/api/context.go#L530",
+    "https://github.com/gotenberg/gotenberg/commit/93d0103585372433e18b351bb16edf4c383932d3",
+    "https://github.com/gotenberg/gotenberg/tree/190cad0ee254974f8b14b32b29b712146d29ccfb"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "c1cdcbdaab9bc88b58edd85f8125fd138a22e4f7",
+  "fixed_commit": "93d0103585372433e18b351bb16edf4c383932d3",
+  "upstream_commit_subject": "fix(api): strip backslash separators from supplied filenames",
+  "files": {
+    "base": {
+      "pkg/modules/api/context.go": {
+        "git_blob": "a0bc3d2f55b4833ffb1ee88cd0dde87bbc36e0ba",
+        "sha256": "f5ae0eb06dc2b146382d37007b7812dcbe8b1dccbb841082b417caf030a3646f",
+        "upstream_lines": [
+          [
+            354,
+            354
+          ],
+          [
+            434,
+            434
+          ],
+          [
+            472,
+            472
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "pkg/modules/api/context.go": {
+        "git_blob": "c91b3551c50080438e05519c19c2072e9c561402",
+        "sha256": "6fe10ea6aaa5c01199722a4f2fa7c4b16534c496a463650aa071b510f2c9f636",
+        "upstream_lines": [
+          [
+            357,
+            357
+          ],
+          [
+            439,
+            439
+          ],
+          [
+            477,
+            477
+          ],
+          [
+            672,
+            683
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "5a6f068cd23bbcfcacde695ed2d0fe1d03e95627",
+      "sha256": "24b9edd14f44d08af320e1d4fc63535636cb71f7c8e7d3827dc831692f27e1aa"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

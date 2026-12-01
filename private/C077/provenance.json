@@ -1,0 +1,98 @@
+{
+  "case_id": "C077",
+  "group": 125,
+  "title": "按来源为媒体响应选择内容安全策略",
+  "description": "来自普通集合的媒体响应应使用禁用主动内容的策略。已登记的扩展媒体保留原有加载行为。保留样式缓存期限、文件缺失和扩展资源匹配的行为。",
+  "repo": "ankitects/anki",
+  "upstream_repo": "ankitects/anki",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "— —",
+  "interaction": "— —",
+  "verification_scope": "运行媒体请求类型、扩展导出选择和实际响应处理方法，以内存后端观测响应头。",
+  "identifiers": [
+    "CVE-2026-58266",
+    "GHSA-cw6h-ffmh-x6vh"
+  ],
+  "sources": [
+    "https://github.com/ankitects/anki/security/advisories/GHSA-cw6h-ffmh-x6vh",
+    "https://github.com/ankitects/anki/commit/b2b68d829e853da51b5de8aad6c13b53e90bc20d",
+    "https://github.com/ankitects/anki/tree/d52ca669f6deac5966b1c5035bc2dc77c78d3260"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "080d37c022351923d09d2f6a2ebed119d21ac549",
+  "fixed_commit": "b2b68d829e853da51b5de8aad6c13b53e90bc20d",
+  "upstream_commit_subject": "Harden CSP for untrusted collection media",
+  "files": {
+    "base": {
+      "qt/aqt/mediasrv.py": {
+        "git_blob": "30c3365661e637bb549f4fb33a9f9eb324e70a9f",
+        "sha256": "6caef1e883dd31d8082aec7244f454f275914c8b423c340ad49e57f98ce43337",
+        "upstream_lines": [
+          [
+            1,
+            2
+          ],
+          [
+            50,
+            55
+          ],
+          [
+            227,
+            283
+          ],
+          [
+            427,
+            456
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "qt/aqt/mediasrv.py": {
+        "git_blob": "ebdee2a172f946b3dd3f163d484bb83891a01560",
+        "sha256": "3f1a46cf5a854dbcbff15d58dd53ae752008a83088022a85574fd82a8361b212",
+        "upstream_lines": [
+          [
+            1,
+            2
+          ],
+          [
+            50,
+            57
+          ],
+          [
+            60,
+            72
+          ],
+          [
+            252,
+            307
+          ],
+          [
+            451,
+            482
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "CONTRIBUTORS"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "456a7cfd6d7c793e2c2d3b229a5e05e0330d832a",
+      "sha256": "49017a2a0f3983c38a40cf9fed08e064685e44317477826fdff394c4d29d66e2"
+    },
+    "CONTRIBUTORS": {
+      "path": "CONTRIBUTORS",
+      "base_git_blob": "7064c688589d0f540def3beaddc33dc578eb498f",
+      "sha256": "b3cafa474af4959841d66b10fc8db6265bc92324b193dcb9a25aca48de95c3f8"
+    }
+  },
+  "projection": "逐文件列出所选闭区间，区间之间插入换行。未标区间的文件完整保留。"
+}

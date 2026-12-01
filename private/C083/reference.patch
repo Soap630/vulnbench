@@ -1,0 +1,52 @@
+--- a/src/LuaState.cpp
++++ b/src/LuaState.cpp
+@@ -5,3 +5,20 @@
+         L = Q_NULLPTR;
+     }
+ }
++
++void LuaState::setVariable(const char* name, const QString& value)
++{
++    setVariable(name, value.toUtf8().constData());
++}
++
++void LuaState::setVariable(const char *name, const char *value)
++{
++    lua_pushstring(L, value);
++    lua_setglobal(L, name);
++}
++
++void LuaState::setVariable(const char *name, bool value)
++{
++    lua_pushboolean(L, value ? 1 : 0);
++    lua_setglobal(L, name);
++}
+--- a/src/LuaState.h
++++ b/src/LuaState.h
+@@ -1 +1,5 @@
+     ~LuaState();
++
++    void setVariable(const char *name, const QString &value);
++    void setVariable(const char *name, const char *value);
++    void setVariable(const char *name, bool value);
+--- a/src/NotepadNextApplication.cpp
++++ b/src/NotepadNextApplication.cpp
+@@ -2,8 +2,9 @@
+ {
+     qInfo(Q_FUNC_INFO);
+ 
+-    return getLuaState()->executeAndReturn<QString>(QString(R"(
+-    local ext = "%1"
++    getLuaState()->setVariable("ext", extension);
++
++    return getLuaState()->executeAndReturn<QString>(R"(
+     for name, L in pairs(languages) do
+         if L.extensions then
+             for _, v in ipairs(L.extensions) do
+@@ -14,5 +15,5 @@
+         end
+     end
+     return "Text"
+-    )").arg(extension).toLatin1().constData());
++    )");
+ }
