@@ -1,0 +1,71 @@
+{
+  "case_id": "C042",
+  "group": 314,
+  "repo": "tox-dev/filelock",
+  "upstream_repo": "tox-dev/filelock",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "title": "保留已有 Unix 锁文件的内容与模式",
+  "platform": "Unix",
+  "interaction": "—",
+  "verification_scope": "运行原生锁获取与所有权登记方法，在内存描述符上观察已有文件与新文件的生命周期",
+  "identifiers": [
+    "CVE-2026-112909",
+    "GHSA-69hj-f68j-2879"
+  ],
+  "sources": [
+    "https://github.com/tox-dev/filelock/security/advisories/GHSA-69hj-f68j-2879",
+    "https://github.com/tox-dev/filelock/blob/e1e825b1992f69fb6b346dc395d5ae4893536c0a/src/filelock/_unix.py#L193",
+    "https://osv.dev/vulnerability/GHSA-69hj-f68j-2879",
+    "https://github.com/tox-dev/filelock/commit/e1e825b1992f69fb6b346dc395d5ae4893536c0a"
+  ],
+  "base_commit": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
+  "fixed_commit": "e1e825b1992f69fb6b346dc395d5ae4893536c0a",
+  "upstream_commit_subject": "🐛 fix(open): keep lock files intact, honor deadlines and mode (#835)",
+  "files": {
+    "base": {
+      "src/filelock/_unix.py": {
+        "sha256": "847fab179bfc2afb94ebb4892967d2ecd9971e0c829f1357fe1ef4a7dbfed031",
+        "git_blob": "72c428555dbaebddbf5a51b33a5a6cc05f04e147",
+        "upstream_lines": [
+          [
+            76,
+            97
+          ],
+          [
+            147,
+            161
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/filelock/_unix.py": {
+        "sha256": "65bdd30ddf9584bd7cfb08b2d90b319132b7db07fc6634a54aca95ea9a8f0932",
+        "git_blob": "30c627638c5c32ead1977bf381342c5836ead72f",
+        "upstream_lines": [
+          [
+            83,
+            113
+          ],
+          [
+            181,
+            193
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "291919c0b6f41d014767f6c877af9f7595fcff99",
+      "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

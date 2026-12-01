@@ -1,0 +1,29 @@
+diff --git a/src/filelock/_unix.py b/src/filelock/_unix.py
+index 67c2370..806da84 100644
+--- a/src/filelock/_unix.py
++++ b/src/filelock/_unix.py
+@@ -3,6 +3,15 @@
+                 return None
+             fd, created = opened
+             self._mark_descriptor_pending(fd)
++            if created:
++                # Before the flock: a peer may win it first, and only the creator may set the mode. Outside the flock
++                # handler below: an fchmod that answers ENOSYS says nothing about flock.
++                try:
++                    self._apply_explicit_mode(fd)
++                except BaseException:
++                    self._mark_descriptor_released()
++                    os.close(fd)
++                    raise
+             # One guard covers the flock through the recording of the hold. A signal handler that raises in between
+             # would otherwise leave an unreferenced descriptor, and its flock, open until the process exits.
+             locked = False
+@@ -27,8 +36,6 @@
+             # it and let the retry loop start over.
+             if (stat_result := os.fstat(fd)).st_nlink == 0:
+                 return False
+-            os.ftruncate(fd, 0)
+-            self._apply_explicit_mode(fd)
+             self._mark_descriptor_owned(fd, (stat_result.st_dev, stat_result.st_ino))
+             return True
+ 

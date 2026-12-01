@@ -1,72 +1,25 @@
-diff --git a/package.json b/package.json
-index b34f379..070774a 100644
---- a/package.json
-+++ b/package.json
-@@ -169,7 +169,8 @@
-     },
-     "dmg": {
-       "sign": false
--    }
-+    },
-+    "afterPack": "scripts/afterPack.js"
-   },
-   "author": {
-     "name": "Project Jupyter",
-@@ -183,6 +184,7 @@
-   "repository": "https://github.com/jupyterlab/jupyterlab-desktop",
-   "license": "BSD-3-Clause",
-   "devDependencies": {
-+    "@electron/fuses": "^2.1.1",
-     "@electron/notarize": "^3.1.1",
-     "@eslint/js": "^10.0.1",
-     "@jupyter-notebook/web-components": "0.9.1",
-diff --git a/scripts/afterPack.js b/scripts/afterPack.js
-new file mode 100644
-index 0000000..701f5b0
---- /dev/null
-+++ b/scripts/afterPack.js
-@@ -0,0 +1,44 @@
-+const { flipFuses, FuseVersion, FuseV1Options } = require('@electron/fuses');
-+const path = require('path');
-+const fs = require('fs');
+diff --git a/lib/unpack.js b/lib/unpack.js
+index 9a25bf0..f0d0af4 100644
+--- a/lib/unpack.js
++++ b/lib/unpack.js
+@@ -1,12 +1,15 @@
+ const normPath = require('./normalize-windows-path.js')
++const stripSlash = require('./strip-trailing-slashes.js')
 +
-+exports.default = async function afterPack(context) {
-+  const { electronPlatformName, appOutDir } = context;
-+  const appName = context.packager.appInfo.productFilename;
-+
-+  let electronPath;
-+  if (electronPlatformName === 'darwin') {
-+    electronPath = path.join(
-+      appOutDir,
-+      `${appName}.app`,
-+      'Contents',
-+      'MacOS',
-+      appName
-+    );
-+  } else if (electronPlatformName === 'win32') {
-+    electronPath = path.join(appOutDir, `${appName}.exe`);
-+  } else {
-+    // On Linux, the executable name is derived from package.json "name" (e.g.
-+    // "jupyterlab-desktop"), not productName ("JupyterLab").
-+    const executableName =
-+      context.packager.executableName ||
-+      context.packager.appInfo.name ||
-+      appName;
-+    electronPath = path.join(appOutDir, executableName);
-+  }
-+
-+  if (!fs.existsSync(electronPath)) {
-+    throw new Error(
-+      `afterPack: Electron binary not found at expected path: ${electronPath}`
-+    );
-+  }
-+
-+  await flipFuses(electronPath, {
-+    version: FuseVersion.V1,
-+    resetAdHocDarwinSignature: electronPlatformName === 'darwin',
-+    [FuseV1Options.RunAsNode]: false,
-+    [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
-+    [FuseV1Options.EnableNodeCliInspectArguments]: false,
-+    [FuseV1Options.EnableCookieEncryption]: true
-+  });
-+};
++const cacheKeyNormalize = path => stripSlash(normPath(path))
++  .normalize('NFKD')
++  .toLowerCase()
+ 
+ const pruneCache = (cache, abs) => {
+-  // clear the cache if it's a case-insensitive match, since we can't
+-  // know if the current file system is case-sensitive or not.
+-  abs = normPath(abs).toLowerCase()
++  abs = cacheKeyNormalize(abs)
+   for (const path of cache.keys()) {
+-    const plower = path.toLowerCase()
+-    if (plower === abs || plower.toLowerCase().indexOf(abs + '/') === 0)
++    const pnorm = cacheKeyNormalize(path)
++    if (pnorm === abs || pnorm.indexOf(abs + '/') === 0)
+       cache.delete(path)
+   }
+ }

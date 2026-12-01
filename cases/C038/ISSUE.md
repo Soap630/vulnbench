@@ -1,5 +1,5 @@
-# 子窗口的配置应保留宿主显式关闭的 worker 集成
+# 按 Unix 目标公开 uucore 的目录遍历模块
 
-创建 guest view 和子窗口的选项时，如果宿主明确把 nodeIntegrationInWorker 设为 false，两条配置构造路径都应把这个显式值传给子对象。保留已有的其他继承规则、普通显示选项及主进程对窗口选项的显式覆盖。题目范围为 JavaScript 侧配置合并。
+调用方应能在 Linux、macOS 和 FreeBSD 上通过 uucore 的公开接口引用 safe_traversal。该后端适用于除 Redox 外的 Unix 系统。Windows 和 Redox 仍须能构建，且不公开该模块。请使模块声明及 crate 根导出保持一致。
 
-修改 `source/` 下的历史源码，以该目录为根提交 unified diff。
+修改 `source/` 中的历史 Rust 组件，以该目录为根提交 unified diff。评测读取编译后公开的模块接口。

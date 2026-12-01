@@ -1,56 +1,67 @@
 {
-  "group": 150,
-  "repo": "strawlab/iana-time-zone",
-  "category": "仅跨语言",
-  "platform_mechanism": "",
-  "language_mechanism": "原生函数接口与 ABI",
-  "description": "Rust 的统一时区接口在 Apple 后端过早释放系统时区对象；读取名称时依赖的原生引用已失效。",
+  "case_id": "C036",
+  "group": 281,
+  "repo": "tw93/pake",
+  "upstream_repo": "tw93/pake",
+  "category": "两者兼具",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "通信与网页原生桥",
+  "title": "限定 Pake 默认桌面权限的适用范围",
+  "platform": "桌面 WebView",
+  "interaction": "WebView ↔ Tauri",
+  "verification_scope": "解析随源码分发的默认本地 capability，检查页面适用范围和本地窗口权限，不运行生成器或桌面宿主",
   "identifiers": [
-    "GHSA-3fg9-hcq5-vxrc"
+    "CVE-2026-96454"
   ],
   "sources": [
-    "https://github.com/strawlab/iana-time-zone/pull/54",
-    "https://github.com/strawlab/iana-time-zone/commit/46ac3438179013e20d6da0706b421eb402cce48e"
+    "https://github.com/tw93/Pake/blob/main/src-tauri/capabilities/default.json",
+    "https://github.com/tw93/Pake/compare/211e1eb9797adfe5f18b887fbd163dccc976a34a...V3.17.6",
+    "https://github.com/tw93/pake/commit/211e1eb9797adfe5f18b887fbd163dccc976a34a"
   ],
-  "platform": "— —",
-  "interaction": "Rust ↔ C 或 C ABI",
-  "case_id": "C036",
-  "title": "读取 Apple 时区名称时保持对象所有权",
-  "verification_scope": "Rust，Core Foundation 由常驻内存记录器代替",
-  "upstream_repo": "strawlab/iana-time-zone",
-  "base_commit": "7a3b109cde1576d766acbf04019b8a15bb6fa838",
-  "fixed_commit": "46ac3438179013e20d6da0706b421eb402cce48e",
-  "upstream_commit_subject": "Merge pull request #54 from Kijewski/pr-macos-use-after-free",
-  "source_lookup_id": "GHSA-3fg9-hcq5-vxrc",
+  "base_commit": "9c674e48bc16d7f0bc872dabfa67d0f17c377c68",
+  "fixed_commit": "211e1eb9797adfe5f18b887fbd163dccc976a34a",
+  "upstream_commit_subject": "fix: restrict native IPC to configured origins",
   "files": {
     "base": {
-      "src/tz_macos.rs": {
-        "sha256": "9b3e797f8ed40641efcb950733ebd72ba960da90073f11068f21176820c834b3",
-        "git_blob": "a42c00ac753ab678803b2566bac6ea2ca5c6fe49",
+      "src-tauri/capabilities/default.json": {
+        "sha256": "9145d122f7a5dd119c07527dce0f87f14af26fda046eea21b746001fbea289f6",
+        "git_blob": "cc9913bb42cc6ed5568ccf13718e206edd0b8b3e",
         "upstream_lines": [
           [
             1,
-            41
+            29
           ]
         ]
       }
     },
     "fixed": {
-      "src/tz_macos.rs": {
-        "sha256": "ac8d3047bda4cd4afcdcf69bb99916a92cd15451b552289b41bb2d19b34ae0b3",
-        "git_blob": "41ead5909c0f1296836bf6c4b68e77d0d67da526",
+      "src-tauri/capabilities/default.json": {
+        "sha256": "667379b1836a1ec93168b4354b141199831027ee996ca27159e4c1cd75b33344",
+        "git_blob": "ef9b2f9912015bae01652a3b605435455bca5d95",
         "upstream_lines": [
           [
             1,
-            80
+            35
           ]
         ]
       }
     }
   },
   "licenses": [
-    "LICENSE-APACHE",
-    "LICENSE-MIT"
+    "LICENSE",
+    "LICENSE-EXCEPTION"
   ],
-  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "LICENSE-EXCEPTION": {
+      "path": "LICENSE-EXCEPTION",
+      "base_git_blob": "bc68a88c5ae5a739f15b0e8cae92e5b7b004b43a",
+      "sha256": "74ba34b5a447fa0592d3135eb3743175d132db4f6652482ffa4b7f1822083e30"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
 }

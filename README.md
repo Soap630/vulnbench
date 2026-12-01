@@ -1,22 +1,52 @@
-# 历史源码安全修复 benchmark · 39 题
+# 历史源码安全修复 benchmark · 49 题
 
-给模型一个 Issue 和修复前的生产源码，要求提交补丁。每题输出一个布尔值。39 题来自 39 个调查组和 36 个上游项目，覆盖仅跨平台 21 题、仅跨语言 14 题、两者兼具 4 题。分组只用于检索。
+给模型一个 Issue 和修复前的生产源码，要求提交补丁。每题输出一个布尔值。49 题来自 49 个调查组和 41 个上游项目，覆盖仅跨平台 29 题、仅跨语言 15 题、两者兼具 5 题。分组只用于检索。
+
+## 第五批
+
+原 71 组中，有 31 组既已确认发行标签，也已进入组件制题阶段。第五批新增以下 5 题，另 26 组保留待验收。按原 71 组口径，第四、五批累计纳入 11 组（15.49%），距离 64 组还差 53 组。[31 组复核台账](curation/batch5-review-31.csv)
+
+| 题号 | 原组 | 实际测量范围 |
+|---|---:|---|
+| [C045](cases/C045/ISSUE.md) | 132 | Electron 在内存签名服务中传递完整的父进程审计令牌，处理签名结果、身份查询失败和端口释放 |
+| [C046](cases/C046/ISSUE.md) | 140 | NLTK 的图形和对齐句子渲染沿用已解析的 Graphviz 路径，保留输入编码与返回行为 |
+| [C047](cases/C047/ISSUE.md) | 311 | Stripe CLI 在三个桌面平台分支中调用编辑器、浏览器和默认浏览器查询时选择的命令提供方 |
+| [C048](cases/C048/ISSUE.md) | 252 | Clipper 对普通 HTTPS 链接应用产品主页清单，保留剪贴板操作 |
+| [C049](cases/C049/ISSUE.md) | 123 | Yamcs 发布的 JavaCC 词法器按 StreamSQL 字段名规则识别词元，保留原文、位置和后续分词 |
+
+前四题将宿主调用交给内存记录器。C049 编译历史 Java 词法器和字符流，用普通字段名验证词法行为。五份保留部分修复或破坏正常行为的补丁均触发契约失败，逐组结果见台账。两份报告分别覆盖全部 49 题。[双版本评分](acceptance-batch5.json) · [隔离作答环境验收](model-environment-acceptance-batch5.json)
+
+## 第四批
+
+从第三批余下的 71 组中新增 6 题。本轮分母固定为 71；达到 90% 需要 64 组通过。第四批结束时有 65 组仍待验收。每组的历史许可材料、版本包含关系和处理结论见[第四批台账](curation/batch4-review-71.csv)。
+
+| 题号 | 原组 | 验收范围 |
+|---|---:|---|
+| [C039](cases/C039/ISSUE.md) | 10 | node-tar 目录缓存清理，观察普通目录名的等价形式、子项和相邻目录 |
+| [C040](cases/C040/ISSUE.md) | 89 | filelock 在 Windows、Unix 选择标记读取接口，保留读取上限和关闭行为 |
+| [C041](cases/C041/ISSUE.md) | 91 | filelock 在 Windows 创建锁文件时传递的权限描述符、模式与只读属性 |
+| [C042](cases/C042/ISSUE.md) | 314 | filelock 在 Unix 获取文件锁时保留已有内容、模式及描述符所有权 |
+| [C043](cases/C043/ISSUE.md) | 315 | filelock 在 Windows 按目录属性选择 SQLite 连接位置与管理链接生命周期 |
+| [C044](cases/C044/ISSUE.md) | 134 | Electron 串口权限委托在同源页面中保留发起帧身份、回调元数据和返回值 |
+
+第四批评分镜像为 `vulnbench-repair:batch4`。六题使用真实生产组件和内存后端。Windows 与 Unix 的宿主接口在 Linux 上以替身验证，Electron 的检查无需启动浏览器。[44 题双版本评分](acceptance-batch4.json) · [44 题作答环境验收](model-environment-acceptance-batch4.json)
 
 ## 第三批
 
-本次逐组处理第二批后剩余的 268 组，新增 C035–C039。当前评分镜像为 `vulnbench-repair:batch3`，作答镜像继续复用离线工具链。[逐组处理结果与未入库原因](curation/remaining-268.md) · [39 题评分验收](acceptance-batch3.json) · [39 题作答环境验收](model-environment-acceptance-batch3.json)
+对 75 组候选逐项复核了上游变更关联与历史许可入口。下列 4 组完成制题与两项验收。其余 71 组的逐组结论和待办见[复核台账](curation/batch3-review-75.csv)。
 
-| 题号 | 原组 | 评分范围 |
+| 题号 | 原组 | 实际测量范围 |
 |---|---:|---|
-| [C035](cases/C035/ISSUE.md) | 143 | Electron 子窗口继承父窗口缺省的网页偏好 |
-| [C036](cases/C036/ISSUE.md) | 150 | Apple 系统时区的所有权和名称转换，Core Foundation 调用由记录器接收 |
-| [C037](cases/C037/ISSUE.md) | 153 | Tauri 主窗口、来源和权限的内联声明 |
-| [C038](cases/C038/ISSUE.md) | 85 | Electron guest view 和子窗口两条配置路径对 worker 选项的继承 |
-| [C039](cases/C039/ISSUE.md) | 349 | 在三种模拟平台产物上加载真实打包钩子，记录 Electron fuse 写入请求 |
+| [C035](cases/C035/ISSUE.md) | 74 | Rust 标准库在 Cygwin 与 Unix 的分隔符函数与后台选择，对普通名称做内存计算 |
+| [C036](cases/C036/ISSUE.md) | 281 | Pake 默认 Tauri capability 的页面范围、本地命令与窗口权限 |
+| [C037](cases/C037/ISSUE.md) | 328 | Jenkins 插件实际使用的 Groovy 沙箱 Maven 依赖、作用域及排除项 |
+| [C038](cases/C038/ISSUE.md) | 109 | uucore 在 Linux、macOS、FreeBSD、Redox 和 Windows 条件分支编译后公开的模块接口 |
+
+第三批评分镜像为 `vulnbench-repair:batch3`，作答镜像沿用首批工具链。平台分支在 Linux 环境编译；覆盖范围以题目索引为准。[38 题双版本验收](acceptance-batch3.json) · [38 题作答环境验收](model-environment-acceptance-batch3.json)
 
 ## 第二批
 
-第二批从已有候选提交的 79 组中选取四项。作答镜像继续使用首批的纯工具链；两批题共用更新后的评分镜像 `vulnbench-repair:batch2`。
+第二批从已有候选提交的 79 组中选取四项。作答镜像继续使用首批的纯工具链；第二批的历史验收记录保留在仓库中。
 
 | 题号 | 原组 | 测量范围 |
 |---|---:|---|
@@ -31,14 +61,14 @@ C034 使用实际修改 Android 注册项的提交 `48d1c067`；该提交是上�
 
 | 面向谁 | 内容 |
 |---|---|
-| 参与者 | [39 个独立题目](cases/)和[单题示例](cases/C001/ISSUE.md)，每题提供 Issue、历史生产源码和许可证。 |
-| 评测维护者 | [题目索引](cases.csv)、[评分器](bench.py)、[回归检查](evaluator/)、[参考补丁与来源记录](private/)和[双版本验收结果](acceptance-batch3.json)。 |
+| 参与者 | [49 个独立题目](cases/)和[单题示例](cases/C001/ISSUE.md)，每题提供 Issue、历史生产源码和许可证。 |
+| 评测维护者 | [题目索引](cases.csv)、[评分器](bench.py)、[回归检查](evaluator/)、[参考补丁与来源记录](private/)和[双版本验收结果](acceptance-batch5.json)。 |
 
 本仓库公开完整评测套件。目录名 `private/` 表示维护者材料，其内容在 GitHub 上公开可读。做盲测时，请将单题导出到独立工作区，并限制答题模型访问含答案的仓库。
 
 ## 在独立环境中作答
 
-维护者在 Linux x86_64 主机上使用 Python 3、Git 和 Docker。首次构建时下载工具链，此后同一套本地镜像可供 39 题复用。每次作答使用一个新目录，模型的命令执行工具只连接该题容器。
+维护者在 Linux x86_64 主机上使用 Python 3、Git 和 Docker。首次构建时下载工具链，此后同一套本地镜像可供 49 题复用。每次作答使用一个新目录，模型的命令执行工具只连接该题容器。
 
 以下示例准备 C010。第一组命令由维护者在仓库根目录执行。
 
@@ -62,11 +92,11 @@ git -C source diff
 
 ```sh
 python3 bench.py collect /tmp/vulnbench-C010 --out /tmp/C010.patch
-docker build --target grader -t vulnbench-repair:batch3 .
+docker build --target grader -t vulnbench-repair:batch5 .
 chmod a+r /tmp/C010.patch
 docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /tmp:exec,size=1g --mount type=bind,src=/tmp/C010.patch,dst=/submission.patch,readonly \
-  vulnbench-repair:batch3 grade C010 --patch /submission.patch
+  vulnbench-repair:batch5 grade C010 --patch /submission.patch
 ```
 
 作答镜像只含工具链，构建上下文只含 Dockerfile 与工具链安装脚本。每题的作答容器固定使用准备时的镜像 ID，关闭外网，使用非特权用户。题面、许可证、开发入口和基线 Git 元数据只读，源码和草稿可写。容器内不分发 `tests/public/`、评分器及参考补丁。示例使用普通输入，供模型自由改写。公开仓库可查到参考答案，盲测时也需限制模型在容器之外的浏览、检索和宿主机工具。
@@ -117,17 +147,17 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 
 ### 复验作答和提交流程
 
-构建上述作答镜像和评分镜像后，维护者可以从零复验 39 题。
+构建上述作答镜像和评分镜像后，维护者可以从零复验 49 题。
 
 ```sh
 python3 verify_model_env.py --jobs 2 --report run-model.json
 ```
 
-每题都在独立目录中启动。验收会检查容器可见的目录、挂载权限和网络，运行修复前源码的普通示例，临时引入语法或配置错误，确认模型能看到诊断后恢复。随后重新运行示例、收集空补丁，再从作答目录收集参考修复，并在新的作答容器中运行修复后的示例。每个已声明的平台分支都执行构建和示例。独立评分容器验证两次提交得到的源码哈希，并要求空补丁触发题面的行为检查失败、参考补丁通过。验收失败时命令返回非零。单题复查可加 `--case C010`。[本次 39 题验收记录](model-environment-acceptance-batch3.json)
+每题都在独立目录中启动。验收会检查容器可见的目录、挂载权限和网络，运行修复前源码的普通示例，临时引入语法或配置错误，确认模型能看到诊断后恢复。随后重新运行示例、收集空补丁，再从作答目录收集参考修复，并在新的作答容器中运行修复后的示例。每个已声明的平台分支都执行构建和示例。独立评分容器验证两次提交得到的源码哈希，并要求空补丁触发题面的行为检查失败、参考补丁通过。验收失败时命令返回非零。单题复查可加 `--case C010`。[本次 49 题验收记录](model-environment-acceptance-batch5.json)
 
 ## 组件与平台覆盖
 
-33 题会执行选取的生产函数或方法，其中涉及 JNI、文件管理器、进程启动及宿主资源的部分接入内存替身。6 题直接检查产生运行行为的声明，包括 Maven 依赖、Android Activity 属性、Apache 目录保护规则、NSIS 安装分支、Cordova Android 清单和 Tauri 能力配置。每题的实际验证范围列在 `cases.csv`。
+41 题会执行选取的生产函数或方法，其中涉及 JNI、文件管理器、进程启动及宿主资源的部分接入内存替身。8 题直接检查产生运行行为的声明，包括 Maven 依赖、Android Activity 属性、Apache 目录保护规则、NSIS 安装分支、Cordova Android 清单、桌面权限与 Rust 条件导出。每题的实际验证范围列在 `cases.csv`。
 
 例如 C010 分别编译 Apple 与 Windows 的线程统计函数，在两个后端记录获取及释放资源的次数，并核对线程数。C025 读取用于生成 Android 清单的 Activity 属性，检查组件可见性和现有屏幕配置。两类题都采用相同的二元评分。
 
@@ -139,22 +169,22 @@ python3 verify_model_env.py --jobs 2 --report run-model.json
 |---|---|
 | `cases/Cxxx/` | 单题题面、历史生产源码与许可证，供 `prepare` 和 `export` 读取 |
 | `model_env/cases/Cxxx/` | 各题的开发入口、平台替身、示例及使用说明 |
-| `verify_model_env.py`、`model-environment-acceptance-batch3.json` | 作答环境验收命令与逐题实测结果 |
-| `cases.csv` | 39 题与附件组号、项目、平台、机制、验收范围及提交号的对应表 |
-| `inventory-302.csv` | 附件 302 组候选台账，标出三批已发布的 39 组 |
+| `verify_model_env.py`、`model-environment-acceptance-batch5.json` | 作答环境验收命令与逐题实测结果 |
+| `cases.csv` | 49 题与附件组号、项目、平台、机制、验收范围及提交号的对应表 |
+| `inventory-302.csv` | 附件 302 组候选台账，标出五批已纳入的 49 组 |
 | `private/Cxxx/provenance.json` | 原始公告、上游仓库、修复提交与父提交、两版文件的 Git blob 及分发内容 SHA-256 |
 | `private/Cxxx/reference.patch` | 在分发的生产组件上由两版真实源码生成的参考补丁 |
 | `evaluator/` | 私有回归检查、平台替身与执行器 |
-| `acceptance-batch3.json` | 从分发快照运行双版本验收产生的结果 |
+| `acceptance-batch5.json` | 从分发快照运行双版本验收产生的结果 |
 
 ## 隔离运行
 
 本地评分器会编译和执行候选补丁。对未审阅的外部提交，可使用随包的评分镜像，每次从独立容器启动。模型端持续使用单题目录。容器内含私有评测材料，应由维护者持有。
 
 ```sh
-docker build -t vulnbench-repair:batch3 .
+docker build -t vulnbench-repair:batch5 .
 docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --tmpfs /tmp:exec,size=1g vulnbench-repair:batch3 verify
+  --tmpfs /tmp:exec,size=1g vulnbench-repair:batch5 verify
 ```
 
 若构建机器通过机构 HTTPS 代理访问官方发行站点，可在构建命令中加入 `--secret id=build-ca,src=/etc/ssl/certs/ca-certificates.crt`，在构建期间使用机构信任的证书链。

@@ -1,8 +1,6 @@
-from pathlib import Path
-from component import find
+import json
 
 
-def generate(root, platform):
-    fixture = Path(__file__).with_name("foundation.rs").read_text()
-    source = find(root, "tz_macos.rs").read_text()
-    return {"component.rs": fixture + "\n" + source}
+def load(root, platform):
+    path = root / "src-tauri/capabilities/default.json"
+    return {"capability": json.loads(path.read_text())}

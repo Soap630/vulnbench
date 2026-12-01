@@ -1,8 +1,5 @@
-# 桌面应用打包
+# C039 组件开发
 
-`manifest` 是历史 package.json。`pack(context, binaries)` 按构建配置加载 afterPack，返回发送给 fuse 写入器的请求。传入的文件名列表模拟打包输出目录。普通示例可在两版源码上运行。
+pruneCache(cache, directory) 接收内存 Map 和目录字符串，直接修改该 Map。
 
-```sh
-dev/build
-dev/run scratch/Try.cjs
-```
+在题目根目录执行 `dev/build`，再运行 `dev/run scratch/Try.cjs`。

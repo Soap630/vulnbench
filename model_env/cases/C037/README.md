@@ -1,8 +1,3 @@
-# Tauri 应用配置
+# C037 组件开发
 
-`config` 是工作区内 JSON 配置解析后的字典。普通示例列出主窗口的标签和标题。
-
-```sh
-dev/build
-dev/run scratch/Try.py
-```
+在题目根目录执行 `dev/build` 和 `dev/run scratch/Try.py`。示例从本地 POM 列出直接依赖及版本，支持当前 POM 中的版本属性。无需运行 Jenkins 或下载 Maven 依赖。

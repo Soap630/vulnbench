@@ -44,7 +44,7 @@ async function esm(file, globals = {}, deps = {}) {
 
 
 async function main() {
-  const api = await require('./recipe.cjs')({ cjs, esm, path, promisify });
+  const api = await require('./recipe.cjs')({ cjs, esm, path, promisify, root });
   if (script) await require(script)(api, args);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

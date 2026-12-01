@@ -4,8 +4,10 @@ import sys
 import traceback
 from pathlib import Path
 
-import batch3_checks
 import batch2_checks
+import batch3_checks
+import batch4_checks
+import batch5_checks
 import config_checks as config
 import go_checks
 import java_checks as java
@@ -15,11 +17,21 @@ import rust_checks as rust
 from support import ContractFailure, run_process
 
 CHECKS = {
-    349: batch3_checks.packaging_fuses,
-    85: batch3_checks.worker_preferences,
-    143: batch3_checks.window_preferences,
-    150: batch3_checks.apple_timezone,
-    153: batch3_checks.main_window_capability,
+    123: batch5_checks.quoted_identifier,
+    132: batch5_checks.parent_identity,
+    252: batch5_checks.desktop_links,
+    140: batch5_checks.graphviz_path,
+    311: batch5_checks.command_provider,
+    10: batch4_checks.directory_cache,
+    89: batch4_checks.marker_reader,
+    91: batch4_checks.windows_lock_modes,
+    134: batch4_checks.frame_identity,
+    314: batch4_checks.unix_lock_contents,
+    315: batch4_checks.database_directory,
+    74: batch3_checks.path_separators,
+    109: batch3_checks.traversal_exports,
+    281: batch3_checks.local_capability,
+    328: batch3_checks.sandbox_dependency,
     165: batch2_checks.externref,
     222: batch2_checks.mediaformat,
     332: batch2_checks.resolver_lifetime,

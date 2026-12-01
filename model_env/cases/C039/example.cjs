@@ -1,7 +1,5 @@
-module.exports = async ({manifest, pack}) => {
-  const name = manifest.build.productName;
-  const context = {electronPlatformName: 'darwin', appOutDir: '/out',
-    packager: {appInfo: {productFilename: name, name: manifest.name}}};
-  const binary = '/out/' + name + '.app/Contents/MacOS/' + name;
-  console.log(manifest.name, await pack(context, [binary]));
+module.exports = ({ pruneCache }) => {
+  const entries = new Map([['/albums/may', 1], ['/albums/june', 2]]);
+  pruneCache(entries, '/albums/may');
+  console.log([...entries.keys()]);
 };

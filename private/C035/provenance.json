@@ -1,63 +1,119 @@
 {
-  "group": 143,
-  "repo": "electron/electron",
+  "case_id": "C035",
+  "group": 74,
+  "repo": "rust-lang/rust",
+  "upstream_repo": "rust-lang/rust",
   "category": "仅跨平台",
-  "platform_mechanism": "网页与宿主权限",
+  "platform_mechanism": "文件路径与资源定位",
   "language_mechanism": "",
-  "description": "Electron 把 iframe 的窗口首选项映射到宿主窗口时允许子页获得超出父页设定的权限。",
+  "title": "识别 Cygwin 路径中的两种分隔符",
+  "platform": "Cygwin、Unix",
+  "interaction": "—",
+  "verification_scope": "在 Linux 上分别编译 Cygwin 和 Unix 的路径分隔符分支，检查两类分隔符函数及默认分隔符",
   "identifiers": [
-    "GHSA-hv9c-qwqg-qj3v",
-    "CVE-2018-15685"
+    "CVE-2025-11233"
   ],
   "sources": [
-    "https://github.com/electron/electron/commit/519a02d8d4d28e8a467acb40fb26172a80c9454f"
+    "https://github.com/rust-lang/rust/pull/141864",
+    "https://github.com/rust-lang/rust/compare/3cb0cba054d9d1871f3a10345d5c30cfc7ac214c...1.89.0",
+    "https://github.com/rust-lang/rust/commit/3cb0cba054d9d1871f3a10345d5c30cfc7ac214c"
   ],
-  "platform": "未细分",
-  "interaction": "— —",
-  "case_id": "C035",
-  "title": "子窗口应继承缺省的网页首选项",
-  "verification_scope": "Node.js，运行生产选项合并函数，输入为普通对象",
-  "upstream_repo": "electron/electron",
-  "base_commit": "8ebd0ce1b18435f90f5f2e64a1d982d396e0d278",
-  "fixed_commit": "519a02d8d4d28e8a467acb40fb26172a80c9454f",
-  "upstream_commit_subject": "fix: inheritance of webPreferences sub properties",
-  "source_lookup_id": "GHSA-hv9c-qwqg-qj3v",
+  "base_commit": "015c7770ec0ffdba9ff03f1861144a827497f8ca",
+  "fixed_commit": "3cb0cba054d9d1871f3a10345d5c30cfc7ac214c",
+  "upstream_commit_subject": "Handle win32 separator & prefixes for cygwin paths",
   "files": {
     "base": {
-      "lib/browser/guest-window-manager.js": {
-        "sha256": "8bca00f41ddfbe24c3b066e9807fdcf2761466ff8dd7e183b4011bf4066acd9b",
-        "git_blob": "272d29f961d15f5d15f9e57371baea691d52c176",
+      "library/std/src/sys/path/mod.rs": {
+        "sha256": "c063e0a035773e686405bd1434299234bebba6278caa7f104404629bc39a039c",
+        "git_blob": "1fa4e80d6780c45c295e95568337802f2d7dca5a",
         "upstream_lines": [
           [
-            7,
-            7
+            1,
+            18
+          ]
+        ]
+      },
+      "library/std/src/sys/path/unix.rs": {
+        "sha256": "02904d675fdcd95de7e9fc0d90e61942ef3095331a69d21f9f37f73c265db0ab",
+        "git_blob": "faa2616a6320d9e0354c6a80af0ab9ea41d7762a",
+        "upstream_lines": [
+          [
+            5,
+            13
           ],
           [
-            21,
-            41
+            20,
+            21
           ]
         ]
       }
     },
     "fixed": {
-      "lib/browser/guest-window-manager.js": {
-        "sha256": "dff5bbbe0e4d3332a90dc22aa92731a4783072cfc3cce6380d48d3d179dd779e",
-        "git_blob": "6ff9e5f530f0ba4b3c0011ca6d345d7baa9c3a8f",
+      "library/std/src/sys/path/mod.rs": {
+        "sha256": "b1171d8f51df1519bfd1256e04b24a45b46c5ea30d2c3d7f8f8a19a296ff7974",
+        "git_blob": "a4ff4338cf5f463f31294722b143e97c969c3d00",
         "upstream_lines": [
           [
-            7,
-            7
+            1,
+            23
+          ]
+        ]
+      },
+      "library/std/src/sys/path/unix.rs": {
+        "sha256": "02904d675fdcd95de7e9fc0d90e61942ef3095331a69d21f9f37f73c265db0ab",
+        "git_blob": "faa2616a6320d9e0354c6a80af0ab9ea41d7762a",
+        "upstream_lines": [
+          [
+            5,
+            13
           ],
           [
-            21,
-            41
+            20,
+            21
+          ]
+        ]
+      },
+      "library/std/src/sys/path/cygwin.rs": {
+        "sha256": "200ebb906e482a302ee4beef1bb8967e98ddc7774327007c35dd6209086cee58",
+        "git_blob": "e90372805bbf9a5634c063ed9799e502141d9b2e",
+        "upstream_lines": [
+          [
+            8,
+            12
+          ],
+          [
+            17,
+            20
+          ],
+          [
+            24,
+            25
           ]
         ]
       }
     }
   },
   "licenses": [
-    "LICENSE"
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "COPYRIGHT"
   ],
-  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+  "license_sources": {
+    "LICENSE-MIT": {
+      "path": "LICENSE-MIT",
+      "base_git_blob": "a2070c4be7acd5316f8d0357ca3c12419a2f3c62",
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+    },
+    "LICENSE-APACHE": {
+      "path": "LICENSE-APACHE",
+      "base_git_blob": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "COPYRIGHT": {
+      "path": "COPYRIGHT",
+      "base_git_blob": "4dad74f234eaaaa3c311ca031216e16fc9c4e940",
+      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
 }

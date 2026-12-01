@@ -1,6 +1,6 @@
 {
-  "model_image": "sha256:27a27503dd405e6cec22d0d8eb08efdf07e044a470532937f6b0c8f17e015115",
-  "grader_image": "sha256:27e5a79376bb25f513d8e0c2af7b1c3cd9cde43bde0ddbe08881829e6df6cccc",
+  "model_image": "sha256:01dbba47fc7d341cbb1334bd7f14d7beb5b8549dacd0da3d711e298792868f71",
+  "grader_image": "sha256:837a883ed9bda6d61662bba9df965d77f766bc8c924ed5a074166181ebe6b3e0",
   "cases": [
     {
       "case": "C001",
@@ -356,8 +356,11 @@
     },
     {
       "case": "C035",
-      "platforms": [],
-      "dev_sha256": "9ab86945da369b46da17eb5edddb9b4eeb754959b68171e429c98f342be4e8b6",
+      "platforms": [
+        "cygwin",
+        "linux"
+      ],
+      "dev_sha256": "ef04e866bea7cc13adc66d377d99cb599c56637d901cb26e4963aaa44d3c7664",
       "baseline_runs": true,
       "diagnostic_and_recovery": true,
       "repaired_runs": true,
@@ -367,7 +370,7 @@
     {
       "case": "C036",
       "platforms": [],
-      "dev_sha256": "5503e67167a00ddece5fda27740714ff1b444315ff1da9171fcdcc5d37297e3f",
+      "dev_sha256": "7d3ce89e9387bdfcfa6627cf7b0aeffc33289d88b200a95de493eb4df0a8c548",
       "baseline_runs": true,
       "diagnostic_and_recovery": true,
       "repaired_runs": true,
@@ -377,7 +380,7 @@
     {
       "case": "C037",
       "platforms": [],
-      "dev_sha256": "20723cc169872dccc32482d59662da4e5e66a413a4b3107cb06001b34631db0b",
+      "dev_sha256": "bffacd3af80cdc560a70b8db6814e7553560f5a5caa126c8dcd22b2d156acfba",
       "baseline_runs": true,
       "diagnostic_and_recovery": true,
       "repaired_runs": true,
@@ -386,18 +389,14 @@
     },
     {
       "case": "C038",
-      "platforms": [],
-      "dev_sha256": "10482ca492d3bd0b0e96c0dc3858396eba55a9d307e00438cdd97ca36c60bb57",
-      "baseline_runs": true,
-      "diagnostic_and_recovery": true,
-      "repaired_runs": true,
-      "empty_patch": "contract_failure",
-      "collected_reference": "pass"
-    },
-    {
-      "case": "C039",
-      "platforms": [],
-      "dev_sha256": "4d23a8a06ecc9b332aa99fd6225cc1cce11f8c8cb413b4484a8e349c3d7d2c54",
+      "platforms": [
+        "linux",
+        "macos",
+        "freebsd",
+        "redox",
+        "windows"
+      ],
+      "dev_sha256": "4f0ea90d3a41d707717a16fc3f406034c0551af84dd171e7f03a57ddb9641db1",
       "baseline_runs": true,
       "diagnostic_and_recovery": true,
       "repaired_runs": true,

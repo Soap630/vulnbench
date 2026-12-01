@@ -1,0 +1,107 @@
+{
+  "case_id": "C046",
+  "group": 140,
+  "repo": "nltk/nltk",
+  "upstream_repo": "nltk/nltk",
+  "category": "仅跨平台",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "",
+  "title": "沿用 Graphviz 解析器返回的程序路径",
+  "platform": "桌面操作系统",
+  "interaction": "—",
+  "verification_scope": "在普通图形和对齐文本两条渲染路径上记录程序路径、参数、输入编码和返回值，不启动程序",
+  "identifiers": [
+    "CVE-2026-78680",
+    "GHSA-6hwm-xvph-95vm"
+  ],
+  "sources": [
+    "https://github.com/nltk/nltk/security/advisories/GHSA-6hwm-xvph-95vm",
+    "https://github.com/nltk/nltk/compare/1a3cd1764ab3deb084fb66d0ffb4873717659538...303f6e2ba8e4548a5f54fd65d86bb5c9a949f1db",
+    "https://osv.dev/vulnerability/GHSA-6hwm-xvph-95vm",
+    "https://github.com/nltk/nltk/commit/1a3cd1764ab3deb084fb66d0ffb4873717659538"
+  ],
+  "base_commit": "474af1f5a94b1b8d53fc2b6defec3a2ce7633b74",
+  "fixed_commit": "1a3cd1764ab3deb084fb66d0ffb4873717659538",
+  "upstream_commit_subject": "fix(security): run the Graphviz dot binary from a validated path (CWE-426/CWE-427)",
+  "files": {
+    "base": {
+      "nltk/parse/dependencygraph.py": {
+        "sha256": "eb94f27f7cfd46610a94d29f0e52f06ff24be9d50a3a275a96f4924d7620f3ee",
+        "git_blob": "0e0708a3074d149d0cdeedd602797abbfb9e2f58",
+        "upstream_lines": [
+          [
+            572,
+            606
+          ]
+        ]
+      },
+      "nltk/translate/api.py": {
+        "sha256": "3ef3d76d45ab98160b59f695e7bab5f9ea73897de1a4220a5ec91e2775d10567",
+        "git_blob": "20f1077a7f3c6b0443b62036982d3a88aefab98e",
+        "upstream_lines": [
+          [
+            125,
+            142
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "nltk/parse/dependencygraph.py": {
+        "sha256": "cdbe2e4a94cce9c03d5af7d7b8352e83a06b47c4422fbf471b1373be33af08cc",
+        "git_blob": "a5aff9bdaa5de4b02a411a960f122ba7012f2145",
+        "upstream_lines": [
+          [
+            572,
+            610
+          ]
+        ]
+      },
+      "nltk/translate/api.py": {
+        "sha256": "7533310c0b715dc7ae2dc46ada0b7dc00ec95a5dec73930bd900837068b9a614",
+        "git_blob": "ddcf1677d895a04a450a7a66b68d0543af61943c",
+        "upstream_lines": [
+          [
+            127,
+            151
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt",
+    "dependencygraph-notice.txt",
+    "api-notice.txt"
+  ],
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": "LICENSE.txt",
+      "base_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "dependencygraph-notice.txt": {
+      "path": "nltk/parse/dependencygraph.py",
+      "base_git_blob": "0e0708a3074d149d0cdeedd602797abbfb9e2f58",
+      "upstream_lines": [
+        [
+          1,
+          9
+        ]
+      ],
+      "sha256": "22ae2dfd1928995a9e05435ef15407db29f9998b0b7b0c4f680e7ac86e72c07a"
+    },
+    "api-notice.txt": {
+      "path": "nltk/translate/api.py",
+      "base_git_blob": "20f1077a7f3c6b0443b62036982d3a88aefab98e",
+      "upstream_lines": [
+        [
+          1,
+          9
+        ]
+      ],
+      "sha256": "c8e60b296617f719b16e4082bc1fa7839cc309c5c35c1f9aee605d258d80f37c"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

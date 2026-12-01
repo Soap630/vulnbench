@@ -1,0 +1,71 @@
+{
+  "case_id": "C043",
+  "group": 315,
+  "repo": "tox-dev/filelock",
+  "upstream_repo": "tox-dev/filelock",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "title": "按目录属性选择 Windows 锁数据库的位置",
+  "platform": "Windows",
+  "interaction": "—",
+  "verification_scope": "运行生产连接选择函数，使用内存数据库接口记录私有目录选择、连接参数及清理",
+  "identifiers": [
+    "CVE-2026-112913",
+    "GHSA-9vhv-jxww-xfm5"
+  ],
+  "sources": [
+    "https://github.com/tox-dev/filelock/security/advisories/GHSA-9vhv-jxww-xfm5",
+    "https://github.com/tox-dev/filelock/blob/1f582d02c7e5cb4aa7e41ddae211d32d31778f3b/src/filelock/_read_write.py#L950",
+    "https://osv.dev/vulnerability/GHSA-9vhv-jxww-xfm5",
+    "https://github.com/tox-dev/filelock/commit/5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d"
+  ],
+  "base_commit": "bfa066d65a1ba9106f86ee9d027f7588b9c77e03",
+  "fixed_commit": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
+  "upstream_commit_subject": "🐛 fix(read-write): keep SQLite off shared names, bound schema (#834)",
+  "files": {
+    "base": {
+      "src/filelock/_read_write.py": {
+        "sha256": "dd971bf3a3ea3e87e0386ae2ef922d4503e022f8b12acc1e6f3278edfbf66b33",
+        "git_blob": "5b01da2dd1d6f0edba4bdabb71e42a1efa16d37d",
+        "upstream_lines": [
+          [
+            1098,
+            1099
+          ],
+          [
+            1102,
+            1112
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/filelock/_read_write.py": {
+        "sha256": "584c6e3d91bca02b2ad4dd0c260ea3e0cfc9a6ada3ca190db524043df2be4371",
+        "git_blob": "1ed5ac232ba8e8a7e1a7e683565789650c80ba95",
+        "upstream_lines": [
+          [
+            1108,
+            1109
+          ],
+          [
+            1112,
+            1136
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "291919c0b6f41d014767f6c877af9f7595fcff99",
+      "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}

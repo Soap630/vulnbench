@@ -1,0 +1,128 @@
+{
+  "case_id": "C047",
+  "group": 311,
+  "repo": "stripe/stripe-cli",
+  "upstream_repo": "stripe/stripe-cli",
+  "category": "仅跨平台",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "",
+  "title": "统一配置编辑与浏览器调用的命令提供方",
+  "platform": "Windows、Linux、macOS",
+  "interaction": "—",
+  "verification_scope": "用 Go 编译两条真实调用链，以内存命令提供方记录三个桌面平台的编辑、打开和默认浏览器查询",
+  "identifiers": [
+    "CVE-2022-24753",
+    "GHSA-4cx6-fj7j-pjx9"
+  ],
+  "sources": [
+    "https://github.com/stripe/stripe-cli/security/advisories/GHSA-4cx6-fj7j-pjx9",
+    "https://github.com/stripe/stripe-cli/blob/be38da5c0191adb77f661f769ffff2fbc7ddf6cd/pkg/open/open.go#L20",
+    "https://github.com/stripe/stripe-cli/compare/be38da5c0191adb77f661f769ffff2fbc7ddf6cd...be38da5c0191adb77f661f769ffff2fbc7ddf6cd",
+    "https://osv.dev/vulnerability/GHSA-4cx6-fj7j-pjx9",
+    "https://github.com/stripe/stripe-cli/commit/be38da5c0191adb77f661f769ffff2fbc7ddf6cd"
+  ],
+  "base_commit": "caa092dd99cb13c3360b94b0a9100b1a919e2a99",
+  "fixed_commit": "be38da5c0191adb77f661f769ffff2fbc7ddf6cd",
+  "upstream_commit_subject": "replace exec package (#820)",
+  "files": {
+    "base": {
+      "pkg/open/open.go": {
+        "sha256": "d56e4e96213b511ec1bd8b0bc5ddae73810a87a40026ce6ad7639ab1615b0e8d",
+        "git_blob": "e1e70659aa9580dfc241a92690335354e8260ff8",
+        "upstream_lines": [
+          [
+            1,
+            50
+          ]
+        ]
+      },
+      "pkg/config/config.go": {
+        "sha256": "4c5e8b791f92f9d68f49691b9d7a17eeed20ac5bd3d0f15946a7460556242fb6",
+        "git_blob": "f4b7527caaf107bc181ca05472ef0d2fcd0025c0",
+        "upstream_lines": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            143,
+            172
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "pkg/open/open.go": {
+        "sha256": "5f155953b6734b6c6cfaebf28951d0f3ed0d0532b3fccbb62e18605afe52a419",
+        "git_blob": "9f3ce12314edfd46f917e31ecd9f9332834c6ce6",
+        "upstream_lines": [
+          [
+            1,
+            51
+          ]
+        ]
+      },
+      "pkg/config/config.go": {
+        "sha256": "2d64b43bc7f5bd8e5c2a19e3446e90179957a32aae5310e4357877dc07f35798",
+        "git_blob": "11fcb147a14ed187e40c48a42f2eb26a5802a427",
+        "upstream_lines": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            144,
+            173
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+}
