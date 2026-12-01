@@ -67,5 +67,7 @@
       "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "Windows 读写锁在私有目录中可直接连接数据库。在共享目录中，使用绑定到同一文件身份的私有目录链接，将链接交由成功建立的连接持有，失败时释放。每次连接均需保留调用参数并关闭准备阶段的描述符。",
+  "source_lookup_id": null
 }

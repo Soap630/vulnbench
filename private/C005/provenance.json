@@ -12,7 +12,7 @@
     "https://github.com/jitsi/jitsi-meet-electron-sdk/pull/516"
   ],
   "platform": "未细分",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C005",
   "title": "让桌面共享源的可见时间与选择器一致",
   "verification_scope": "Node.js 24，Electron 会话与枚举接口由内存替身提供",
@@ -53,5 +53,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "eae52e200cd80d1e6550ca59deb1388f687dc8c3220254dad219c7faa4cfd719"
+    }
+  }
 }

@@ -12,7 +12,7 @@
   "sources": [
     "https://github.com/nltk/nltk/security/advisories/GHSA-m4rf-3fr8-xwx3"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Python ↔ JVM 工具",
   "case_id": "C022",
   "title": "让单次 JVM 调用遵守选项策略",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE.txt"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  }
 }

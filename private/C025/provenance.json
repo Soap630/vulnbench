@@ -14,7 +14,7 @@
     "https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/413e319472ccf48c86647f19fa2aa49ff6038488/src/client/Microsoft.Identity.Client/Platforms/Android/EmbeddedWebview/AuthenticationAgentActivity.cs#L19"
   ],
   "platform": "Android",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C025",
   "title": "将内嵌 Android 认证 Activity 限定在应用内部",
   "verification_scope": "检查 C# Activity 元数据，不启动 Android",
@@ -39,5 +39,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    }
+  }
 }

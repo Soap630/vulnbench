@@ -12,7 +12,7 @@
   "sources": [
     "https://github.com/netty/netty-incubator-codec-ohttp/security/advisories/GHSA-32hf-8jw3-v4qq"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Java ↔ 原生 C/C++ 接口",
   "case_id": "C014",
   "title": "为池化缓冲区计算正确的原生视图位置",
@@ -55,5 +55,18 @@
   "licenses": [
     "LICENSE.txt",
     "NOTICE.txt"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+    },
+    "NOTICE.txt": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "4722f4dd41c14073cb9e7e4095dbd6d2e282a00dcd4ff8c4c39c37c08b31e997"
+    }
+  }
 }

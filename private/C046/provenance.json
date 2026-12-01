@@ -103,5 +103,7 @@
       "sha256": "c8e60b296617f719b16e4082bc1fa7839cc309c5c35c1f9aee605d258d80f37c"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "图像转换和对齐句子的 SVG 渲染都应使用 find_binary 返回的路径。保留各入口的编码、格式参数与返回值。找不到程序时向调用者报告 Graphviz 不可用。",
+  "source_lookup_id": null
 }

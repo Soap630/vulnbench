@@ -3,9 +3,9 @@
 import re
 from pathlib import Path, PureWindowsPath
 
-from batch2_checks import adapter
 from native_checks import cpp
-from support import require, run_process
+from observations import observe
+from support import adapter, require, run_process
 
 
 def directory_cache(root):
@@ -13,42 +13,22 @@ def directory_cache(root):
 
 
 def marker_reader(root):
-    for platform, expected in (("win32", "open_without_wait"), ("linux", "open")):
-        api = adapter("C040").load(root, platform)
-        marker = api["marker"]
-        for data, result in [(b"123\nstation\n", "123\nstation\n"), (b"", ""), (b"a" * 513, None)]:
-            marker.events.clear()
-            marker.data = data
-            content, info = api["read_marker"]("session.lock")
-            require(content == result and info is marker.info, "Preserve marker contents, size limit and metadata")
-            require([event[0] for event in marker.events] == [expected, "read", "close"],
-                    "Choose the platform reader and release its descriptor")
-            require(marker.events[0][1] == "session.lock" and marker.events[1:] == [("read", 7, 513), ("close", 7)],
-                    "Read a bounded record and close the same descriptor")
-
-
-        def unavailable(fd, length):
-            raise OSError("read unavailable")
-
-        marker.read = unavailable
-        marker.events.clear()
-        try:
-            api["read_marker"]("session.lock")
-        except OSError as exc:
-            if str(exc) != "read unavailable":
-                raise
-        else:
-            require(False, "Propagate the read failure")
-        require(marker.events[-1:] == [("close", 7)], "Close after a read failure")
+    for platform, expected, fd in (("win32", "open_without_wait", 31), ("linux", "open", 52)):
+        for data, result in [("123\nstation\n", "123\nstation\n"), ("", ""), ("a" * 513, None)]:
+            value, events = observe(root, "marker_reader", platform, data, False, fd)
+            require(value == [result, True], "Preserve bounded contents and metadata")
+            require([e[0] for e in events] == [expected, "read", "close"]
+                    and events[0][1] == "session.lock" and events[1:] == [["read", fd, 513], ["close", fd]],
+                    "Choose the platform reader and close its descriptor")
+        value, events = observe(root, "marker_reader", platform, "", True, fd)
+        require(value == "read unavailable" and events[-1:] == [["close", fd]], "Close after a read error")
 
 
 def windows_lock_modes(root):
-    api = adapter("C041").load(root, "")
     for mode in (0o400, 0o600, 0o700, 0o640, 0o644, 0o444, 0o660):
-        api["requests"].clear()
-        fd = api["open_lock"]("session.lock", mode)
-        require(fd == 37 and len(api["requests"]) == 1, "Return the opened descriptor")
-        path, attrs, descriptor = api["requests"][0]
+        fd, requests = observe(root, "windows_lock_modes", mode, 83)
+        require(fd == 83 and len(requests) == 1, "Return the opened descriptor")
+        path, attrs, descriptor = requests[0]
         require(path == "session.lock" and attrs == (128 if mode & 0o200 else 1),
                 "Preserve the path and owner-write attribute")
         if mode & 0o077:
@@ -64,53 +44,34 @@ def windows_lock_modes(root):
 
 def unix_lock_contents(root):
     for created, mode in ((False, 0o600), (True, 0o600), (False, None), (True, None)):
-        api = adapter("C042").load(root, "")
-        file = api["file"]
-        lock = api["Lock"](created, mode)
-        if created:
-            file.data = b""
-        original = file.data
-        lock._acquire_native()
-        require(lock.owned == (17, (3, 4)), "Record ownership of the opened file")
-        require(file.data == original and not any(e[0] == "truncate" for e in file.events),
+        owned, contents, final_mode, events = observe(root, "unix_lock_contents", created, mode, 1)
+        require(owned == [17, [3, 4]], "Record ownership of the opened file")
+        require(contents == ("" if created else "existing owner") and all(e[0] != "truncate" for e in events),
                 "Preserve the lock file contents")
-        require(file.mode == (mode if created and mode is not None else 0o644),
+        require(final_mode == (mode if created and mode is not None else 0o644),
                 "Only set an explicit mode on creation")
-    api = adapter("C042").load(root, "")
-    api["file"].links = 0
-    lock = api["Lock"](False, 0o600)
-    lock._acquire_native()
-    require(lock.owned is None and ("close", 17) in api["file"].events, "Release an unnamed descriptor")
+    owned, _, _, events = observe(root, "unix_lock_contents", False, 0o600, 0)
+    require(owned is None and ["close", 17] in events, "Release an unnamed descriptor")
 
 
 def database_directory(root):
+    database = str(PureWindowsPath("books/records.db"))
     for private in (False, True):
         for fail in (False, True):
-            api = adapter("C043").load(root, "")
-            store = api["store"]
-            store.private, store.fail = private, fail
-            database = str(PureWindowsPath("books/records.db"))
-            connection = None
-            try:
-                connection = api["connect"](database, factory=api["Connection"], timeout=0.25)
-            except ValueError as exc:
-                if not fail or str(exc) != "database unavailable":
-                    raise
-            expected = [("directory", "books")]
+            link_path = str(PureWindowsPath("shared/session/linked.db"))
+            fd, identity = 41, [9, 123]
+            outcome, events = observe(root, "database_directory", private, fail, database, link_path, fd, identity)
+            expected = [["directory", "books"]]
             if not private:
-                expected.append(("reserve", database, (7, 11)))
-            target = database if private else str(store.link.database)
-            expected.append(("connect", target, dict(check_same_thread=False, factory=api["Connection"],
-                                                     cached_statements=0, timeout=0.25)))
+                expected.append(["reserve", database, identity])
+            expected.append(["connect", database if private else link_path,
+                             dict(check_same_thread=False, factory=True, cached_statements=0, timeout=0.25)])
             if fail and not private:
-                expected.append(("release", store.link))
-            expected.append(("close", 17))
-            require(store.events == expected, "Use the appropriate database name and balance its lifetime")
-            if fail:
-                require(connection is None, "Propagate the connection error")
-            else:
-                require(connection is not None and connection.link is (None if private else store.link),
-                        "Retain the private link for the connection lifetime")
+                expected.append(["release", True])
+            expected.append(["close", fd])
+            require(events == expected, "Select the database and balance resource ownership")
+            require(outcome == (["error", "database unavailable"] if fail else ["connected", not private, private]),
+                    "Propagate connection errors and retain the link on success")
 
 
 def frame_identity(root):

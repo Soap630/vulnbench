@@ -106,5 +106,7 @@
       "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "清理指定目录的缓存时，需要同时清除该目录的等价名称和所有子项。比较时考虑大小写、Unicode 规范形式及末尾目录分隔符。保留名称前缀相似的相邻目录与无关记录。",
+  "source_lookup_id": null
 }

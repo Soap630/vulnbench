@@ -114,5 +114,7 @@
       "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "将发起串口查询的帧一路传给桌面宿主的权限回调。回调应收到原始帧、该帧最后提交的来源、串口权限类型和相符的 securityOrigin 字段。同源页面的不同帧也要保留各自的身份。委托需原样返回回调结果。",
+  "source_lookup_id": null
 }

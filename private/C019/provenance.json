@@ -13,7 +13,7 @@
     "https://github.com/electron/electron/security/advisories/GHSA-f2r8-jv7c-xqmp"
   ],
   "platform": "未细分",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C019",
   "title": "让开发者工具中的“在文件夹显示”遵守工作区范围",
   "verification_scope": "C++20，偏好设置与文件管理器使用记录器",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    }
+  }
 }

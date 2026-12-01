@@ -1,6 +1,7 @@
 from component import definitions, find
 
 from types import SimpleNamespace as NS
+import logging
 import os
 
 
@@ -26,6 +27,7 @@ def load(root, platform):
         find(root, "app_static_file_handler.py"),
         {"AppStaticFileHandler"},
         dict(
+            _LOGGER=logging.getLogger(__name__),
             tornado=NS(web=NS(StaticFileHandler=Handler, HTTPError=ValueError)),
             os=NS(path=paths),
         ),

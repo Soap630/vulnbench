@@ -63,5 +63,7 @@
       "sha256": "74ba34b5a447fa0592d3135eb3743175d132db4f6652482ffa4b7f1822083e30"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "默认 capability 随应用打包，供本地 Pake 主 WebView 和派生 WebView 使用。它应只对本地内容生效。请保留已有的窗口、通知、路径和链接权限，为本地页面声明下载、通知发送、徽标更新与清除、主题、缩放和 WebView 导航所需的应用命令。保持现有 capability 标识和 WebView 选择范围。",
+  "source_lookup_id": null
 }

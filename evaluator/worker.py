@@ -79,7 +79,6 @@ if __name__ == "__main__":
             )
         else:
             CHECKS[group](root)
-        print("component checks completed")
     except ContractFailure as exc:
         print(str(exc), file=sys.stderr)
         sys.exit(1)

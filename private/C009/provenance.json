@@ -13,7 +13,7 @@
     "https://github.com/gradio-app/gradio/security/advisories/GHSA-j2jg-fq62-7c3h"
   ],
   "platform": "未细分",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C009",
   "title": "让文件排除清单覆盖大小写等价名称",
   "verification_scope": "Python 3.12，路径授权函数",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  }
 }

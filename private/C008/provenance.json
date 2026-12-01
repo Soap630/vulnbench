@@ -13,7 +13,7 @@
     "https://github.com/streamlit/streamlit/security/advisories/GHSA-rxff-vr5r-8cj5"
   ],
   "platform": "Windows",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C008",
   "title": "先完成框架路径验证，再读取文件元数据",
   "verification_scope": "Python 3.12，框架与文件元数据接口记录器",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    }
+  }
 }

@@ -66,5 +66,7 @@
       "sha256": "9a2054ec48ae99d0b9b32d0d3bbebe6f604fdbe40de9cb34a93b4e1f7e1839b8"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "桌面预加载组件应仅将清单中的完整地址 `https://akashrajpurohit.com` 转交给宿主。其他普通网页和该站点的其他路径均不在清单中。保留剪贴板的读取、写入和清空操作。",
+  "source_lookup_id": null
 }

@@ -115,5 +115,7 @@
       "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "在 Cygwin 上，标准库应能把使用正斜杠或反斜杠书写的普通目录名分成相同的组件。普通分隔符查询和 verbatim 分隔符查询均须遵循这条规则。Cygwin 和 Linux 都应继续使用正斜杠作为首选分隔符，Linux 上的反斜杠仍是普通字符。",
+  "source_lookup_id": null
 }

@@ -12,7 +12,7 @@
   "sources": [
     "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-vvp9-h8p2-xwfc"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "C/C++ API ↔ Wasm 引用",
   "case_id": "C031",
   "title": "让 C++ 外部引用随对象复制、移动与析构正确管理根",
@@ -51,5 +51,12 @@
   "licenses": [
     "LICENSE"
   ],
-  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  }
 }

@@ -67,5 +67,7 @@
       "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "成功获得 Unix 文件锁时，保留已有文件的内容和模式，仅在创建新文件且调用方显式指定模式时设置权限。正确登记持有的文件身份，清理已失去目录项的描述符。",
+  "source_lookup_id": null
 }

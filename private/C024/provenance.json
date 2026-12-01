@@ -11,7 +11,7 @@
   "sources": [
     "https://github.com/luben/zstd-jni/issues/405"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Java ↔ 原生 C/C++ 接口",
   "case_id": "C024",
   "title": "在构造解压字典时验证数组切片",
@@ -37,5 +37,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
+    }
+  }
 }

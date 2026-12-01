@@ -13,7 +13,7 @@
     "https://github.com/withastro/astro/security/advisories/GHSA-r3h5-4585-7x3w"
   ],
   "platform": "未细分",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C002",
   "title": "按路径所属平台判断父子目录",
   "verification_scope": "Node.js 24，执行 TypeScript 路径工具",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278"
+    }
+  }
 }

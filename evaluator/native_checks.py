@@ -1,8 +1,8 @@
-import ast
 import re
 import tempfile
 from pathlib import Path
-from support import body, require, run_process, source
+from observations import observe
+from support import adapter, body, require, run_process, source
 
 
 def cpp(program):
@@ -130,53 +130,13 @@ int main(){char c[4]={}; convert(1,1,c,4);
 
 
 def convolution(root):
-    # Inspect the registered Python filter schema and compile the native validation
-    # prefix. All downstream image and arithmetic operations are replaced by a return.
-    defs = ast.parse(source(root, "__init__.py"))
-    fields = {}
-    for n in ast.walk(defs):
-        if (
-            isinstance(n, ast.Assign)
-            and isinstance(n.targets[0], ast.Name)
-            and n.targets[0].id in {"PositiveNonZeroNumber", "PositiveNumber"}
-        ):
-            fields[n.targets[0].id] = next(
-                v.value
-                for k, v in zip(n.value.keys, n.value.values)
-                if k.value == "regex"
-            )
-    method = next(
-        n
-        for n in ast.walk(ast.parse(source(root, "convolution.py")))
-        if isinstance(n, ast.AsyncFunctionDef) and n.name == "convolution"
-    )
-    rule = fields[method.decorator_list[0].args[1].attr]
-    require(
-        all(re.fullmatch(rule, v) for v in ("1", "3", "15"))
-        and not re.fullmatch(rule, "0"),
-        "Registered kernel width must be positive",
-    )
-    code = body(source(root, "_convolution.c"), r"_convolution_apply\s*\([^)]*\)")
-    # This boundary precedes the production arithmetic and is never executed.
-    arithmetic = re.search(r"if\s*\(\s*\(?\s*kernel_size\s*%", code)
-    require(arithmetic, "Missing kernel shape validation")
-    prefix = code[: arithmetic.start()]
-    cpp(
-        r"""
-#include <cstddef>
-#include <stdexcept>
-typedef int PyObject; typedef long Py_ssize_t;
-static int requested=0, errors=0, dummy=1;
-#define PyExc_ValueError 1
-#define PyErr_SetString(t,s) (++errors)
-#define PyTuple_Size(obj) 9
-#define PyArg_ParseTuple(args,fmt,mode,buf,w,h,k,col,norm) ((*(col)=requested),true)
-PyObject* test(PyObject* args)"""
-        + prefix
-        + """return &dummy;}
+    widths = [-1, 0, 1, 3, 15]
+    outcomes = observe(root, "convolution", widths)
+    expected = [[n <= 0, [] if n <= 0 else [n]] for n in widths]
+    require(outcomes == expected, "Only positive widths may reach the Python filter backend")
+    cpp(adapter("C016").native_component(root) + """
 int main(){for(int n:{-1,0,1,3}){requested=n;errors=0;
  bool accepted=test(nullptr)!=nullptr;
  if(accepted!=(n>0) || (n<=0 && errors==0))throw std::runtime_error("CONTRACT: native width precondition");
 }}
-"""
-    )
+""")

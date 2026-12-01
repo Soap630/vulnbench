@@ -18,7 +18,7 @@ def build_image(ca=None):
     with tempfile.TemporaryDirectory() as tmp:
         for name in ("Dockerfile", "setup_runtime.py"):
             shutil.copy2(ROOT / name, tmp)
-        cmd = ["docker", "build", "--target", "model", "-t", IMAGE]
+        cmd = ["docker", "build", "--platform", "linux/amd64", "--target", "model", "-t", IMAGE]
         if ca:
             cmd += ["--secret", f"id=build-ca,src={ca.resolve(strict=True)}"]
         subprocess.run([*cmd, tmp], check=True)
@@ -116,6 +116,8 @@ def shell(task, command):
         "docker",
         "run",
         "--rm",
+        "--platform",
+        "linux/amd64",
         "--network",
         "none",
         "--read-only",

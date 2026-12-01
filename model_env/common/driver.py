@@ -71,7 +71,7 @@ def main():
                     r"(?m)^\s*package\s+([\w.]+)\s*;", script.read_text()
                 )
                 classname = (package[1] + "." if package else "") + script.stem
-                run("java", "-cp", str(wd), classname, *args, cwd=TASK)
+                run("java", "-ea", "-cp", str(wd), classname, *args, cwd=TASK)
         elif language == "go":
             (wd / "driver.go").write_text(
                 script.read_text() if script else "package main\nfunc main(){}\n"
@@ -98,6 +98,8 @@ def main():
                 "fixture_" + platform if platform else "fixture",
                 "--cfg",
                 'fixture_os="' + platform + '"',
+                "--cfg",
+                'fixture_family="' + platform + '"',
                 "driver.rs",
                 "-o",
                 "demo",

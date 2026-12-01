@@ -13,7 +13,7 @@
     "https://github.com/isaacs/node-tar/security/advisories/GHSA-r6q2-hw4h-h46w"
   ],
   "platform": "macOS",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C003",
   "title": "让等价文件名共用归档操作的锁",
   "verification_scope": "Node.js 24，内存队列，采用 macOS 名称等价样本",
@@ -62,5 +62,13 @@
   },
   "licenses": [
     "LICENSE.md"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE.md": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+    }
+  }
 }

@@ -13,7 +13,7 @@
     "https://github.com/mrousavy/react-native-mmkv/security/advisories/GHSA-4jh3-6jhv-2mgp"
   ],
   "platform": "Android",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C030",
   "title": "避免将加密密钥写入 Android 存储诊断日志",
   "verification_scope": "C++20，日志与存储后端记录器",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "37683f291d7be73168ddccf59161101210ef8431d3dd70f3a0badb6e4c2dc022"
+    }
+  }
 }

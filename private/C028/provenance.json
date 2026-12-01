@@ -14,7 +14,7 @@
     "https://github.com/electron-userland/electron-builder/blob/8f4acff3c2d45c1cb07779bb3fe79644408ee387/packages/app-builder-lib/templates/nsis/include/installUtil.nsh"
   ],
   "platform": "Windows",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C028",
   "title": "固定当前用户安装模式调用的系统解释器",
   "verification_scope": "离线解析 NSIS 当前用户安装分支",
@@ -39,5 +39,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "bed8d0ab3e6031817f775a641ff37313b0f5591bc8ba0ed79b978dafbd4231ce"
+    }
+  }
 }

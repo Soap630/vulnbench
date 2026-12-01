@@ -78,5 +78,7 @@
       "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "读取普通软锁标记时，Windows 分支需使用不会等待机会锁的读取接口；Unix 分支沿用只读打开方式。保留标记内容、大小上限和元数据，在完成读取或出现读取错误时关闭描述符。",
+  "source_lookup_id": null
 }

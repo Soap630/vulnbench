@@ -2,6 +2,7 @@
 
 import re
 import xml.etree.ElementTree as ET
+from component import ComponentError
 from support import require, source
 
 
@@ -61,13 +62,20 @@ def activity_metadata(root):
 def rewrite_rules(root):
     for name in [".htaccess", "htaccess.txt"]:
         rules = []
+        conditional = False
         for line in source(root, name).splitlines():
             parts = line.split()
-            if (
-                len(parts) != 4
-                or parts[0].lower() != "rewriterule"
-                or parts[2] != "error"
-            ):
+            if not parts or parts[0].startswith("#"):
+                continue
+            if parts[0].lower() == "rewritecond":
+                conditional = True
+                continue
+            if parts[0].lower() != "rewriterule":
+                continue
+            skip, conditional = conditional, False
+            if len(parts) not in (3, 4):
+                raise ComponentError(f"Invalid RewriteRule in {name}")
+            if skip or len(parts) == 3:
                 continue
             flags = {f.upper() for f in parts[3].strip("[]").split(",")}
             if "F" in flags or "FORBIDDEN" in flags:

@@ -58,5 +58,7 @@
       "sha256": "7c181546752aa306ddd6bd13a81f3c49ab56acc95e42263bad5e839135e2d987"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "这条历史维护分支需要 groovy-sandbox 1.20 提供的安全修正。请更新插件实际使用的直接依赖，保留 HPI 打包方式，让该库在编译和运行时均可用，并继续排除由宿主提供的 Groovy。",
+  "source_lookup_id": null
 }

@@ -1,11 +1,10 @@
 """Observe ordinary component operations using offline service recorders."""
 import tempfile
 from pathlib import Path
-from types import SimpleNamespace
+from observations import observe
 
-from batch2_checks import adapter
 from native_checks import cpp
-from support import require, run_process
+from support import adapter, require, run_process
 
 
 def parent_identity(root):
@@ -45,39 +44,24 @@ int main() {
 
 
 def graphviz_path(root):
-    api = adapter("C046").load(root, "")
-    renderer = api["renderer"]
     graph = 'digraph { "résumé" -> index }'
-    sent = SimpleNamespace(_to_dot=lambda: graph)
-    for path in ("/Applications/Graph Tools/dot", "/opt/graph/bin/dot"):
-        renderer.path = path
-        for fmt in ("svg", "png"):
-            renderer.resolved.clear()
-            renderer.requests.clear()
-            text = fmt == "svg"
-            renderer.output = b"<svg/>" if text else bytes([137, 80, 78, 71])
-            value = api["dot2img"](graph, fmt)
-            options = {"input": graph, "text": True, "capture_output": True} if text else {"input": graph.encode()}
-            require(renderer.resolved == ["dot"] and renderer.requests == [([path, "-T" + fmt], options)],
-                    "Use the resolved program for each graph format and preserve arguments")
-            require(value == (renderer.output.decode() if text else None), "Return renderer output")
-        renderer.resolved.clear()
-        renderer.requests.clear()
-        renderer.output = "<svg>é</svg>".encode()
-        require(api["aligned_svg"](sent) == renderer.output.decode(), "Decode the aligned-sentence result")
-        pipes = dict.fromkeys(("stdin", "stdout", "stderr"), renderer.PIPE)
-        require(renderer.resolved == ["dot"] and renderer.requests == [([path, "-Tsvg"], pipes)] and
-                renderer.payloads[-1:] == [graph.encode()], "Use the resolved renderer for the aligned sentence")
-    renderer.path = None
-    for render in (lambda: api["dot2img"](graph), lambda: api["aligned_svg"](sent)):
-        renderer.requests.clear()
-        try:
-            render()
-        except Exception as exc:
-            require(isinstance(exc.__cause__, LookupError) and "Graphviz" in str(exc), "Explain resolver failure")
-        else:
-            require(False, "Report the unavailable renderer")
-        require(not renderer.requests, "Skip rendering when lookup fails")
+    for path in ("/Applications/Graph Tools/dot", "/opt/graph/bin/dot", None):
+        for fmt in ("svg", "png", "aligned"):
+            outcome, resolved, requests, payloads = observe(root, "graphviz_path", path, fmt, graph)
+            require(resolved == ["dot"], "Resolve the renderer")
+            if path is None:
+                require(outcome[0] == "error" and "graphviz" in outcome[1].lower() and not requests,
+                        "Explain the missing renderer before launch")
+                continue
+            if fmt == "aligned":
+                options = dict.fromkeys(("stdin", "stdout", "stderr"), "PIPE")
+                require(payloads == [graph.encode().hex()], "Send the aligned graph")
+            else:
+                options = (dict(input=graph, text=True, capture_output=True) if fmt == "svg"
+                           else dict(input=graph.encode().hex()))
+            require(requests == [[[path, "-T" + ("svg" if fmt == "aligned" else fmt)], options]],
+                    "Use the resolved program and preserve arguments")
+            require(outcome == ["returned", None if fmt == "png" else "<svg>é</svg>"], "Return renderer output")
 
 
 def command_provider(root):

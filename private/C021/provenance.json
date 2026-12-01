@@ -12,7 +12,7 @@
   "sources": [
     "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3p27-qvp9-27qf"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Wasm 客体或组件 ↔ 宿主或组件",
   "case_id": "C021",
   "title": "重编号时释放原目标描述符的资源",
@@ -46,5 +46,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  }
 }

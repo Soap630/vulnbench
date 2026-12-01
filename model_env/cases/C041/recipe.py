@@ -17,8 +17,7 @@ class Native:
         return revision == 1
 
 
-def load(root, platform):
-    native = Native()
+def bind(root, native, **bindings):
     api = {
         "cache": cache, "os": SimpleNamespace(O_RDWR=2, O_CREAT=256, O_NOINHERIT=128),
         "sys": SimpleNamespace(audit=lambda *args: None),
@@ -33,6 +32,12 @@ def load(root, platform):
         "_FILE_ATTRIBUTE_REPARSE_POINT": 1024, "_DESIRED_ACCESS": 0xc0100000,
         "_FILE_SHARE_READ_WRITE": 3, "_FILE_OPEN_IF": 3,
     }
+    api.update(bindings)
     path = root / "src/filelock/_windows.py"
     exec(compile("from __future__ import annotations\n" + dedent(path.read_text()), str(path), "exec"), api)
-    return {"open_lock": api["_open_non_reparse_fd"], "requests": native.requests}
+    return api["_open_non_reparse_fd"]
+
+
+def load(root, platform):
+    native = Native()
+    return {"open_lock": bind(root, native), "requests": native.requests}

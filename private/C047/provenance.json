@@ -124,5 +124,7 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "配置编辑器、浏览器启动和默认浏览器查询均应通过 golang.org/x/sys/execabs 选择命令。保留三个桌面平台原有的参数、标准流和错误处理。",
+  "source_lookup_id": null
 }

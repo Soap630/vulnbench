@@ -1,25 +1,10 @@
 """Hidden checks on ordinary component operations with in-memory dependencies."""
 
-import gc
-import importlib.util
-from pathlib import Path
 import socket
-import weakref
+from observations import observe
 
 from native_checks import cpp
-from support import require
-
-ADAPTERS = Path(__file__).resolve().parents[1] / "model_env" / "cases"
-
-
-def adapter(case):
-    spec = importlib.util.spec_from_file_location(
-        "case_recipe", ADAPTERS / case / "recipe.py"
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
+from support import adapter, require
 
 def externref(root):
     component = adapter("C031").generate(root, "")["component.hpp"]
@@ -73,40 +58,12 @@ int main() {
 
 
 def resolver_lifetime(root):
-    api = adapter("C033").load(root, "")
-    ch, backend = api["channel"](), api["resolver"]
-    owner = weakref.ref(ch)
-    seen = []
-
-    def completed(value, error):
-        seen.append((value, error, owner() is not None))
-
-    try:
-        ch.gethostbyname("sample.invalid", socket.AF_INET, None)
-    except TypeError:
-        pass
-    else:
-        require(False, "Expected callable validation")
-    ch.gethostbyname("first.invalid", socket.AF_INET, completed)
-    ch.gethostbyname("second.invalid", socket.AF_INET6, completed)
-    require(
-        [(q[0], q[1]) for q in backend.pending]
-        == [(b"first.invalid", socket.AF_INET), (b"second.invalid", socket.AF_INET6)],
-        "Preserve request identity and address family",
-    )
-    del ch
-    gc.collect()
-    require(owner() is not None, "Pending requests must own their channel")
-    backend.finish("record")
-    gc.collect()
-    require(owner() is not None, "The second request is still pending")
-    backend.finish(None, 7)
-    gc.collect()
-    require(
-        seen == [("record", None, True), (None, 7, True)],
-        "Keep the channel through both callbacks",
-    )
-    require(owner() is None, "Completing all requests must release the channel")
+    validates, pending, alive, callbacks = observe(root, "resolver_lifetime")
+    require(validates, "Expected callable validation")
+    require(pending == [["first.invalid", socket.AF_INET], ["second.invalid", socket.AF_INET6]],
+            "Preserve request identity and address family")
+    require(alive == [True, True, False], "Own the channel until its last pending request completes")
+    require(callbacks == [["record", None, True], [None, 7, True]], "Deliver both callbacks")
 
 
 def biometric_activity(root):

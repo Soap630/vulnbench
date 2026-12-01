@@ -11,7 +11,7 @@
   "sources": [
     "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/125xxx/CVE-2026-125198.json"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Java ↔ 原生 C/C++ 接口",
   "case_id": "C032",
   "title": "明确 Android 媒体格式缓冲区的存储所有权",
@@ -75,5 +75,17 @@
     "COPYING.LGPLv2.1",
     "LICENSE.md"
   ],
-  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。",
+  "license_sources": {
+    "COPYING.LGPLv2.1": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+    },
+    "LICENSE.md": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+    }
+  }
 }

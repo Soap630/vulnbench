@@ -13,7 +13,7 @@
     "https://github.com/denoland/deno/security/advisories/GHSA-7w8p-chxq-2789",
     "https://github.com/denoland/deno/blob/2959e083912420988066a001c2b2d6732a1b562f/ext/os/lib.rs#L224"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "JavaScript ↔ Rust",
   "case_id": "C027",
   "title": "批量环境访问须遵守完整授权",
@@ -41,5 +41,13 @@
   },
   "licenses": [
     "LICENSE.md"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE.md": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "ee79dd206fb5aa60a7485104ea78ba2a78935d6586cbb83c616db2579543f756"
+    }
+  }
 }

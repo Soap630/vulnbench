@@ -13,7 +13,7 @@
     "https://github.com/tauri-apps/tauri/security/advisories/GHSA-wmff-grcw-jcfm"
   ],
   "platform": "Linux、macOS",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C029",
   "title": "按操作系统设置文件范围的隐藏名称默认值",
   "verification_scope": "Rust 1.85，分别编译两种条件分支",
@@ -42,5 +42,23 @@
     "LICENSE.spdx",
     "LICENSE_APACHE-2.0",
     "LICENSE_MIT"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE.spdx": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "9c1db6b7e7eb83e1cb2af973b5df2bdc63651ede0f38506ab98dfa0940487759"
+    },
+    "LICENSE_APACHE-2.0": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "LICENSE_MIT": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+    }
+  }
 }

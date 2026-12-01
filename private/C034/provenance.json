@@ -14,7 +14,7 @@
     "https://github.com/NiklasMerz/cordova-plugin-fingerprint-aio/commit/48d1c067f85003d36729e7b3d2e5c624206cc201"
   ],
   "platform": "Android",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C034",
   "title": "限定 Android 生物识别 Activity 的注册范围",
   "verification_scope": "解析历史 Cordova plugin.xml 中注入 Android 应用清单的配置",
@@ -52,5 +52,12 @@
   "licenses": [
     "LICENSE"
   ],
-  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "41733f048c554e00cc8e0dd252a7e596aca210038cec1e77cd6bc4fcb37d08a8"
+    }
+  }
 }

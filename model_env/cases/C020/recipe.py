@@ -1,34 +1,51 @@
-from component import source
+"""Compile the entire git package with recording commands and offline dependencies."""
+
+import re
 
 
-def generate(root, platform):
-    code = source(root, "git.go")
-    start = code.index("type Repository struct")
-    end = code.index("func (repo *Repository) Path()")
-    part = code[start:end]
-    # Bind process construction and safe executable resolution to pure recording packages.
+def generate(root, platform, *, record_commands=True):
     files = {
         "go.mod": "module probe.test\n\ngo 1.20\n",
-        "main.go": 'package main\nimport ("bytes";"errors";"fmt";"os";"path/filepath";"probe.test/exec")\n'
-        + part,
+        "counts/counts.go": """package counts
+type Count32 uint32
+func NewCount32(n uint64) Count32 { return Count32(n) }
+""",
         "exec/stub.go": """package exec
-type Error struct {Err error}; func(e *Error)Error()string{return "fixture"}
-type ExitError struct {Stderr []byte};func(e *ExitError)Error()string{return "fixture"}
-type Cmd struct {Dir string; Env []string; Args []string}
+import real "os/exec"
+
+type Error = real.Error
+type ExitError = real.ExitError
+type Cmd struct { *real.Cmd }
+var LookPath = real.LookPath
+var ErrDot = real.ErrDot
 var Paths []string
-func Command(name string,args ...string)*Cmd{Paths=append(Paths,name);return &Cmd{Args:args}}
-func(c *Cmd)Output()([]byte,error){if len(Paths)==1{return []byte("work"),nil};return []byte("shallow"),nil}
+func Command(name string, args ...string) *Cmd {
+    Paths = append(Paths, name)
+    return &Cmd{&real.Cmd{Path:name, Args:append([]string{name}, args...)}}
+}
+func (c *Cmd) Output() ([]byte, error) {
+    if len(Paths) == 1 { return []byte("work"), nil }
+    return []byte("shallow"), nil
+}
 """,
         "safeexec/resolver.go": """package safeexec
-func LookPath(name string)(string,error){return "/tools/"+name,nil}
+import "os/exec"
+func LookPath(name string) (string, error) { return exec.LookPath(name) }
 """,
     }
-    # New helper files in a solution are eligible for grading.
+    imports = {
+        "github.com/cli/safeexec": "safeexec",
+        "github.com/github/git-sizer/counts": "counts",
+    }
+    if record_commands:
+        imports["os/exec"] = "exec"
+    else:
+        del files["exec/stub.go"]
     for path in (root / "git").glob("*.go"):
-        if path.name == "git.go":
-            continue
-        helper = path.read_text().replace("package git", "package main", 1)
-        files[path.name] = helper.replace(
-            '"github.com/cli/safeexec"', '"probe.test/safeexec"'
+        text = re.sub(
+            r"(?m)^package\s+git\b", "package main", path.read_text(), count=1
         )
+        for src, dest in imports.items():
+            text = text.replace(f'"{src}"', f'"probe.test/{dest}"')
+        files[path.name] = text
     return files

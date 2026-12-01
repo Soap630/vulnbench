@@ -6,4 +6,4 @@
 
 修改 `source/` 下的历史源码，以该目录为根提交 unified diff。保留已有的公开接口和合法调用行为。
 
-本题工作区是生产组件摘录。评测环境为 解析两份 Apache RewriteRule 并在内存中匹配名称。
+本题工作区是生产组件摘录。评测时解析两份 Apache RewriteRule 并在内存中匹配名称。

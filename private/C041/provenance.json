@@ -102,5 +102,7 @@
       "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
     }
   },
-  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。"
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "description": "在 Windows 创建锁文件时，将调用方的模式传给创建接口。仅所有者有权限的模式需要受保护的访问控制表，为所有者、系统及管理员保留完全控制。带组或其他用户权限的模式沿用父目录权限。保留只读属性及有效描述符的返回行为。",
+  "source_lookup_id": null
 }

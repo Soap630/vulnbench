@@ -12,7 +12,7 @@
   "sources": [
     "https://github.com/yawkat/lz4-java/security/advisories/GHSA-xx22-p4ch-683r"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Java ↔ 原生 C/C++ 接口",
   "case_id": "C018",
   "title": "在流式哈希进入 JNI 前验证切片",
@@ -62,5 +62,13 @@
   },
   "licenses": [
     "LICENSE.txt"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  }
 }

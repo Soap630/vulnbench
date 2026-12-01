@@ -12,7 +12,7 @@
   "sources": [
     "https://github.com/electerm/electerm/security/advisories/GHSA-v5ff-xmfp-p245"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "JavaScript/TypeScript → 命令解释器",
   "case_id": "C004",
   "title": "通过文件接口执行复制、移动与删除",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "a9b7ccf11bec7796b217a7575d3324c16613a46bfc899e72ec2c11da28d0991e"
+    }
+  }
 }

@@ -117,12 +117,14 @@ async function nativeViewer() {
     '../../plugins/platform/Platform.js': { default: { is: { ios: true } } },
     '../event/event.js': { noop() {} }, '../is/is.js': { isNumber: n => typeof n === 'number' }
   });
-  for (const plugin of [undefined, {}, { isAvailable: cb => cb(true), show: () => calls.push('native') }]) {
+  for (const plugin of [undefined, {}, { isAvailable: cb => cb(true) },
+    { isAvailable: cb => cb(false), show: () => calls.push('native') },
+    { isAvailable: cb => cb(true), show: () => calls.push('native') }]) {
     win.SafariViewController = plugin;
     try { mod.default('https://example.invalid/album'); }
     catch { expect(false, 'Incomplete plugin must fall back to the browser'); }
   }
-  expect(calls.join(',') === 'browser,browser,native', 'Valid iOS adapter and browser fallback must both work');
+  expect(calls.join(',') === 'browser,browser,browser,browser,native', 'Valid iOS adapter and browser fallback must both work');
 }
 
 const checks = { 17: directoryPolicy, 19: reservations, 27: fileOperations, 47: picker, 87: nativeViewer };

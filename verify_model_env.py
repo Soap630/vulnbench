@@ -11,6 +11,7 @@ import tempfile
 
 from bench import CASES, ROOT
 from model_workspace import IMAGE, image_id
+from tools.release import grader_image
 
 # Use a production file consumed by the default adapter when a snapshot has multiple files.
 ENTRY = {
@@ -147,6 +148,8 @@ def verify(case, grader):
             "docker",
             "run",
             "--rm",
+            "--platform",
+            "linux/amd64",
             "--network",
             "none",
             "--read-only",
@@ -194,7 +197,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES)
     parser.add_argument("--jobs", type=int, default=2)
-    parser.add_argument("--grader", default="vulnbench-repair:batch5")
+    parser.add_argument("--grader", default=grader_image(ROOT))
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     if args.jobs < 1:

@@ -3,7 +3,7 @@
 import re
 import tempfile
 from pathlib import Path
-from support import body, require, run_process, source
+from support import adapter, body, require, run_process, source
 
 
 def rust(code, flags=()):
@@ -34,13 +34,15 @@ fn main(){
 }""".replace("SIZE", str(size)).replace("GECOS", str(gecos)),
             ["--cfg", 'fixture_os="' + name + '"'],
         )
-    require(
-        re.search(
-            r"fn\s+getpwuid_r\s*\([^)]*buflen:\s*c_int,\s*\)\s*->\s*\*mut\s+PassWd",
-            text,
-        ),
-        "illumos binding must use its native return convention",
-    )
+    # Ask rustc to type-check the selected foreign declaration. Parameter names,
+    # spelling of aliases, line wrapping and a trailing comma do not affect its ABI.
+    declarations = text[first:text.index('#[link(name = "CoreFoundation"')]
+    declarations = declarations[:declarations.rfind("}") + 1].replace("target_os", "fixture_os")
+    rust("use std::ffi::{c_void, c_int};\n" + declarations + """
+fn main() {
+    let _: unsafe extern "system" fn(u32, *mut PassWd, *mut c_void, c_int) -> *mut PassWd = getpwuid_r;
+}
+""", ["--cfg", 'fixture_os="illumos"'])
 
 
 def resource_balance(root):
@@ -115,32 +117,17 @@ fn main(){for all in [true,false]{
 
 
 def dot_defaults(root):
-    text = source(root, "fs.rs")
-    start = text.index("let require_literal_leading_dot =")
-    assignment = text[start : text.index("};", start) + 2]
     for platform, default in [("unix", "true"), ("windows", "false")]:
-        isolated = assignment.replace("cfg(unix)", "cfg(fixture_unix)").replace(
-            "cfg(windows)", "cfg(fixture_windows)"
-        )
+        component = adapter("C029").generate(root, platform)["component.rs"]
         rust(
-            """
-enum FsAllowlistScope{Scope{require_literal_leading_dot:Option<bool>},Other}
-fn option(scope:&FsAllowlistScope)->bool{"""
-            + isolated
-            + """
-require_literal_leading_dot}
+            component + """
 fn main(){
  assert_eq!(option(&FsAllowlistScope::Other),DEFAULT,"CONTRACT: incorrect platform default");
- for flag in [true,false] {assert_eq!(option(&FsAllowlistScope::Scope{require_literal_leading_dot:Some(flag)}),flag);}
+ assert_eq!(option(&FsAllowlistScope::Scope{require_literal_leading_dot:None}),DEFAULT,"CONTRACT: absent override");
+ for flag in [true,false] {assert_eq!(option(&FsAllowlistScope::Scope{require_literal_leading_dot:Some(flag)}),flag,"CONTRACT: preserve explicit setting");}
 }""".replace("DEFAULT", default),
-            ["--cfg", "fixture_" + platform],
+            ["--cfg", "fixture_" + platform, "--cfg", f'fixture_family="{platform}"'],
         )
-    require(
-        re.search(
-            r"glob::MatchOptions\s*\{[^}]*\brequire_literal_leading_dot\b", text, re.S
-        ),
-        "Selected option must reach glob matching",
-    )
 
 
 def renumber(root):

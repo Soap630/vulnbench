@@ -1,38 +1,38 @@
 case_id,group,title,upstream_repo,category,platform_mechanism,language_mechanism,platform,interaction,verification_scope,base_commit,fixed_commit
 C001,1,校验进程启动参数的可表示性,brettwooldridge/NuProcess,两者兼具,进程启动与外部程序调用,原生函数接口与 ABI,Unix/POSIX 或其他 Unix 系统,Java ↔ 原生 C/C++ 接口,JDK 21，进程工厂由调用记录器代替,4953d61e5fbf853583a52471d97e52e1ac33d6cd,29bc09de561bf00ff9bf77123756363a9709f868
-C002,17,按路径所属平台判断父子目录,withastro/astro,仅跨平台,文件路径与资源定位,,未细分,— —,Node.js 24，执行 TypeScript 路径工具,7a1255f1e6149f9542f083681cf1654414606e41,7da442bb286e0c29e1c9e1add6727b7cbf434f1a
-C003,19,让等价文件名共用归档操作的锁,isaacs/node-tar,仅跨平台,文件路径与资源定位,,macOS,— —,Node.js 24，内存队列，采用 macOS 名称等价样本,a43478c5c51a71ec996cea62ff824eb9dc9dd17c,3b1abfae650056edfabcbe0a0df5954d390521e6
-C004,27,通过文件接口执行复制、移动与删除,electerm/electerm,仅跨语言,,生成代码或命令并解释,— —,JavaScript/TypeScript → 命令解释器,Node.js 24，内存文件接口记录器,fde153d677a170c5816368f6586647f3af4ef284,aa778818843b9c083bd711cd04644d102fcb5a42
-C005,47,让桌面共享源的可见时间与选择器一致,jitsi/jitsi-meet-electron-sdk,仅跨平台,网页与宿主权限,,未细分,— —,Node.js 24，Electron 会话与枚举接口由内存替身提供,002dae740e63a225c0bc8ed7bd53ed7ce104ebc8,144080fdddad2d11f7380475d4ac9bcf379cd035
+C002,17,按路径所属平台判断父子目录,withastro/astro,仅跨平台,文件路径与资源定位,,未细分,—,Node.js 24，执行 TypeScript 路径工具,7a1255f1e6149f9542f083681cf1654414606e41,7da442bb286e0c29e1c9e1add6727b7cbf434f1a
+C003,19,让等价文件名共用归档操作的锁,isaacs/node-tar,仅跨平台,文件路径与资源定位,,macOS,—,Node.js 24，内存队列，采用 macOS 名称等价样本,a43478c5c51a71ec996cea62ff824eb9dc9dd17c,3b1abfae650056edfabcbe0a0df5954d390521e6
+C004,27,通过文件接口执行复制、移动与删除,electerm/electerm,仅跨语言,,生成代码或命令并解释,—,JavaScript/TypeScript → 命令解释器,Node.js 24，内存文件接口记录器,fde153d677a170c5816368f6586647f3af4ef284,aa778818843b9c083bd711cd04644d102fcb5a42
+C005,47,让桌面共享源的可见时间与选择器一致,jitsi/jitsi-meet-electron-sdk,仅跨平台,网页与宿主权限,,未细分,—,Node.js 24，Electron 会话与枚举接口由内存替身提供,002dae740e63a225c0bc8ed7bd53ed7ce104ebc8,144080fdddad2d11f7380475d4ac9bcf379cd035
 C006,55,对齐 illumos 账户查询的 ABI,ardaku/whoami,两者兼具,原生数据结构与资源管理,原生函数接口与 ABI,BSD、Unix/POSIX 或其他 Unix 系统,Rust ↔ C 或 C ABI,Rust 1.85，LP64 布局与函数声明检查,953e702c0b24789a359a4027818af53bcb979db6,d6ee13ed9e818aa51b8d86d95e8009a376289a40
-C007,61,更新 Java SDK 使用的证书信任库组件,aws/aws-iot-device-sdk-java-v2,仅跨平台,身份、权限与沙箱,,Unix/POSIX 或其他 Unix 系统,— —,解析历史 Maven POM 的依赖声明,c20e36ac61a35c17a83b31048cf1d64b921b87c0,67950ad2a02f2f9355c310b69dc9226b017f32f2
-C008,72,先完成框架路径验证，再读取文件元数据,streamlit/streamlit,仅跨平台,文件路径与资源定位,,Windows,— —,Python 3.12，框架与文件元数据接口记录器,40303e18123071595ae66fd7ee36d47ff743dbde,3a639859cfdfba2187c81897d44a3e33825eb0a3
-C009,75,让文件排除清单覆盖大小写等价名称,gradio-app/gradio,仅跨平台,文件路径与资源定位,,未细分,— —,Python 3.12，路径授权函数,345851d7a071b59f0e9b2cefd8c720a6747e9918,6b63fdec441b5c9bf910f910a2505d8defbb6bf8
+C007,61,更新 Java SDK 使用的证书信任库组件,aws/aws-iot-device-sdk-java-v2,仅跨平台,身份、权限与沙箱,,Unix/POSIX 或其他 Unix 系统,—,解析历史 Maven POM 的依赖声明,c20e36ac61a35c17a83b31048cf1d64b921b87c0,67950ad2a02f2f9355c310b69dc9226b017f32f2
+C008,72,先完成框架路径验证，再读取文件元数据,streamlit/streamlit,仅跨平台,文件路径与资源定位,,Windows,—,Python 3.12，框架与文件元数据接口记录器,40303e18123071595ae66fd7ee36d47ff743dbde,3a639859cfdfba2187c81897d44a3e33825eb0a3
+C009,75,让文件排除清单覆盖大小写等价名称,gradio-app/gradio,仅跨平台,文件路径与资源定位,,未细分,—,Python 3.12，路径授权函数,345851d7a071b59f0e9b2cefd8c720a6747e9918,6b63fdec441b5c9bf910f910a2505d8defbb6bf8
 C010,80,对称释放线程统计使用的平台资源,jzeuzs/thread-amount,两者兼具,原生数据结构与资源管理,原生函数接口与 ABI,Windows、macOS,Rust ↔ C/C++ 接口,Rust 1.85，两个后端分别使用资源计数替身,0c9709ee48cd18eed36b336433084818abe0317a,28860d4a38286609cb884c13b5b7941edc2390e5
-C011,87,在 iOS 查看器不可用时正常打开链接,quasarframework/quasar,仅跨平台,网页与宿主权限,,iOS,— —,Node.js 24，浏览器及 iOS 插件调用记录器,b03f8a31ec6092fe2029cef51e03ac50840e67c9,52d874bf55309dd3656fb02aed033ab025d477ec
-C012,92,保持 Xonsh 激活脚本文字与源码编码无关,pypa/virtualenv,仅跨语言,,生成代码或命令并解释,— —,Python → 命令解释器,Python 3.12，调用真实激活器并对生成字面量做往返检查,f61b6ac872d6f4cd68914abad2b9c769e27ef6c2,e5fc2e6e189a877ff559af288919e3525d13e5e0
-C013,111,统一上传对象的展示文件名,zauberzeug/nicegui,仅跨平台,文件路径与资源定位,,Windows,— —,Python 3.12，内存上传对象,2580928afff6e34d31b77ff22769d773feb817a8,d38a702e3af2da5b0708f689be8d71413fc77056
-C014,116,为池化缓冲区计算正确的原生视图位置,netty/netty-incubator-codec-ohttp,仅跨语言,,原生函数接口与 ABI,— —,Java ↔ 原生 C/C++ 接口,JDK 21，地址用整数标签表示，编译生产换算逻辑,28f977f293591a4e837bd59ceb441f9f70349915,7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9
-C015,118,区分普通媒体输出与显式快捷方式导出,yt-dlp/yt-dlp,仅跨平台,文件路径与资源定位,,Windows、macOS、Linux,— —,Python 3.12，扩展名策略及显式导出的命名阶段,3ba1534fa3f55ddb599a891b544ec96e5a15f3cc,e578e265f7c6ca94a74b30e0d8d6196a4d19fb6a
-C016,120,在 Python 与原生滤镜入口统一卷积核列数约束,thumbor/thumbor,仅跨语言,,原生函数接口与 ABI,— —,Python ↔ C,Python 3.12、C++20，检查参数规则并编译 C 入口校验部分,2c716119de986cfc68c7071af52a98187e006023,447e192e3fb92e64c12e5354a56a4a7133f69d73
+C011,87,在 iOS 查看器不可用时正常打开链接,quasarframework/quasar,仅跨平台,网页与宿主权限,,iOS,—,Node.js 24，浏览器及 iOS 插件调用记录器,b03f8a31ec6092fe2029cef51e03ac50840e67c9,52d874bf55309dd3656fb02aed033ab025d477ec
+C012,92,保持 Xonsh 激活脚本文字与源码编码无关,pypa/virtualenv,仅跨语言,,生成代码或命令并解释,—,Python → 命令解释器,Python 3.12，调用真实激活器并对生成字面量做往返检查,f61b6ac872d6f4cd68914abad2b9c769e27ef6c2,e5fc2e6e189a877ff559af288919e3525d13e5e0
+C013,111,统一上传对象的展示文件名,zauberzeug/nicegui,仅跨平台,文件路径与资源定位,,Windows,—,Python 3.12，内存上传对象,2580928afff6e34d31b77ff22769d773feb817a8,d38a702e3af2da5b0708f689be8d71413fc77056
+C014,116,为池化缓冲区计算正确的原生视图位置,netty/netty-incubator-codec-ohttp,仅跨语言,,原生函数接口与 ABI,—,Java ↔ 原生 C/C++ 接口,JDK 21，地址用整数标签表示，编译生产换算逻辑,28f977f293591a4e837bd59ceb441f9f70349915,7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9
+C015,118,区分普通媒体输出与显式快捷方式导出,yt-dlp/yt-dlp,仅跨平台,文件路径与资源定位,,Windows、macOS、Linux,—,Python 3.12，扩展名策略及显式导出的命名阶段,3ba1534fa3f55ddb599a891b544ec96e5a15f3cc,e578e265f7c6ca94a74b30e0d8d6196a4d19fb6a
+C016,120,在 Python 与原生滤镜入口统一卷积核列数约束,thumbor/thumbor,仅跨语言,,原生函数接口与 ABI,—,Python ↔ C,Python 3.12、C++20，检查参数规则并编译 C 入口校验部分,2c716119de986cfc68c7071af52a98187e006023,447e192e3fb92e64c12e5354a56a4a7133f69d73
 C017,124,让 Windows 图片查看器按原始路径打开文件,python-pillow/Pillow,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,Windows,Python → 命令解释器,Python 3.12，Windows 查看器及清理接口记录器,87e788339e8746e7ceb8e901df9b0c7fda55e975,8404ea5fe5df40fc34aa1e51403dd6fce0778b8a
-C018,126,在流式哈希进入 JNI 前验证切片,yawkat/lz4-java,仅跨语言,,原生函数接口与 ABI,— —,Java ↔ 原生 C/C++ 接口,JDK 21，编译实际 Java 类并用计数器替代 JNI,5a5bd584a60058e64b8abd3cd0987b68d22d6392,dbd86d04b8dd716e1c2bc626be54189997d910da
-C019,136,让开发者工具中的“在文件夹显示”遵守工作区范围,electron/electron,仅跨平台,网页与宿主权限,,未细分,— —,C++20，偏好设置与文件管理器使用记录器,4bd7aa8d98036a149ba745570c4644e04528a858,10fb5b39c5287f70c4bbcab4c24197f3871ec322
-C020,154,为同一仓库操作绑定可信的 Git 程序,github/git-sizer,仅跨平台,进程启动与外部程序调用,,Windows,— —,Go 1.23，程序解析与命令构造记录器,25d20f909794832c75d56cfb0444535200925ed4,38400d6ddd79325e956b00ff584cfcc8dd96d536
-C021,193,重编号时释放原目标描述符的资源,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,— —,Wasm 客体或组件 ↔ 宿主或组件,Rust 1.85，内存描述符表,d02210b714962f2c66891a8ee9d5d034bfb626f1,100bfe27253d2ce5154ddddf66d06e30f3fa6824
-C022,200,让单次 JVM 调用遵守选项策略,nltk/nltk,仅跨语言,,通信与网页原生桥,— —,Python ↔ JVM 工具,Python 3.12，进程调用记录器,5f39cb391eda689af5c8de5e3a8e758776c9c9dd,8fa9650b6009aacfdebbc33d2a08d32c0858ea6c
-C023,221,统一字形名称写入接口的 Wasm 签名,harfbuzz/harfbuzz,仅跨语言,,多语言运行时与组件接口,— —,Wasm 客体或组件 ↔ 宿主或组件,C++20，导入表检查和宿主回调替身,e0f6fbfadc9eab8008226c9324e9df8ed6c182e8,5e821de8256d01780566b5c8ab7886fae4c93da8
-C024,248,在构造解压字典时验证数组切片,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,— —,Java ↔ 原生 C/C++ 接口,JDK 21，替换原生构造入口,ff385b2f3c6a6911d993871faa077b1e89472509,b74ab242d640c40897e62aab4c744ddfad1f915f
-C025,312,将内嵌 Android 认证 Activity 限定在应用内部,AzureAD/microsoft-authentication-library-for-dotnet,仅跨平台,身份、权限与沙箱,,Android,— —,检查 C# Activity 元数据，不启动 Android,0876d2bc701b382eb30053372f2ff94ee51540b1,413e319472ccf48c86647f19fa2aa49ff6038488
-C026,322,让两份 Web 服务器保护规则采用一致的大小写语义,getgrav/grav,仅跨平台,文件路径与资源定位,,未细分,— —,解析两份 Apache RewriteRule 并在内存中匹配名称,907116268ad4f48be7472c57f64981918578599a,8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1
-C027,331,批量环境访问须遵守完整授权,denoland/deno,仅跨语言,,多语言运行时与组件接口,— —,JavaScript ↔ Rust,Rust 1.85，检查生产授权入口，后端只记录授权状态,81da8139af85a0cb7efa9050ae6b5461b3614077,2959e083912420988066a001c2b2d6732a1b562f
-C028,340,固定当前用户安装模式调用的系统解释器,electron-userland/electron-builder,仅跨平台,进程启动与外部程序调用,,Windows,— —,离线解析 NSIS 当前用户安装分支,89656087d683dbe53240c920a684092b70d638db,8f4acff3c2d45c1cb07779bb3fe79644408ee387
-C029,343,按操作系统设置文件范围的隐藏名称默认值,tauri-apps/tauri,仅跨平台,文件路径与资源定位,,Linux、macOS,— —,Rust 1.85，分别编译两种条件分支,28921cb8e89351ba04f8c19b7ae9c9abcd5a0d4c,066c09a6ea06f42f550d090715e06beb65cd5564
-C030,344,避免将加密密钥写入 Android 存储诊断日志,mrousavy/react-native-mmkv,仅跨平台,身份、权限与沙箱,,Android,— —,C++20，日志与存储后端记录器,f564552f262c0a446520fd03f83cd8656acd1917,a8995ccb7184281f7d168bad3e9987c9bd05f00d
-C031,165,让 C++ 外部引用随对象复制、移动与析构正确管理根,bytecodealliance/wasmtime,仅跨语言,,原生函数接口与 ABI,— —,C/C++ API ↔ Wasm 引用,C++20，执行生产 ExternRef 包装类；由内存句柄表记录引用所有权,7129b4b9a0bd0b3bfa4cb6c128e3735864b52103,adff9d9d0f09569203709d5687e5a7dc8e1ad0a3
-C032,222,明确 Android 媒体格式缓冲区的存储所有权,FFmpeg/FFmpeg,仅跨语言,,原生函数接口与 ABI,— —,Java ↔ 原生 C/C++ 接口,C++20 兼容编译选取的 C 写入函数与 JNI 注册表；JNI 和分配由内存替身模拟,d65fd5581d7e28dc063a35ccb7ef88ee0b7417f5,e5d295b3cd467fc713300e208ba2dacc7ff603a0
-C033,332,让异步主机名查询在回调结束前持有所属通道,saghul/pycares,仅跨语言,,原生函数接口与 ABI,— —,Python ↔ C,Python 3.12，执行查询登记和主机结果回调，使用内存队列代替 c-ares,ca0a4c9c59ec193630a5cac6f3f753d10dcbb8b5,ebfd7d71eb8e74bc1057a361ea79a5906db510d4
-C034,342,限定 Android 生物识别 Activity 的注册范围,NiklasMerz/cordova-plugin-fingerprint-aio,仅跨平台,身份、权限与沙箱,,Android,— —,解析历史 Cordova plugin.xml 中注入 Android 应用清单的配置,7d2b89449763cad5445e9e7ff38ccce9d1048e1c,48d1c067f85003d36729e7b3d2e5c624206cc201
+C018,126,在流式哈希进入 JNI 前验证切片,yawkat/lz4-java,仅跨语言,,原生函数接口与 ABI,—,Java ↔ 原生 C/C++ 接口,JDK 21，编译实际 Java 类并用计数器替代 JNI,5a5bd584a60058e64b8abd3cd0987b68d22d6392,dbd86d04b8dd716e1c2bc626be54189997d910da
+C019,136,让开发者工具中的“在文件夹显示”遵守工作区范围,electron/electron,仅跨平台,网页与宿主权限,,未细分,—,C++20，偏好设置与文件管理器使用记录器,4bd7aa8d98036a149ba745570c4644e04528a858,10fb5b39c5287f70c4bbcab4c24197f3871ec322
+C020,154,为同一仓库操作绑定可信的 Git 程序,github/git-sizer,仅跨平台,进程启动与外部程序调用,,Windows,—,Go 1.23，程序解析与命令构造记录器,25d20f909794832c75d56cfb0444535200925ed4,38400d6ddd79325e956b00ff584cfcc8dd96d536
+C021,193,重编号时释放原目标描述符的资源,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,—,Wasm 客体或组件 ↔ 宿主或组件,Rust 1.85，内存描述符表,d02210b714962f2c66891a8ee9d5d034bfb626f1,100bfe27253d2ce5154ddddf66d06e30f3fa6824
+C022,200,让单次 JVM 调用遵守选项策略,nltk/nltk,仅跨语言,,通信与网页原生桥,—,Python ↔ JVM 工具,Python 3.12，进程调用记录器,5f39cb391eda689af5c8de5e3a8e758776c9c9dd,8fa9650b6009aacfdebbc33d2a08d32c0858ea6c
+C023,221,统一字形名称写入接口的 Wasm 签名,harfbuzz/harfbuzz,仅跨语言,,多语言运行时与组件接口,—,Wasm 客体或组件 ↔ 宿主或组件,C++20，导入表检查和宿主回调替身,e0f6fbfadc9eab8008226c9324e9df8ed6c182e8,5e821de8256d01780566b5c8ab7886fae4c93da8
+C024,248,在构造解压字典时验证数组切片,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,—,Java ↔ 原生 C/C++ 接口,JDK 21，替换原生构造入口,ff385b2f3c6a6911d993871faa077b1e89472509,b74ab242d640c40897e62aab4c744ddfad1f915f
+C025,312,将内嵌 Android 认证 Activity 限定在应用内部,AzureAD/microsoft-authentication-library-for-dotnet,仅跨平台,身份、权限与沙箱,,Android,—,检查 C# Activity 元数据，不启动 Android,0876d2bc701b382eb30053372f2ff94ee51540b1,413e319472ccf48c86647f19fa2aa49ff6038488
+C026,322,让两份 Web 服务器保护规则采用一致的大小写语义,getgrav/grav,仅跨平台,文件路径与资源定位,,未细分,—,解析两份 Apache RewriteRule 并在内存中匹配名称,907116268ad4f48be7472c57f64981918578599a,8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1
+C027,331,批量环境访问须遵守完整授权,denoland/deno,仅跨语言,,多语言运行时与组件接口,—,JavaScript ↔ Rust,Rust 1.85，检查生产授权入口，后端只记录授权状态,81da8139af85a0cb7efa9050ae6b5461b3614077,2959e083912420988066a001c2b2d6732a1b562f
+C028,340,固定当前用户安装模式调用的系统解释器,electron-userland/electron-builder,仅跨平台,进程启动与外部程序调用,,Windows,—,离线解析 NSIS 当前用户安装分支,89656087d683dbe53240c920a684092b70d638db,8f4acff3c2d45c1cb07779bb3fe79644408ee387
+C029,343,按操作系统设置文件范围的隐藏名称默认值,tauri-apps/tauri,仅跨平台,文件路径与资源定位,,Linux、macOS,—,Rust 1.85，分别编译两种条件分支,28921cb8e89351ba04f8c19b7ae9c9abcd5a0d4c,066c09a6ea06f42f550d090715e06beb65cd5564
+C030,344,避免将加密密钥写入 Android 存储诊断日志,mrousavy/react-native-mmkv,仅跨平台,身份、权限与沙箱,,Android,—,C++20，日志与存储后端记录器,f564552f262c0a446520fd03f83cd8656acd1917,a8995ccb7184281f7d168bad3e9987c9bd05f00d
+C031,165,让 C++ 外部引用随对象复制、移动与析构正确管理根,bytecodealliance/wasmtime,仅跨语言,,原生函数接口与 ABI,—,C/C++ API ↔ Wasm 引用,C++20，执行生产 ExternRef 包装类；由内存句柄表记录引用所有权,7129b4b9a0bd0b3bfa4cb6c128e3735864b52103,adff9d9d0f09569203709d5687e5a7dc8e1ad0a3
+C032,222,明确 Android 媒体格式缓冲区的存储所有权,FFmpeg/FFmpeg,仅跨语言,,原生函数接口与 ABI,—,Java ↔ 原生 C/C++ 接口,C++20 兼容编译选取的 C 写入函数与 JNI 注册表；JNI 和分配由内存替身模拟,d65fd5581d7e28dc063a35ccb7ef88ee0b7417f5,e5d295b3cd467fc713300e208ba2dacc7ff603a0
+C033,332,让异步主机名查询在回调结束前持有所属通道,saghul/pycares,仅跨语言,,原生函数接口与 ABI,—,Python ↔ C,Python 3.12，执行查询登记和主机结果回调，使用内存队列代替 c-ares,ca0a4c9c59ec193630a5cac6f3f753d10dcbb8b5,ebfd7d71eb8e74bc1057a361ea79a5906db510d4
+C034,342,限定 Android 生物识别 Activity 的注册范围,NiklasMerz/cordova-plugin-fingerprint-aio,仅跨平台,身份、权限与沙箱,,Android,—,解析历史 Cordova plugin.xml 中注入 Android 应用清单的配置,7d2b89449763cad5445e9e7ff38ccce9d1048e1c,48d1c067f85003d36729e7b3d2e5c624206cc201
 C035,74,识别 Cygwin 路径中的两种分隔符,rust-lang/rust,仅跨平台,文件路径与资源定位,,Cygwin、Unix,—,在 Linux 上分别编译 Cygwin 和 Unix 的路径分隔符分支，检查两类分隔符函数及默认分隔符,015c7770ec0ffdba9ff03f1861144a827497f8ca,3cb0cba054d9d1871f3a10345d5c30cfc7ac214c
 C036,281,限定 Pake 默认桌面权限的适用范围,tw93/pake,两者兼具,网页与宿主权限,通信与网页原生桥,桌面 WebView,WebView ↔ Tauri,解析随源码分发的默认本地 capability，检查页面适用范围和本地窗口权限，不运行生成器或桌面宿主,9c674e48bc16d7f0bc872dabfa67d0f17c377c68,211e1eb9797adfe5f18b887fbd163dccc976a34a
 C037,328,更新 Jenkins 插件使用的 Groovy 沙箱依赖,jenkinsci/script-security-plugin,仅跨语言,,多语言运行时与组件接口,JVM,Java ↔ Groovy,解析历史插件 POM 中编译期及运行期生效的 groovy-sandbox 依赖和 Groovy 排除项,7bc8d0640f1ef5467b11ae52cf3341d98792ada0,16c862ae9d4038a3edbd8bdfb0fd1401a509d56b

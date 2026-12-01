@@ -13,7 +13,7 @@
     "https://github.com/quasarframework/quasar/security/advisories/GHSA-89vp-x45c-52cq"
   ],
   "platform": "iOS",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C011",
   "title": "在 iOS 查看器不可用时正常打开链接",
   "verification_scope": "Node.js 24，浏览器及 iOS 插件调用记录器",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "830424149e83c3b9caa4243c36e73ac1b024b501fea99f8a22138b86eedc8d47"
+    }
+  }
 }

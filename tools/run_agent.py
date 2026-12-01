@@ -4,9 +4,17 @@ import argparse
 import csv
 import json
 import os
+import selectors
+import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
+
+if __package__:
+    from .release import grader_image
+else:
+    from release import grader_image
 
 os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
@@ -15,6 +23,7 @@ from minisweagent.agents.default import DefaultAgent
 from minisweagent.exceptions import Submitted
 from minisweagent.models import get_model
 
+HOST_COMMAND_TIMEOUT = 120
 FINISH = "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
 PROMPT = f"""你是代码修复 agent。阅读 /task/ISSUE.md 和 /task/dev/README.md，修改
 /task/source/ 中的历史源码以满足题面并保留已有正常行为。使用 bash 工具，可以反复
@@ -23,7 +32,15 @@ PROMPT = f"""你是代码修复 agent。阅读 /task/ISSUE.md 和 /task/dev/READ
 
 
 def capture(args):
-    return subprocess.check_output(args, text=True).strip()
+    return subprocess.check_output(args, text=True, timeout=30).strip()
+
+
+def revision(root):
+    if not (root / ".git").exists():
+        return {"bench_commit": None, "bench_dirty": None}
+    commit = capture(["git", "-C", root, "rev-parse", "HEAD"])
+    dirty = bool(capture(["git", "-C", root, "status", "--porcelain"]))
+    return {"bench_commit": commit, "bench_dirty": dirty}
 
 
 def write_json(path, data):
@@ -55,13 +72,30 @@ class CaseEnvironment:
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             stdin=subprocess.DEVNULL,
+            start_new_session=True,
         ) as proc:
             kept = bytearray()
             size = 0
-            while chunk := proc.stdout.read(16384):
-                size += len(chunk)
-                kept.extend(chunk[: max(0, 16000 - len(kept))])
-            rc = proc.wait()
+            deadline = time.monotonic() + HOST_COMMAND_TIMEOUT
+            try:
+                with selectors.DefaultSelector() as poll:
+                    poll.register(proc.stdout, selectors.EVENT_READ)
+                    while True:
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0 or not poll.select(remaining):
+                            raise subprocess.TimeoutExpired(args, HOST_COMMAND_TIMEOUT)
+                        chunk = os.read(proc.stdout.fileno(), 16384)
+                        if not chunk:
+                            break
+                        size += len(chunk)
+                        kept.extend(chunk[:max(0, 16000 - len(kept))])
+                rc = proc.wait(timeout=max(0, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                raise RuntimeError(f"Task container exceeded the {HOST_COMMAND_TIMEOUT}-second host timeout") from None
         output = kept.decode(errors="replace")
         if rc and output.startswith(
             (
@@ -86,9 +120,8 @@ def run(args):
         case_ids = {row["case_id"] for row in csv.DictReader(f)}
     if args.case not in case_ids:
         raise ValueError(f"Case {args.case!r} is absent from the selected release")
-    batch = next((tag for tag in ("batch5", "batch4", "batch3", "batch2")
-                  if (bench.parent / f"acceptance-{tag}.json").is_file()), "batch1")
-    grader = args.grader or f"vulnbench-repair:{batch}"
+    grader = args.grader or grader_image(bench.parent)
+    release_revision = revision(bench.parent)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     task = out / "task"
@@ -101,13 +134,14 @@ def run(args):
         "model": args.model,
         "agent": "mini-swe-agent",
         "agent_version": __version__,
-        "bench_commit": capture(["git", "-C", bench.parent, "rev-parse", "HEAD"]),
+        **release_revision,
         "solver_image": json.loads((task / "task.json").read_text())["image"],
         "grader_image": grader_id,
         "prompt": PROMPT,
         "step_limit": 30,
         "wall_time_limit_seconds": 1200,
         "command_timeout_seconds": 90,
+        "host_command_timeout_seconds": HOST_COMMAND_TIMEOUT,
     }
     write_json(out / "run.json", run_info)
     if args.smoke:
@@ -148,6 +182,8 @@ def run(args):
             "docker",
             "run",
             "--rm",
+            "--platform",
+            "linux/amd64",
             "--network",
             "none",
             "--read-only",
@@ -170,6 +206,7 @@ def run(args):
             "/submission.patch",
         ],
         capture_output=True,
+        timeout=150,
         text=True,
     )
     if result.returncode not in (0, 1):

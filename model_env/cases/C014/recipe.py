@@ -8,22 +8,14 @@ def generate(root, platform):
     adapter = source(root, "BoringSSL.java")
     methods = []
     for m in re.finditer(
-        r"(?:private\s+)?static\s+long\s+\w+\s*\((?:ByteBuf|ByteBuffer)\s+\w+[^)]*\)\s*(?=\{)",
+        r"static\s+long\s+\w+\s*\([^)]*\b(?:ByteBuf|ByteBuffer)\b[^)]*\)\s*(?=\{)",
         adapter,
     ):
         methods.append(m[0] + body(adapter[m.start() :], re.escape(m[0])))
     operation = source(root, "BoringSSLCryptoOperation.java")
     nonce = source(root, "BoringSSLAEADContext.java")
-    expressions = [
-        re.search(r"\b" + n + r"\s*=\s*([^;]+);", text)[1]
-        for n, text in [
-            ("directAadAddress", operation),
-            ("directInAddress", operation),
-            ("directOutAddress", operation),
-            ("nonceAddress", nonce[nonce.index("long computeNext(") :]),
-        ]
-    ]
-
+    operation = re.sub(r"(?m)^(?:package |import io\.netty\.)[^;]+;", "", operation)
+    nonce_class = "class Nonce " + body(nonce, r"\bclass Nonce\b")
     stub = """
 import java.nio.ByteBuffer;
 class ByteBuf {
@@ -41,6 +33,11 @@ class ByteBuf {
     int capacity(){return size;}
     int readableBytes(){return writer-reader;}
     int writableBytes(){return size-writer;}
+    void skipBytes(int n){} void ensureWritable(int n){} void release(){}
+    void writerIndex(int n){} void setByte(int pos,int value){}
+    ByteBuf writeBytes(byte[] data){return this;}
+    ByteBuf writeBytes(ByteBuf src){return this;}
+    ByteBuf writeBytes(ByteBuf src,int off,int len){return this;}
     ByteBuffer internalNioBuffer(int offset,int length){
         var b=ByteBuffer.allocateDirect(start+size).position(start+offset).limit(start+offset+length);
         BoringSSL.labels.put(b,(long)base);
@@ -52,9 +49,22 @@ class BoringSSL {
     static long memory_address(ByteBuffer buf){return labels.get(buf);}
 """
     stub += "\n".join(methods) + "\n}\n"
-    return {
-        "Buffers.java": stub
-        + "class Buffers { static long[] labels(ByteBuf directAad,ByteBuf directIn,ByteBuf directOut,ByteBuf nonce){ return new long[]{"
-        + ",".join(expressions)
-        + "};}}"
+    stub += """
+interface ByteBufAllocator { ByteBuf directBuffer(int size); }
+class CryptoException extends RuntimeException { CryptoException(String msg){super(msg);} }
+class Buffers extends BoringSSLCryptoOperation {
+    long[] addresses = new long[4];
+    int maxOutLen(long ctx,int size){return size;}
+    int execute(long ctx, ByteBufAllocator alloc,long aad,int a,long in,int b,long out,int c){
+        addresses[0]=aad; addresses[1]=in; addresses[2]=out;
+        return 0;
     }
+    static long[] labels(ByteBuf aad,ByteBuf in,ByteBuf out,ByteBuf nonce){
+        Buffers probe = new Buffers();
+        probe.execute(0, size -> out, aad, in, out);
+        probe.addresses[3] = new Nonce(new byte[8]).computeNext(size -> nonce);
+        return probe.addresses;
+    }
+}
+"""
+    return {"Buffers.java": stub + nonce_class, "BoringSSLCryptoOperation.java": operation}

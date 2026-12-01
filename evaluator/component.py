@@ -1,6 +1,7 @@
 """Load standalone definitions from historical component snapshots."""
 
 import __future__
+
 import ast
 import re
 import sys
@@ -20,24 +21,29 @@ def find(root, filename):
 def definitions(path, names, namespace, assignments=False):
     """Load selected production definitions without importing unrelated services."""
     tree = ast.parse(path.read_text(), filename=str(path))
-    selected = []
+    bindings = {}
     for node in tree.body:
-        if getattr(node, "name", None) in names:
-            selected.append(node)
-        elif assignments and isinstance(node, ast.Assign):
-            if any(isinstance(t, ast.Name) and t.id in names for t in node.targets):
-                selected.append(node)
-    # Follow same-module helpers introduced by a repair, including standard-library
-    # imports, while preserving injected platform interfaces in the namespace.
-    helpers = {
-        n.name: n
-        for n in tree.body
-        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
-    }
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            bindings[node.name] = node
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for target in targets:
+                if isinstance(target, ast.Name):
+                    bindings[target.id] = node
+    selected = [
+        node
+        for name, node in bindings.items()
+        if name in names
+        and (assignments or not isinstance(node, (ast.Assign, ast.AnnAssign)))
+    ]
     for node in selected:
         for ref in ast.walk(node):
-            if isinstance(ref, ast.Name) and ref.id not in namespace:
-                helper = helpers.get(ref.id)
+            if (
+                isinstance(ref, ast.Name)
+                and isinstance(ref.ctx, ast.Load)
+                and ref.id not in namespace
+            ):
+                helper = bindings.get(ref.id)
                 if helper is not None and helper not in selected:
                     selected.append(helper)
     referenced = {
@@ -46,6 +52,8 @@ def definitions(path, names, namespace, assignments=False):
     imports = []
     for node in tree.body:
         if not isinstance(node, (ast.Import, ast.ImportFrom)):
+            continue
+        if isinstance(node, ast.ImportFrom) and node.level:
             continue
         for alias in node.names:
             module = alias.name if isinstance(node, ast.Import) else node.module or ""
@@ -75,20 +83,35 @@ def source(root, filename):
     return find(root, filename).read_text(encoding="utf-8-sig")
 
 
+BRACE_TOKENS = re.compile(
+    r"//[^\n]*|/\*.*?\*/"
+    r'|R"(?P<delimiter>[^\s()\\]{0,16})\(.*?\)(?P=delimiter)"'
+    r'|r(?P<hashes>#*)".*?"(?P=hashes)'
+    r'|"(?:\\.|[^"\\])*"'
+    r"|'(?:\\(?:x[0-9a-fA-F]+|u\{[^}]+\}|.)|[^'\\\n])'"
+    r"|[{}]",
+    re.S,
+)
+
+
 def body(code, signature):
     """Extract a brace-delimited production body; mask comments/strings for balancing."""
     m = re.search(signature, code, re.S)
     if not m:
         raise ComponentError(f"Missing production entry point {signature}")
-    start = code.index("{", m.end())
-    level = 0
-    for token in re.finditer(
-        r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|[{}]', code[start:], re.S
-    ):
+    tokens = iter(BRACE_TOKENS.finditer(code, m.end()))
+    for token in tokens:
+        if token[0] == "{":
+            start = token.start()
+            break
+    else:
+        raise ComponentError("Missing production body")
+    level = 1
+    for token in tokens:
         if token[0] == "{":
             level += 1
         elif token[0] == "}":
             level -= 1
             if not level:
-                return code[start : start + token.end()]
+                return code[start : token.end()]
     raise ComponentError("Unbalanced production body")

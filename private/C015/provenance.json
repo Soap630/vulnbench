@@ -13,7 +13,7 @@
     "https://github.com/yt-dlp/yt-dlp/security/advisories/GHSA-c6mh-fpjc-4pr3"
   ],
   "platform": "Windows、macOS、Linux",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C015",
   "title": "区分普通媒体输出与显式快捷方式导出",
   "verification_scope": "Python 3.12，扩展名策略及显式导出的命名阶段",
@@ -46,5 +46,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+    }
+  }
 }

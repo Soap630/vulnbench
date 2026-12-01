@@ -12,7 +12,7 @@
   "sources": [
     "https://github.com/thumbor/thumbor/security/advisories/GHSA-cqjp-jf4r-h5q9"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Python ↔ C",
   "case_id": "C016",
   "title": "在 Python 与原生滤镜入口统一卷积核列数约束",
@@ -54,5 +54,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "5ef586989ee92537e76b25006f202883c4859427382fb844d7a8f9b6788af5dd"
+    }
+  }
 }

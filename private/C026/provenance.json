@@ -15,7 +15,7 @@
     "https://github.com/getgrav/grav/blob/8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1/.htaccess#L60"
   ],
   "platform": "未细分",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C026",
   "title": "让两份 Web 服务器保护规则采用一致的大小写语义",
   "verification_scope": "解析两份 Apache RewriteRule 并在内存中匹配名称",
@@ -48,5 +48,13 @@
   },
   "licenses": [
     "LICENSE.txt"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "f2e26236007e3125997052a99358ff8d3fb8294d0ad6c20853692e3abb0d6a0e"
+    }
+  }
 }

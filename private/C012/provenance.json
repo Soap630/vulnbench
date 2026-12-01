@@ -12,7 +12,7 @@
   "sources": [
     "https://github.com/pypa/virtualenv/security/advisories/GHSA-394h-qwmc-48pf"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Python → 命令解释器",
   "case_id": "C012",
   "title": "保持 Xonsh 激活脚本文字与源码编码无关",
@@ -46,5 +46,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "38ef740a641ff08df082680e98ab30d09badccee9e5fb686bce21212f3a663f0"
+    }
+  }
 }

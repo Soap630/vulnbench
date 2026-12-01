@@ -6,8 +6,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from batch2_checks import adapter
-from support import require, run_process
+from support import adapter, require, run_process
 
 
 def path_separators(root):

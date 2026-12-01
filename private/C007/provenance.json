@@ -13,7 +13,7 @@
     "https://github.com/advisories/GHSA-c4rh-4376-gff4"
   ],
   "platform": "Unix/POSIX 或其他 Unix 系统",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C007",
   "title": "更新 Java SDK 使用的证书信任库组件",
   "verification_scope": "解析历史 Maven POM 的依赖声明",
@@ -39,5 +39,18 @@
   "licenses": [
     "LICENSE",
     "NOTICE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "f3073600a5b06bb4b53594a1941035c4af6b78455692181cb24f512c6c5bbba1"
+    },
+    "NOTICE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "4e8e2e95ee644e64c62731aa1b699fd10684204b2ace53b4e4dd9f221c63b574"
+    }
+  }
 }

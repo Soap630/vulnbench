@@ -12,7 +12,7 @@
     "https://github.com/github/git-sizer/security/advisories/GHSA-57q7-rxqq-7vgp"
   ],
   "platform": "Windows",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C020",
   "title": "为同一仓库操作绑定可信的 Git 程序",
   "verification_scope": "Go 1.23，程序解析与命令构造记录器",
@@ -57,5 +57,13 @@
   },
   "licenses": [
     "LICENSE.md"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE.md": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "b77c4d943c496d18fcab9c638e07497caf809b4c72f153cf087a3a29fd67b342"
+    }
+  }
 }

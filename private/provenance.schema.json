@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vulnbench case provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id", "group", "repo", "upstream_repo", "category", "platform_mechanism",
+    "language_mechanism", "title", "description", "platform", "interaction", "verification_scope",
+    "identifiers", "sources", "source_lookup_id", "base_commit", "fixed_commit",
+    "upstream_commit_subject", "files", "licenses", "license_sources", "projection"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "pattern": "^C[0-9]{3}$"},
+    "group": {"type": "integer", "minimum": 1},
+    "repo": {"type": "string"},
+    "upstream_repo": {"type": "string"},
+    "category": {"enum": ["仅跨平台", "仅跨语言", "两者兼具"]},
+    "platform_mechanism": {"type": "string"},
+    "language_mechanism": {"type": "string"},
+    "title": {"type": "string"},
+    "description": {"type": "string"},
+    "platform": {"type": "string"},
+    "interaction": {"type": "string"},
+    "verification_scope": {"type": "string"},
+    "identifiers": {"$ref": "#/$defs/strings"},
+    "sources": {"$ref": "#/$defs/strings"},
+    "source_lookup_id": {"type": ["string", "null"]},
+    "base_commit": {"$ref": "#/$defs/gitHash"},
+    "fixed_commit": {"$ref": "#/$defs/gitHash"},
+    "upstream_commit_subject": {"type": "string"},
+    "projection": {"type": "string"},
+    "files": {
+      "type": "object",
+      "required": ["base", "fixed"],
+      "additionalProperties": false,
+      "properties": {"base": {"$ref": "#/$defs/files"}, "fixed": {"$ref": "#/$defs/files"}}
+    },
+    "licenses": {"$ref": "#/$defs/strings"},
+    "license_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["sha256", "path", "base_git_blob"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {"type": ["string", "null"]},
+          "base_git_blob": {"anyOf": [{"$ref": "#/$defs/gitHash"}, {"type": "null"}]},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "upstream_lines": {"$ref": "#/$defs/lines"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "gitHash": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "lines": {
+      "type": "array",
+      "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["sha256", "git_blob"],
+        "additionalProperties": false,
+        "properties": {
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "git_blob": {"$ref": "#/$defs/gitHash"},
+          "projection": {"type": "string"},
+          "upstream_lines": {"$ref": "#/$defs/lines"}
+        }
+      }
+    }
+  }
+}

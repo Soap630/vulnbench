@@ -13,7 +13,7 @@
     "https://github.com/saghul/pycares/security/advisories/GHSA-5qpg-rh4j-qp35",
     "https://github.com/saghul/pycares/blob/ebfd7d71eb8e74bc1057a361ea79a5906db510d4/src/pycares/__init__.py#L547"
   ],
-  "platform": "— —",
+  "platform": "—",
   "interaction": "Python ↔ C",
   "case_id": "C033",
   "title": "让异步主机名查询在回调结束前持有所属通道",
@@ -104,5 +104,12 @@
   "licenses": [
     "LICENSE"
   ],
-  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。"
+  "projection": "upstream_lines 为原 Git blob 的闭区间行号。按列出次序截取各段，段间插入一个换行；单段保持原字节。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "427bb3a5372024a26e2c290b24382512bcc7ca123431c4dd178dd613beea7eee"
+    }
+  }
 }

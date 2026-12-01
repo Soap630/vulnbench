@@ -2,7 +2,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from support import body, run_process, source
+from support import adapter, run_process, source
 
 
 def compile_probe(files, main):
@@ -90,8 +90,9 @@ def dictionary(root):
 class Probe {
   static int calls;
   public static void main(String[] args) {
-    for (int start = -1; start <= 9; start++) for(int length = -1; length <= 9; length++) {
-      boolean legal = start >= 0 && length >= 0 && start + length <= 8;
+    int[] values = {-1,0,1,2,3,4,5,6,7,8,9,Integer.MAX_VALUE};
+    for (int start : values) for (int length : values) {
+      boolean legal = start >= 0 && length >= 0 && (long)start + length <= 8;
       int before = calls;
       boolean rejected = false;
       try { new ZstdDictDecompress(new byte[8],start,length); }
@@ -134,12 +135,16 @@ def streaming_hash(root):
               static void XXH{bits}_update(long s,byte[] b,int o,int l){{calls++;}}""")
         probe.append(f"""
           {{ var hash = new {name}JNI(0);
-             for(int offset=-1; offset<=5; offset++) for(int len=0; len<=5; len++) {{
+             int[] values = {{-1,0,1,2,3,4,5,Integer.MAX_VALUE}};
+             for(int offset : values) for(int len : values) {{
                int before=XXHashJNI.calls;
-               boolean legal=offset>=0 && offset+len<=4; boolean rejected=false;
+               boolean legal=offset>=0 && len>=0 && (long)offset+len<=4; boolean rejected=false;
                try {{hash.update(new byte[4],offset,len);}}
                catch(IndexOutOfBoundsException | IllegalArgumentException e) {{ rejected=true; }}
-               if(rejected==legal || XXHashJNI.calls!=before+(legal?1:0))
+               boolean bufferRejected = false;
+               try {{net.jpountz.util.ByteBufferUtils.checkRange(java.nio.ByteBuffer.allocate(4),offset,len);}}
+               catch(IndexOutOfBoundsException | IllegalArgumentException e) {{ bufferRejected=true; }}
+               if(rejected==legal || bufferRejected==legal || XXHashJNI.calls!=before+(legal?1:0))
                  throw new AssertionError("CONTRACT: streaming slice crossed the JNI boundary incorrectly");
              }}
           }}""")
@@ -156,53 +161,19 @@ def streaming_hash(root):
 
 
 def pooled_buffers(root):
-    # Use the real address expressions at all four consumers. Values are integer labels,
-    # never native pointers, and the crypto backend is absent from the test process.
-    adapter = source(root, "BoringSSL.java")
-    methods = []
-    for m in re.finditer(
-        r"(?:private\s+)?static\s+long\s+\w+\s*\((?:ByteBuf|ByteBuffer)\s+\w+[^)]*\)\s*(?=\{)",
-        adapter,
-    ):
-        methods.append(m[0] + body(adapter[m.start() :], re.escape(m[0])))
-    operation = source(root, "BoringSSLCryptoOperation.java")
-    nonce = source(root, "BoringSSLAEADContext.java")
-    expressions = [
-        re.search(r"\b" + n + r"\s*=\s*([^;]+);", text)[1]
-        for n, text in [
-            ("directAadAddress", operation),
-            ("directInAddress", operation),
-            ("directOutAddress", operation),
-            ("nonceAddress", nonce[nonce.index("long computeNext(") :]),
-        ]
-    ]
-    files = {
-        "Probe.java": """
-import java.nio.*;
-class ByteBuf {
-  final boolean explicit;
-  ByteBuf(boolean explicit){this.explicit=explicit;}
-  boolean isDirect(){return true;} boolean hasMemoryAddress(){return explicit;}
-  long memoryAddress(){return 1032;} int readerIndex(){return 2;} int writerIndex(){return 5;}
-  int capacity(){return 8;} int readableBytes(){return 3;} int writableBytes(){return 3;}
-  ByteBuffer internalNioBuffer(int offset,int len){return ByteBuffer.allocateDirect(60).position(32+offset).limit(32+offset+len);}
-}
-class BoringSSL { static long memory_address(ByteBuffer unused){return 1000;}
-"""
-        + "\n".join(methods)
-        + """
-}
+    files = adapter("C014").generate(root, "")
+    files["Probe.java"] = """
 class Probe {
- public static void main(String[] args){
-  for(boolean explicit : new boolean[]{true,false}){
-   ByteBuf directIn=new ByteBuf(explicit), directAad=directIn, directOut=directIn, nonce=directIn;
-   long[] got = {"""
-        + ",".join(expressions)
-        + """};
-   if(!java.util.Arrays.equals(got,new long[]{1034,1034,1037,1034}))
-     throw new AssertionError("CONTRACT: native address labels must reflect slice and cursor offsets");
-  }
- }
-}"""
+    public static void main(String[] args) {
+        for (boolean explicit : new boolean[]{true, false}) {
+            var aad = new ByteBuf(1000, 32, 2, 5, 8, explicit);
+            var in = new ByteBuf(2000, 16, 1, 6, 9, explicit);
+            var out = new ByteBuf(3000, 8, 0, 3, 12, explicit);
+            var nonce = new ByteBuf(4000, 24, 3, 4, 16, explicit);
+            long[] labels = Buffers.labels(aad, in, out, nonce);
+            if (!java.util.Arrays.equals(labels, new long[]{1034,2017,3011,4027}))
+                throw new AssertionError("CONTRACT: addresses must include slice and cursor offsets");
+        }
     }
+}"""
     compile_probe(files, "Probe")

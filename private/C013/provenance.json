@@ -13,7 +13,7 @@
     "https://github.com/zauberzeug/nicegui/security/advisories/GHSA-w8wv-vfpc-hw2w"
   ],
   "platform": "Windows",
-  "interaction": "— —",
+  "interaction": "—",
   "case_id": "C013",
   "title": "统一上传对象的展示文件名",
   "verification_scope": "Python 3.12，内存上传对象",
@@ -38,5 +38,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "41c065c2081141886f7d3004e3cd4000c1507cc4bf37a063f12be1d53e9db272"
+    }
+  }
 }

@@ -46,5 +46,13 @@
   },
   "licenses": [
     "LICENSE"
-  ]
+  ],
+  "projection": "按文件条目的 projection 截取源码；未标注的条目保留完整 Git blob。",
+  "license_sources": {
+    "LICENSE": {
+      "path": null,
+      "base_git_blob": null,
+      "sha256": "72c83da241b1e53946675438091c7bcb30e42f9cd87c4f61b420716f8619e969"
+    }
+  }
 }

@@ -1,47 +1,50 @@
 import tempfile
 from pathlib import Path
-from support import run_process, source
+
+from support import adapter, run_process
 
 
 def repository_commands(root):
-    code = source(root, "git.go")
-    start = code.index("type Repository struct")
-    end = code.index("func (repo *Repository) Path()")
-    part = code[start:end]
-    # Bind process construction and safe executable resolution to pure recording packages.
-    files = {
-        "go.mod": "module probe.test\n\ngo 1.20\n",
-        "main.go": 'package main\nimport ("bytes";"errors";"fmt";"os";"path/filepath";"probe.test/exec")\n'
-        + part
-        + """
-func main(){
- repo,err:=NewRepository("fixture"); if err!=nil{panic(err)}
- cmd:=repo.gitCommand("status")
- if len(exec.Paths)!=3{panic("CONTRACT: missing repository operations")}
- for _,p:=range exec.Paths{if p!="/tools/git"{panic("CONTRACT: use one explicitly resolved trusted git path")}}
- if cmd.Args[len(cmd.Args)-1]!="status"{panic("CONTRACT: caller arguments lost")}
-}
-""",
-        "exec/stub.go": """package exec
-type Error struct {Err error}; func(e *Error)Error()string{return "fixture"}
-type ExitError struct {Stderr []byte};func(e *ExitError)Error()string{return "fixture"}
-type Cmd struct {Dir string; Env []string; Args []string}
-var Paths []string
-func Command(name string,args ...string)*Cmd{Paths=append(Paths,name);return &Cmd{Args:args}}
-func(c *Cmd)Output()([]byte,error){if len(Paths)==1{return []byte("work"),nil};return []byte("shallow"),nil}
-""",
-        "safeexec/resolver.go": """package safeexec
-func LookPath(name string)(string,error){return "/tools/"+name,nil}
-""",
+    files = adapter("C020").generate(root, "", record_commands=False)
+    files["probe.go"] = r"""package main
+import ("os"; "path/filepath"; "strings")
+
+// Only the temporary, inert program is on PATH. Its replies model rev-parse.
+const fixtureGit = `#!/bin/sh
+echo "$0" >> "$CALL_LOG"
+case "$*" in
+    *--git-dir) echo .git ;;
+    *--git-path*) echo shallow ;;
+    *status) echo "$GIT_DIR" ;;
+    *) exit 1 ;;
+esac
+`
+func main() {
+    dir, err := os.MkdirTemp("", "git-path-")
+    if err != nil { panic(err) }
+    defer os.RemoveAll(dir)
+    git := filepath.Join(dir, "git")
+    repoPath := filepath.Join(dir, "fixture")
+    gitDir := filepath.Join(repoPath, ".git")
+    log := filepath.Join(dir, "calls")
+    if err := os.MkdirAll(gitDir, 0700); err != nil { panic(err) }
+    if err := os.WriteFile(git, []byte(fixtureGit), 0700); err != nil { panic(err) }
+    os.Setenv("PATH", dir)
+    os.Setenv("CALL_LOG", log)
+    repo, err := NewRepository(repoPath)
+    if err != nil { panic(err) }
+    os.Setenv("PATH", "")
+    if err := os.Chdir(repoPath); err != nil { panic(err) }
+    out, err := repo.gitCommand("status").Output()
+    if err != nil || strings.TrimSpace(string(out)) != gitDir {
+        panic("CONTRACT: reuse the resolved executable and preserve repository context")
     }
-    # New helper files in a solution are eligible for grading.
-    for path in (root / "git").glob("*.go"):
-        if path.name == "git.go":
-            continue
-        helper = path.read_text().replace("package git", "package main", 1)
-        files[path.name] = helper.replace(
-            '"github.com/cli/safeexec"', '"probe.test/safeexec"'
-        )
+    calls, err := os.ReadFile(log)
+    if err != nil || string(calls) != strings.Repeat(git+"\n", 3) {
+        panic("CONTRACT: dispatch all three operations to the chosen program")
+    }
+}
+"""
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
         for name, content in files.items():
