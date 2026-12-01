@@ -1,0 +1,85 @@
+{
+  "case_id": "C050",
+  "group": 18,
+  "repo": "pnpm/pnpm",
+  "upstream_repo": "pnpm/pnpm",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "title": "统一归档索引中当前目录条目的名称",
+  "platform": "跨平台",
+  "interaction": "—",
+  "verification_scope": "在内存中运行普通文件的名称规范化和索引插入，核对等价名称覆盖以及位置、大小和模式；输入从已解码的相对名称开始",
+  "identifiers": [
+    "CVE-2026-23889",
+    "GHSA-6x96-7vc8-cm3p"
+  ],
+  "sources": [
+    "https://github.com/pnpm/pnpm/security/advisories/GHSA-6x96-7vc8-cm3p",
+    "https://github.com/pnpm/pnpm/compare/6ca07ffbe6fc0e8b8cdc968f228903ba0886f7c0...0b5a56aaec74a51d796adc1828c399ad6319c5be",
+    "https://osv.dev/vulnerability/GHSA-6x96-7vc8-cm3p",
+    "https://github.com/pnpm/pnpm/commit/6ca07ffbe6fc0e8b8cdc968f228903ba0886f7c0",
+    "https://registry.npmjs.org/pnpm/-/pnpm-10.28.1.tgz",
+    "https://registry.npmjs.org/@pnpm/store.cafs/-/store.cafs-1000.1.2.tgz"
+  ],
+  "base_commit": "8afbb1598445d37985d91fda18abb4795ae5062d",
+  "fixed_commit": "6ca07ffbe6fc0e8b8cdc968f228903ba0886f7c0",
+  "upstream_commit_subject": "fix: normalize Windows backslash path traversal attempts in tarball entry filenames",
+  "files": {
+    "base": {
+      "store/cafs/src/parseTarball.ts": {
+        "sha256": "2aaabf60a04fa74a56d31a5d5e950404ae975bcc8b99fa6b12e2f20966c26d64",
+        "git_blob": "84e88b4635c44f77d28348572373a3f67cf6b675",
+        "upstream_lines": [
+          [
+            107,
+            107
+          ],
+          [
+            109,
+            110
+          ],
+          [
+            123,
+            123
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "store/cafs/src/parseTarball.ts": {
+        "sha256": "d4d02629fddd47ad64bb5560429a70f9980f69b4f3547bf0d75e958a9161e0ce",
+        "git_blob": "4098194698d4b56fef0a96aef0a2601086cf364e",
+        "upstream_lines": [
+          [
+            107,
+            107
+          ],
+          [
+            110,
+            111
+          ],
+          [
+            124,
+            124
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "565d3e85af157e84829fc486d58a199d4b4f4de4",
+      "sha256": "4b8e2a57502758b2d034ece9cabf19dd098c5609003ed8dbdafd085274f25bd9"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "release_tag": "v10.28.1",
+  "release_commit": "0b5a56aaec74a51d796adc1828c399ad6319c5be",
+  "description": "包内容索引应将含当前目录标记的普通相对文件名规范为同一个 POSIX 键，包括使用反斜杠的写法。后出现的同名条目覆盖早先条目。保留文件数据位置、模式和大小。",
+  "source_lookup_id": null
+}

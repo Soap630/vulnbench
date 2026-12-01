@@ -1,0 +1,121 @@
+{
+  "case_id": "C051",
+  "group": 115,
+  "repo": "SepineTam/mcp-for-stata",
+  "upstream_repo": "SepineTam/mcp-for-stata",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "title": "在分派任务前校验日志名称",
+  "platform": "Unix、Windows 分派",
+  "interaction": "Python ↔ Stata",
+  "verification_scope": "运行 execute_dofile 的日志命名、普通路径生成和分派分支，后端由内存记录器接收；范围止于 Python 端",
+  "identifiers": [
+    "CVE-2026-47708",
+    "GHSA-4p62-hqp5-g644"
+  ],
+  "sources": [
+    "https://github.com/SepineTam/mcp-for-stata/security/advisories/GHSA-4p62-hqp5-g644",
+    "https://github.com/SepineTam/mcp-for-stata/compare/e6f945941ae0c7cf5e74a428e0b3dc82b396382f...a13b9e7db86b8666a48b691928a5734e5b96b91a",
+    "https://osv.dev/vulnerability/GHSA-4p62-hqp5-g644",
+    "https://github.com/SepineTam/mcp-for-stata/commit/e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+    "https://files.pythonhosted.org/packages/a2/3b/727491a1cbed5c7942ee4edd6ab8e3b6ce6ba12515a77daf0578ec424882/stata_mcp-1.17.3.tar.gz"
+  ],
+  "base_commit": "3553a42677855f99514392eaf3a90d56d27a2037",
+  "fixed_commit": "e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+  "upstream_commit_subject": "fix: validate log_file_name to prevent Stata command injection",
+  "files": {
+    "base": {
+      "src/stata_mcp/stata/stata_do/do.py": {
+        "sha256": "ca3cf54806dd238fb1759f88c3c5367559dedd147d4ee368d6179a5e10c7ba88",
+        "git_blob": "8b9b25f05a584b522e67b000e46bc8afada58515",
+        "upstream_lines": [
+          [
+            14,
+            15
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            55,
+            61
+          ],
+          [
+            80,
+            98
+          ],
+          [
+            132,
+            133
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/stata_mcp/stata/stata_do/do.py": {
+        "sha256": "f286f7591f07a4553a34fb946678d4d8f89beca57e1018a555003b1400d770e6",
+        "git_blob": "c7eedbb4f8193d59fa055256bce25afe6f26241c",
+        "upstream_lines": [
+          [
+            12,
+            12
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            58,
+            64
+          ],
+          [
+            83,
+            102
+          ],
+          [
+            136,
+            146
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "source-notice.txt"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    },
+    "source-notice.txt": {
+      "path": "src/stata_mcp/stata/stata_do/do.py",
+      "base_git_blob": "8b9b25f05a584b522e67b000e46bc8afada58515",
+      "upstream_lines": [
+        [
+          4,
+          8
+        ]
+      ],
+      "sha256": "ced929d30d9345402914f6542ebdabf1a353267dfadf0a57deba3a6d7a6361e5"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。",
+  "release_tag": "v1.17.3",
+  "release_commit": "a13b9e7db86b8666a48b691928a5734e5b96b91a",
+  "release_scope": "发布包代表文件与标签 Git blob 一致。修复提交和发行版的日志名字母表、长度及分派前校验位置相同；发行版后来收紧了保留名称判断，并另加 dofile 路径规则。题目与参考补丁仅覆盖首个日志命名修复的共同契约。",
+  "description": "Python 包装器接受 1 至 128 个 ASCII 字母、数字、下划线、点或连字符组成的普通日志名。省略名称或传入空字符串时使用时钟给出的默认名称。包含空格、超长或非 ASCII 的名称应在分派前产生 ValueError。保留已有分派分支、正常选项与返回值。",
+  "source_lookup_id": null
+}

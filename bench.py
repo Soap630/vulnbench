@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent
 CASES = {p.name: p for p in sorted((ROOT / "cases").glob("C[0-9][0-9][0-9]"))}
 NATIVE = {120, 132, 134, 136, 165, 221, 222, 344}
 RUST = {55, 74, 80, 109, 193, 331, 343}
-JAVA = {1, 116, 123, 126, 248}
-NODE = {10, 17, 19, 27, 47, 87, 252}
+JAVA = {1, 22, 116, 123, 126, 248}
+NODE = {10, 17, 18, 19, 27, 47, 87, 252}
 FULL = {"git", "node", "rustc", "rustdoc", "g++", "go", "java"}
 
 

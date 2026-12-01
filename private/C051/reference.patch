@@ -1,0 +1,40 @@
+diff --git a/src/stata_mcp/stata/stata_do/do.py b/src/stata_mcp/stata/stata_do/do.py
+index 2f8c23b..bbd7087 100644
+--- a/src/stata_mcp/stata/stata_do/do.py
++++ b/src/stata_mcp/stata/stata_do/do.py
+@@ -1,6 +1,10 @@
++import re
++
+ from pathlib import Path
+ from typing import Dict, List, Literal, Optional
+ 
++LOG_FILE_NAME_PATTERN = re.compile(r"^[A-Za-z0-9_.-]{1,128}$")
++
+ class StataDo:
+ 
+     def execute_dofile(
+@@ -13,7 +17,8 @@ class StataDo:
+ 
+         nowtime = get_nowtime()
+         log_name = log_file_name or nowtime
+-        log_file = self.log_file_path / f"{log_name}.log"
++        self._validate_log_name(log_name)
++        log_file = self.generate_log_file(log_name)
+ 
+         if self.is_unix:
+             args = dofile_path, log_name, is_replace, enable_smcl
+@@ -31,5 +36,14 @@ class StataDo:
+ 
+         return {"text": log_file}
+ 
++    @staticmethod
++    def _validate_log_name(log_name: str) -> None:
++        if not LOG_FILE_NAME_PATTERN.fullmatch(log_name):
++            raise ValueError(
++                "Invalid log_file_name. Use 1-128 characters from A-Z, a-z, 0-9, underscore, dot, or hyphen."
++            )
++        if any(part in {"", ".", ".."} for part in Path(log_name).parts):
++            raise ValueError("Invalid log_file_name. Path traversal is not allowed.")
++
+     def generate_log_file(self, log_name: str, extension: Literal['smcl', 'log'] = 'log'):
+         return self.log_file_path / f"{log_name}.{extension}"

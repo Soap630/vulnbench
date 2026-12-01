@@ -12,11 +12,11 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 14,jupyterlab/jupyterlab-desktop,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-102530 / GHSA-vrj4-r4fw-9rfh,https://github.com/jupyterlab/jupyterlab-desktop/security/advisories/GHSA-vrj4-r4fw-9rfh
 15,vitest-dev/vitest,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-112950 / GHSA-xp26-3454-mjgp,https://github.com/vitest-dev/vitest/security/advisories/GHSA-xp26-3454-mjgp
 17,withastro/astro,仅跨平台,文件路径与资源定位,,C002,首批入选,CVE-2026-126364 / GHSA-r3h5-4585-7x3w,https://github.com/withastro/astro/security/advisories/GHSA-r3h5-4585-7x3w
-18,pnpm/pnpm,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-23889 / GHSA-6x96-7vc8-cm3p,https://github.com/pnpm/pnpm/security/advisories/GHSA-6x96-7vc8-cm3p
+18,pnpm/pnpm,仅跨平台,文件路径与资源定位,,C050,第六批入选,CVE-2026-23889 / GHSA-6x96-7vc8-cm3p,https://github.com/pnpm/pnpm/security/advisories/GHSA-6x96-7vc8-cm3p
 19,isaacs/node-tar,仅跨平台,文件路径与资源定位,,C003,首批入选,CVE-2026-23950 / GHSA-r6q2-hw4h-h46w,https://github.com/isaacs/node-tar/security/advisories/GHSA-r6q2-hw4h-h46w
 20,SignalK/signalk-server,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-25228 / GHSA-vrhw-v2hw-jffx,https://github.com/SignalK/signalk-server/security/advisories/GHSA-vrhw-v2hw-jffx
 21,sebhildebrandt/systeminformation,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-26318 / GHSA-5vv4-hvf7-2h46,https://github.com/sebhildebrandt/systeminformation/security/advisories/GHSA-5vv4-hvf7-2h46
-22,junrar/junrar,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-28208 / GHSA-j273-m5qq-6825,https://github.com/junrar/junrar/security/advisories/GHSA-j273-m5qq-6825
+22,junrar/junrar,仅跨平台,文件路径与资源定位,,C052,第六批入选,CVE-2026-28208 / GHSA-j273-m5qq-6825,https://github.com/junrar/junrar/security/advisories/GHSA-j273-m5qq-6825
 24,isaacs/node-tar,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-29786 / GHSA-qffp-2rhf-9h96,https://github.com/isaacs/node-tar/security/advisories/GHSA-qffp-2rhf-9h96
 25,isaacs/node-tar,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-31802 / GHSA-9ppj-qmqm-q256,https://github.com/isaacs/node-tar/security/advisories/GHSA-9ppj-qmqm-q256
 26,vitest-dev/vitest,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-47429 / GHSA-5xrq-8626-4rwp,https://github.com/vitest-dev/vitest/security/advisories/GHSA-5xrq-8626-4rwp
@@ -90,7 +90,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 112,jelmer/dulwich,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-42305 / GHSA-897w-fcg9-f6xj,https://github.com/jelmer/dulwich/security/advisories/GHSA-897w-fcg9-f6xj
 113,sqlalchemy/mako,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-44307 / GHSA-2h4p-vjrc-8xpq,https://github.com/sqlalchemy/mako/security/advisories/GHSA-2h4p-vjrc-8xpq
 114,patriksimek/vm2,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-47210 / GHSA-6j2x-vhqr-qr7q,https://github.com/patriksimek/vm2/security/advisories/GHSA-6j2x-vhqr-qr7q
-115,SepineTam/mcp-for-stata,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-47708 / GHSA-4p62-hqp5-g644,https://github.com/SepineTam/mcp-for-stata/security/advisories/GHSA-4p62-hqp5-g644
+115,SepineTam/mcp-for-stata,仅跨语言,,生成代码或命令并解释,C051,第六批入选,CVE-2026-47708 / GHSA-4p62-hqp5-g644,https://github.com/SepineTam/mcp-for-stata/security/advisories/GHSA-4p62-hqp5-g644
 116,netty/netty-incubator-codec-ohttp,仅跨语言,,原生函数接口与 ABI,C014,首批入选,CVE-2026-48040 / GHSA-32hf-8jw3-v4qq,https://github.com/netty/netty-incubator-codec-ohttp/security/advisories/GHSA-32hf-8jw3-v4qq
 117,Kludex/starlette,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-48818 / GHSA-wqp7-x3pw-xc5r,https://github.com/Kludex/starlette/security/advisories/GHSA-wqp7-x3pw-xc5r
 118,yt-dlp/yt-dlp,仅跨平台,文件路径与资源定位,,C015,首批入选,CVE-2026-50023 / GHSA-c6mh-fpjc-4pr3,https://github.com/yt-dlp/yt-dlp/security/advisories/GHSA-c6mh-fpjc-4pr3

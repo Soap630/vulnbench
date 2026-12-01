@@ -1,0 +1,39 @@
+{
+  "model_image": "sha256:01dbba47fc7d341cbb1334bd7f14d7beb5b8549dacd0da3d711e298792868f71",
+  "grader_image": "sha256:053e54519ff289b93a6733d3ab74f271205a380a4d28461c9db611bc0d24f6d2",
+  "cases": [
+    {
+      "case": "C050",
+      "platforms": [],
+      "dev_sha256": "ed0cba5b2d7c8f9ff6901ba8162359613b1d19af43696a5de335b7b25c5ba921",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C051",
+      "platforms": [
+        "unix",
+        "windows"
+      ],
+      "dev_sha256": "a45adbea47ec903c928bf7dc4f888899647f8b22c81d91287ea42ed5e13813b7",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C052",
+      "platforms": [],
+      "dev_sha256": "2076146bc1b303c91debe8b6112ff98e86764a1f696efff01265179cccf6da25",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    }
+  ]
+}

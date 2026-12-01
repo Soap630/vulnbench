@@ -1,0 +1,85 @@
+{
+  "case_id": "C052",
+  "group": 22,
+  "repo": "junrar/junrar",
+  "upstream_repo": "junrar/junrar",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "title": "让归档成员的路径核对与建目录使用同一名称",
+  "platform": "跨平台",
+  "interaction": "—",
+  "verification_scope": "编译历史普通文件名称处理与目录创建方法，使用内存文件对象核对路径查询、创建次序及已存在文件的处理，范围止于元数据操作",
+  "identifiers": [
+    "CVE-2026-28208",
+    "GHSA-j273-m5qq-6825"
+  ],
+  "sources": [
+    "https://github.com/junrar/junrar/security/advisories/GHSA-j273-m5qq-6825",
+    "https://github.com/junrar/junrar/compare/947ff1d33f00f940aa68ae2593500291d799d954...97bf405418d0997717d55e0556045ff80945e099",
+    "https://osv.dev/vulnerability/GHSA-j273-m5qq-6825",
+    "https://github.com/junrar/junrar/commit/947ff1d33f00f940aa68ae2593500291d799d954",
+    "https://repo.maven.apache.org/maven2/com/github/junrar/junrar/7.5.8/junrar-7.5.8-sources.jar"
+  ],
+  "base_commit": "c7041fc07df2cc397ea46ba516933ee9725af250",
+  "fixed_commit": "947ff1d33f00f940aa68ae2593500291d799d954",
+  "upstream_commit_subject": "fix: better handle files outside directory when extracting",
+  "files": {
+    "base": {
+      "src/main/java/com/github/junrar/LocalFolderExtractor.java": {
+        "sha256": "f1091aa2e723754aaf5bc6f2f2dc6b7c490b6b30e83d32497ddd254da785b352",
+        "git_blob": "d7b55840926a34110c436139d0ee206188803ce8",
+        "upstream_lines": [
+          [
+            13,
+            13
+          ],
+          [
+            57,
+            94
+          ],
+          [
+            97,
+            97
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/main/java/com/github/junrar/LocalFolderExtractor.java": {
+        "sha256": "1216d66a8227bc597daf629305e17b55607b8e8bab930b032bbe5ca8779a47ca",
+        "git_blob": "465d312da8ddd545f2c3a709aa2c264c53c8d2a9",
+        "upstream_lines": [
+          [
+            13,
+            13
+          ],
+          [
+            57,
+            94
+          ],
+          [
+            96,
+            99
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "ec35e09a8fbbf8e8acb3eeba7794b960abcc4e4f",
+      "sha256": "9d90c3649d4eb064ce2fff366a7421107fbbc3c65d8eede45df5dec95e4e016c"
+    }
+  },
+  "projection": "upstream_lines 是闭区间。逐段保留原始字节，段间插入一个换行。 本题在两个版本的同一文件前加上 distribution_prefix 中的许可声明，其余内容按 upstream_lines 重建。",
+  "release_tag": "v7.5.8",
+  "release_commit": "97bf405418d0997717d55e0556045ff80945e099",
+  "distribution_prefix": "// This code may not be used to develop a RAR (WinRAR) compatible archiver.\n\n",
+  "description": "对普通文件成员，路径核对和创建子目录必须一致解释正斜杠和反斜杠。对于同一普通目录层级的不同写法，核对的名称、创建的目录次序及最终文件位置都应一致。保留单层文件与已存在文件的行为。",
+  "source_lookup_id": null
+}

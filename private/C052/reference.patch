@@ -1,0 +1,30 @@
+diff --git a/src/main/java/com/github/junrar/LocalFolderExtractor.java b/src/main/java/com/github/junrar/LocalFolderExtractor.java
+index 1d91d2a..adc2437 100644
+--- a/src/main/java/com/github/junrar/LocalFolderExtractor.java
++++ b/src/main/java/com/github/junrar/LocalFolderExtractor.java
+@@ -3,7 +3,7 @@
+ class LocalFolderExtractor {
+ 
+     private File createFile(final FileHeader fh, final File destination) throws IOException {
+-        String name = fh.getFileName();
++        String name = invariantSeparatorsPathString(fh.getFileName());
+         File f = new File(destination, name);
+         String dirCanonPath = f.getCanonicalPath();
+         if (!dirCanonPath.startsWith(destination.getCanonicalPath())) {
+@@ -21,7 +21,7 @@ class LocalFolderExtractor {
+     }
+ 
+     private File makeFile(final File destination, final String name) throws IOException {
+-        final String[] dirs = name.split("\\\\");
++        final String[] dirs = name.split("/");
+         String path = "";
+         final int size = dirs.length;
+         if (size == 1) {
+@@ -41,4 +41,7 @@ class LocalFolderExtractor {
+         }
+     }
+ 
++    static String invariantSeparatorsPathString(String path) {
++        return path.replace("\\", "/");
++    }
+ }

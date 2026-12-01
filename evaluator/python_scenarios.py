@@ -424,6 +424,31 @@ def convolution(root, widths):
     return outcomes
 
 
+def log_name_dispatch(root, platform, monitored, names, check_identity):
+    api = adapter("C051").load(root, platform)
+    client, events = api["client"], api["events"]
+    client.IS_MONITOR = monitored
+    script = Path("weekly report.do")
+    results = []
+    for name in names:
+        events.clear()
+        try:
+            answer = client.execute_dofile(script, name, is_replace=False, enable_smcl=True)
+        except ValueError:
+            outcome = ["invalid"]
+        else:
+            outcome = ["returned", {k: str(v) for k, v in answer.items()}]
+        calls = [[method, [str(arg) if isinstance(arg, Path) else arg for arg in args]]
+                 for method, args in events]
+        results.append([outcome, calls])
+    identity = None
+    if check_identity:
+        answer = {"text": Path("backend/result.log"), "summary": "ready"}
+        client._execute_unix_like = lambda *args: answer
+        identity = client.execute_dofile(script, "notes") is answer
+    return results, identity
+
+
 SCENARIOS = {
     fn.__name__: fn
     for fn in (
@@ -440,6 +465,7 @@ SCENARIOS = {
         unix_lock_contents,
         database_directory,
         graphviz_path,
+        log_name_dispatch,
         convolution,
     )
 }

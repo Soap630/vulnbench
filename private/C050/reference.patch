@@ -1,0 +1,13 @@
+diff --git a/store/cafs/src/parseTarball.ts b/store/cafs/src/parseTarball.ts
+index ae687e4..45633a8 100644
+--- a/store/cafs/src/parseTarball.ts
++++ b/store/cafs/src/parseTarball.ts
+@@ -1,6 +1,6 @@
+-    if (fileName.includes('./')) {
++    if (fileName.includes('./') || fileName.includes('.\\')) {
+ 
+-      fileName = path.posix.join('/', fileName).slice(1)
++      fileName = path.posix.join('/', fileName.replaceAll('\\', '/')).slice(1)
+     }
+ 
+       files.set(fileName.replaceAll('//', '/'), { offset: blockStart + 512, mode, size: fileSize })

@@ -29,6 +29,10 @@
     "fixed_commit": {"$ref": "#/$defs/gitHash"},
     "upstream_commit_subject": {"type": "string"},
     "projection": {"type": "string"},
+    "release_tag": {"type": "string"},
+    "release_commit": {"$ref": "#/$defs/gitHash"},
+    "release_scope": {"type": "string"},
+    "distribution_prefix": {"type": "string"},
     "files": {
       "type": "object",
       "required": ["base", "fixed"],

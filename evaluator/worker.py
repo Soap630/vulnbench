@@ -8,6 +8,7 @@ import batch2_checks
 import batch3_checks
 import batch4_checks
 import batch5_checks
+import batch6_checks
 import config_checks as config
 import go_checks
 import java_checks as java
@@ -17,6 +18,9 @@ import rust_checks as rust
 from support import ContractFailure, run_process
 
 CHECKS = {
+    18: batch6_checks.package_index,
+    22: batch6_checks.member_names,
+    115: batch6_checks.log_names,
     123: batch5_checks.quoted_identifier,
     132: batch5_checks.parent_identity,
     252: batch5_checks.desktop_links,
