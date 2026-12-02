@@ -1,0 +1,33 @@
+--- a/native/src/utils.rs
++++ b/native/src/utils.rs
+@@ -1 +1,5 @@
+ use std::path::PathBuf;
++
++pub fn sanitize_string(string: &str) -> String {
++    string.chars().filter(|char| !char.is_control()).collect()
++}
+--- a/native/src/integrations/implementation/linux.rs
++++ b/native/src/integrations/implementation/linux.rs
+@@ -1,7 +1,7 @@
+         protocols = args.site.config.enabled_protocol_handlers.iter().fold(
+             String::new(),
+             |mut output, protocol| {
+-                let _ = write!(output, "x-scheme-handler/{protocol};");
++                let _ = write!(output, "x-scheme-handler/{};", sanitize_string(protocol));
+                 output
+             }
+         ),
+--- a/native/src/integrations/implementation/portableapps.rs
++++ b/native/src/integrations/implementation/portableapps.rs
+@@ -1,2 +1,10 @@
+-    let protocols = args.site.config.enabled_protocol_handlers.join(",");
++    let protocols = args
++        .site
++        .config
++        .enabled_protocol_handlers
++        .iter()
++        .map(|item| sanitize_string(item))
++        .collect::<Vec<_>>()
++        .join(",");
++
+     config.set("Associations", "Protocols", Some(protocols));

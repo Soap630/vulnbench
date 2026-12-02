@@ -1,0 +1,58 @@
+--- a/yt_dlp/YoutubeDL.py
++++ b/yt_dlp/YoutubeDL.py
+@@ -1,8 +1,10 @@
+         def _write_link_file(link_type):
++
+             url = try_get(info_dict['webpage_url'], iri_to_uri)
+             if not url:
+                 self.report_warning(
+-                    f'Cannot write internet shortcut file because the actual URL of "{info_dict["webpage_url"]}" is unknown')
++                    f'Cannot write internet shortcut file because the actual URL '
++                    f'of "{info_dict["webpage_url"]}" is unknown or disallowed')
+                 return True
+             linkfn = replace_extension(
+                 self.prepare_filename(info_dict, 'link'), link_type,
+@@ -18,7 +20,8 @@
+                           newline='\r\n' if link_type == 'url' else '\n') as linkfile:
+                     template_vars = {'url': url}
+                     if link_type == 'desktop':
+-                        template_vars['filename'] = linkfn[:-(len(link_type) + 1)]
++
++                        template_vars['filename'] = _desktop_entry_localestring(linkfn[:-(len(link_type) + 1)])
+                     linkfile.write(LINK_TEMPLATES[link_type] % template_vars)
+             except OSError:
+                 self.report_error(f'Cannot write internet shortcut {linkfn}')
+--- a/yt_dlp/utils/_utils.py
++++ b/yt_dlp/utils/_utils.py
+@@ -30,7 +30,20 @@
+ }
+ 
+ 
+-def iri_to_uri(iri):
++_DESKTOP_ENTRY_TRANS = str.maketrans({
++    ' ': R'\s',
++    '\n': R'\n',
++    '\t': R'\t',
++    '\r': R'\r',
++    '\\': R'\\',
++})
++
++
++def _desktop_entry_localestring(s):
++    return s.translate(_DESKTOP_ENTRY_TRANS)
++
++
++def iri_to_uri(iri, *, allowed_schemes=('http', 'https')):
+     """
+     Converts an IRI (Internationalized Resource Identifier, allowing Unicode characters) to a URI (Uniform Resource Identifier, ASCII-only).
+ 
+@@ -38,6 +51,9 @@
+     """
+ 
+     iri_parts = urllib.parse.urlparse(iri)
++
++    if iri_parts.scheme not in allowed_schemes:
++        raise ValueError(f'"{iri_parts.scheme}" is not in allowed_schemes: {", ".join(allowed_schemes)}')
+ 
+     if '[' in iri_parts.netloc:
+         raise ValueError('IPv6 URIs are not, yet, supported.')

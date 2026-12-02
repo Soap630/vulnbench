@@ -1,0 +1,19 @@
+--- a/tabby-electron/src/services/platform.service.ts
++++ b/tabby-electron/src/services/platform.service.ts
+@@ -1 +1,11 @@
+ import * as path from 'path'
++
++export function resolveInsideBase (basePath: string, relativePath: string): string {
++    const base = path.resolve(basePath)
++    const target = path.resolve(base, relativePath)
++    const rel = path.relative(base, target)
++    if (rel !== '' && (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel))) {
++        throw new Error(`Refusing access outside the target directory: ${relativePath}`)
++    }
++    return target
++}
+--- a/tabby-electron/src/sftpContextMenu.ts
++++ b/tabby-electron/src/sftpContextMenu.ts
+@@ -1 +1 @@
+-        const tempPath = path.join(tempDir, item.name)
++        const tempPath = resolveInsideBase(tempDir, item.name)

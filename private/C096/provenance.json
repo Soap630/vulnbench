@@ -1,0 +1,103 @@
+{
+  "case_id": "C096",
+  "group": 203,
+  "repo": "luben/zstd-jni",
+  "upstream_repo": "luben/zstd-jni",
+  "title": "在初始化字典对象前核对字节切片",
+  "description": "压缩与解压字典均接受有效切片和位于数组末尾的空切片。越出数组范围时应在调用初始化接口前抛出参数错误；正常初始化后保留发布顺序。",
+  "verification_scope": "编译两个生产构造函数。内存替身只记录参数和发布顺序，不连接 JNI 或操作原生内存。",
+  "base_commit": "efccbb7b02a297872deefc1a7ad3c16d42627fe6",
+  "fixed_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "upstream_commit_subject": "Add more checks and revert the AutoCloseBase.close() behaviour",
+  "platform": "— —",
+  "interaction": "Java ↔ 原生 C/C++ 接口",
+  "identifiers": [
+    "CVE-2026-87795",
+    "GHSA-ff36-7w3w-g8rm"
+  ],
+  "sources": [
+    "https://github.com/luben/zstd-jni/security/advisories/GHSA-ff36-7w3w-g8rm",
+    "https://github.com/luben/zstd-jni/commit/0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+    "https://github.com/luben/zstd-jni/tree/599f464c97e824cbe326c1b926613af0c8ed39ff"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "src/main/java/com/github/luben/zstd/ZstdDictCompress.java": {
+        "git_blob": "5835deb522f371b6f22e25cf6da1005b7ac15aa2",
+        "sha256": "c76a91a3135eb9ee10f17d470ac4c368a548f4339c7c9c1424743c4f5a84b3fc",
+        "upstream_lines": [
+          [
+            53,
+            63
+          ],
+          [
+            66,
+            67
+          ]
+        ]
+      },
+      "src/main/java/com/github/luben/zstd/ZstdDictDecompress.java": {
+        "git_blob": "88ba455c742ae198cc918366cbf8600bb004c592",
+        "sha256": "c30d4288837eb1c90563dd71760a7b99e95ae5ba9fa93eea6e1cae5dccab5bc3",
+        "upstream_lines": [
+          [
+            49,
+            58
+          ],
+          [
+            61,
+            62
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/main/java/com/github/luben/zstd/ZstdDictCompress.java": {
+        "git_blob": "b0449b14978f47c9fddd8d421d771996240531bc",
+        "sha256": "90579e722d5ebb0a133d1e19a15a18c616ea3dceace0b3108087637487176c83",
+        "upstream_lines": [
+          [
+            53,
+            65
+          ],
+          [
+            68,
+            69
+          ]
+        ]
+      },
+      "src/main/java/com/github/luben/zstd/ZstdDictDecompress.java": {
+        "git_blob": "4829c480d36b5f04591f59f3d46efeeac1f68a2f",
+        "sha256": "5e59cd4e97642ea9b148a1aef40feb5a765dc5b837cc98ad6a1cc545c8bc54d1",
+        "upstream_lines": [
+          [
+            49,
+            57
+          ],
+          [
+            60,
+            61
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "27e0944f3930e3eb380644299a7378820b45b35b",
+      "sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v1.5.7-25 的发布文件字节相同。",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "release_tag": "v1.5.7-25",
+  "release_commit": "599f464c97e824cbe326c1b926613af0c8ed39ff",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

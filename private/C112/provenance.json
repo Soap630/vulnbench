@@ -1,0 +1,111 @@
+{
+  "case_id": "C112",
+  "group": 70,
+  "repo": "filips123/pwasforfirefox",
+  "upstream_repo": "filips123/PWAsForFirefox",
+  "title": "按平台格式写出桌面应用的协议标签",
+  "description": "Linux 桌面条目及 PortableApps 关联表应去除协议标签中的控制字符，保留普通字母、Unicode 与各自的列表格式。",
+  "verification_scope": "编译两个生产配置写出入口中的协议字段和上游字符串处理函数，用内存记录器观察文本，不启动程序。",
+  "base_commit": "2ef4e0dc2caf1adfe5c8fe36a419609ff3758a1c",
+  "fixed_commit": "9932d4b289631d447f88ace09a2fabafe4cd5bd5",
+  "upstream_commit_subject": "Fix improper sanitization of web app properties that lead to security vulnerabilities",
+  "platform": "Linux、Windows",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2024-32986",
+    "GHSA-jmhv-m7v5-g5jq"
+  ],
+  "sources": [
+    "https://github.com/filips123/PWAsForFirefox/security/advisories/GHSA-jmhv-m7v5-g5jq",
+    "https://github.com/filips123/pwasforfirefox/commit/9932d4b289631d447f88ace09a2fabafe4cd5bd5",
+    "https://github.com/filips123/pwasforfirefox/tree/a7dea8a0ceaf00cec443d9349bd0b064473d7044"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "native/src/utils.rs": {
+        "git_blob": "410b78656eba1dbdaba1ac7ad647fa036a813a37",
+        "sha256": "d0fd918a0bdde1eeecf0e5ed3db677024c674902b94a89f66c3ee80204907f4d",
+        "upstream_lines": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "native/src/integrations/implementation/linux.rs": {
+        "git_blob": "8c300e2298dab1494a81867fc454d6468157f546",
+        "sha256": "58cdf48e40cea623a47088be00103bc42c918c7d6a3177a7217f6a8b30ec66f7",
+        "upstream_lines": [
+          [
+            248,
+            254
+          ]
+        ]
+      },
+      "native/src/integrations/implementation/portableapps.rs": {
+        "git_blob": "0ad6fe98cbfbbdcc97695ecd7723c1d126fe4417",
+        "sha256": "af55a85698145f13d502482992a7030fda37112d0a0e8e96b8d5d2937450fb8a",
+        "upstream_lines": [
+          [
+            145,
+            146
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "native/src/utils.rs": {
+        "git_blob": "b2b94ebe502dc40b6618d31e3656214aa88958ef",
+        "sha256": "a4131294d0831e53d17882466837673d9e536da9254e2a9537d03d57c8b9c8c1",
+        "upstream_lines": [
+          [
+            3,
+            3
+          ],
+          [
+            111,
+            113
+          ]
+        ]
+      },
+      "native/src/integrations/implementation/linux.rs": {
+        "git_blob": "a316488064a9f41e1e8184fac8a6b4abdf559a16",
+        "sha256": "42ad3c91ef153452fdaa6ec928e68b0d48cd707fde9e409a4dcfaa06ee71f49c",
+        "upstream_lines": [
+          [
+            249,
+            255
+          ]
+        ]
+      },
+      "native/src/integrations/implementation/portableapps.rs": {
+        "git_blob": "1254e76ca8472ec1463b372911ce340aae99caa1",
+        "sha256": "dcbabf692e8b761dd29db75091c2037553e247129c50c389102066cfa17775c5",
+        "upstream_lines": [
+          [
+            146,
+            155
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "a612ad9813b006ce81d1ee438dd784da99a54007",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v2.20.1 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "",
+  "release_tag": "v2.20.1",
+  "release_commit": "a7dea8a0ceaf00cec443d9349bd0b064473d7044",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

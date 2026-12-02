@@ -1,0 +1,39 @@
+--- a/shell/browser/browser.cc
++++ b/shell/browser/browser.cc
+@@ -1 +1,22 @@
+ Browser* Browser::Get() {
++
++bool Browser::IsValidProtocolScheme(const std::string& scheme) {
++
++  if (scheme.empty()) {
++    LOG(ERROR) << "Protocol scheme must not be empty";
++    return false;
++  }
++  if (!base::IsAsciiAlpha(scheme[0])) {
++    LOG(ERROR) << "Protocol scheme must start with an ASCII letter";
++    return false;
++  }
++  for (size_t i = 1; i < scheme.size(); ++i) {
++    const char c = scheme[i];
++    if (!base::IsAsciiAlpha(c) && !base::IsAsciiDigit(c) && c != '+' &&
++        c != '-' && c != '.') {
++      LOG(ERROR) << "Protocol scheme contains invalid character: '" << c << "'";
++      return false;
++    }
++  }
++  return true;
++}
+--- a/shell/browser/browser_win.cc
++++ b/shell/browser/browser_win.cc
+@@ -1,8 +1,8 @@
+-  if (protocol.empty())
++  if (!IsValidProtocolScheme(protocol))
+     return false;
+ 
+-  if (protocol.empty())
++  if (!IsValidProtocolScheme(protocol))
+     return false;
+ 
+-  if (protocol.empty())
++  if (!IsValidProtocolScheme(protocol))
+     return false;

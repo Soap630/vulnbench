@@ -1,0 +1,18 @@
+--- a/shell/common/api/electron_api_url_loader.cc
++++ b/shell/common/api/electron_api_url_loader.cc
+@@ -4,6 +4,15 @@
+ 
+     return;
+ 
++  if (!content::IsSafeRedirectTarget(url_before_redirect,
++                                     redirect_info.new_url)) {
++    auto self = weak_factory_.GetWeakPtr();
++    Emit("error", net::ErrorToString(net::ERR_UNSAFE_REDIRECT));
++    if (self)
++      Cancel();
++    return;
++  }
++
+ 
+   if (network::IsURLHandledByNetworkService(redirect_info.new_url) &&
+       network::IsURLHandledByNetworkService(request_->url))

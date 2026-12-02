@@ -1,0 +1,91 @@
+{
+  "case_id": "C094",
+  "group": 138,
+  "repo": "eugeny/tabby",
+  "upstream_repo": "Eugeny/tabby",
+  "title": "SFTP 编辑临时文件时按本机目录解析名称",
+  "description": "普通相对名称和子目录应在选定的临时目录内解析；指向另一普通根目录的绝对名称应被拒绝。",
+  "verification_scope": "运行生产编辑入口的名称选择语句及平台辅助函数，使用 Node 的 POSIX 与 Windows 路径库，不发起传输。",
+  "base_commit": "1d42d772ddb8254a591410e2ee13e652287ab5e3",
+  "fixed_commit": "3a4a41431a61d41dd51d4119e60cad9bf13c3399",
+  "upstream_commit_subject": "fix SFTP file editing",
+  "platform": "Windows",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-72903",
+    "GHSA-59p9-8gwf-v9v7"
+  ],
+  "sources": [
+    "https://github.com/Eugeny/tabby/security/advisories/GHSA-59p9-8gwf-v9v7",
+    "https://github.com/eugeny/tabby/commit/3a4a41431a61d41dd51d4119e60cad9bf13c3399",
+    "https://github.com/eugeny/tabby/tree/54869e108aaa336fdd01bc4de5b160fd8feccf7b"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "tabby-electron/src/services/platform.service.ts": {
+        "git_blob": "7915503e1d968252892fb4d838951567c91b2213",
+        "sha256": "5a52f657f6d808f1f88a5a27ee44ebd22f8501a458a0c0ed04d93770f81871b0",
+        "upstream_lines": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "tabby-electron/src/sftpContextMenu.ts": {
+        "git_blob": "52888d503780f1b2d95f43d9869d3d978600d70a",
+        "sha256": "370faa5b5bcf62fb22794b1bc05027fe3d650b20717a9f906171f30493bd80fa",
+        "upstream_lines": [
+          [
+            43,
+            43
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "tabby-electron/src/services/platform.service.ts": {
+        "git_blob": "3a06bef40366a5d8e586a65f93e07182f805daa5",
+        "sha256": "1334e4f7664ffaf1112c6b9bd4e54e381baccc0e76e9f9d36a46039df105d058",
+        "upstream_lines": [
+          [
+            1,
+            1
+          ],
+          [
+            28,
+            36
+          ]
+        ]
+      },
+      "tabby-electron/src/sftpContextMenu.ts": {
+        "git_blob": "de979ae5fa828dd53f4fd7b05258c403bcdc37d5",
+        "sha256": "5c524fd023496f4b30847c67c2820a851148918bbc8738292f01b1e6896e2002",
+        "upstream_lines": [
+          [
+            43,
+            43
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "aa115eddce57989dc2761d9bcfc89ea297a00332",
+      "sha256": "ac295694b9f56e90dce3cf58313ed891d0bd9178adec02d8503a0c07d9d34c68"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v1.0.238 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "release_tag": "v1.0.238",
+  "release_commit": "54869e108aaa336fdd01bc4de5b160fd8feccf7b",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

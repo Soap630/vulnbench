@@ -4,6 +4,7 @@ import sys
 import traceback
 from pathlib import Path
 
+import batch11_checks
 import batch10_checks
 import batch2_checks
 import batch3_checks
@@ -23,6 +24,35 @@ import rust_checks as rust
 from support import ContractFailure, run_process
 
 CHECKS = {
+    31: batch11_checks.external_urls,
+    62: batch11_checks.bluetooth_selection,
+    83: batch11_checks.sandbox_flags,
+    86: batch11_checks.template_uri,
+    96: batch11_checks.pointer_identity,
+    113: batch11_checks.template_separators,
+    119: batch11_checks.resource_names,
+    138: batch11_checks.edit_destination,
+    172: batch11_checks.timestamp_conversion,
+    203: batch11_checks.dictionary_slices,
+    219: batch11_checks.story_document,
+    227: batch11_checks.protocol_names,
+    241: batch11_checks.popup_bounds,
+    251: batch11_checks.window_mode,
+    226: batch11_checks.renderer_options,
+    208: batch11_checks.frame_slice,
+    97: batch11_checks.device_request_origin,
+    321: batch11_checks.desktop_shortcut,
+    207: batch11_checks.stream_setters,
+    245: batch11_checks.redirect_policy,
+    195: batch11_checks.directory_permissions,
+    30: batch11_checks.media_open,
+    21: batch11_checks.postgres_version,
+    199: batch11_checks.desktop_bridge,
+    68: batch11_checks.git_process_environment,
+    70: batch11_checks.launcher_properties,
+    211: batch11_checks.git_lookup_recovery,
+    149: batch11_checks.download_basename,
+    202: batch11_checks.desktop_request_dispatch,
     104: batch10_checks.delegation,
     122: batch10_checks.git_request,
     143: batch10_checks.window_merge,

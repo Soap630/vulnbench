@@ -1,0 +1,111 @@
+{
+  "case_id": "C113",
+  "group": 211,
+  "repo": "git-lfs/git-lfs",
+  "upstream_repo": "git-lfs/git-lfs",
+  "title": "程序暂时不可用时保留 Git 路径并允许下次重新查找",
+  "description": "查找 Git 所附程序失败时保留原模式，不缓存无效根目录；程序可用后再解析并复用正确的根目录，普通相对名称保持原样。",
+  "verification_scope": "编译 Windows 程序查找封装和 cleanRootPath 调用者，使用内存路径服务记录一次失败、恢复及缓存命中，路径以 Git Bash 的正斜杠形式提供。",
+  "base_commit": "a2360ae13994fd5372132207591cd675f43a39a9",
+  "fixed_commit": "032dca8ee69c193208cd050024c27e82e11aef81",
+  "upstream_commit_subject": "Merge pull request from GHSA-6rw3-3whw-jvjj",
+  "platform": "Windows",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2022-24826",
+    "GHSA-6rw3-3whw-jvjj"
+  ],
+  "sources": [
+    "https://github.com/git-lfs/git-lfs/security/advisories/GHSA-6rw3-3whw-jvjj",
+    "https://github.com/git-lfs/git-lfs/commit/032dca8ee69c193208cd050024c27e82e11aef81",
+    "https://github.com/git-lfs/git-lfs/tree/032dca8ee69c193208cd050024c27e82e11aef81"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "subprocess/subprocess_windows.go": {
+        "git_blob": "0af64ff0d1381c9827087380f3c0025321cd4027",
+        "sha256": "b021201a7209b896c138f0f413e28da568082627e485dd09b72e082664436f8b",
+        "upstream_lines": [
+          [
+            12,
+            18
+          ]
+        ]
+      },
+      "commands/path_windows.go": {
+        "git_blob": "2e700221ecbd196afa3ea1343c3032d6706c6ce5",
+        "sha256": "031afa9159200578287584d89a997faad54d84f7caee50dd19649b478561624b",
+        "upstream_lines": [
+          [
+            40,
+            43
+          ],
+          [
+            45,
+            49
+          ],
+          [
+            51,
+            56
+          ],
+          [
+            58,
+            64
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "subprocess/subprocess_windows.go": {
+        "git_blob": "d56c7f5e90873f1fff6d0d9ac0e464011aca57fd",
+        "sha256": "fcf32b7d50619fef66b62378a654cd18131a91762843f87ba944fafce099a89e",
+        "upstream_lines": [
+          [
+            12,
+            22
+          ]
+        ]
+      },
+      "commands/path_windows.go": {
+        "git_blob": "0b2dd445044782f0ac774c7c8fed87f97a56017a",
+        "sha256": "0e2d2340cb4bc544992a5622602c1e299e7d2178a44863fe7f23c2e29a9e1fcd",
+        "upstream_lines": [
+          [
+            40,
+            43
+          ],
+          [
+            45,
+            49
+          ],
+          [
+            51,
+            59
+          ],
+          [
+            61,
+            67
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "957eb96046cfc8677e39f0351c75bb10adeebbec",
+      "sha256": "263762a88772cdbf52909adb6d9ab5d5212e8eff7dc28dfde530ebafced1a4b9"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v3.1.3 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "",
+  "release_tag": "v3.1.3",
+  "release_commit": "032dca8ee69c193208cd050024c27e82e11aef81",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

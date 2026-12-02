@@ -1,0 +1,11 @@
+--- a/mako/lookup.py
++++ b/mako/lookup.py
+@@ -1 +1 @@
+-            u = re.sub(r"^\/+", "", uri)
++            u = re.sub(r"^\/+", "", uri.replace("\\", "/"))
+--- a/mako/template.py
++++ b/mako/template.py
+@@ -1,2 +1,2 @@
+-        u_norm = self.uri.lstrip("/")
++        u_norm = self.uri.replace("\\", "/").lstrip("/")
+         u_norm = os.path.normpath(u_norm)

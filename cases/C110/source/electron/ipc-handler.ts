@@ -1,0 +1,3 @@
+  initGlobalShortcutsIpc();
+  initExecIpc();
+  initClipboardImageHandlers();

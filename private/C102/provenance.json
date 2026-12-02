@@ -1,0 +1,67 @@
+{
+  "case_id": "C102",
+  "group": 208,
+  "repo": "luben/zstd-jni",
+  "upstream_repo": "luben/zstd-jni",
+  "title": "在读取帧大小前核对数组区间",
+  "description": "字节数组入口应为有效的区间传递起点、长度和格式选项；负值和超出数组的普通小区间应在调用底层接口前被拒绝。",
+  "verification_scope": "编译生产 Java 帧大小入口，底层记录器只计数并编码收到的参数。",
+  "base_commit": "27233687a35e4e41618b6f94ebbf4bc1fe2d846d",
+  "fixed_commit": "dd08685ef913a32e76fb27f43470035c06758646",
+  "upstream_commit_subject": "More guards",
+  "platform": "— —",
+  "interaction": "Java ↔ 原生 C/C++ 接口",
+  "identifiers": [
+    "CVE-2026-89046",
+    "GHSA-rm53-6wf5-f34m"
+  ],
+  "sources": [
+    "https://github.com/luben/zstd-jni/security/advisories/GHSA-rm53-6wf5-f34m",
+    "https://github.com/luben/zstd-jni/commit/dd08685ef913a32e76fb27f43470035c06758646",
+    "https://github.com/luben/zstd-jni/tree/212ec905b12668b2a6f1e9a39e96f520a4c4506d"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "src/main/java/com/github/luben/zstd/Zstd.java": {
+        "git_blob": "2d0aecda74ee784d263087ebcef18915643a1afc",
+        "sha256": "8dcf054f0001130ace71bbbb103b88e0a28c28aa16b22bf029b7799a23ffcc7b",
+        "upstream_lines": [
+          [
+            729,
+            737
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/main/java/com/github/luben/zstd/Zstd.java": {
+        "git_blob": "ffc56676b0addf31a588d048f1d673eba99faaf0",
+        "sha256": "6d2d539852c5324701189d6863b18fa26dd78a09fbf7d11625e8205d10f3420a",
+        "upstream_lines": [
+          [
+            729,
+            737
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "27e0944f3930e3eb380644299a7378820b45b35b",
+      "sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v1.5.7-15 的发布文件字节相同。",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "release_tag": "v1.5.7-15",
+  "release_commit": "212ec905b12668b2a6f1e9a39e96f520a4c4506d",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

@@ -1,0 +1,83 @@
+{
+  "case_id": "C105",
+  "group": 207,
+  "repo": "luben/zstd-jni",
+  "upstream_repo": "luben/zstd-jni",
+  "title": "关闭解压流后拒绝配置更新",
+  "description": "两个字典设置入口和窗口大小设置入口，在解压流打开时应把参数传给相应后端。关闭后应先报告流状态，避免进行后端调用或取得字典锁。",
+  "verification_scope": "编译三个生产 Java 设置方法，用计数器记录配置和锁操作。",
+  "base_commit": "bba6cfca2c0897f1fa004f4193247479f10da853",
+  "fixed_commit": "f38f9a1563113d96d0fc38baee543f7457dd8a8e",
+  "upstream_commit_subject": "More guards for non-null and closed streams",
+  "platform": "— —",
+  "interaction": "Java ↔ 原生 C/C++ 接口",
+  "identifiers": [
+    "CVE-2026-87877",
+    "GHSA-2jw3-mg7f-vw4q"
+  ],
+  "sources": [
+    "https://github.com/luben/zstd-jni/security/advisories/GHSA-2jw3-mg7f-vw4q",
+    "https://github.com/luben/zstd-jni/commit/f38f9a1563113d96d0fc38baee543f7457dd8a8e",
+    "https://github.com/luben/zstd-jni/tree/032b96a65bcac481466d9ea04b5580dcac780f53"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "src/main/java/com/github/luben/zstd/BaseZstdBufferDecompressingStreamNoFinalizer.java": {
+        "git_blob": "047d427bab6675e5a54ec638763614e02ecc5f6b",
+        "sha256": "ec44c5bfd833c9dfa1a9f2b165ad37d5a6db2bba0a1a12973c052681e14200bf",
+        "upstream_lines": [
+          [
+            46,
+            52
+          ],
+          [
+            54,
+            65
+          ],
+          [
+            76,
+            82
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/main/java/com/github/luben/zstd/BaseZstdBufferDecompressingStreamNoFinalizer.java": {
+        "git_blob": "d2c9c63bd7fd51fbf25fa74ae52caec3363d6539",
+        "sha256": "1eba04fff592a48abd952a1438aa229aabe41bd3b30e9653c8ee99ba8febc9e5",
+        "upstream_lines": [
+          [
+            49,
+            59
+          ],
+          [
+            61,
+            77
+          ],
+          [
+            88,
+            97
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "27e0944f3930e3eb380644299a7378820b45b35b",
+      "sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v1.5.7-28 的发布文件字节相同。",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "release_tag": "v1.5.7-28",
+  "release_commit": "032b96a65bcac481466d9ea04b5580dcac780f53",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

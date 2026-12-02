@@ -1,0 +1,68 @@
+{
+  "case_id": "C109",
+  "group": 21,
+  "repo": "sebhildebrandt/systeminformation",
+  "upstream_repo": "sebhildebrandt/systeminformation",
+  "title": "以独立参数调用 PostgreSQL 版本探测接口",
+  "description": "从发现的程序路径中过滤无效候选，选择排序后的最后一项，单独传递版本参数。无候选和探测失败时仍需完成回调。",
+  "verification_scope": "运行 Linux 版本探测器的候选选择和结果回调，用内存程序目录及版本服务记录参数，无操作系统命令执行。",
+  "base_commit": "612d97e8903cc949377d851d349d321864c7b87b",
+  "fixed_commit": "b67d3715eec881038ccbaace2f2711419ac3e107",
+  "upstream_commit_subject": "versions() fix Command Injection issue (linux), added smartmontools support (macOS)",
+  "platform": "— —",
+  "interaction": "JavaScript/TypeScript → 命令解释器",
+  "identifiers": [
+    "CVE-2026-26318",
+    "GHSA-5vv4-hvf7-2h46"
+  ],
+  "sources": [
+    "https://github.com/sebhildebrandt/systeminformation/security/advisories/GHSA-5vv4-hvf7-2h46",
+    "https://github.com/sebhildebrandt/systeminformation/blob/b67d3715eec881038ccbaace2f2711419ac3e107/lib/osinfo.js",
+    "https://github.com/sebhildebrandt/systeminformation/commit/b67d3715eec881038ccbaace2f2711419ac3e107",
+    "https://github.com/sebhildebrandt/systeminformation/tree/5a534cd62a42164e7c9a8f3699196b5d5f42b8fe"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "lib/osinfo.js": {
+        "git_blob": "f8ae96cb23c4e9429c124663bf0eafac0c4264d9",
+        "sha256": "01b556118aaadaa69c719489f607a0d724e94d365e09043778a162a6283146a8",
+        "upstream_lines": [
+          [
+            772,
+            783
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "lib/osinfo.js": {
+        "git_blob": "44ea8b860a5bc9d61782a190e9b6849d11b183be",
+        "sha256": "27d15fc35eaaf6d05ec510468ce800249e32910067673026487b19d4ede72670",
+        "upstream_lines": [
+          [
+            772,
+            788
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f4cd23cc11525fcb91c71e596d32cf161e29a248",
+      "sha256": "6d8a81695f864778d1fa5bb09cf8a8743049ca472b48658b1fff24a4d41300bd"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v5.31.0 的发布文件字节相同。",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "release_tag": "v5.31.0",
+  "release_commit": "5a534cd62a42164e7c9a8f3699196b5d5f42b8fe",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

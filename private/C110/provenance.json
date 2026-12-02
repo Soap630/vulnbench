@@ -1,0 +1,107 @@
+{
+  "case_id": "C110",
+  "group": 199,
+  "repo": "super-productivity/super-productivity",
+  "upstream_repo": "super-productivity/super-productivity",
+  "title": "核对桌面桥两端提供的应用能力",
+  "description": "移除通用执行通道的渲染器属性、事件登记和主进程初始化，同时保留任务更新、快捷键与剪贴板服务。",
+  "verification_scope": "运行生产桥对象、事件枚举和初始化序列，观察正常任务更新。事件分派及服务初始化均为内存记录器。",
+  "base_commit": "c7d6131db84ef6402e4e0d1591fbc7548b329b10",
+  "fixed_commit": "97e97042cde2e33524c9ad50dd46312c56be0072",
+  "upstream_commit_subject": "fix(electron): remove exec IPC to close GHSA-256q (#8669)",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-71551",
+    "GHSA-256q-p9ff-jv8q"
+  ],
+  "sources": [
+    "https://github.com/super-productivity/super-productivity/security/advisories/GHSA-256q-p9ff-jv8q",
+    "https://github.com/super-productivity/super-productivity/commit/97e97042cde2e33524c9ad50dd46312c56be0072",
+    "https://github.com/super-productivity/super-productivity/tree/e1664aa5215b11015d4ab2bd8ccb1d6dc4908a29"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "electron/preload.ts": {
+        "git_blob": "d8498ff620ce938614363d82aa00d56703912acd",
+        "sha256": "38359cccfd82d11e01fe136f7722f851535c1b89a15b0fa442d4156555f5a122",
+        "upstream_lines": [
+          [
+            231,
+            233
+          ]
+        ]
+      },
+      "electron/ipc-handler.ts": {
+        "git_blob": "8414a8de9a42c442d2e979ee652cfa83f8d47739",
+        "sha256": "13e4053eecdba33c9f6f53fad5a395d70415cf888ad8647ae75f54c9acf74ea7",
+        "upstream_lines": [
+          [
+            27,
+            29
+          ]
+        ]
+      },
+      "electron/shared-with-frontend/ipc-events.const.ts": {
+        "git_blob": "187631ac800afe5ee943fa61a0dfa358cff26a08",
+        "sha256": "4500b0a10dbe2903b95477b6b8122e2f0ab586211313369013f7f4d7d6d1f8ab",
+        "upstream_lines": [
+          [
+            27,
+            31
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "electron/preload.ts": {
+        "git_blob": "e6e081d9423d83516f5be59972326760f67214b4",
+        "sha256": "db4e3727ffd4a5020d53c9a019484d6913f543cdd946d702983febb529986a3d",
+        "upstream_lines": [
+          [
+            231,
+            231
+          ]
+        ]
+      },
+      "electron/ipc-handler.ts": {
+        "git_blob": "45117aae5b9175a7f114e61290e45474e81111eb",
+        "sha256": "9e2e0b55ee47e77e6decd74ef783603a8927d8d9ba9412d8064aa0ad71a0bf6e",
+        "upstream_lines": [
+          [
+            26,
+            27
+          ]
+        ]
+      },
+      "electron/shared-with-frontend/ipc-events.const.ts": {
+        "git_blob": "8cc3e2165d9b722e8c77f2c553a9c6691c5844e2",
+        "sha256": "c593bb813e99bb22e2c66a4c6110d17b36aad268a38c51f023a7c4ac9019be31",
+        "upstream_lines": [
+          [
+            27,
+            29
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "4ebcbdf9291d5317433929f0afb4c411513381cd",
+      "sha256": "2e279de19632b5694d24b0ac06fd5b837ec487bf821302d9ce195379850a5fcb"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v20.2.0 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "",
+  "language_mechanism": "",
+  "release_tag": "v20.2.0",
+  "release_commit": "e1664aa5215b11015d4ab2bd8ccb1d6dc4908a29",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

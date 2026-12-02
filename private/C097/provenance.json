@@ -1,0 +1,66 @@
+{
+  "case_id": "C097",
+  "group": 219,
+  "repo": "klembot/twinejs",
+  "upstream_repo": "klembot/twinejs",
+  "title": "在独立文档中准备故事导入内容",
+  "description": "普通故事文本应由独立 HTML 解析器读取，并将解析得到的正文节点传给后续查询。保持传入文本不变。",
+  "verification_scope": "运行真实导入入口的文档准备片段。内存 DOM 记录解析请求，不渲染或执行任何网页内容。",
+  "base_commit": "6675d7ba55b0be7cacb50b2e2a351e9954df7e4e",
+  "fixed_commit": "8e8a2bef5b1e20c58b99d22a2a4d8d867fb421cb",
+  "upstream_commit_subject": "Merge pull request #1707 from klembot/import-story-without-inner-html",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-105220"
+  ],
+  "sources": [
+    "https://github.com/klembot/twinejs/issues/1706",
+    "https://github.com/klembot/twinejs/commit/8e8a2bef5b1e20c58b99d22a2a4d8d867fb421cb",
+    "https://github.com/klembot/twinejs/tree/4ebcce6a69c62b1c4b51bb76f2b7ac51dd84d9d2"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "src/util/import.ts": {
+        "git_blob": "a3ee4f749cf6c45c32328f3554b3c6001bf8a77b",
+        "sha256": "521c88fca6810f2f3be72b2bf1e595317aedf893438878e4f6a21099abf0d709",
+        "upstream_lines": [
+          [
+            134,
+            136
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/util/import.ts": {
+        "git_blob": "8e52082c362209440afa927bf315530af3143fe8",
+        "sha256": "d536dcbf3ac9af0cf1e6fd12455576ab15aa3736c3044719c0daa4b9a0c28684",
+        "upstream_lines": [
+          [
+            134,
+            134
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 2.12.1 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "release_tag": "2.12.1",
+  "release_commit": "4ebcce6a69c62b1c4b51bb76f2b7ac51dd84d9d2",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

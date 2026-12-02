@@ -15,6 +15,18 @@ from tools.release import grader_image
 
 # Use a production file consumed by the default adapter when a snapshot has multiple files.
 ENTRY = {
+    "C114": "invoke.rs",
+    "C113": "path_windows.go",
+    "C112": "linux.rs",
+    "C110": "ipc-handler.ts",
+    "C104": "YoutubeDL.py",
+    "C103": "electron_usb_delegate.cc",
+    "C101": "web_contents_preferences.cc",
+    "C098": "browser_win.cc",
+    "C096": "ZstdDictCompress.java",
+    "C095": "filesystem.rs",
+    "C094": "sftpContextMenu.ts",
+    "C092": "lookup.py",
     "C078": "quick_search.ts",
     "C079": "Cargo.lock",
     "C083": "NotepadNextApplication.cpp",

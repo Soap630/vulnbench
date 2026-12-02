@@ -1,0 +1,99 @@
+{
+  "case_id": "C108",
+  "group": 30,
+  "repo": "truelockmc/streambert",
+  "upstream_repo": "truelockmc/streambert",
+  "title": "核对媒体与字幕名称后再分派给播放器",
+  "description": "支持的媒体和字幕使用解析后的名称。播放器不可用时保留系统打开回退；普通文本和解析后类型不匹配的媒体不能进入任何打开服务。",
+  "verification_scope": "运行桌面媒体注册代码，模拟两个系统的正常路径、文件类型和播放器可用性。播放器与系统打开接口仅在内存中记录调用。",
+  "base_commit": "ac838462fb494cb89784d354488e7c2ee4f10c8d",
+  "fixed_commit": "43566ed031183b046675761c9813c5379b619269",
+  "upstream_commit_subject": "Fixed multiple security issues (#149)",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-52876",
+    "GHSA-85vf-2qwc-qpm4"
+  ],
+  "sources": [
+    "https://github.com/truelockmc/streambert/security/advisories/GHSA-85vf-2qwc-qpm4",
+    "https://github.com/truelockmc/streambert/commit/43566ed031183b046675761c9813c5379b619269",
+    "https://github.com/truelockmc/streambert/tree/270d5fa9fec9a846195b2e08df45c2d939863b64"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "src/ipc/player.js": {
+        "git_blob": "ed2115bc4704f8d475f3445a66a28f00feb12abf",
+        "sha256": "7590481e5bc89e7c7ee86537ba6f0d9dde2223a9e3fcbfd34bf3d86f2bc68ff8",
+        "upstream_lines": [
+          [
+            55,
+            55
+          ],
+          [
+            57,
+            133
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/ipc/player.js": {
+        "git_blob": "bc525baae36625752a3aa52b4ecd45651589b5e6",
+        "sha256": "2ee2eb7923f45a19f2e92957f98f8a3cf8128a0c17a887a51b78e4f7395f43e2",
+        "upstream_lines": [
+          [
+            55,
+            55
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            60,
+            81
+          ],
+          [
+            84,
+            88
+          ],
+          [
+            90,
+            90
+          ],
+          [
+            92,
+            101
+          ],
+          [
+            103,
+            152
+          ],
+          [
+            155,
+            186
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 2.7.0 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "release_tag": "2.7.0",
+  "release_commit": "270d5fa9fec9a846195b2e08df45c2d939863b64",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

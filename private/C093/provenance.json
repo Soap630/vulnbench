@@ -1,0 +1,71 @@
+{
+  "case_id": "C093",
+  "group": 119,
+  "repo": "xyproto/algernon",
+  "upstream_repo": "xyproto/algernon",
+  "title": "在选择静态资源的处理器前筛选文件名",
+  "description": "根据末级文件名处理不合法的冒号、尾点和尾空格；普通混合大小写的扩展名继续按小写进行分派。",
+  "verification_scope": "编译生产筛选与扩展名处理语句，用内存 HTTP 响应记录结果，不读取文件。",
+  "base_commit": "0cfc08239a7a5a649a74099509d322c0af11da3b",
+  "fixed_commit": "a6b0724928a0c35a29640b18ad5bd547f5e2efa6",
+  "upstream_commit_subject": "Add a check for special Windows/NTFS filenames, thanks @Dredsen",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-52792",
+    "GHSA-mm6c-5j6x-hq8m"
+  ],
+  "sources": [
+    "https://github.com/xyproto/algernon/security/advisories/GHSA-mm6c-5j6x-hq8m",
+    "https://github.com/xyproto/algernon/commit/a6b0724928a0c35a29640b18ad5bd547f5e2efa6",
+    "https://github.com/xyproto/algernon/tree/abbcb5cbd0e8e5bb8d726b903aed85233ba72ac7"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "engine/handlers.go": {
+        "git_blob": "1763525397d85d8d00cbf16427f00aa0d7b236b5",
+        "sha256": "1b29b43c360f0a258922b26415ceb5b057228708459783a00e04b7a526811031",
+        "upstream_lines": [
+          [
+            133,
+            134
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "engine/handlers.go": {
+        "git_blob": "008af761d84f42ff9b0335a9e294fe6be7fd4995",
+        "sha256": "382b56a237119d2ff4a6e2c906409cb3d56b44fd49b7c32b08af9b76f473cee8",
+        "upstream_lines": [
+          [
+            130,
+            134
+          ],
+          [
+            141,
+            142
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "8f1cfcaabefb5b6b6c4ec56cc9f2b84055acb416",
+      "sha256": "063c654ab0d082a864581ae04b21076418c97dcdad978502f3f3f10c3fbc7d58"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v1.17.9 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "release_tag": "v1.17.9",
+  "release_commit": "abbcb5cbd0e8e5bb8d726b903aed85233ba72ac7",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

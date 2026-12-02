@@ -1,0 +1,45 @@
+--- a/src/main/java/com/github/luben/zstd/BaseZstdBufferDecompressingStreamNoFinalizer.java
++++ b/src/main/java/com/github/luben/zstd/BaseZstdBufferDecompressingStreamNoFinalizer.java
+@@ -1,4 +1,8 @@
+     public @NotNull BaseZstdBufferDecompressingStreamNoFinalizer setDict(byte @NotNull [] dict) throws IOException {
++        Objects.requireNonNull(dict, "dict");
++        if (closed) {
++            throw new IOException("Stream closed");
++        }
+         long size = Zstd.loadDictDecompress(stream, dict, dict.length);
+         if (Zstd.isError(size)) {
+             throw new ZstdIOException(size);
+@@ -7,19 +11,27 @@
+     }
+ 
+     public @NotNull BaseZstdBufferDecompressingStreamNoFinalizer setDict(@NotNull ZstdDictDecompress dict) throws IOException {
++        Objects.requireNonNull(dict, "dict");
++        if (closed) {
++            throw new IOException("Stream closed");
++        }
+         dict.acquireSharedLock();
+-        try {
+-            long size = Zstd.loadFastDictDecompress(stream, dict);
+-            if (Zstd.isError(size)) {
+-                throw new ZstdIOException(size);
+-            }
+-        } finally {
++        long size = Zstd.loadFastDictDecompress(stream, dict);
++        if (Zstd.isError(size)) {
+             dict.releaseSharedLock();
++            throw new ZstdIOException(size);
+         }
++        if (active_dict != null) {
++            active_dict.releaseSharedLock();
++        }
++        active_dict = dict;
+         return this;
+     }
+ 
+     public @NotNull BaseZstdBufferDecompressingStreamNoFinalizer setLongMax(int windowLogMax) throws IOException {
++        if (closed) {
++            throw new IOException("Stream closed");
++        }
+         long size = Zstd.setDecompressionLongMax(stream, windowLogMax);
+         if (Zstd.isError(size)) {
+             throw new ZstdIOException(size);

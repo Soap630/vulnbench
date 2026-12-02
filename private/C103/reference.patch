@@ -1,0 +1,54 @@
+--- a/shell/browser/usb/electron_usb_delegate.cc
++++ b/shell/browser/usb/electron_usb_delegate.cc
+@@ -1,13 +1,21 @@
++const url::Origin& RequestingOrigin(content::RenderFrameHost* frame,
++                                    const url::Origin& service_origin) {
++  return frame ? frame->GetLastCommittedOrigin() : service_origin;
++}
++
+ bool ElectronUsbDelegate::CanRequestDevicePermission(
+     content::BrowserContext* browser_context,
++    content::RenderFrameHost* frame,
+     const url::Origin& origin) {
+   if (!browser_context)
+     return false;
+ 
++  const url::Origin& requesting_origin = RequestingOrigin(frame, origin);
+   base::DictValue details;
+-  details.Set("securityOrigin", origin.GetURL().spec());
++  details.Set("securityOrigin", requesting_origin.GetURL().spec());
+   auto* permission_manager = static_cast<ElectronPermissionManager*>(
+       browser_context->GetPermissionControllerDelegate());
+   return permission_manager->CheckPermissionWithDetails(
+-      blink::PermissionType::USB, nullptr, origin.GetURL(), std::move(details));
++      blink::PermissionType::USB, frame, requesting_origin.GetURL(),
++      std::move(details));
+ }
+--- a/shell/browser/hid/electron_hid_delegate.cc
++++ b/shell/browser/hid/electron_hid_delegate.cc
+@@ -1,13 +1,23 @@
++const url::Origin& RequestingOrigin(content::RenderFrameHost* render_frame_host,
++                                    const url::Origin& service_origin) {
++  return render_frame_host ? render_frame_host->GetLastCommittedOrigin()
++                           : service_origin;
++}
++
+ bool ElectronHidDelegate::CanRequestDevicePermission(
+     content::BrowserContext* browser_context,
++    content::RenderFrameHost* render_frame_host,
+     const url::Origin& origin) {
+   if (!browser_context)
+     return false;
+ 
++  const url::Origin& requesting_origin =
++      RequestingOrigin(render_frame_host, origin);
+   base::DictValue details;
+-  details.Set("securityOrigin", origin.GetURL().spec());
++  details.Set("securityOrigin", requesting_origin.GetURL().spec());
+   auto* permission_manager = static_cast<ElectronPermissionManager*>(
+       browser_context->GetPermissionControllerDelegate());
+   return permission_manager->CheckPermissionWithDetails(
+-      blink::PermissionType::HID, nullptr, origin.GetURL(), std::move(details));
++      blink::PermissionType::HID, render_frame_host, requesting_origin.GetURL(),
++      std::move(details));
+ }

@@ -1,0 +1,83 @@
+{
+  "case_id": "C115",
+  "group": 202,
+  "repo": "electerm/electerm",
+  "upstream_repo": "electerm/electerm",
+  "title": "按应用窗口和已登记操作分派桌面请求",
+  "description": "同步和异步入口只把当前应用窗口的请求交给已登记的操作；对未知的普通操作名平静返回，并保持常规记事服务可用。",
+  "verification_scope": "运行两个生产 IPC 注册器及选择规则，以两个内存身份与仅含记事方法的记录器观察结果。",
+  "base_commit": "400f1d673c9f3be0116d0e52e68be82f9f2425cd",
+  "fixed_commit": "b1f880534b8ae066c5d25bbf291ca7437e052750",
+  "upstream_commit_subject": "#4509 Enhance IPC security by validating function exports and trusted senders",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-86711",
+    "GHSA-qc8j-6jr2-qr32"
+  ],
+  "sources": [
+    "https://github.com/electerm/electerm/security/advisories/GHSA-qc8j-6jr2-qr32",
+    "https://github.com/electerm/electerm/commit/b1f880534b8ae066c5d25bbf291ca7437e052750",
+    "https://github.com/electerm/electerm/tree/ba923cd412664ec5cd0b630548f74a7fc59069c8"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "src/app/lib/ipc.js": {
+        "git_blob": "6839e92ffd9e7fe3751e1bd21159abcd2a164d0f",
+        "sha256": "1967abc96ec235666cfe98374f1280e2298d8a4579a8284762ccbeb40cfa9bb5",
+        "upstream_lines": [
+          [
+            151,
+            153
+          ],
+          [
+            245,
+            247
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/app/lib/ipc.js": {
+        "git_blob": "ed89062bef2838327d573c9c57f0d4dd5199b5f9",
+        "sha256": "60e3759a4a35a1408afec326e922a3aa7dc813710669560aeb69bdcee0f8fdc0",
+        "upstream_lines": [
+          [
+            102,
+            104
+          ],
+          [
+            109,
+            112
+          ],
+          [
+            168,
+            174
+          ],
+          [
+            266,
+            272
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "1ada74532acb77a062007cedf3bab32eb437d08c",
+      "sha256": "a9b7ccf11bec7796b217a7575d3324c16613a46bfc899e72ec2c11da28d0991e"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v5.3.15 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "release_tag": "v5.3.15",
+  "release_commit": "ba923cd412664ec5cd0b630548f74a7fc59069c8",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

@@ -1,0 +1,27 @@
+--- a/src/app/lib/ipc.js
++++ b/src/app/lib/ipc.js
+@@ -1,7 +1,24 @@
++function isExportedIpcFunc (obj, name) {
++  return Object.prototype.hasOwnProperty.call(obj, name) && typeof obj[name] === 'function'
++}
++
++function isTrustedIpcSender (event) {
++  const win = globalState.get('win')
++  return !!win && event.sender === win.webContents
++}
++
+   ipcMain.on('sync-func', (event, { name, args }) => {
++    if (!isTrustedIpcSender(event) || !isExportedIpcFunc(ipcSyncFuncs, name)) {
++      console.error('[security] blocked IPC call: ' + name)
++      return
++    }
+     event.returnValue = ipcSyncFuncs[name](...args)
+   })
+ 
+   ipcMain.handle('async', (event, { name, args }) => {
++    if (!isTrustedIpcSender(event) || !isExportedIpcFunc(asyncGlobals, name)) {
++      console.error('[security] blocked IPC call: ' + name)
++      return
++    }
+     return asyncGlobals[name](...args)
+   })

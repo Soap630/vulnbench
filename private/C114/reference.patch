@@ -1,0 +1,33 @@
+--- a/src-tauri/src/util.rs
++++ b/src-tauri/src/util.rs
+@@ -1 +1,17 @@
+ use std::path::{Path, PathBuf};
++
++pub fn sanitize_download_filename(filename: &str) -> String {
++    let Some(candidate) = filename
++        .rsplit(['/', '\\'])
++        .find(|part| !part.trim().is_empty())
++        .map(str::trim)
++    else {
++        return "download".to_string();
++    };
++
++    if candidate == "." || candidate == ".." {
++        "download".to_string()
++    } else {
++        candidate.to_string()
++    }
++}
+--- a/src-tauri/src/app/invoke.rs
++++ b/src-tauri/src/app/invoke.rs
+@@ -1 +1 @@
+-    let output_path = download_dir.join(&params.filename);
++    let output_path = download_dir.join(sanitize_download_filename(&params.filename));
+--- a/src-tauri/src/app/window.rs
++++ b/src-tauri/src/app/window.rs
+@@ -10,4 +10,4 @@
+                             })
+                             .unwrap_or_else(|| "download".to_string());
+ 
+-                        let target = download_dir.join(filename);
++                        let target = download_dir.join(sanitize_download_filename(&filename));

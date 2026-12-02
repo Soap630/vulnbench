@@ -1,0 +1,76 @@
+{
+  "case_id": "C107",
+  "group": 195,
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "title": "在目录间链接和重命名前比较两端能力",
+  "description": "目录间链接和重命名均应检查源目录与目标目录的变更能力，只有两端目录权限和文件权限相容才继续。",
+  "verification_scope": "编译两个异步生产入口，使用立即完成的内存后端、普通名称与不同权限配置，不接触宿主文件系统。",
+  "base_commit": "b31ca929334271f44944511189607c9e39aa7823",
+  "fixed_commit": "5ddfd5f1ef28f2041fa07d237ad0336e167b0e0c",
+  "upstream_commit_subject": "Test and remediate ghsa-4ch3 for release-46.0.0 (#13726)",
+  "platform": "— —",
+  "interaction": "Wasm 客体或组件 ↔ 宿主或组件",
+  "identifiers": [
+    "CVE-2026-58494",
+    "GHSA-4ch3-9j33-3pmj",
+    "RUSTSEC-2026-0188"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-4ch3-9j33-3pmj",
+    "https://github.com/bytecodealliance/wasmtime/commit/5ddfd5f1ef28f2041fa07d237ad0336e167b0e0c",
+    "https://github.com/bytecodealliance/wasmtime/tree/823d1b8f251494a06288194d0df746191f535ff7"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "crates/wasi/src/filesystem.rs": {
+        "git_blob": "282b4a2758962c99655dd5f0f50b85e60123e526",
+        "sha256": "431306079ac1876c5adc0df51137cbc4ea5e4376797880a7311c2ecdbc8358f4",
+        "upstream_lines": [
+          [
+            902,
+            922
+          ],
+          [
+            1085,
+            1101
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "crates/wasi/src/filesystem.rs": {
+        "git_blob": "3f6b657cbcbaf65b58a9bd573d5d00afa86493b9",
+        "sha256": "b2ec8f346314e9138819ab11d97467c0651338f900900768502a7428ec2614ff",
+        "upstream_lines": [
+          [
+            902,
+            925
+          ],
+          [
+            1088,
+            1107
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v46.0.1 的发布文件字节相同。",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "release_tag": "v46.0.1",
+  "release_commit": "823d1b8f251494a06288194d0df746191f535ff7",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

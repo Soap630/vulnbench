@@ -1,0 +1,9 @@
+--- a/lib/browser/api/web-contents.ts
++++ b/lib/browser/api/web-contents.ts
+@@ -1,5 +1,5 @@
+   this.on('select-bluetooth-device', (event, devices, callback) => {
+-    if (this.listenerCount('select-bluetooth-device') === 0) {
++    if (this.listenerCount('select-bluetooth-device') === 1) {
+ 
+       event.preventDefault();
+       callback('');

@@ -1,0 +1,67 @@
+{
+  "case_id": "C091",
+  "group": 96,
+  "repo": "electron/electron",
+  "upstream_repo": "electron/electron",
+  "title": "按实际请求框架分派指针锁权限",
+  "description": "使用内容层登记的请求框架，保留手势和上次解锁标志；请求框架已不存在时回调拒绝。",
+  "verification_scope": "编译生产指针锁分派代码。内存后端分别提供请求框架与控件根框架，记录权限调用，无实际设备或浏览器。",
+  "base_commit": "0a6c0bb09bfef8e96af0e8508f15ea65d73ae8b0",
+  "fixed_commit": "076c7496791a45968cf8d9e76e9657bc161ea979",
+  "upstream_commit_subject": "fix: attribute pointer lock requests from in-process iframes to the requesting frame (#54432)",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-113798",
+    "GHSA-x562-297c-g43g"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/security/advisories/GHSA-x562-297c-g43g",
+    "https://github.com/electron/electron/commit/076c7496791a45968cf8d9e76e9657bc161ea979",
+    "https://github.com/electron/electron/tree/d460d611a3d76010a3b0e02ca8739ed42ab591de"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "shell/browser/web_contents_permission_helper.cc": {
+        "git_blob": "17430b5012fd4f4c28db75abe5327f0331ae4e60",
+        "sha256": "f96af86a7a79d1470eb9a3cd6d802ef1e4ca26fed1ebc332c377849d269b5753",
+        "upstream_lines": [
+          [
+            352,
+            358
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "shell/browser/web_contents_permission_helper.cc": {
+        "git_blob": "002087e4741db618f0f1df012bc1267deb713ef5",
+        "sha256": "6dffba58dfe665cccd62363b6b487990a1a688c0a8aa2b7ebfaa97d55df084a8",
+        "upstream_lines": [
+          [
+            330,
+            341
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v42.11.9 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "release_tag": "v42.11.9",
+  "release_commit": "d460d611a3d76010a3b0e02ca8739ed42ab591de",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

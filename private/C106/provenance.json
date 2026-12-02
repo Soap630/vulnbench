@@ -1,0 +1,83 @@
+{
+  "case_id": "C106",
+  "group": 245,
+  "repo": "electron/electron",
+  "upstream_repo": "electron/electron",
+  "title": "在选择重定向路线前查询宿主策略",
+  "description": "已中止的通知应直接返回；对其余重定向查询来源与目的地的策略。策略拒绝时报告错误，仅在监听器处理后对象仍有效时取消。",
+  "verification_scope": "编译网络模块的重定向分派片段，策略和加载器均为内存记录器，以普通目的地标签覆盖继续、重启、拒绝和监听器取消。",
+  "base_commit": "120be8544d877c13caef8702d47a4970c4e348e2",
+  "fixed_commit": "598f3b13a7a832f6af65f5eedf2335fad6d4e4bf",
+  "upstream_commit_subject": "fix: apply IsSafeRedirectTarget to net module redirects (#50929)",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-70605",
+    "GHSA-v64r-4m7r-3mvq"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/security/advisories/GHSA-v64r-4m7r-3mvq",
+    "https://github.com/electron/electron/commit/598f3b13a7a832f6af65f5eedf2335fad6d4e4bf",
+    "https://github.com/electron/electron/tree/8ee008ad48671e179d1b8258879871709babfff3"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "shell/common/api/electron_api_url_loader.cc": {
+        "git_blob": "0ce6a8ca245ef85880d4404b16af55f573621ad2",
+        "sha256": "df5a20530e2be2be356e8dca92a7339df4b1acc89994ad2e3dc22f0820d74447",
+        "upstream_lines": [
+          [
+            778,
+            780
+          ],
+          [
+            782,
+            783
+          ],
+          [
+            786,
+            788
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "shell/common/api/electron_api_url_loader.cc": {
+        "git_blob": "0dd3f1b552883026902cbb4bb765531871178e5f",
+        "sha256": "4026951e326435a2a728f9044b15d82b59737672ddeee9831978cb37f3850d46",
+        "upstream_lines": [
+          [
+            780,
+            782
+          ],
+          [
+            784,
+            794
+          ],
+          [
+            797,
+            799
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v41.2.1 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "release_tag": "v41.2.1",
+  "release_commit": "8ee008ad48671e179d1b8258879871709babfff3",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

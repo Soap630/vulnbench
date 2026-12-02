@@ -1,0 +1,67 @@
+{
+  "case_id": "C087",
+  "group": 31,
+  "repo": "truelockmc/streambert",
+  "upstream_repo": "truelockmc/streambert",
+  "title": "按网页协议分派桌面外部链接",
+  "description": "仅将有效的 HTTP 和 HTTPS 链接原样转给外部打开服务；其他协议和无法解析的文本应结束处理。",
+  "verification_scope": "运行真实 IPC 处理器注册代码，使用内存调用记录器，无网络或操作系统调用。",
+  "base_commit": "1ef53636a3d7f17fb34ab61eff6bfddfcb7d6839",
+  "fixed_commit": "8fd7eb1d358d1d69e57e51ddfa71b066b44ff616",
+  "upstream_commit_subject": "security: restrict open-external handler to http and https protocols",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-52877",
+    "GHSA-j2vw-gg3g-wwqr"
+  ],
+  "sources": [
+    "https://github.com/truelockmc/streambert/security/advisories/GHSA-j2vw-gg3g-wwqr",
+    "https://github.com/truelockmc/streambert/commit/8fd7eb1d358d1d69e57e51ddfa71b066b44ff616",
+    "https://github.com/truelockmc/streambert/tree/270d5fa9fec9a846195b2e08df45c2d939863b64"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "src/ipc/downloads.js": {
+        "git_blob": "9697c326585ae316c4c6ca8b7d23587f68bcc504",
+        "sha256": "8c7ba4fb8ec15a6195841e6798b203a6c3e6591916238625df4eb8cf97224f96",
+        "upstream_lines": [
+          [
+            817,
+            819
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src/ipc/downloads.js": {
+        "git_blob": "396b3d29c99b5bd766bbadbbf9009c268c7e4487",
+        "sha256": "fb45a23c08e3fa4d1b8b770fd83af65d97a843008d8dda216860abba794ca2fd",
+        "upstream_lines": [
+          [
+            817,
+            824
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 2.7.0 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "release_tag": "2.7.0",
+  "release_commit": "270d5fa9fec9a846195b2e08df45c2d939863b64",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

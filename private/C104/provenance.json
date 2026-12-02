@@ -1,0 +1,148 @@
+{
+  "case_id": "C104",
+  "group": 321,
+  "repo": "yt-dlp/yt-dlp",
+  "upstream_repo": "yt-dlp/yt-dlp",
+  "title": "按平台格式写出普通网页快捷方式",
+  "description": "为三种网页快捷方式保留正确的 URL、文件名和文本格式，按桌面条目规则转义显示名称，遇到不支持的协议时跳过写入。",
+  "verification_scope": "运行发行源码中的快捷方式写出函数、URI 转换和三种文本模板，输出仅保存在内存中。",
+  "base_commit": "bed3d58c5c1ff088584c5dac3c16eea4ff01c7b5",
+  "fixed_commit": "b6590aaa1e3808155d69c9a79a797ae484163789",
+  "upstream_commit_subject": "Validate and escape values in `--write-link` output",
+  "platform": "Windows、Linux",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-55404",
+    "GHSA-6v4j-43gg-vj32"
+  ],
+  "sources": [
+    "https://github.com/yt-dlp/yt-dlp/security/advisories/GHSA-6v4j-43gg-vj32",
+    "https://github.com/yt-dlp/yt-dlp/blob/b6590aaa1e3808155d69c9a79a797ae484163789/yt_dlp/YoutubeDL.py#L3447",
+    "https://github.com/yt-dlp/yt-dlp/commit/b6590aaa1e3808155d69c9a79a797ae484163789",
+    "https://github.com/yt-dlp/yt-dlp/tree/fdec00e0bf530dc6c3cc7b1dd780e95d9ae460e9"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "yt_dlp/YoutubeDL.py": {
+        "git_blob": "70c14be8b3d4fe3e9a90a9c56fae9efd8cc8d6ed",
+        "sha256": "0cf8e94d93bca3e3cf3f1b9cac28bd241b64bdf42ab4c7e54554aa641bf3ffab",
+        "upstream_lines": [
+          [
+            3408,
+            3434
+          ]
+        ]
+      },
+      "yt_dlp/utils/_utils.py": {
+        "git_blob": "856a5650534e33bbda985c9a01570c01f402085b",
+        "sha256": "494ff1f85fb5f89669335c19adbc9769cda494912b79fdf32c4a9e1a32baf770",
+        "upstream_lines": [
+          [
+            4603,
+            4645
+          ],
+          [
+            4647,
+            4647
+          ],
+          [
+            4649,
+            4657
+          ],
+          [
+            4659,
+            4667
+          ],
+          [
+            4669,
+            4670
+          ],
+          [
+            4672,
+            4675
+          ],
+          [
+            4677,
+            4678
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "yt_dlp/YoutubeDL.py": {
+        "git_blob": "6f244a4666b2ce76d0031b866a501f201e7890a4",
+        "sha256": "2fb6e9bb61c259b94e008892b745f80ee53954245faa7bb4ad1b2ad5cd8a008a",
+        "upstream_lines": [
+          [
+            3413,
+            3413
+          ],
+          [
+            3416,
+            3435
+          ],
+          [
+            3437,
+            3443
+          ]
+        ]
+      },
+      "yt_dlp/utils/_utils.py": {
+        "git_blob": "a791556eb55c84633d6774a0226b246114c7c37f",
+        "sha256": "c556db2eaac570c66b792b3c9dfc8d0f2fe06690109c286913fc6bf73cb099f7",
+        "upstream_lines": [
+          [
+            4603,
+            4633
+          ],
+          [
+            4635,
+            4661
+          ],
+          [
+            4663,
+            4663
+          ],
+          [
+            4665,
+            4673
+          ],
+          [
+            4675,
+            4683
+          ],
+          [
+            4685,
+            4686
+          ],
+          [
+            4688,
+            4691
+          ],
+          [
+            4693,
+            4694
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 2026.07.04 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "",
+  "release_tag": "2026.07.04",
+  "release_commit": "fdec00e0bf530dc6c3cc7b1dd780e95d9ae460e9",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

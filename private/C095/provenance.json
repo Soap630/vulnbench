@@ -1,0 +1,96 @@
+{
+  "case_id": "C095",
+  "group": 172,
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "title": "在两个 WASI 日期适配器中先规范化秒与纳秒",
+  "description": "构造宿主时间段前将纳秒的整秒部分进位，余下部分小于一秒。保留原有纪元前后方向和普通时间行为。",
+  "verification_scope": "编译发行维护线 P2 和 P3 的两个真实转换函数。内存时钟记录传给后端的秒和纳秒，仅使用日常量级的数值。",
+  "base_commit": "17830bd3c0331d920a8aa38846eebc4d46d98c23",
+  "fixed_commit": "74657a7e1f91392e2c1667620e6a07fd12b7d650",
+  "upstream_commit_subject": "Fix four vulnerabilities in Wasmtime v49. (#14406)",
+  "platform": "— —",
+  "interaction": "Wasm 客体或组件 ↔ 宿主或组件",
+  "identifiers": [
+    "CVE-2026-115387",
+    "GHSA-j2g9-4prp-pf6h",
+    "RUSTSEC-2026-0314"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-j2g9-4prp-pf6h",
+    "https://github.com/bytecodealliance/wasmtime/commit/74657a7e1f91392e2c1667620e6a07fd12b7d650",
+    "https://github.com/bytecodealliance/wasmtime/tree/46c23a87dac1465986a8ad53ba6a7ae49372857b"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "crates/wasi/src/p2/host/filesystem.rs": {
+        "git_blob": "7f5ef8aec74ca05bbac9a51fc97cd35a6b93582b",
+        "sha256": "59963224fff118424eb2cc7db19b6903ebc3e04dba99ab8163235c642089a83a",
+        "upstream_lines": [
+          [
+            720,
+            724
+          ]
+        ]
+      },
+      "crates/wasi/src/p3/filesystem/host.rs": {
+        "git_blob": "6ea173bbe43b91e60a5e25e30023be9ef7d58731",
+        "sha256": "58d1868aa6e4fedaaa7a9fb331bf3bccb1421cbccbadfcfa6d9dece25f6e2dea",
+        "upstream_lines": [
+          [
+            99,
+            112
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "crates/wasi/src/p2/host/filesystem.rs": {
+        "git_blob": "b1553bd03362efecca3e62a59111d2bf04fda134",
+        "sha256": "6e58fb2d159192b4a275edf9a21fc9b35d29e407e5de5d32a929474054d91ba9",
+        "upstream_lines": [
+          [
+            720,
+            720
+          ],
+          [
+            723,
+            732
+          ]
+        ]
+      },
+      "crates/wasi/src/p3/filesystem/host.rs": {
+        "git_blob": "d08d6ae6875113e19caec0231b3f03e2a6a8448e",
+        "sha256": "298d1f50036ce31d8d0003b2352b92ba860f93dc996ee6d8e3442208b222da57",
+        "upstream_lines": [
+          [
+            99,
+            100
+          ],
+          [
+            103,
+            124
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v49.0.1 的发布文件字节相同。",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "release_tag": "v49.0.1",
+  "release_commit": "46c23a87dac1465986a8ad53ba6a7ae49372857b",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

@@ -1,0 +1,50 @@
+--- a/crates/wasi/src/p2/host/filesystem.rs
++++ b/crates/wasi/src/p2/host/filesystem.rs
+@@ -1,5 +1,12 @@
+ fn systemtime_from(t: wall_clock::Datetime) -> Result<std::time::SystemTime, ErrorCode> {
++
++    let duration = core::time::Duration::new(
++        t.seconds
++            .checked_add(u64::from(t.nanoseconds / 1_000_000_000))
++            .ok_or(ErrorCode::Overflow)?,
++        t.nanoseconds % 1_000_000_000,
++    );
+     std::time::SystemTime::UNIX_EPOCH
+-        .checked_add(core::time::Duration::new(t.seconds, t.nanoseconds))
++        .checked_add(duration)
+         .ok_or(ErrorCode::Overflow)
+ }
+--- a/crates/wasi/src/p3/filesystem/host.rs
++++ b/crates/wasi/src/p3/filesystem/host.rs
+@@ -1,14 +1,25 @@
+ fn systemtime_from(t: system_clock::Instant) -> Result<std::time::SystemTime, ErrorCode> {
+-    if let Ok(seconds) = t.seconds.try_into() {
++    if let Ok(seconds) = <i64 as TryInto<u64>>::try_into(t.seconds) {
++
++        let duration = core::time::Duration::new(
++            seconds
++                .checked_add(u64::from(t.nanoseconds / 1_000_000_000))
++                .ok_or(ErrorCode::Overflow)?,
++            t.nanoseconds % 1_000_000_000,
++        );
+         std::time::SystemTime::UNIX_EPOCH
+-            .checked_add(core::time::Duration::new(seconds, t.nanoseconds))
++            .checked_add(duration)
+             .ok_or(ErrorCode::Overflow)
+     } else {
++        let duration = core::time::Duration::new(
++            t.seconds
++                .unsigned_abs()
++                .checked_add(u64::from(t.nanoseconds / 1_000_000_000))
++                .ok_or(ErrorCode::Overflow)?,
++            t.nanoseconds % 1_000_000_000,
++        );
+         std::time::SystemTime::UNIX_EPOCH
+-            .checked_sub(core::time::Duration::new(
+-                t.seconds.unsigned_abs(),
+-                t.nanoseconds,
+-            ))
++            .checked_sub(duration)
+             .ok_or(ErrorCode::Overflow)
+     }
+ }

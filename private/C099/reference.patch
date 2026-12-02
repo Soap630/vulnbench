@@ -1,0 +1,17 @@
+--- a/shell/browser/electron_autofill_driver.cc
++++ b/shell/browser/electron_autofill_driver.cc
+@@ -1 +1,14 @@
++  auto* frame_view = render_frame_host_->GetView();
++  if (!frame_view)
++    return;
+   gfx::RectF popup_bounds(bounds);
++  popup_bounds.set_origin(
++      frame_view->TransformPointToRootCoordSpaceF(popup_bounds.origin()));
++  const gfx::Size frame_size = frame_view->GetViewBounds().size();
++  const gfx::RectF frame_clip = gfx::BoundingRect(
++      frame_view->TransformPointToRootCoordSpaceF(gfx::PointF()),
++      frame_view->TransformPointToRootCoordSpaceF(
++          gfx::PointF(frame_size.width(), frame_size.height())));
++  popup_bounds.Intersect(frame_clip);
++  if (popup_bounds.IsEmpty())
++    return;

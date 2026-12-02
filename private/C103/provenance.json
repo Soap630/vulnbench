@@ -1,0 +1,95 @@
+{
+  "case_id": "C103",
+  "group": 97,
+  "repo": "electron/electron",
+  "upstream_repo": "electron/electron",
+  "title": "向 USB 与 HID 权限服务传递请求文档的身份",
+  "description": "两个设备权限入口都应提供发起请求的文档及其来源；服务上下文没有框架时使用服务来源，缺少浏览器上下文时拒绝。",
+  "verification_scope": "编译两个生产权限入口及其来源选择代码，通过内存记录器观察委托参数，使用普通文档标签。",
+  "base_commit": "be8713e2671992df9335109afa05b5652532ca96",
+  "fixed_commit": "36042b2e1b1c60c67b05ba0e95d1a34f608b9742",
+  "upstream_commit_subject": "fix: report the requesting frame for hid and usb permission checks (#53679)",
+  "platform": "未细分",
+  "interaction": "— —",
+  "identifiers": [
+    "CVE-2026-113800",
+    "GHSA-fw47-9c62-h3vw"
+  ],
+  "sources": [
+    "https://github.com/electron/electron/security/advisories/GHSA-fw47-9c62-h3vw",
+    "https://github.com/electron/electron/commit/36042b2e1b1c60c67b05ba0e95d1a34f608b9742",
+    "https://github.com/electron/electron/tree/92a783952891805f2f82f344c40a6917b98a7d98"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "shell/browser/usb/electron_usb_delegate.cc": {
+        "git_blob": "c1610c798e880a09e8a25df40ddfa85872b1bf3a",
+        "sha256": "c9c89e1e991ccc4f4db37f2e13328f057177deac49bb2f2e0efe314a8c4693f7",
+        "upstream_lines": [
+          [
+            175,
+            187
+          ]
+        ]
+      },
+      "shell/browser/hid/electron_hid_delegate.cc": {
+        "git_blob": "20c5f6bd2123685380e0deb9bb8c326d31f436dd",
+        "sha256": "5afc66b7439b009bc5e26831fb9fb085a1e8198a965d42482e5463c9ec730f0f",
+        "upstream_lines": [
+          [
+            136,
+            148
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "shell/browser/usb/electron_usb_delegate.cc": {
+        "git_blob": "ed606950971acfbf0724c5d85897da3cdad83136",
+        "sha256": "f10f2c414f64d94e76bfc30dedad65505291185ed9587c6c45555a5b73f5c9b9",
+        "upstream_lines": [
+          [
+            87,
+            90
+          ],
+          [
+            182,
+            197
+          ]
+        ]
+      },
+      "shell/browser/hid/electron_hid_delegate.cc": {
+        "git_blob": "aae7caa8d6ffb74d41f2742424207e747964cb84",
+        "sha256": "5f58f53058c5600a73f4c911b11cf16c3ada786d6020c53ae715536fbed234f0",
+        "upstream_lines": [
+          [
+            41,
+            45
+          ],
+          [
+            145,
+            161
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 v45.0.0-alpha.5 的发布文件字节相同。",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "release_tag": "v45.0.0-alpha.5",
+  "release_commit": "92a783952891805f2f82f344c40a6917b98a7d98",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}

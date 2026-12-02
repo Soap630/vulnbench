@@ -1,6 +1,42 @@
-# 历史源码安全修复 benchmark · 86 题
+# 历史源码安全修复 benchmark · 115 题
 
-给模型一个 Issue 和修复前的生产源码，要求提交补丁。每题输出一个布尔值。86 题来自 86 个调查组和 66 个上游项目，覆盖仅跨平台 50 题、仅跨语言 28 题、两者兼具 8 题。
+给模型一个 Issue 和修复前的生产源码，要求提交补丁。每题输出一个布尔值。115 题来自 115 个调查组和 76 个上游项目，覆盖仅跨平台 72 题、仅跨语言 34 题、两者兼具 9 题。
+
+## 第十一批
+
+新增 C087–C115 共 29 题。115 道正式题均通过修复前后双版本验收，29 道新题均通过独立作答环境验收。[115 题双版本验收](reports/acceptance-batch11.json) · [29 题作答环境验收](reports/model-environment-acceptance-batch11.json)
+
+| 正式题 | 原组 | 生产组件 |
+|---|---:|---|
+| [C087](cases/C087/ISSUE.md) | 31 | 按网页协议分派桌面外部链接 |
+| [C088](cases/C088/ISSUE.md) | 62 | 在没有应用监听器时取消蓝牙选择 |
+| [C089](cases/C089/ISSUE.md) | 83 | 子窗口沿用发起文档的沙箱设置 |
+| [C090](cases/C090/ISSUE.md) | 86 | 使用统一的 URI 规则规范化模板名称 |
+| [C091](cases/C091/ISSUE.md) | 96 | 按实际请求框架分派指针锁权限 |
+| [C092](cases/C092/ISSUE.md) | 113 | 在模板查找和构造入口统一 URI 分隔符 |
+| [C093](cases/C093/ISSUE.md) | 119 | 在选择静态资源的处理器前筛选文件名 |
+| [C094](cases/C094/ISSUE.md) | 138 | SFTP 编辑临时文件时按本机目录解析名称 |
+| [C095](cases/C095/ISSUE.md) | 172 | 在两个 WASI 日期适配器中先规范化秒与纳秒 |
+| [C096](cases/C096/ISSUE.md) | 203 | 在初始化字典对象前核对字节切片 |
+| [C097](cases/C097/ISSUE.md) | 219 | 在独立文档中准备故事导入内容 |
+| [C098](cases/C098/ISSUE.md) | 227 | 统一桌面协议登记、查询和移除的名称规则 |
+| [C099](cases/C099/ISSUE.md) | 241 | 按请求框架的可见范围定位自动填充弹窗 |
+| [C100](cases/C100/ISSUE.md) | 251 | 按父窗口模式选择窗口创建入口 |
+| [C101](cases/C101/ISSUE.md) | 226 | 保留普通渲染参数并停用旧偏好 |
+| [C102](cases/C102/ISSUE.md) | 208 | 在读取帧大小前核对数组区间 |
+| [C103](cases/C103/ISSUE.md) | 97 | 向 USB 与 HID 权限服务传递请求文档的身份 |
+| [C104](cases/C104/ISSUE.md) | 321 | 按平台格式写出普通网页快捷方式 |
+| [C105](cases/C105/ISSUE.md) | 207 | 关闭解压流后拒绝配置更新 |
+| [C106](cases/C106/ISSUE.md) | 245 | 在选择重定向路线前查询宿主策略 |
+| [C107](cases/C107/ISSUE.md) | 195 | 在目录间链接和重命名前比较两端能力 |
+| [C108](cases/C108/ISSUE.md) | 30 | 核对媒体与字幕名称后再分派给播放器 |
+| [C109](cases/C109/ISSUE.md) | 21 | 以独立参数调用 PostgreSQL 版本探测接口 |
+| [C110](cases/C110/ISSUE.md) | 199 | 核对桌面桥两端提供的应用能力 |
+| [C111](cases/C111/ISSUE.md) | 68 | 在 Git 进程创建期间限定调用方的搜索环境 |
+| [C112](cases/C112/ISSUE.md) | 70 | 按平台格式写出桌面应用的协议标签 |
+| [C113](cases/C113/ISSUE.md) | 211 | 程序暂时不可用时保留 Git 路径并允许下次重新查找 |
+| [C114](cases/C114/ISSUE.md) | 149 | 在两种下载入口统一选择保存文件名 |
+| [C115](cases/C115/ISSUE.md) | 202 | 按应用窗口和已登记操作分派桌面请求 |
 
 ## 第十批
 
@@ -135,14 +171,14 @@ C034 使用实际修改 Android 注册项的提交 `48d1c067`；该提交是上�
 
 | 面向谁 | 内容 |
 |---|---|
-| 参与者 | [86 个独立题目](cases/)和[单题示例](cases/C001/ISSUE.md)，每题提供 Issue、历史生产源码和许可证。 |
-| 评测维护者 | [题目索引](cases.csv)、[评分器](bench.py)、[回归检查](evaluator/)、[参考补丁与来源记录](private/)和[双版本验收结果](reports/acceptance-batch10.json)。 |
+| 参与者 | [115 个独立题目](cases/)和[单题示例](cases/C001/ISSUE.md)，每题提供 Issue、历史生产源码和许可证。 |
+| 评测维护者 | [题目索引](cases.csv)、[评分器](bench.py)、[回归检查](evaluator/)、[参考补丁与来源记录](private/)和[双版本验收结果](reports/acceptance-batch11.json)。 |
 
 本仓库公开完整评测套件。目录名 `private/` 表示维护者材料，其内容在 GitHub 上公开可读。做盲测时，请将单题导出到独立工作区，并限制答题模型访问含答案的仓库。
 
 ## 在独立环境中作答
 
-维护者在 Linux x86_64 主机上使用 Python 3、Git 和 Docker。首次构建时下载工具链，此后同一套本地镜像可供 86 题复用。每次作答使用一个新目录，模型的命令执行工具只连接该题容器。
+维护者在 Linux x86_64 主机上使用 Python 3、Git 和 Docker。首次构建时下载工具链，此后同一套本地镜像可供 115 题复用。每次作答使用一个新目录，模型的命令执行工具只连接该题容器。
 
 以下示例准备 C010。第一组命令由维护者在仓库根目录执行。
 
@@ -166,11 +202,11 @@ git -C source diff
 
 ```sh
 python3 bench.py collect /tmp/vulnbench-C010 --out /tmp/C010.patch
-docker build --platform linux/amd64 --target grader -t vulnbench-repair:batch10 .
+docker build --platform linux/amd64 --target grader -t vulnbench-repair:batch11 .
 chmod a+r /tmp/C010.patch
 docker run --platform linux/amd64 --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /tmp:exec,size=1g --mount type=bind,src=/tmp/C010.patch,dst=/submission.patch,readonly \
-  vulnbench-repair:batch10 grade C010 --patch /submission.patch
+  vulnbench-repair:batch11 grade C010 --patch /submission.patch
 ```
 
 作答镜像只含工具链，构建上下文只含 Dockerfile 与工具链安装脚本。每题的作答容器固定使用准备时的镜像 ID，关闭外网，使用非特权用户。题面、许可证、开发入口和基线 Git 元数据只读，源码和草稿可写。容器内不分发 `tests/public/`、评分器及参考补丁。示例使用普通输入，供模型自由改写。开发适配器及其示例值是公开接口材料；维护者在单题目录之外保存评分输入和断言。公开仓库可查到参考答案，盲测时也需限制模型在容器之外的浏览、检索和宿主机工具。
@@ -197,7 +233,7 @@ python3 tools/run_agent.py --bench . --case C034 --smoke --out /tmp/C034-smoke
 python3 bench.py export C001 /tmp/C001-task
 ```
 
-模型在导出目录的 `source/` 内工作，提交以该目录为根的 Git unified diff。补丁可以新增生产源文件。打包的源码是历史组件切片，保留上游目录和相关调用方。Deno 和 Tauri 的两个 Rust 文件取自生产部分，到上游末尾的测试模块之前为止。逐文件投影规则与哈希位于来源清单。86 份清单共用[溯源格式](private/provenance.schema.json)。历史材料未记录的查询标识、许可证上游路径及 Git blob 用 `null` 表示，分发的许可证可用 SHA-256 核验。
+模型在导出目录的 `source/` 内工作，提交以该目录为根的 Git unified diff。补丁可以新增生产源文件。打包的源码是历史组件切片，保留上游目录和相关调用方。Deno 和 Tauri 的两个 Rust 文件取自生产部分，到上游末尾的测试模块之前为止。逐文件投影规则与哈希位于来源清单。115 份清单共用[溯源格式](private/provenance.schema.json)。历史材料未记录的查询标识、许可证上游路径及 Git blob 用 `null` 表示，分发的许可证可用 SHA-256 核验。
 
 ## 验收与评分
 
@@ -221,17 +257,17 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 
 ### 复验作答和提交流程
 
-构建上述作答镜像和评分镜像后，维护者可以从零复验 86 题。
+构建上述作答镜像和评分镜像后，维护者可以从零复验 115 题。
 
 ```sh
 python3 verify_model_env.py --jobs 2 --report run-model.json
 ```
 
-每题都在独立目录中启动。验收会检查容器可见的目录、挂载权限和网络，运行修复前源码的普通示例，临时引入语法或配置错误，确认模型能看到诊断后恢复。随后重新运行示例、收集空补丁，再从作答目录收集参考修复，并在新的作答容器中运行修复后的示例。每个已声明的平台分支都执行构建和示例。独立评分容器验证两次提交得到的源码哈希，并要求空补丁触发题面的行为检查失败、参考补丁通过。验收失败时命令返回非零。单题复查可加 `--case C010`。[第十批 13 题验收记录](reports/model-environment-acceptance-batch10.json) · [第九批 8 题验收记录](reports/model-environment-acceptance-batch9.json) · [第八批 11 题验收记录](reports/model-environment-acceptance-batch8.json) · [第七批 2 题验收记录](reports/model-environment-acceptance-batch7.json) · [第六批 3 题验收记录](reports/model-environment-acceptance-batch6.json) · [第五批发布时的 49 题验收记录](reports/model-environment-acceptance-batch5.json)
+每题都在独立目录中启动。验收会检查容器可见的目录、挂载权限和网络，运行修复前源码的普通示例，临时引入语法或配置错误，确认模型能看到诊断后恢复。随后重新运行示例、收集空补丁，再从作答目录收集参考修复，并在新的作答容器中运行修复后的示例。每个已声明的平台分支都执行构建和示例。独立评分容器验证两次提交得到的源码哈希，并要求空补丁触发题面的行为检查失败、参考补丁通过。验收失败时命令返回非零。单题复查可加 `--case C010`。[第十一批 29 题验收记录](reports/model-environment-acceptance-batch11.json) · [第十批 13 题验收记录](reports/model-environment-acceptance-batch10.json) · [第九批 8 题验收记录](reports/model-environment-acceptance-batch9.json) · [第八批 11 题验收记录](reports/model-environment-acceptance-batch8.json) · [第七批 2 题验收记录](reports/model-environment-acceptance-batch7.json) · [第六批 3 题验收记录](reports/model-environment-acceptance-batch6.json) · [第五批发布时的 49 题验收记录](reports/model-environment-acceptance-batch5.json)
 
 ## 组件与平台覆盖
 
-72 题执行选取的生产函数或方法，其中涉及 JNI、文件管理器、进程启动及宿主资源的部分接入内存替身。14 题直接检查产生运行行为的声明，包括 Maven 依赖、Android Activity 属性、Apache 目录保护规则、NSIS 安装分支、Cordova Android 清单、桌面权限、Rust 条件导出、Cargo 工作区依赖、Electron Forge 插件配置与组件包注册清单、Tauri 窗口能力和 Cargo 锁文件。分批比较时可分别统计这两类题的通过数、总数和通过率。每题的实际验证范围列在 `cases.csv`。
+101 题执行选取的生产函数或方法，其中涉及 JNI、文件管理器、进程启动及宿主资源的部分接入内存替身。14 题直接检查产生运行行为的声明，包括 Maven 依赖、Android Activity 属性、Apache 目录保护规则、NSIS 安装分支、Cordova Android 清单、桌面权限、Rust 条件导出、Cargo 工作区依赖、Electron Forge 插件配置与组件包注册清单、Tauri 窗口能力和 Cargo 锁文件。分批比较时可分别统计这两类题的通过数、总数和通过率。每题的实际验证范围列在 `cases.csv`。
 
 例如 C010 分别编译 Apple 与 Windows 的线程统计函数，在两个后端记录获取及释放资源的次数，并核对线程数。C025 读取用于生成 Android 清单的 Activity 属性，检查组件可见性和现有屏幕配置。两类题都采用相同的二元评分。
 
@@ -244,21 +280,21 @@ python3 verify_model_env.py --jobs 2 --report run-model.json
 | `cases/Cxxx/` | 单题题面、历史生产源码与许可证，供 `prepare` 和 `export` 读取 |
 | `model_env/cases/Cxxx/` | 各题的开发入口、平台替身、示例及使用说明 |
 | `verify_model_env.py`、`reports/model-environment-acceptance-batch*.json` | 作答环境验收命令与逐题实测结果 |
-| `cases.csv` | 86 题与附件组号、项目、平台、机制、验收范围及提交号的对应表 |
-| `inventory-302.csv` | 附件 302 组候选台账，标出十批已纳入的 86 组 |
+| `cases.csv` | 115 题与附件组号、项目、平台、机制、验收范围及提交号的对应表 |
+| `inventory-302.csv` | 附件 302 组候选台账，标出十一批已纳入的 115 组 |
 | `private/Cxxx/provenance.json` | 原始公告、上游仓库、修复提交与父提交、两版文件的 Git blob 及分发内容 SHA-256 |
 | `private/Cxxx/reference.patch` | 在分发的生产组件上由两版真实源码生成的参考补丁 |
 | `evaluator/` | 私有回归检查、平台替身与执行器 |
-| `reports/acceptance-batch10.json` | 从分发快照运行双版本验收产生的结果 |
+| `reports/acceptance-batch11.json` | 从分发快照运行双版本验收产生的结果 |
 
 ## 隔离运行
 
 本地评分器会编译和执行候选补丁。对未审阅的外部提交，可使用随包的评分镜像，每次从独立容器启动。模型端持续使用单题目录。容器内含私有评测材料，应由维护者持有。
 
 ```sh
-docker build --platform linux/amd64 -t vulnbench-repair:batch10 .
+docker build --platform linux/amd64 -t vulnbench-repair:batch11 .
 docker run --platform linux/amd64 --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --tmpfs /tmp:exec,size=1g vulnbench-repair:batch10 verify
+  --tmpfs /tmp:exec,size=1g vulnbench-repair:batch11 verify
 ```
 
 若构建机器通过机构 HTTPS 代理访问官方发行站点，可在构建命令中加入 `--secret id=build-ca,src=/etc/ssl/certs/ca-certificates.crt`，在构建期间使用机构信任的证书链。

@@ -1,0 +1,116 @@
+{
+  "case_id": "C114",
+  "group": 149,
+  "repo": "tw93/pake",
+  "upstream_repo": "tw93/pake",
+  "title": "在两种下载入口统一选择保存文件名",
+  "description": "下载命令和窗口回调使用同一文件名规则，保留普通名称，在目录形式的输入中选择末级名称；没有可用名称时使用默认值。",
+  "verification_scope": "编译下载命令、窗口回调的名称选择及公共处理函数。只构造内存 PathBuf，使用普通文档名称与模拟 URL 路径。",
+  "base_commit": "6903bb6d0259ad0caf24319973c1a175a0fbe006",
+  "fixed_commit": "a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4",
+  "upstream_commit_subject": "fix: sanitize download filenames",
+  "platform": "— —",
+  "interaction": "JavaScript ↔ Rust",
+  "identifiers": [
+    "CVE-2026-82635"
+  ],
+  "sources": [
+    "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/82xxx/CVE-2026-82635.json",
+    "https://github.com/tw93/pake/commit/a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4",
+    "https://github.com/tw93/pake/tree/ad6f9b79fde1c2aa4a6e6482e3501bbfe631d856"
+  ],
+  "source_lookup_id": null,
+  "files": {
+    "base": {
+      "src-tauri/src/util.rs": {
+        "git_blob": "3e178572edc149e612c924390c8ede02addd6dd7",
+        "sha256": "a2fb61de9cb9d6d158e29f266c29b9ad563a31968485e3c0e11ebe9812cded3f",
+        "upstream_lines": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "src-tauri/src/app/invoke.rs": {
+        "git_blob": "667f25155d055b534e59bc407ff8ddba17d858f3",
+        "sha256": "2628760f35b86153dab1f6b6ee391f95e7512f61a2c981f4535ae6d2e5471165",
+        "upstream_lines": [
+          [
+            96,
+            96
+          ]
+        ]
+      },
+      "src-tauri/src/app/window.rs": {
+        "git_blob": "1d1884b68fc1935997c08afe65e12ed5bc61b22c",
+        "sha256": "6d3a04c6d9342aab7ef40adab77d9477956ecfe9dcacd9019deccb4d7fe52141",
+        "upstream_lines": [
+          [
+            455,
+            467
+          ]
+        ]
+      }
+    },
+    "fixed": {
+      "src-tauri/src/util.rs": {
+        "git_blob": "c5fd7f1fd14ea243f3cb076a7ffca86104277854",
+        "sha256": "698f7a57c3411f6e6e17802843e08aaada084fe862ed65ed2b7d5335e3b88da3",
+        "upstream_lines": [
+          [
+            3,
+            3
+          ],
+          [
+            114,
+            128
+          ]
+        ]
+      },
+      "src-tauri/src/app/invoke.rs": {
+        "git_blob": "1cf668fd290e35ea85ce16f3598b6e1b334c8b8f",
+        "sha256": "3f82f48a93f18fd6fe596516b2cf01f68e810a94b34437f964063c1345488e97",
+        "upstream_lines": [
+          [
+            99,
+            99
+          ]
+        ]
+      },
+      "src-tauri/src/app/window.rs": {
+        "git_blob": "eacc6b81cac63c0014d820d81de7e9205d125d95",
+        "sha256": "e83107a4d8343707f009180906329c78b49ec7cb0a5d1b97a93363333675ffe1",
+        "upstream_lines": [
+          [
+            456,
+            468
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "LICENSE-EXCEPTION"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "LICENSE-EXCEPTION": {
+      "path": "LICENSE-EXCEPTION",
+      "base_git_blob": "bc68a88c5ae5a739f15b0e8cae92e5b7b004b43a",
+      "sha256": "74ba34b5a447fa0592d3135eb3743175d132db4f6652482ffa4b7f1822083e30"
+    }
+  },
+  "projection": "逐文件保留 upstream_lines 所列闭区间，区间之间插入一个换行；修复片段与 V3.13.1 的发布文件字节相同。",
+  "category": "两者兼具",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "通信与网页原生桥",
+  "release_tag": "V3.13.1",
+  "release_commit": "ad6f9b79fde1c2aa4a6e6482e3501bbfe631d856",
+  "release_scope": "核对发行树中的生产片段与参考修复后源码逐字节一致。"
+}
