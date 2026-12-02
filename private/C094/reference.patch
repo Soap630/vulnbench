@@ -1,3 +1,5 @@
+diff --git a/tabby-electron/src/services/platform.service.ts b/tabby-electron/src/services/platform.service.ts
+index 6246f17..5ce975d 100644
 --- a/tabby-electron/src/services/platform.service.ts
 +++ b/tabby-electron/src/services/platform.service.ts
 @@ -1 +1,11 @@
@@ -12,6 +14,8 @@
 +    }
 +    return target
 +}
+diff --git a/tabby-electron/src/sftpContextMenu.ts b/tabby-electron/src/sftpContextMenu.ts
+index e2449d3..2ff91af 100644
 --- a/tabby-electron/src/sftpContextMenu.ts
 +++ b/tabby-electron/src/sftpContextMenu.ts
 @@ -1 +1 @@

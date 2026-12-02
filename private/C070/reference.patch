@@ -1,3 +1,5 @@
+diff --git a/frontend/src-tauri/tauri.conf.json b/frontend/src-tauri/tauri.conf.json
+index 62f4c5d..0b48f36 100644
 --- a/frontend/src-tauri/tauri.conf.json
 +++ b/frontend/src-tauri/tauri.conf.json
 @@ -24,10 +24,7 @@

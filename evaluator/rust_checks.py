@@ -9,7 +9,12 @@ from support import adapter, body, require, run_process, source
 def rust(code, flags=()):
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
-        (wd / "probe.rs").write_text(code)
+        (wd / "probe.rs").write_text(code + """
+fn main() {
+    check_fixture();
+    std::fs::write(std::env::var("VULNBENCH_RESULT").unwrap(), "complete").unwrap();
+}
+""")
         run_process(["rustc", "--edition=2021", "-Awarnings", *flags, "probe.rs"], wd, compiling=True)
         run_process([str(wd / "probe")], wd)
 
@@ -27,7 +32,7 @@ def account_layout(root):
             "use std::ffi::c_void;\n"
             + layouts
             + """
-fn main(){
+fn check_fixture(){
  assert_eq!(std::mem::size_of::<PassWd>(), SIZE, "CONTRACT: record size differs from the LP64 system ABI");
  assert_eq!(std::mem::offset_of!(PassWd,pw_gecos), GECOS, "CONTRACT: display-name field offset differs");
  assert_eq!(std::mem::offset_of!(PassWd,pw_shell), SIZE-8, "CONTRACT: shell field offset differs");
@@ -39,7 +44,7 @@ fn main(){
     declarations = text[first:text.index('#[link(name = "CoreFoundation"')]
     declarations = declarations[:declarations.rfind("}") + 1].replace("target_os", "fixture_os")
     rust("use std::ffi::{c_void, c_int};\n" + declarations + """
-fn main() {
+fn check_fixture() {
     let _: unsafe extern "system" fn(u32, *mut PassWd, *mut c_void, c_int) -> *mut PassWd = getpwuid_r;
 }
 """, ["--cfg", 'fixture_os="illumos"'])
@@ -81,7 +86,7 @@ fn win()->Option<NonZeroUsize>"""
         + "\nfn mac()->Option<NonZeroUsize>"
         + apple
         + """
-fn main(){
+fn check_fixture(){
  assert_eq!(win().map(|v|v.get()),Some(1),"CONTRACT: Windows count");
  assert_eq!(mac().map(|v|v.get()),Some(2),"CONTRACT: Apple count");
  assert_eq!((WIN_CLOSE.load(SeqCst),MAC_CLOSE.load(SeqCst)),(1,1),"CONTRACT: release both acquired resources");
@@ -110,7 +115,7 @@ impl Permission {
         + method
         + """
 }
-fn main(){for all in [true,false]{
+fn check_fixture(){for all in [true,false]{
  assert_eq!(Permission{all}.check_all().is_ok(),all,"CONTRACT: bulk read requires full permission");
 }}"""
     )
@@ -121,7 +126,7 @@ def dot_defaults(root):
         component = adapter("C029").generate(root, platform)["component.rs"]
         rust(
             component + """
-fn main(){
+fn check_fixture(){
  assert_eq!(option(&FsAllowlistScope::Other),DEFAULT,"CONTRACT: incorrect platform default");
  assert_eq!(option(&FsAllowlistScope::Scope{require_literal_leading_dot:None}),DEFAULT,"CONTRACT: absent override");
  for flag in [true,false] {assert_eq!(option(&FsAllowlistScope::Scope{require_literal_leading_dot:Some(flag)}),flag,"CONTRACT: preserve explicit setting");}
@@ -169,7 +174,7 @@ impl State{
         + method
         + """
 }
-fn main(){
+fn check_fixture(){
  let fut=async{
  let mut s=State{descriptors:Descriptors{used:[(1,"red".into()),(2,"blue".into())].into(),free:BTreeSet::new()},closed:vec![]};
  let mut m=GuestMemory(&());

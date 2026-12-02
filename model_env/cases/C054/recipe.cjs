@@ -10,6 +10,11 @@ module.exports = async ({ esm, path, root }) => {
     FuseVersion: { V1: '1' },
     FuseV1Options: Object.fromEntries(fuseNames.map((name, index) => [name, index]))
   };
-  const config = await esm(directory + '/electron-forge/forge.config.ts', {}, { '@electron/fuses': types });
+  class FusesPlugin {
+    constructor(config) { this.name = '@electron-forge/plugin-fuses'; this.config = config; }
+  }
+  const config = await esm(directory + '/electron-forge/forge.config.ts', {}, {
+    '@electron/fuses': types, '@electron-forge/plugin-fuses': { FusesPlugin, default: FusesPlugin }
+  });
   return { plugins: config.default.plugins, manifest };
 };

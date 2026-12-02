@@ -1,3 +1,5 @@
+diff --git a/src/main/java/com/github/luben/zstd/BaseZstdBufferDecompressingStreamNoFinalizer.java b/src/main/java/com/github/luben/zstd/BaseZstdBufferDecompressingStreamNoFinalizer.java
+index 9d95bc4..c3732ca 100644
 --- a/src/main/java/com/github/luben/zstd/BaseZstdBufferDecompressingStreamNoFinalizer.java
 +++ b/src/main/java/com/github/luben/zstd/BaseZstdBufferDecompressingStreamNoFinalizer.java
 @@ -1,4 +1,8 @@

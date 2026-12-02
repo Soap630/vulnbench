@@ -4,7 +4,7 @@ import org.jdbi.v3.freemarker.*;
 class Probe {
     static void show(Template t) {
         Configuration c = t.configuration();
-        System.out.println(t.path() + "|" + c.resolver + "|" + c.format + "|" + c.loader.root());
+        ProbeOutput.out.println(t.path() + "|" + c.resolver + "|" + c.format + "|" + c.loader.root());
     }
     public static void main(String[] args) {
         var defaults = new FreemarkerConfig();
@@ -12,7 +12,7 @@ class Probe {
         show(FreemarkerSqlLocator.findTemplate(Probe.class, "two"));
         var custom = new Configuration(1);
         defaults.setFreemarkerConfiguration(custom);
-        System.out.println(defaults.createCopy().createLocator().locate(Probe.class, "three").configuration() == custom);
-        System.out.println(custom.resolver);
+        ProbeOutput.out.println(defaults.createCopy().createLocator().locate(Probe.class, "three").configuration() == custom);
+        ProbeOutput.out.println(custom.resolver);
     }
 }

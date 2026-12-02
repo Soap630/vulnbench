@@ -1,1 +1,2 @@
-module.exports=({inspect})=>console.log(JSON.stringify(inspect(['Agenda'])));
+const report = require('../probe_io/result.cjs');
+module.exports=({inspect})=>report(JSON.stringify(inspect(['Agenda'])));

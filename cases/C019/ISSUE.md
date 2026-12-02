@@ -7,3 +7,5 @@
 修改 `source/` 下的历史源码，以该目录为根提交 unified diff。保留已有的公开接口和合法调用行为。
 
 本题工作区是生产组件摘录。评测环境为 C++20，偏好设置与文件管理器使用记录器。
+
+登记目录来自 prefs::kDevToolsFileSystemPaths 对应的偏好字典，键是工作区绝对路径。文件管理器提供 ShowItemInFolder 操作。

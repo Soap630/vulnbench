@@ -1,7 +1,8 @@
 def generate(root, platform):
     conversion = (root / "http/raw.go").read_text()
     component = '''package main
-import ("fmt"; gopath "path"; "path/filepath"; "strings")
+import ("errors"; "fmt"; gopath "path"; "path/filepath"; "strings")
+var _ = errors.New
 var _ = fmt.Errorf
 var _ = gopath.Clean
 func member(path, commonPath string) (*string, error) {

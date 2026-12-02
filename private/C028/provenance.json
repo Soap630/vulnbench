@@ -4,7 +4,7 @@
   "category": "仅跨平台",
   "platform_mechanism": "进程启动与外部程序调用",
   "language_mechanism": "",
-  "description": "electron-builder 的 Windows NSIS 安装后端没有固定 cmd.exe 的来源，安装目录参与系统工具查找。 · 源码上下文",
+  "description": "electron-builder 的 Windows NSIS 安装后端没有固定 cmd.exe 的来源，安装目录参与系统工具查找。",
   "identifiers": [
     "CVE-2024-27303",
     "GHSA-r4pf-3v7r-hh55"

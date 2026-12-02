@@ -1,3 +1,6 @@
+diff --git a/scripts/afterPack.js b/scripts/afterPack.js
+new file mode 100644
+index 0000000..701f5b0
 --- /dev/null
 +++ b/scripts/afterPack.js
 @@ -0,0 +1,44 @@
@@ -45,6 +48,8 @@
 +    [FuseV1Options.EnableCookieEncryption]: true
 +  });
 +};
+diff --git a/package.json b/package.json
+index b34f379..070774a 100644
 --- a/package.json
 +++ b/package.json
 @@ -169,7 +169,8 @@

@@ -1,11 +1,11 @@
 from pathlib import Path
 
 from observations import observe
-from support import adapter, require, run_process
+from support import asset, adapter, require, run_process
 
 
 def package_index(root):
-    run_process(["node", str(Path(__file__).with_name("package_index.cjs")), str(root)], root)
+    run_process(["node", str(asset("package_index.cjs")), str(root)], root)
 
 
 def log_names(root):
@@ -39,5 +39,5 @@ def member_names(root):
     from java_checks import compile_probe
 
     files = adapter("C052").generate(root, "")
-    files["MemberNames.java"] = Path(__file__).with_name("MemberNames.java").read_text()
+    files["MemberNames.java"] = asset("MemberNames.java").read_text()
     compile_probe(files, "MemberNames")

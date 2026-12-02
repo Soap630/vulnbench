@@ -1,3 +1,5 @@
+diff --git a/dist/src/pathfilter.js b/dist/src/pathfilter.js
+index 2f2d0cf..805a081 100644
 --- a/dist/src/pathfilter.js
 +++ b/dist/src/pathfilter.js
 @@ -33,8 +33,17 @@

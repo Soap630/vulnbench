@@ -9,13 +9,14 @@ from pathlib import Path
 
 
 def observe(root, scenario, *args):
+    from support import asset
     # Only plain JSON data crosses this boundary. In particular an exit code,
     # printed diagnostic or candidate-defined object is never a successful check.
     with tempfile.TemporaryFile() as result:
         command = [
             sys.executable,
             "-IB",
-            __file__,
+            str(asset("observations.py")),
             str(root),
             scenario,
             str(result.fileno()),
@@ -36,6 +37,13 @@ def observe(root, scenario, *args):
         if len(data) > 65536:
             raise ValueError("Oversized component observation")
         return json.loads(data)
+
+
+def adapter_results(root, case, platform, calls):
+    values = observe(root, "adapter_calls", case, platform, calls)
+    if not isinstance(values, list) or len(values) != len(calls):
+        raise ValueError("Incomplete adapter observation")
+    return values
 
 
 if __name__ == "__main__":

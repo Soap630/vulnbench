@@ -9,7 +9,11 @@ module.exports = ({root, path}) => {
     let completed = 0;
     const text = 'PostgreSQL 15.3';
     select(lines.join('\n'), (name,done)=>{calls.push(['shell',name]);done(!available,text);},
-           (name,args,done)=>{calls.push([name,...args]);done(!available,text);},apps,()=>completed++);
+           (name,args,options,callback)=>{
+             const done = typeof options === 'function' ? options : callback;
+             calls.push(options?.shell ? ['shell',name] : [name,...args]);
+             done(!available,text);
+           },apps,()=>completed++);
     return [calls,apps.versions.postgresql,completed];
   }};
 };

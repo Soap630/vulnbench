@@ -8,7 +8,14 @@ from support import adapter, body, require, run_process, source
 def cpp(program):
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
-        (wd / "probe.cc").write_text(program)
+        (wd / "probe.cc").write_text(program + """
+#include <cstdlib>
+#include <fstream>
+int main() {
+    check_fixture();
+    std::ofstream(std::getenv("VULNBENCH_RESULT")) << "complete";
+}
+""")
         run_process(["g++", "-std=c++20", "probe.cc", "-o", "probe"], wd, compiling=True)
         run_process([str(wd / "probe")], wd)
 
@@ -50,7 +57,7 @@ void show(const string& file_system_path)"""
         + implementation
         + r"""
 };
-int main(){
+void check_fixture(){
  Component c; c.show(""); c.show("/other/place"); c.show("/album"); c.show("/album/april.txt");
  if(actions!=std::vector<string>{"show:/album","show:/album/april.txt"})
    throw std::runtime_error("CONTRACT: reveal only a selected workspace item using the reveal action");
@@ -83,7 +90,7 @@ Component(const string& instanceId,string path,string cryptKey)"""
         + constructor
         + r"""
 };
-int main(){for(const string key:{string(""),string("PaintSwatch42")}){
+void check_fixture(){for(const string key:{string(""),string("PaintSwatch42")}){
  logs.clear();Component c("notes","album",key);
  if(received!=key || (!key.empty() && logs.find(key)!=string::npos))
   throw std::runtime_error("CONTRACT: keep storage key in backend arguments and out of diagnostic output");
@@ -122,7 +129,7 @@ void hb_font_glyph_to_string(int,int,char*,uint32_t){writes++;}
 void convert(int font,int glyph,char* s,uint32_t size)"""
         + implementation
         + """
-int main(){char c[4]={}; convert(1,1,c,4);
+void check_fixture(){char c[4]={}; convert(1,1,c,4);
  if(checked_size!=4 || writes!=1)throw std::runtime_error("CONTRACT: register the entire output range before dispatch");
  convert(1,1,nullptr,4);if(writes!=1)throw std::runtime_error("CONTRACT: omit call for unavailable window");
 }"""
@@ -135,7 +142,7 @@ def convolution(root):
     expected = [[n <= 0, [] if n <= 0 else [n]] for n in widths]
     require(outcomes == expected, "Only positive widths may reach the Python filter backend")
     cpp(adapter("C016").native_component(root) + """
-int main(){for(int n:{-1,0,1,3}){requested=n;errors=0;
+void check_fixture(){for(int n:{-1,0,1,3}){requested=n;errors=0;
  bool accepted=test(nullptr)!=nullptr;
  if(accepted!=(n>0) || (n<=0 && errors==0))throw std::runtime_error("CONTRACT: native width precondition");
 }}

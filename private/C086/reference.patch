@@ -1,3 +1,5 @@
+diff --git a/src/lib/ffi/ffi_block.cpp b/src/lib/ffi/ffi_block.cpp
+index 4eee5b8..89e9011 100644
 --- a/src/lib/ffi/ffi_block.cpp
 +++ b/src/lib/ffi/ffi_block.cpp
 @@ -1,3 +1,14 @@

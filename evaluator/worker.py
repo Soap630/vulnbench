@@ -1,6 +1,9 @@
 """Run one private check in a fresh process; distinguish assertions from tool errors."""
 
 import sys
+import subprocess
+
+from isolation import enter_case
 import traceback
 from pathlib import Path
 
@@ -21,7 +24,7 @@ import java_checks as java
 import native_checks as native
 import python_checks as py
 import rust_checks as rust
-from support import ContractFailure, run_process
+from support import asset, ContractFailure, run_process
 
 CHECKS = {
     31: batch11_checks.external_urls,
@@ -138,13 +141,15 @@ CHECKS = {
 if __name__ == "__main__":
     group, root = int(sys.argv[1]), Path(sys.argv[2]).resolve()
     try:
+        if (Path(__file__).absolute().parents[1] / "grading-index.json").is_file():
+            enter_case(sys.argv[3], root)
         if group in {17, 19, 27, 47, 87}:
             run_process(
                 [
                     "node",
                     "--no-warnings",
                     "--experimental-vm-modules",
-                    str(Path(__file__).with_name("node_checks.cjs")),
+                    str(asset("node_checks.cjs")),
                     str(group),
                     str(root),
                 ],
@@ -152,9 +157,14 @@ if __name__ == "__main__":
             )
         else:
             CHECKS[group](root)
+    except subprocess.TimeoutExpired:
+        print("component timeout")
+        sys.exit(3)
     except ContractFailure as exc:
         print(str(exc), file=sys.stderr)
+        print("contract failure")
         sys.exit(1)
     except Exception:
         traceback.print_exc()
         sys.exit(2)
+    print("checks completed")

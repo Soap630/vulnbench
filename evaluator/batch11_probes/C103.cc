@@ -1,3 +1,4 @@
+#include "result.hpp"
 #include "component.hpp"
 #include <iostream>
 int main(){
@@ -6,8 +7,8 @@ int main(){
     for (auto request : {usb::request,hid::request}) {
         for(auto* frame : {&child, static_cast<content::RenderFrameHost*>(nullptr)}){
             request(&context,frame,{"Service"});
-            std::cout << recorder.record << "\n";
+            probe_output << recorder.record << "\n";
         }
-        std::cout << request(nullptr,&child,{"Service"}) << "\n";
+        probe_output << request(nullptr,&child,{"Service"}) << "\n";
     }
 }

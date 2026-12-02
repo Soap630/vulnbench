@@ -8,6 +8,16 @@ from support import adapter, run_process, source
 def compile_probe(files, main):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
+        package, _, simple = main.rpartition(".")
+        declaration = f"package {package};" if package else ""
+        files = {**files, "BenchmarkCompletion.java": declaration + """
+class BenchmarkCompletion {
+    public static void main(String[] args) throws Exception {
+        MAIN.main(args);
+        java.nio.file.Files.writeString(java.nio.file.Path.of(System.getenv("VULNBENCH_RESULT")), "complete");
+    }
+}
+""".replace("MAIN.main", simple + ".main")}
         for name, content in files.items():
             (root / name).write_text(content)
         run_process(
@@ -15,7 +25,7 @@ def compile_probe(files, main):
             root,
             compiling=True,
         )
-        run_process(["java", "-ea", "-cp", ".", main], root)
+        run_process(["java", "-ea", "-cp", ".", (package + "." if package else "") + "BenchmarkCompletion"], root)
 
 
 def process_arguments(root):

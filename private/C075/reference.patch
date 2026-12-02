@@ -1,3 +1,5 @@
+diff --git a/packages/jupyterlab/jupyterlab_git/handlers.py b/packages/jupyterlab/jupyterlab_git/handlers.py
+index b9db262..3292e23 100644
 --- a/packages/jupyterlab/jupyterlab_git/handlers.py
 +++ b/packages/jupyterlab/jupyterlab_git/handlers.py
 @@ -9,5 +9,5 @@

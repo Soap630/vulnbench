@@ -1,3 +1,5 @@
+diff --git a/src/LuaState.cpp b/src/LuaState.cpp
+index 3bfcbc4..b1fc967 100644
 --- a/src/LuaState.cpp
 +++ b/src/LuaState.cpp
 @@ -5,3 +5,20 @@
@@ -21,6 +23,8 @@
 +    lua_pushboolean(L, value ? 1 : 0);
 +    lua_setglobal(L, name);
 +}
+diff --git a/src/LuaState.h b/src/LuaState.h
+index 9779011..519f2b8 100644
 --- a/src/LuaState.h
 +++ b/src/LuaState.h
 @@ -1 +1,5 @@
@@ -29,6 +33,8 @@
 +    void setVariable(const char *name, const QString &value);
 +    void setVariable(const char *name, const char *value);
 +    void setVariable(const char *name, bool value);
+diff --git a/src/NotepadNextApplication.cpp b/src/NotepadNextApplication.cpp
+index 1e5b164..c087304 100644
 --- a/src/NotepadNextApplication.cpp
 +++ b/src/NotepadNextApplication.cpp
 @@ -2,8 +2,9 @@

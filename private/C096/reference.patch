@@ -1,3 +1,5 @@
+diff --git a/src/main/java/com/github/luben/zstd/ZstdDictCompress.java b/src/main/java/com/github/luben/zstd/ZstdDictCompress.java
+index 15cfd1e..e78c8b4 100644
 --- a/src/main/java/com/github/luben/zstd/ZstdDictCompress.java
 +++ b/src/main/java/com/github/luben/zstd/ZstdDictCompress.java
 @@ -3,7 +3,9 @@
@@ -11,6 +13,8 @@
          init(dict, offset, length, level);
  
          if (0 == nativePtr) {
+diff --git a/src/main/java/com/github/luben/zstd/ZstdDictDecompress.java b/src/main/java/com/github/luben/zstd/ZstdDictDecompress.java
+index 9b3c855..0152265 100644
 --- a/src/main/java/com/github/luben/zstd/ZstdDictDecompress.java
 +++ b/src/main/java/com/github/luben/zstd/ZstdDictDecompress.java
 @@ -1,8 +1,7 @@

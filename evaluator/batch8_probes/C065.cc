@@ -1,3 +1,4 @@
+#include "result.hpp"
 #include "component.hpp"
 int main() {
     JS::Realm realm{2}; JS::FunctionObject function;
@@ -9,7 +10,7 @@ int main() {
     int context = 0;
     for (auto& h : {first, second}) {
         auto result = h.call(context, {5, 6});
-        std::cout << h.index << "/" << function.seen << "/" << function.args.at(0) << "/"
+        probe_output << h.index << "/" << function.seen << "/" << function.args.at(0) << "/"
                   << function.args.at(1) << "/" << result.values.size() << "\n";
     }
 }

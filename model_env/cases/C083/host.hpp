@@ -1,4 +1,6 @@
 #pragma once
+#include <codecvt>
+#include <locale>
 #include <map>
 #include <string>
 #include <vector>
@@ -13,7 +15,13 @@ struct QString {
         if (at != std::string::npos) result.replace(at, 2, input.value);
         return result;
     }
-    QString toLatin1() const { return *this; }
+    QString toLatin1() const {
+        std::wstring_convert<std::codecvt_utf8<char32_t>, char32_t> utf8;
+        std::string bytes;
+        for (char32_t ch : utf8.from_bytes(value))
+            bytes.push_back(ch <= 255 ? static_cast<char>(ch) : '?');
+        return bytes;
+    }
     QString toUtf8() const { return *this; }
     const char* constData() const { return value.c_str(); }
 };

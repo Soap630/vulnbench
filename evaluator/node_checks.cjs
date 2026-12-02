@@ -128,5 +128,5 @@ async function nativeViewer() {
 }
 
 const checks = { 17: directoryPolicy, 19: reservations, 27: fileOperations, 47: picker, 87: nativeViewer };
-checks[id]().catch(error => { console.error(error.stack); process.exitCode = 1; });
+checks[id]().then(() => fs.writeFileSync(process.env.VULNBENCH_RESULT, 'complete')).catch(error => { console.error(error.stack); process.exitCode = 1; });
 

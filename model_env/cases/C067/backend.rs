@@ -43,13 +43,23 @@ pub mod string {
             TEXT.as_ptr().cast()
         } else { std::ptr::null() }
     }
+    pub unsafe fn CFStringGetCString(_: *const u8, dest: *mut i8, capacity: isize, encoding: u32) -> u8 {
+        event("convert");
+        if dest.is_null() || encoding != kCFStringEncodingUTF8 || capacity < TEXT.len() as isize
+            || MODE.get() == Mode::Incomplete { return 0; }
+        if MODE.get() == Mode::Empty { *dest = 0; return 1; }
+        std::ptr::copy_nonoverlapping(TEXT.as_ptr().cast(), dest, TEXT.len());
+        1
+    }
     pub fn CFStringGetLength(_: *const u8) -> isize { (TEXT.len() - 1) as isize }
     pub unsafe fn CFStringGetBytes(_: *const u8, range: base::CFRange, encoding: u32,
         _: u8, _: base::Boolean, dest: *mut u8, capacity: isize, written: *mut isize) -> isize {
         event("convert");
         let size = TEXT.len() - 1;
         if encoding != kCFStringEncodingUTF8 || range.location != 0 || range.length != size as isize
-            || dest.is_null() || written.is_null() || capacity < size as isize { return 0; }
+            || written.is_null() { return 0; }
+        if dest.is_null() { *written = size as isize; return range.length; }
+        if capacity < size as isize { return 0; }
         let bytes = if MODE.get() == Mode::Empty { 0 } else { size };
         std::ptr::copy_nonoverlapping(TEXT.as_ptr(), dest, bytes);
         *written = bytes as isize;

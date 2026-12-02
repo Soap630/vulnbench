@@ -1,3 +1,5 @@
+diff --git a/crates/wasi/src/p2/host/filesystem.rs b/crates/wasi/src/p2/host/filesystem.rs
+index 8483661..ff816fb 100644
 --- a/crates/wasi/src/p2/host/filesystem.rs
 +++ b/crates/wasi/src/p2/host/filesystem.rs
 @@ -1,5 +1,12 @@
@@ -14,6 +16,8 @@
 +        .checked_add(duration)
          .ok_or(ErrorCode::Overflow)
  }
+diff --git a/crates/wasi/src/p3/filesystem/host.rs b/crates/wasi/src/p3/filesystem/host.rs
+index 34000b7..181f945 100644
 --- a/crates/wasi/src/p3/filesystem/host.rs
 +++ b/crates/wasi/src/p3/filesystem/host.rs
 @@ -1,14 +1,25 @@

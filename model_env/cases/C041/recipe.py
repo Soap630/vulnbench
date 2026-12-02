@@ -1,20 +1,31 @@
+import ctypes
 from functools import cache
 from textwrap import dedent
 from types import SimpleNamespace
 
 
+class FileInfo(ctypes.Structure):
+    _fields_ = [("dwFileAttributes", ctypes.c_uint32)]
+
+
 class Native:
-    def __init__(self):
+    def __init__(self, handle=37):
+        self.handle = handle
         self.requests = []
+        self.descriptors = {}
 
     def create(self, path, access, attributes, share, disposition, *, descriptor=None):
-        self.requests.append((path, attributes, descriptor.value if descriptor else None))
-        return 37, 0
+        text = self.descriptors.get(descriptor.value) if descriptor else None
+        self.requests.append((path, attributes, text))
+        return self.handle, 0
 
-    @staticmethod
-    def convert(text, revision, output, length):
-        output.value = text
-        return revision == 1
+    def convert(self, text, revision, output, length):
+        if revision != 1:
+            return False
+        address = len(self.descriptors) + 1
+        self.descriptors[address] = text
+        ctypes.cast(output, ctypes.POINTER(ctypes.c_void_p))[0] = address
+        return True
 
 
 def bind(root, native, **bindings):
@@ -23,9 +34,9 @@ def bind(root, native, **bindings):
         "sys": SimpleNamespace(audit=lambda *args: None),
         "_nt_create": native.create, "_advapi32": SimpleNamespace(
             ConvertStringSecurityDescriptorToSecurityDescriptorW=native.convert),
-        "ctypes": SimpleNamespace(c_void_p=SimpleNamespace, byref=lambda obj: obj),
+        "ctypes": ctypes,
         "_kernel32": SimpleNamespace(GetFileInformationByHandle=lambda fd, info: True),
-        "_BY_HANDLE_FILE_INFORMATION": lambda: SimpleNamespace(dwFileAttributes=0),
+        "_BY_HANDLE_FILE_INFORMATION": FileInfo,
         "msvcrt": SimpleNamespace(open_osfhandle=lambda handle, flags: handle),
         "_ACCESS_DENIED_PROBES": 2, "_STATUS_SUCCESS": 0, "_STATUS_ACCESS_DENIED": 1,
         "_FILE_ATTRIBUTE_NORMAL": 128, "_FILE_ATTRIBUTE_READONLY": 1,

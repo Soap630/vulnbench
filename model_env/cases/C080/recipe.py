@@ -1,9 +1,13 @@
+import re
+
 def generate(root, platform):
     source = (root / "pkg/modules/api/context.go").read_text()
-    # The upstream line ranges separate the three call sites and the optional shared helper.
-    sections = source.strip().split("\n\n", 3)
-    first, second, third = sections[:3]
-    helper = sections[3] if len(sections) == 4 else ""
+    # Three statement excerpts begin at their own assignment; the optional helper is top-level.
+    parts = re.split(r"(?m)^(?=[ \t]*filename\s*:?=|func\s)", source)
+    if len(parts) < 4 or len(parts) > 5 or parts[0].strip():
+        raise ValueError("Expected three filename assignments and an optional shared function")
+    first, second, third = parts[1:4]
+    helper = parts[4] if len(parts) == 5 else ""
     component = '''package main
 import ("path/filepath"; "strings")
 var _ = filepath.Base

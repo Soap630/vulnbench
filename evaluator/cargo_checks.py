@@ -7,7 +7,7 @@ from support import require
 
 
 def wasi_dependencies(root):
-    baseline = Path(__file__).resolve().parents[1] / "cases/C053/source"
+    baseline = Path(__file__).absolute().parents[1] / "cases/C053/source"
     for name in ("Cargo.toml", "crates/wasi/Cargo.toml"):
         with (root / name).open("rb") as stream:
             actual = tomllib.load(stream)
@@ -28,7 +28,7 @@ def wasi_dependencies(root):
 def capability_lock(root):
     import json
 
-    repository = Path(__file__).resolve().parents[1]
+    repository = Path(__file__).absolute().parents[1]
     baseline = repository / "cases/C073/source"
     receipts = json.loads((repository / "model_env/cases/C073/registry.json").read_text())
     resolved = {record["crate"]: record for record in receipts}

@@ -1,3 +1,4 @@
+#include "result.hpp"
 #include "component.hpp"
 #include <limits>
 #include <iostream>
@@ -8,6 +9,6 @@ int main() {
         const int result = botan_block_cipher_block_size(&cipher);
         bool expected = length > 0 && length <= limit ? result == static_cast<int>(length)
                                                      : result == BOTAN_FFI_ERROR_INVALID_OBJECT_STATE;
-        std::cout << (expected && cipher.queries == 1) << "\n";
+        probe_output << (expected && cipher.queries == 1) << "\n";
     }
 }

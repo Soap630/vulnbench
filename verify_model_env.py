@@ -192,6 +192,8 @@ def verify(case, grader):
             "--read-only",
             "--cap-drop",
             "ALL",
+            "--cap-add",
+            "SETUID",
             "--security-opt",
             "no-new-privileges",
             "--pids-limit",

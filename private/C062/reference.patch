@@ -1,3 +1,5 @@
+diff --git a/shell/common/node_bindings.cc b/shell/common/node_bindings.cc
+index daa6985..d5d728c 100644
 --- a/shell/common/node_bindings.cc
 +++ b/shell/common/node_bindings.cc
 @@ -1,19 +1,37 @@

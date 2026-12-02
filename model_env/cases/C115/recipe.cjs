@@ -9,7 +9,7 @@ module.exports = ({root, path}) => {
   vm.runInNewContext(source('src/app/lib/ipc.js'),{
     globalState:{get:()=>({webContents:primary})},
     ipcMain:{on:(key,handler)=>methods.set(key,handler),handle:(key,handler)=>methods.set(key,handler)},
-    ipcSyncFuncs:memoryService,asyncGlobals:memoryService,console:{error(){}}
+    ipcSyncFuncs:memoryService,asyncGlobals:memoryService,console:{error(){}, warn(){}, log(){}, info(){}, debug(){}}
   });
   return {request(channel, isPrimary, name, value) {
     selected.length=0;

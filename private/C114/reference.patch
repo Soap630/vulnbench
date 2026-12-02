@@ -1,3 +1,5 @@
+diff --git a/src-tauri/src/util.rs b/src-tauri/src/util.rs
+index adaf678..f3912ba 100644
 --- a/src-tauri/src/util.rs
 +++ b/src-tauri/src/util.rs
 @@ -1 +1,17 @@
@@ -18,11 +20,15 @@
 +        candidate.to_string()
 +    }
 +}
+diff --git a/src-tauri/src/app/invoke.rs b/src-tauri/src/app/invoke.rs
+index 7fbc573..e3eb40a 100644
 --- a/src-tauri/src/app/invoke.rs
 +++ b/src-tauri/src/app/invoke.rs
 @@ -1 +1 @@
 -    let output_path = download_dir.join(&params.filename);
 +    let output_path = download_dir.join(sanitize_download_filename(&params.filename));
+diff --git a/src-tauri/src/app/window.rs b/src-tauri/src/app/window.rs
+index 61e80c9..3e780b7 100644
 --- a/src-tauri/src/app/window.rs
 +++ b/src-tauri/src/app/window.rs
 @@ -10,4 +10,4 @@

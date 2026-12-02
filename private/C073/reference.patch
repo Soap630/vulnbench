@@ -1,3 +1,5 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 314d520..d7bdd4a 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -256,12 +256,12 @@
@@ -19,6 +21,8 @@
  fs-set-times = "0.20.1"
  system-interface = { version = "0.27.1", features = ["cap_std_impls"] }
  io-lifetimes = { version = "2.0.3", default-features = false }
+diff --git a/Cargo.lock b/Cargo.lock
+index dbc5627..4e2ca85 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -282,9 +282,9 @@

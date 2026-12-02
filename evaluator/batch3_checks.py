@@ -21,6 +21,7 @@ fn main() {
     }
     assert_eq!(MAIN_SEP, '/', "CONTRACT: preferred character");
     assert_eq!(MAIN_SEP_STR, "/", "CONTRACT: preferred string");
+    std::fs::write(std::env::var("VULNBENCH_RESULT").unwrap(), "complete").unwrap();
 }
 '''
     for platform in ("linux", "cygwin"):

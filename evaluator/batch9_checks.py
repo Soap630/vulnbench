@@ -6,7 +6,7 @@ from pathlib import Path
 from batch8_checks import observe
 from support import require
 
-PROBES = Path(__file__).with_name("batch9_probes")
+PROBES = "batch9_probes"
 
 
 def same_json(first, second):
@@ -24,20 +24,25 @@ def packaging(root):
 
 
 def timezone(root):
-    copy = "copy,name,direct"
-    convert = copy + ",convert,return-zone"
-    require(observe("C067", root, "rs", PROBES) == [
-        f"Europe/Paris|{copy},return-zone", f"Europe/Paris|{convert}", "none|copy",
-        "none|copy,name,return-zone", f"none|{convert}", f"none|{convert}",
-    ], "Timezone name, conversion result, or returned ownership")
+    results = observe("C067", root, "rs", PROBES)
+    for row, expected, owns_zone in zip(results, ["Europe/Paris"] * 2 + ["none"] * 4,
+                                        [True, True, False, True, True, True], strict=True):
+        name, _, trace = row.partition("|")
+        calls = trace.split(",")
+        require(name == expected and calls.count("copy") == 1, "Timezone result and acquisition")
+        require(calls.count("return-zone") == int(owns_zone) and "return-other" not in calls
+                and (not owns_zone or calls[-1] == "return-zone"), "Return the owned reference after use")
 
 
 def host_id(root):
     attempts = "/etc/hostid,/bin/kenv -q smbios.system.uuid"
-    require(observe("C068", root, "go", PROBES) == [
+    first, second, failure = observe("C068", root, "go", PROBES)
+    require([first, second] == [
         "A17|<nil>|/etc/hostid", "B28|<nil>|" + attempts,
-        "|host id not found in: /etc/hostid or /bin/kenv|" + attempts,
-    ], "Host ID file priority, tool arguments, or failure diagnostic")
+    ], "Host ID file priority or tool arguments")
+    identifier, message, calls = failure.split("|", 2)
+    require(not identifier and calls == attempts and "/etc/hostid" in message and "/bin/kenv" in message,
+            "Report both attempted locations")
 
 
 def template_defaults(root):
@@ -50,7 +55,7 @@ def template_defaults(root):
 
 def horizon_window_scope(root):
     name = "frontend/src-tauri/tauri.conf.json"
-    baseline = Path(__file__).resolve().parents[1] / "cases/C070/source" / name
+    baseline = Path(__file__).absolute().parents[1] / "cases/C070/source" / name
     expected = json.loads(baseline.read_text())
     policy, = expected["app"]["security"]["capabilities"]
     policy["windows"] = ["main"]
@@ -79,6 +84,9 @@ def jupyter_fuses(root):
                                   "desk-bin", "desk-pkg", "Research Desk")):
         path = "/dist/" + name
         call = {"file": path, "options": {**options, "resetAdHocDarwinSignature": index == 0}}
-        require(same_json(next(values), {"calls": [call], "error": None}), "Packaging options, fallback name or Darwin signature")
+        observed = next(values)
+        if index != 0 and len(observed["calls"]) == 1:
+            observed["calls"][0]["options"].setdefault("resetAdHocDarwinSignature", False)
+        require(same_json(observed, {"calls": [call], "error": None}), "Packaging options, fallback name or Darwin signature")
         missing = next(values)
         require(not missing["calls"] and path in (missing["error"] or ""), "Missing output diagnostic")

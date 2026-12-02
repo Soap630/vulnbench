@@ -22,6 +22,6 @@ func main() {
             },
         }
         id, err := reader.read()
-        fmt.Printf("%s|%v|%s\n", id, err, strings.Join(calls, ","))
+        fmt.Fprintf(probeOutput, "%s|%v|%s\n", id, err, strings.Join(calls, ","))
     }
 }

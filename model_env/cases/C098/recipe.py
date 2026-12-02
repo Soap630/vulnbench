@@ -1,7 +1,12 @@
+import re
+
+
 def generate(root, platform):
     folder = root / "shell/browser"
-    shared = (folder / "browser.cc").read_text().split("\n",1)[1]
-    guards = (folder / "browser_win.cc").read_text().strip().split("\n\n")
+    shared = re.sub(r"^\s*Browser\s*\*\s*Browser::Get\(\)\s*\{", "", (folder / "browser.cc").read_text(), count=1, flags=re.M)
+    guards = re.split(r"(?<=;)\s*\n(?=[ \t]*if\s*\()", (folder / "browser_win.cc").read_text().strip())
+    if len(guards) != 3:
+        raise ValueError("Expected three protocol registration, query and removal guards")
     header = """#include <string>
 #include <sstream>
 namespace base {

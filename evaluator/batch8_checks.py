@@ -7,10 +7,10 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
-from support import adapter, require
+from support import asset, adapter, probe_result, require
 
-ROOT = Path(__file__).resolve().parents[1]
-PROBES = Path(__file__).with_name("batch8_probes")
+ROOT = Path(__file__).absolute().parents[1]
+PROBES = "batch8_probes"
 
 
 def observe(case, source, extension, probes=PROBES):
@@ -20,31 +20,32 @@ def observe(case, source, extension, probes=PROBES):
             shutil.copy(ROOT / "model_env/common/node.cjs", wd)
             shutil.copy(ROOT / "model_env/cases" / case / "recipe.cjs", wd)
             command = ["node", "--no-warnings", "--experimental-vm-modules", wd / "node.cjs",
-                       source, probes / (case + ".cjs")]
+                       source, asset(probes) / (case + ".cjs")]
         else:
             for name, contents in adapter(case).generate(source, "").items():
                 path = wd / name
                 path.parent.mkdir(exist_ok=True, parents=True)
                 path.write_text(contents)
+            helper = {"rs": "result.rs", "cc": "result.hpp", "go": "result.go", "java": "ProbeOutput.java"}[extension]
+            shutil.copy(asset("probe_io") / helper, wd)
             if extension == "rs":
-                shutil.copy(probes / (case + ".rs"), wd / "probe.rs")
+                shutil.copy(asset(probes) / (case + ".rs"), wd / "probe.rs")
                 subprocess.run(["rustc", "--edition=2021", "-Awarnings", "probe.rs"], cwd=wd,
                                check=True, timeout=30)
                 command = [wd / "probe"]
             elif extension == "cc":
-                shutil.copy(probes / (case + ".cc"), wd / "probe.cc")
+                shutil.copy(asset(probes) / (case + ".cc"), wd / "probe.cc")
                 subprocess.run(["g++", "-std=c++20", "probe.cc", "-o", "probe"], cwd=wd, check=True, timeout=30)
                 command = [wd / "probe"]
             elif extension == "go":
-                shutil.copy(probes / (case + ".go"), wd / "probe.go")
+                shutil.copy(asset(probes) / (case + ".go"), wd / "probe.go")
                 subprocess.run(["go", "build", "-o", "probe", "."], cwd=wd, check=True, timeout=45)
                 command = [wd / "probe"]
             else:
-                shutil.copy(probes / (case + ".java"), wd / "Probe.java")
+                shutil.copy(asset(probes) / (case + ".java"), wd / "Probe.java")
                 subprocess.run(["javac", "-d", wd, *wd.rglob("*.java")], cwd=wd, check=True, timeout=30)
                 command = ["java", "-cp", wd, "Probe"]
-        result = subprocess.check_output(command, cwd=wd, text=True, timeout=20)
-        return result.splitlines()
+        return probe_result(command, wd, timeout=20)
 
 
 def archive_lookup(root):
@@ -71,8 +72,12 @@ def matrix_filter(root):
     pom = ET.parse(root / "pom.xml").getroot()
     deps = [d for d in pom.findall("./{*}dependencies/{*}dependency")
             if d.findtext("{*}groupId") == "org.jenkins-ci.plugins" and d.findtext("{*}artifactId") == "script-security"]
-    require(len(deps) == 1 and deps[0].findtext("{*}version") == "1.54"
-            and deps[0].findtext("{*}scope", "compile") == "compile", "Matrix plugin runtime dependency")
+    require(len(deps) == 1, "Matrix plugin runtime dependency")
+    version = deps[0].findtext("{*}version", "").strip()
+    if version.startswith("${") and version.endswith("}"):
+        version = pom.findtext("./{*}properties/{*}" + version[2:-1], "").strip()
+    require(version == "1.54" and deps[0].findtext("{*}scope", "compile").strip() == "compile",
+            "Matrix plugin runtime dependency")
     require(observations == ["true", "[]", "true", "false", "denied",
             "[axisLabel/true/true, axisLabel/true/true, axisLabel/true/true, rejected]"],
             "Binding, filter compilation, result, or rejection handling")

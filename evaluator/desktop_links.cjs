@@ -14,3 +14,5 @@ window.copyToClipboard('notes for tomorrow');
 check(window.checkClipboard() === 'notes for tomorrow', 'preserve clipboard contents');
 window.clearClipboard();
 check(window.checkClipboard() === '', 'clear the clipboard');
+
+require('node:fs').writeFileSync(process.env.VULNBENCH_RESULT, 'complete');

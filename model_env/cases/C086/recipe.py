@@ -1,6 +1,8 @@
 def generate(root, platform):
     source = (root / "src/lib/ffi/ffi_block.cpp").read_text()
     host = """#include <cstddef>
+#include <limits>
+#include <climits>
 #include <utility>
 using std::size_t;
 struct Cipher {

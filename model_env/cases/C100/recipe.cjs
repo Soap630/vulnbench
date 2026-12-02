@@ -7,7 +7,10 @@ module.exports = ({root, path}) => {
   vm.runInNewContext(fragment+'; return url; });', {ipcMainInternal:{on:(k,fn)=>routes.set(k,fn)}});
   return {route(nativeWindowOpen, sandbox, url) {
     const event={sender:{getLastWebPreferences:()=>({nativeWindowOpen,sandbox})}};
-    try { return routes.values().next().value(event,url,'',''); }
+    try {
+      const answer = routes.values().next().value(event,url,'','');
+      return event.returnValue === null && answer === undefined ? 'delegated' : answer;
+    }
     catch (error) { return event.returnValue === null ? 'delegated' : 'unexpected'; }
   }};
 };

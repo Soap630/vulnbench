@@ -1,6 +1,7 @@
 package main
 
 import (
+	hostos "os"
 	"errors"
 	"reflect"
 
@@ -76,4 +77,7 @@ func main() {
 			}
 		}
 	}
+	if err := hostos.WriteFile(hostos.Getenv("VULNBENCH_RESULT"), []byte("complete"), 0600); err != nil {
+        panic(err)
+    }
 }

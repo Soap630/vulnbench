@@ -7,3 +7,5 @@
 修改 `source/` 下的历史源码，以该目录为根提交 unified diff。保留已有的公开接口和合法调用行为。
 
 本题工作区是生产组件摘录。评测环境为 JDK 21，编译实际 Java 类并用计数器替代 JNI。
+
+同一范围约定也适用于公开的 ByteBufferUtils.checkRange(ByteBuffer, offset, length)。数组与 ByteBuffer 两条入口都需覆盖合法空片段。

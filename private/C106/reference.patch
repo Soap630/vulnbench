@@ -1,3 +1,5 @@
+diff --git a/shell/common/api/electron_api_url_loader.cc b/shell/common/api/electron_api_url_loader.cc
+index b43e611..40355ca 100644
 --- a/shell/common/api/electron_api_url_loader.cc
 +++ b/shell/common/api/electron_api_url_loader.cc
 @@ -4,6 +4,15 @@

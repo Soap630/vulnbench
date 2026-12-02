@@ -1,3 +1,5 @@
+diff --git a/Libraries/LibWeb/WebAssembly/WebAssembly.cpp b/Libraries/LibWeb/WebAssembly/WebAssembly.cpp
+index 4a78569..9679a10 100644
 --- a/Libraries/LibWeb/WebAssembly/WebAssembly.cpp
 +++ b/Libraries/LibWeb/WebAssembly/WebAssembly.cpp
 @@ -8,7 +8,8 @@

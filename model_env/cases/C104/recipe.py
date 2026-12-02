@@ -1,15 +1,14 @@
 import io
 import os.path
-import textwrap
+from component import compile_fragment
 import urllib.parse
 from types import SimpleNamespace
 
 def load(root, platform):
     utilities = (root / "yt_dlp/utils/_utils.py").read_text()
-    writer = textwrap.dedent((root / "yt_dlp/YoutubeDL.py").read_text())
+    writer = compile_fragment(root / "yt_dlp/YoutubeDL.py")
     library = {"urllib": urllib}
     exec(compile(utilities, "_utils.py", "exec"), library)
-    compiled = compile(writer, "YoutubeDL.py", "exec")
     def render(kind, title, address):
         files = {}
         class Output(io.StringIO):
@@ -31,7 +30,7 @@ def load(root, platform):
               "replace_extension":lambda name,ext,*args,**kw:name+"."+ext,
               "to_high_limit_path":lambda name:name,
               "open":lambda name,mode,encoding,newline:Output(name,newline)}
-        exec(compiled, ns)
+        exec(writer, ns)
         ns["_write_link_file"](kind)
         return files
     return {"render": render}

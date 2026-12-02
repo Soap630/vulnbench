@@ -1,3 +1,5 @@
+diff --git a/lib/browser/init.ts b/lib/browser/init.ts
+index b58a3eb..3448192 100644
 --- a/lib/browser/init.ts
 +++ b/lib/browser/init.ts
 @@ -3,11 +3,20 @@

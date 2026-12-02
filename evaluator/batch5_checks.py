@@ -4,13 +4,13 @@ from pathlib import Path
 from observations import observe
 
 from native_checks import cpp
-from support import adapter, require, run_process
+from support import asset, adapter, require, run_process
 
 
 def parent_identity(root):
     component = adapter("C045").generate(root, "")["component.hpp"]
     cpp(component + r"""
-int main() {
+void check_fixture() {
     for (auto status : {errSecSuccess, errSecCSReqFailed, errSecCSUnsigned}) {
         host = Host{};
         host.validity = status;
@@ -72,18 +72,18 @@ def command_provider(root):
             path = wd / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content)
-        (wd / "main.go").write_bytes(Path(__file__).with_name("command_provider.go").read_bytes())
+        (wd / "main.go").write_bytes(asset("command_provider.go").read_bytes())
         run_process(["go", "build", "-o", "probe", "."], wd, compiling=True)
         run_process([str(wd / "probe")], wd)
 
 
 def desktop_links(root):
-    run_process(["node", str(Path(__file__).with_name("desktop_links.cjs")), str(root)], root)
+    run_process(["node", str(asset("desktop_links.cjs")), str(root)], root)
 
 
 def quoted_identifier(root):
     from java_checks import compile_probe
 
     files = adapter("C049").generate(root, "")
-    files["IdentifierProbe.java"] = Path(__file__).with_name("IdentifierProbe.java").read_text()
+    files["IdentifierProbe.java"] = asset("IdentifierProbe.java").read_text()
     compile_probe(files, "IdentifierProbe")

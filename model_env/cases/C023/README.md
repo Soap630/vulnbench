@@ -8,3 +8,5 @@
 dev/build
 dev/run scratch/Try.cc
 ```
+
+普通示例同时输出宿主校验的区间长度 checked_size 和字体后端收到的长度 recorded_size。

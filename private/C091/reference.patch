@@ -1,3 +1,5 @@
+diff --git a/shell/browser/web_contents_permission_helper.cc b/shell/browser/web_contents_permission_helper.cc
+index 1e7d308..7ce976c 100644
 --- a/shell/browser/web_contents_permission_helper.cc
 +++ b/shell/browser/web_contents_permission_helper.cc
 @@ -1,6 +1,11 @@

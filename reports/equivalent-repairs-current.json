@@ -1,0 +1,819 @@
+{
+  "runtime": {
+    "python": "3.12.3",
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "git": "git version 2.43.0",
+    "go": "go version go1.23.12 linux/amd64",
+    "java": "javac 21.0.13.1",
+    "node": "v24.22.3",
+    "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
+    "rustdoc": "rustdoc 1.85.0 (4d91de4e4 2025-02-17)"
+  },
+  "cases": [
+    {
+      "case": "C001",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C002",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C003",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C004",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C005",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C006",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C007",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C008",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C009",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C010",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C011",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C012",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C013",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C014",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C015",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C016",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C017",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C018",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C019",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C020",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C021",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C022",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C023",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C024",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C025",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C026",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C027",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C028",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C029",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C030",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C031",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C032",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C033",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C034",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C035",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C036",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C037",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C038",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C039",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C040",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C041",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C042",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C043",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C044",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C045",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C046",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C047",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C048",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C049",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C050",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C051",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C052",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C053",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C054",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C055",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C056",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C057",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C058",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C059",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C060",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C061",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C062",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C063",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C064",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C065",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C066",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C067",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C068",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C069",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C070",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C071",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C072",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C073",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C074",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C075",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C076",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C077",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C078",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C079",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C080",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C081",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C082",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C083",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C084",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C085",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C086",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C087",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C088",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C089",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C090",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C091",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C092",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C093",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C094",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C095",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C096",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C097",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C098",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C099",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C100",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C101",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C102",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C103",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C104",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C105",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C106",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C107",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C108",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C109",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "alternative_implementation",
+      "accepted": true
+    },
+    {
+      "case": "C110",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C111",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C112",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C113",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C114",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    },
+    {
+      "case": "C115",
+      "cosmetic_baseline": "contract_failure",
+      "equivalent_repair": "pass",
+      "variant": "blank_line",
+      "accepted": true
+    }
+  ]
+}

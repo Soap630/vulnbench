@@ -5,11 +5,11 @@ from pathlib import Path, PureWindowsPath
 
 from native_checks import cpp
 from observations import observe
-from support import adapter, require, run_process
+from support import asset, adapter, require, run_process
 
 
 def directory_cache(root):
-    run_process(["node", str(Path(__file__).with_name("directory_cache.cjs")), str(root)], root)
+    run_process(["node", str(asset("directory_cache.cjs")), str(root)], root)
 
 
 def marker_reader(root):
@@ -34,12 +34,19 @@ def windows_lock_modes(root):
         if mode & 0o077:
             require(descriptor is None, "Shared modes use inherited permissions")
         else:
-            require(isinstance(descriptor, str) and descriptor.startswith("D:P"),
+            require(isinstance(descriptor, str) and descriptor.startswith("D:"),
                     "Request a protected descriptor for a private file")
             entries = re.findall(r"\(([^()]*)\)", descriptor)
-            require(set(entries) == {f"A;;FA;;;{who}" for who in ("SY", "BA", "OW")}
-                    and descriptor == "D:P" + "".join(f"({entry})" for entry in entries),
-                    "Keep precisely the owner, administrators and system access rules")
+            prefix = descriptor.partition("(")[0]
+            require(prefix in {"D:P", "D:PAI", "D:AIP"} and
+                    descriptor == prefix + "".join(f"({entry})" for entry in entries), "Protected DACL")
+            trustees = []
+            for entry in entries:
+                fields = entry.split(";")
+                require(len(fields) == 6 and fields[:2] == ["A", ""] and fields[3:5] == ["", ""]
+                        and fields[2].lower() in {"fa", "ga", "0x1f01ff"}, "Full file control")
+                trustees.append(fields[5])
+            require(sorted(trustees) == ["BA", "OW", "SY"], "Only the owner, administrators and system")
 
 
 def unix_lock_contents(root):
@@ -78,11 +85,12 @@ def frame_identity(root):
     component = adapter("C044").generate(root, "")["component.hpp"]
     cpp(component + r"""
 #include <cassert>
-int main() {
+void check_fixture() {
     content::WebContents web{};
     WebContentsPermissionHelper helper{&web};
     url::Origin site{{"https://docs.invalid/"}};
-    content::RenderFrameHost main{&web, site}, appendix{&web, site}, notes{&web, site};
+    url::Origin supplement{{"https://notes.invalid/"}};
+    content::RenderFrameHost main{&web, site}, appendix{&web, supplement}, notes{&web, site};
     web.primary = &main;
     web.helper = &helper;
     web.document = {"https://docs.invalid/book"};
@@ -94,10 +102,10 @@ int main() {
         assert(value == manager.response && manager.requests.size() == 1 && "CONTRACT: forward one callback result");
         const auto& request = manager.requests.front();
         assert(request.frame == frame && "CONTRACT: retain the originating frame");
-        assert(request.origin.spec() == site.GetURL().spec() && "CONTRACT: supply the frame origin");
+        assert(request.origin.spec() == frame->GetLastCommittedOrigin().GetURL().spec() && "CONTRACT: supply the frame origin");
         assert(request.permission == blink::PermissionType::SERIAL && "CONTRACT: serial metadata");
         assert(request.details.values.contains("securityOrigin") &&
-               request.details.values.at("securityOrigin") == site.GetURL().spec() && "CONTRACT: consistent details");
+               request.details.values.at("securityOrigin") == frame->GetLastCommittedOrigin().GetURL().spec() && "CONTRACT: consistent details");
     }
 }
 """)

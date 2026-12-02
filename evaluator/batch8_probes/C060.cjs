@@ -1,1 +1,2 @@
-module.exports = ({nodes, manifest, exports}) => console.log(JSON.stringify({nodes, manifest, exports}));
+const report = require('../probe_io/result.cjs');
+module.exports = ({nodes, manifest, exports}) => report(JSON.stringify({nodes, manifest, exports}));

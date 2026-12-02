@@ -43,6 +43,7 @@ func main() {
     if err != nil || string(calls) != strings.Repeat(git+"\n", 3) {
         panic("CONTRACT: dispatch all three operations to the chosen program")
     }
+    if err := os.WriteFile(os.Getenv("VULNBENCH_RESULT"), []byte("complete"), 0600); err != nil { panic(err) }
 }
 """
     with tempfile.TemporaryDirectory() as tmp:

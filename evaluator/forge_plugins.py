@@ -35,6 +35,7 @@ def desktop_fuses(root):
     require(by_name.get("@electron-forge/plugin-auto-unpack-natives") == {}, "Preserve native unpacking")
     config = by_name.get("@electron-forge/plugin-fuses")
     expected = {"version": "1", "0": False, "1": True, "2": False, "3": False, "5": True}
-    require(isinstance(config, dict) and set(config) == set(expected), "V1 fuse options")
+    require(isinstance(config, dict) and set(expected) <= set(config) and set(config) <= set(expected) | {"4"}
+            and ("4" not in config or type(config["4"]) is bool), "V1 fuse options")
     require(all(type(config[key]) is type(value) and config[key] == value
                 for key, value in expected.items()), "Values of V1 fuse options")

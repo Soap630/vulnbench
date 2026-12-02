@@ -1,3 +1,5 @@
+diff --git a/subprocess/subprocess_windows.go b/subprocess/subprocess_windows.go
+index ceaa7f7..16e0b9f 100644
 --- a/subprocess/subprocess_windows.go
 +++ b/subprocess/subprocess_windows.go
 @@ -1,7 +1,11 @@
@@ -15,6 +17,8 @@
 -	return newCmd(cmd)
 +	return newCmd(cmd), nil
  }
+diff --git a/commands/path_windows.go b/commands/path_windows.go
+index 3d6258c..2c1d33d 100644
 --- a/commands/path_windows.go
 +++ b/commands/path_windows.go
 @@ -9,7 +9,10 @@

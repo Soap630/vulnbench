@@ -1,3 +1,5 @@
+diff --git a/shell/browser/electron_autofill_driver.cc b/shell/browser/electron_autofill_driver.cc
+index ca4331b..32499e6 100644
 --- a/shell/browser/electron_autofill_driver.cc
 +++ b/shell/browser/electron_autofill_driver.cc
 @@ -1 +1,14 @@

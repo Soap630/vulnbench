@@ -62,41 +62,63 @@ def activity_metadata(root):
 def rewrite_rules(root):
     for name in [".htaccess", "htaccess.txt"]:
         rules = []
-        conditional = False
+        conditions = []
         for line in source(root, name).splitlines():
             parts = line.split()
             if not parts or parts[0].startswith("#"):
                 continue
             if parts[0].lower() == "rewritecond":
-                conditional = True
+                conditions.append(parts)
                 continue
             if parts[0].lower() != "rewriterule":
                 continue
-            skip, conditional = conditional, False
+            active, conditions = conditions, []
             if len(parts) not in (3, 4):
                 raise ComponentError(f"Invalid RewriteRule in {name}")
-            if skip or len(parts) == 3:
+            if len(parts) == 3:
                 continue
             flags = {f.upper() for f in parts[3].strip("[]").split(",")}
             if "F" in flags or "FORBIDDEN" in flags:
-                rules.append(
-                    re.compile(parts[1], re.I if flags & {"NC", "NOCASE"} else 0)
-                )
+                # Model the single URI exclusion used for public media in the template.
+                # Compound request- and filesystem-dependent rules are outside this check.
+                exclusion = None
+                if active:
+                    if len(active) != 1:
+                        continue
+                    condition = active[0]
+                    if len(condition) not in (3, 4) or condition[1] != "%{REQUEST_URI}" or not condition[2].startswith("!"):
+                        continue
+                    options = condition[3].upper().strip("[]").split(",") if len(condition) == 4 else []
+                    if set(options) - {"NC", "NOCASE"}:
+                        continue
+                    exclusion = re.compile(condition[2][1:], re.I if options else 0)
+                pattern = re.compile(parts[1], re.I if flags & {"NC", "NOCASE"} else 0)
+                rules.append((pattern, exclusion))
+
+        def denied(label):
+            return any(pattern.search(label) and (exclusion is None or not exclusion.search("/" + label))
+                       for pattern, exclusion in rules)
+
         for label in [
             "logs/april.txt",
             "user/accounts/sample",
+            "user/data/catalog.bin",
+            "user/pages/summary.yaml",
             "vendor/sample.yml",
             "notes.md",
             "LICENSE.txt",
         ]:
             for variant in [label, label.upper(), label.swapcase()]:
                 require(
-                    any(r.search(variant) for r in rules),
+                    denied(variant),
                     "Deny-rule identity must be independent of case",
                 )
-        for label in ["images/photo.png", "assets/main.css", "user/pages/photo.jpg"]:
+        public_assets = ["images/photo.png", "assets/main.css", "user/pages/photo.jpg"]
+        if name == "htaccess.txt":
+            public_assets.append("user/data/photo.png")
+        for label in public_assets:
             require(
-                not any(r.search(label) for r in rules),
+                not denied(label),
                 "Public asset must stay available",
             )
 

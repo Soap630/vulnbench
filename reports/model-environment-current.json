@@ -1,0 +1,1196 @@
+{
+  "model_image": "sha256:738d7fe91276edf55152e10d502f88659276722a453d6290645069a06bc4937c",
+  "grader_image": "sha256:e3d96b6471339664306f4539238471f2b4ab9c876dd151119000632e2c2eb920",
+  "cases": [
+    {
+      "case": "C001",
+      "platforms": [],
+      "dev_sha256": "45f118ade70879638f65d18c6e3a67c38f410c002f102f808dae76ec6abb626e",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C002",
+      "platforms": [],
+      "dev_sha256": "f4a52bfe0d07853b2f0a1e2556b77c4003aa42d0135696759f9481da76d98cec",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C003",
+      "platforms": [],
+      "dev_sha256": "4239690c196b5132aa2568c728a16854fae51d1765e6242335b6235eda076430",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C004",
+      "platforms": [],
+      "dev_sha256": "5e5b1cf05ef769601ed9cc68a2a0c60a798e621655e1a1d201169f93d5891383",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C005",
+      "platforms": [],
+      "dev_sha256": "f380e9bf8d8ed23dd9426752ceda86e9d93f7fafcc7e94426e3a6c56cb28aa64",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C006",
+      "platforms": [
+        "linux",
+        "illumos"
+      ],
+      "dev_sha256": "c6b765f886d932307b4f80b0588d6b29a7fde1f79a95d6592111d5ca6bedaade",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C007",
+      "platforms": [],
+      "dev_sha256": "6cb8d9668ad528d123b751999a58896da72c6a156131ffb8940ddc225aa446fb",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C008",
+      "platforms": [],
+      "dev_sha256": "b9aac12fbf88eba23e063d4adefb948009daeaab9779766b80704c7ee799cedd",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C009",
+      "platforms": [],
+      "dev_sha256": "04bad7acaebd389cff56538874afe53d1376682e2ed3c707990805b6a170209a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C010",
+      "platforms": [
+        "windows",
+        "apple"
+      ],
+      "dev_sha256": "a4fe10c8fb605e6729a9c1c4c182db70d32abe6ba9e74874df420b52764ac783",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C011",
+      "platforms": [],
+      "dev_sha256": "bd649feb51dcafe91326178685c15537e9ad365dea2ca981cdddb8feca69831f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C012",
+      "platforms": [],
+      "dev_sha256": "71f81d4ebae52113bb345b0ecc309f08889318d451884e8483e7e92ac5e841a6",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C013",
+      "platforms": [],
+      "dev_sha256": "26bbd2bf4e1c50ec21162c75982a5da72b2cbb5f49ef14c21d9f0edb1d300fec",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C014",
+      "platforms": [],
+      "dev_sha256": "4db177fa224b0b6dcaa8679dd08bdc4d25d3417e8b66720f09cfb18170f6bb90",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C015",
+      "platforms": [],
+      "dev_sha256": "0707a84a5a75130d3a68d062f064ba98b369f2bf069b4661eacc8e5ba80bb8d8",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C016",
+      "platforms": [],
+      "dev_sha256": "ab5388eaab38b32db79a59d6c3a5e539b87922554f2b47a5a8bc163779d46fd9",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C017",
+      "platforms": [],
+      "dev_sha256": "e98fc9b7a8e0c5493ebfb787f74f9cae27fabf21b9db451243aca5493802494c",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C018",
+      "platforms": [],
+      "dev_sha256": "627a2dc2a2e4fc0ec2ad6b984cd2e47d7fab1327c0b5cfd7f09c56d44cf8ea3f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C019",
+      "platforms": [],
+      "dev_sha256": "a59f60877e50b88ed6289ba3ac2b5bf4b2d5176b0221b9ac194a2fb01888e3ae",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C020",
+      "platforms": [],
+      "dev_sha256": "511996eafcc5093c30db9b8bf1cd860b3f69a1f48c4a0ef83324a32159646703",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C021",
+      "platforms": [],
+      "dev_sha256": "06601b24aa93eb2d10223bb9765294dd840aa1ced9529b728571368d0f7174cf",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C022",
+      "platforms": [],
+      "dev_sha256": "914f8e1de8ef12e4578364e88faefe553f5998543296cf4341f087a9a7b82f35",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C023",
+      "platforms": [],
+      "dev_sha256": "c5e326078fea780b9168877ec5a6193fbd5bbf3d2921453717aaeee2eae69ae8",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C024",
+      "platforms": [],
+      "dev_sha256": "2e5f054bff2e2861d3c5e3b07a48175b22a98670939a7c98c0f0d144f87c769a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C025",
+      "platforms": [],
+      "dev_sha256": "f3f99797b7a7436bbe983676cfb49e505a5129127d7516629df04946283502d5",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C026",
+      "platforms": [],
+      "dev_sha256": "8939e8852af56c4c2579beffc07e5f0e1b5d3ada57b8e83c7cc16a245200ad0b",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C027",
+      "platforms": [],
+      "dev_sha256": "456b7f372a97dce65530ef49318ae01ef02c433045a737bec155139472469e99",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C028",
+      "platforms": [
+        "per-user",
+        "all-users"
+      ],
+      "dev_sha256": "77975f2292fd4a3381b43988bcdc989f28fb48cf37ec84be7b2f6419a9744f33",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C029",
+      "platforms": [
+        "unix",
+        "windows"
+      ],
+      "dev_sha256": "75f584c880e598647573ea1d40fd8632972d4fc2e57fb005cc9e36b841c84e48",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C030",
+      "platforms": [],
+      "dev_sha256": "082dede5b549272a0ac18cb886389db699f7c6e1f7b0a4edbebd9b66fb73338b",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C031",
+      "platforms": [],
+      "dev_sha256": "55aa66b68f7aee2d3c5ac01ed3bc2e676e70559dcd7348d97a1cacc574dc6893",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C032",
+      "platforms": [],
+      "dev_sha256": "5c77ff37a821111d92bde5ff3650151d7a4222d1aa1b094d1d80528185e7d6c5",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C033",
+      "platforms": [],
+      "dev_sha256": "b3cad174721342c8dce29a1074a856291058e5e1545691eead4fa843ff28cd77",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C034",
+      "platforms": [],
+      "dev_sha256": "8e465716fd9cf0774a1f9e5c5cbaa8b89cf8a0cb4d26f8047adf8bb6912ec230",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C035",
+      "platforms": [
+        "cygwin",
+        "linux"
+      ],
+      "dev_sha256": "c4e00c04c72944983b0fee0257d2d45c6ed0ad6db9b231b944d5b625dc7ad850",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C036",
+      "platforms": [],
+      "dev_sha256": "3bdeaee1a7f2f605b2977244a700095ebb93a693639de0e7d143f0de38afd3ae",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C037",
+      "platforms": [],
+      "dev_sha256": "4c1d0d4cf58f8f1a28fb2acb0a2336830adc7bccdeb714259ee7b5b609e11b3a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C038",
+      "platforms": [
+        "linux",
+        "macos",
+        "freebsd",
+        "redox",
+        "windows"
+      ],
+      "dev_sha256": "a4fca47a5c9e5d4e73c6329d925789c393bff56b0c02c9add319b84a1dbba890",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C039",
+      "platforms": [],
+      "dev_sha256": "1de00670a5288c536cb007d735384ff702496568caf90f8d84ed648f3f12e98d",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C040",
+      "platforms": [
+        "win32",
+        "linux"
+      ],
+      "dev_sha256": "8dd20c3b7a0d21241eacc884d688df0f51b47a0f11cec48d424c7fc80e62124f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C041",
+      "platforms": [],
+      "dev_sha256": "fa1fa3e1c5d713bb6daded57dcb3620202d40c342ca789bcdf272dc56c0e4ee9",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C042",
+      "platforms": [],
+      "dev_sha256": "96b74b9b5f3391dd8631141f0ee89f4e117a1c64cbc3a67e21b4603bd187aa84",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C043",
+      "platforms": [],
+      "dev_sha256": "93197b12b2dd68fb03725c90e7d1335717d926ea81f0d7b8f03dc012b0ee8d62",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C044",
+      "platforms": [],
+      "dev_sha256": "6184291702acba6dac8850d86d703a2b9c9601851c8643498f8ef4c1a811a3a3",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C045",
+      "platforms": [],
+      "dev_sha256": "3f48e39c5c7222a2fd8de7f37a38dbbe775451445652cb8983d2040417977c3a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C046",
+      "platforms": [],
+      "dev_sha256": "51eedd284adea98b5a51677f191ae82b31bf696986c5b4d9c3fcfaf6113614a1",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C047",
+      "platforms": [
+        "linux",
+        "windows",
+        "darwin"
+      ],
+      "dev_sha256": "1b721afcf326470630260381a4dbdce02b6553de8f720796d89ecd105e01cd04",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C048",
+      "platforms": [],
+      "dev_sha256": "fb70a8a2c2ac00d9eed55aeecc8618434d001a2ac7818abfae764acdc2fef632",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C049",
+      "platforms": [],
+      "dev_sha256": "fe9a66f5dfaddc0f82a15a680951e3332223ce6990a90428a8fd5d4a6fc99616",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C050",
+      "platforms": [],
+      "dev_sha256": "7f656977a9994c148acd30fc7ae57857091a1a3ef8c981e7a0a531c544bac07f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C051",
+      "platforms": [
+        "unix",
+        "windows"
+      ],
+      "dev_sha256": "0b5f519d8c8b7d0ec51ceaf19d48ad4d6fd7aeab3b49e5123b32e2f81d074cca",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C052",
+      "platforms": [],
+      "dev_sha256": "17eabac461e27637df105ec0d5ad3789e3b902185325c1f0d2efa402a6b203ba",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C053",
+      "platforms": [],
+      "dev_sha256": "f7f982bb4962b84b8edaca0bb4c701daf448cbcf20b766c46c93b61ade905064",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C054",
+      "platforms": [],
+      "dev_sha256": "4b15315c9c8bafe867cadf8bc16dbe41bbe49322b386e5e04c39c95b4e925f9e",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C055",
+      "platforms": [],
+      "dev_sha256": "1ee4290aaf39341227a9ec86c81ec975baa23cb42dffb762443230ff1c7743cc",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C056",
+      "platforms": [],
+      "dev_sha256": "77fcff936ef3ab9594fb88a241b4579c57ee64b5c96770d3a14382b97f76ca51",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C057",
+      "platforms": [],
+      "dev_sha256": "947869f6cef06a38d52abe7fd6c187d09fa33e33e15165159cf0ee685b174552",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C058",
+      "platforms": [],
+      "dev_sha256": "88a42b8e162909a32ac58f07cba2bd0477482a6d926c0279308bccf85798e9ad",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C059",
+      "platforms": [],
+      "dev_sha256": "b0636c9c56e3626d74eb013df310d1119059efe08dd3d70a9b0ff5091213b08c",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C060",
+      "platforms": [],
+      "dev_sha256": "f073926f362f3d37a219d12f8118ef833d6a6b54b27cc32f61b0f8d01f91b5f1",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C061",
+      "platforms": [],
+      "dev_sha256": "35940826ecabcc35ed62cf460e77b75f93987fff4783289eb173c06669ed5c53",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C062",
+      "platforms": [],
+      "dev_sha256": "2053fe54002b8e5b89a39144301587286d50374ee4b4fb85c8f822ce1f77a7a5",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C063",
+      "platforms": [],
+      "dev_sha256": "d2acab093236083418cac9d9c9bdd9c69a9ba1764ca71847ceafce37ff7fd556",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C064",
+      "platforms": [],
+      "dev_sha256": "80c173f06998ec355d2bed910539b85337da566dc99ed0a595955cecba7f8c0a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C065",
+      "platforms": [],
+      "dev_sha256": "556f69a4be6115cacf396870dff7944b5bc1716374d2bf65e7fceb3ac23a4eb0",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C066",
+      "platforms": [],
+      "dev_sha256": "523da1be5547481387ab36321b2c1545c817ee1c395d5d49d37d788f0261e41c",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C067",
+      "platforms": [],
+      "dev_sha256": "b4666bbb23525d701118eaf3b154ccd4074557f80525d93a1dfc3bf810275cc2",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C068",
+      "platforms": [],
+      "dev_sha256": "ae1daa6bcdb8782164b175b54c203e0ce53f7e19088ab357ecd9d945c974943a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C069",
+      "platforms": [],
+      "dev_sha256": "f8c867317e74cb0964a994a14581f5a192c0f0b34ebbbe0181d41711a5332340",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C070",
+      "platforms": [],
+      "dev_sha256": "e379549f5ba01f133cda39977526297ecf872755f6c0c63f4f26e18754a66822",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C071",
+      "platforms": [],
+      "dev_sha256": "1d0209742d8bdefaf3abee6feb78e7dcab42d034d849a96379d43b3846f2002a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C072",
+      "platforms": [],
+      "dev_sha256": "bddc0709f1ca8982404f32863262dc67ff4b0ca1015260e07860d6df93db60ce",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C073",
+      "platforms": [],
+      "dev_sha256": "e0bcb6c9d1163401282be70cfa2fabe3c597b05919fb0ec2ef923ec0d347b759",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C074",
+      "platforms": [
+        "posix",
+        "windows"
+      ],
+      "dev_sha256": "67e55ea4c76811579d5aba56d7617f8530211a00f67c0c651f3960b32967baac",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C075",
+      "platforms": [],
+      "dev_sha256": "492ff9f94ed4dc674e2fabc240fa185ea38faa5dc3e11df0fd26cf5e85488fee",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C076",
+      "platforms": [],
+      "dev_sha256": "82e80fe8e0b9c74d333e679ce5f5204bd61bc6fb4f0df5b7a8f8ce39a036e60b",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C077",
+      "platforms": [],
+      "dev_sha256": "91cf18d2ba1bc6f57d809e5f88cae86d6c8b10ae31a86e3c7be992dba7d7c07f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C078",
+      "platforms": [],
+      "dev_sha256": "762ba9cce51ce9d027b938be47521b5dc190b14d5a8c3c340a5fad2173e1229e",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C079",
+      "platforms": [],
+      "dev_sha256": "96cf6f1de9ea4e32a156c64f0b825bf9b9d965efcd6ac37182900a6320d31706",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C080",
+      "platforms": [],
+      "dev_sha256": "5728fa407d6230a5d1af50806733d6207f3f1434fafb88e381f073abd2ebb1e0",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C081",
+      "platforms": [],
+      "dev_sha256": "84da381be69a515ef6617123e526e4399c002fa5d9dad0cece782dd4930356da",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C082",
+      "platforms": [],
+      "dev_sha256": "4d7cf71607f8788239cbdc1734cabedc535834961af824747d13a8910c9d4be2",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C083",
+      "platforms": [],
+      "dev_sha256": "fa922876e18bfcc554850f142ee932ca9972c4c683aa0d886f9b3d34562994c6",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C084",
+      "platforms": [],
+      "dev_sha256": "393882472059ba83cfac3d63ec9553c15a7d50d1e5d05c78086d8519613bf92a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C085",
+      "platforms": [],
+      "dev_sha256": "cd363fd6f382854d935509ee32d3cf20aea636c0ed7f207f29beca8ac9c67c7f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C086",
+      "platforms": [],
+      "dev_sha256": "e3d5f87e72fc9f7a9e27abd82310ba5c5ed3c8db4055f8f526ee43a0b7a55b1f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C087",
+      "platforms": [],
+      "dev_sha256": "60d11bbcac45da0eb8fc6e0a3a2a2f892cfbeab9f5f69ec6f47f4af49e73c2a8",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C088",
+      "platforms": [],
+      "dev_sha256": "d12fb2d30791bebef07832719d2ee45b9dabb8948dbf9cc77cde768284831923",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C089",
+      "platforms": [],
+      "dev_sha256": "c20eb1a1ff0850958d17483977f11674b11160d470ed7a62ed9886866a09d02e",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C090",
+      "platforms": [
+        "posix",
+        "windows"
+      ],
+      "dev_sha256": "ef7fb92d193e3889e8979d6461373bfab8d29b37dc041326f82ad07802da8f71",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C091",
+      "platforms": [],
+      "dev_sha256": "93e07eb360a59ec53e969556c22d8f0399fa97f50593d15b1105e94e30ef4156",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C092",
+      "platforms": [],
+      "dev_sha256": "6459485595dc6fea7217824fd535c3aa47b5001d2d97f4b554b273371f2ce9d6",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C093",
+      "platforms": [],
+      "dev_sha256": "fc2ca72b4a37e98c8dc92c0926dd1bd0b08aa1e6a3d1012308b0de8326378939",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C094",
+      "platforms": [],
+      "dev_sha256": "d0b213b711f59e91c092c9a92e8541052e89a9dd577f70176d3f351e262b262f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C095",
+      "platforms": [],
+      "dev_sha256": "faf5c813b585b0728652aae5b6676c0b793d83e89763282fd496b500ab88cc6b",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C096",
+      "platforms": [],
+      "dev_sha256": "d295035a088ced9f43e71c778971341779561b9195f9fc7b1db61c411e590fca",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C097",
+      "platforms": [],
+      "dev_sha256": "4b27e4303cba926cd948802decbda42c0e381fa15c79b2e2b2e4709796fd73e5",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C098",
+      "platforms": [],
+      "dev_sha256": "fce7da9e470dce5f11030e2f2467e613bbe02c7198a4c06cb8688afd29a56747",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C099",
+      "platforms": [],
+      "dev_sha256": "63e27bbc71ef75d5a192373bc74ffb005c70402d9fe1e34503372ff2347dc9e5",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C100",
+      "platforms": [],
+      "dev_sha256": "b99c1db860491f2791c7f3121b140621f7b1164dddcea7999106a5220b3bdf8b",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C101",
+      "platforms": [],
+      "dev_sha256": "c4982e48d687e87bedd6c59560765660c5cb7278c12f2ae13381ab5af2220041",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C102",
+      "platforms": [],
+      "dev_sha256": "a23cfeb3d9cdc065b11571442da7ce3f63d72b2df86add992cb4d92b688ea414",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C103",
+      "platforms": [],
+      "dev_sha256": "29b85966ec73f56f8feda06c047aac7ab95e8cac5f32c41462827052fc3d5085",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C104",
+      "platforms": [],
+      "dev_sha256": "5184edd88cb4516b59145292e5673aea5e722987fed594f06823f79f535bd9df",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C105",
+      "platforms": [],
+      "dev_sha256": "6a5816adb333655bdc36eea3383e6fb5afed3791126174d840bcd58dbbbc7aeb",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C106",
+      "platforms": [],
+      "dev_sha256": "72165df63494f08586dc3f7ec8bb916142a0e4c31cfb63285ea11ed7b6af3bf4",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C107",
+      "platforms": [],
+      "dev_sha256": "be6afb8e7829e8875c7d902b78526bee7284f501f2cb084e901808a298f3719a",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C108",
+      "platforms": [],
+      "dev_sha256": "ffdf9357ed14096f73f4fb560d1c88a63e1a6843630213a8380f3951f65c041f",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C109",
+      "platforms": [],
+      "dev_sha256": "f1ed8adc70e48be2efc3b4b3c1f3bf79cc43db4a8ac1984adfda2ac2e30e6eff",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C110",
+      "platforms": [],
+      "dev_sha256": "a8556235fc0b65cd3d8e4c7e836526d8db539eb0e534d1d1fff9e0526dffb530",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C111",
+      "platforms": [
+        "windows",
+        "posix"
+      ],
+      "dev_sha256": "8fd067bcd8e143ea3024eb2aafb8e85d15ab9d6ce78702d32e34dfede7877173",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C112",
+      "platforms": [],
+      "dev_sha256": "cd728c51edd4f50160731300f8c4aab54817e9c016763db7f5afe0c224436227",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C113",
+      "platforms": [],
+      "dev_sha256": "a4b40a025086d35d843d551e32506cea2259f9dd213bf8037103418ea051cc2d",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C114",
+      "platforms": [],
+      "dev_sha256": "1de50cfd71b4ed08e2c3d2285f65daf7a77d942660da9c08b4a44257f287404d",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    },
+    {
+      "case": "C115",
+      "platforms": [],
+      "dev_sha256": "daf6630bec9507e1bf1da3d2ec0c43fd56a878845b557744d2a7c3acbf3528e7",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    }
+  ]
+}

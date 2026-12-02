@@ -2,7 +2,6 @@
 
 import ast
 import asyncio
-import ctypes
 import functools
 import io
 import logging
@@ -18,7 +17,10 @@ from component import definitions, find, source
 from support import adapter
 
 
-def static_files(root):
+def static_files(root, directory=False):
+    class HTTPError(Exception):
+        pass
+
     events = []
 
     class Parent:
@@ -28,7 +30,7 @@ def static_files(root):
 
     def isdir(path):
         events.append("metadata")
-        return False
+        return directory
 
     path_api = NS(
         realpath=lambda s: s,
@@ -38,13 +40,16 @@ def static_files(root):
     )
     env = dict(
         _LOGGER=logging.getLogger(__name__),
-        tornado=NS(web=NS(StaticFileHandler=Parent)),
+        tornado=NS(web=NS(StaticFileHandler=Parent, HTTPError=HTTPError)),
         os=NS(path=path_api),
     )
     cls = definitions(
         find(root, "app_static_file_handler.py"), {"AppStaticFileHandler"}, env
     )["AppStaticFileHandler"]
-    name = cls().validate_absolute_path("/collection", "/collection/a.png")
+    try:
+        name = cls().validate_absolute_path("/collection", "/collection/a.png")
+    except HTTPError as exc:
+        name = exc.args[0]
     return [name, events]
 
 
@@ -160,7 +165,7 @@ def image_viewer(root):
             subprocess=NS(
                 CREATE_NO_WINDOW=0,
                 Popen=lambda a, **kw: calls.append(
-                    ("cleanup", a[-1]) if isinstance(a, list) else ("shell", None)
+                    ("cleanup", a[-1]) if isinstance(a, list) and not kw.get("shell") else ("shell", None)
                 ),
             ),
             shutil=NS(),
@@ -271,37 +276,10 @@ def marker_reader(root, platform, data, failure, fd):
 
 
 def windows_lock_modes(root, mode, handle):
-    descriptors = {}
-    requests = []
-
-    def convert(text, revision, output, length):
-        if revision != 1:
-            return False
-        address = len(descriptors) + 1
-        descriptors[address] = text
-        ctypes.cast(output, ctypes.POINTER(ctypes.c_void_p))[0] = address
-        return True
-
-    def create(path, access, attributes, share, disposition, *, descriptor=None):
-        requests.append(
-            [
-                path,
-                attributes,
-                descriptors.get(descriptor.value) if descriptor else None,
-            ]
-        )
-        return handle, 0
-
-    class FileInfo(ctypes.Structure):
-        _fields_ = [("dwFileAttributes", ctypes.c_uint32)]
-
-    open_lock = adapter("C041").bind(
-        root,
-        NS(create=create, convert=convert),
-        ctypes=ctypes,
-        _BY_HANDLE_FILE_INFORMATION=FileInfo,
-    )
-    return [open_lock("session.lock", mode), requests]
+    recipe = adapter("C041")
+    native = recipe.Native(handle)
+    open_lock = recipe.bind(root, native)
+    return [open_lock("session.lock", mode), native.requests]
 
 
 def unix_lock_contents(root, created, mode, links):
@@ -449,9 +427,22 @@ def log_name_dispatch(root, platform, monitored, names, check_identity):
     return results, identity
 
 
+# Only these public adapter entry points run on behalf of the grading worker.
+ADAPTER_METHODS = {
+    "C074": "match", "C075": "prepare", "C077": "media", "C085": "lookup",
+    "C090": "normalize", "C092": "names", "C104": "render", "C111": "launch",
+}
+
+
+def adapter_calls(root, case, platform, calls):
+    method = adapter(case).load(root, platform)[ADAPTER_METHODS[case]]
+    return [method(*args) for args in calls]
+
+
 SCENARIOS = {
     fn.__name__: fn
     for fn in (
+        adapter_calls,
         static_files,
         blocked_names,
         xonsh_literals,

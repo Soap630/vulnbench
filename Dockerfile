@@ -18,17 +18,42 @@ USER 65534:65534
 CMD ["/bin/bash"]
 
 FROM scratch AS grading_files
-COPY bench.py /
+COPY bench.py model_workspace.py /
+COPY model_env/common/ model_env/common/
 COPY evaluator/ evaluator/
 COPY cases/ cases/
-COPY private/ private/
 COPY model_env/cases/ model_env/cases/
-COPY model_env/common/node.cjs model_env/common/node.cjs
-FROM toolchain AS grader
+FROM toolchain AS grading_runtime
 COPY --from=grading_files / /opt/vulnbench/
-RUN chmod -R a+rX bench.py cases private evaluator model_env
-USER 65534:65534
+RUN --mount=type=bind,source=private,target=/metadata,readonly <<'SHELL'
+set -eu
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+index = {}
+for path in sorted(Path("/metadata").glob("C*/provenance.json")):
+    data = json.loads(path.read_text())
+    files = {side: {name: {"sha256": item["sha256"]} for name, item in entries.items()}
+             for side, entries in data["files"].items()}
+    index[data["case_id"]] = {"group": data["group"], "files": files}
+Path("grading-index.json").write_text(json.dumps(index))
+PYTHON
+chmod -R a+rX bench.py grading-index.json model_workspace.py cases model_env
+chmod 0700 evaluator
+SHELL
+USER 0:65534
 ENV HOME=/tmp GOCACHE=/tmp/go-cache PYTHONDONTWRITEBYTECODE=1
 ENTRYPOINT ["python3", "-B", "bench.py"]
 CMD ["doctor"]
 
+# Release verification uses trusted reference patches. The submission image has no answer layer.
+FROM scratch AS verification_files
+COPY private/ /private/
+COPY tools/verify_variants.py /tools/
+COPY tests/ /tests/
+
+FROM grading_runtime AS verifier
+COPY --from=verification_files / /opt/vulnbench/
+RUN chmod 0700 private && chmod -R a+rX tools tests
+
+FROM grading_runtime AS grader

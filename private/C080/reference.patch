@@ -1,3 +1,5 @@
+diff --git a/pkg/modules/api/context.go b/pkg/modules/api/context.go
+index bbd3a56..f082402 100644
 --- a/pkg/modules/api/context.go
 +++ b/pkg/modules/api/context.go
 @@ -1,5 +1,18 @@

@@ -1,7 +1,7 @@
 class Probe {
     static void show(CompilerConfiguration config) {
-        System.out.println(config.customizers);
-        System.out.println(config.disabled);
+        ProbeOutput.out.println(config.customizers);
+        ProbeOutput.out.println(config.disabled);
     }
     public static void main(String[] args) throws Exception {
         var secure = GroovySandbox.createSecureCompilerConfiguration();
@@ -12,7 +12,7 @@ class Probe {
             show(base);
             base.customizers.clear();
             base.disabled.clear();
-        } catch (NoSuchMethodException e) { System.out.println("factory absent"); }
+        } catch (NoSuchMethodException e) { ProbeOutput.out.println("factory absent"); }
         show(secure);
     }
 }

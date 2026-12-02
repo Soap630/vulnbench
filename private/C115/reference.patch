@@ -1,3 +1,5 @@
+diff --git a/src/app/lib/ipc.js b/src/app/lib/ipc.js
+index 0c01c93..628eb6d 100644
 --- a/src/app/lib/ipc.js
 +++ b/src/app/lib/ipc.js
 @@ -1,7 +1,24 @@

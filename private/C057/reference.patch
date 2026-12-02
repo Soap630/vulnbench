@@ -1,3 +1,5 @@
+diff --git a/src/main/java/hudson/matrix/FilterScript.java b/src/main/java/hudson/matrix/FilterScript.java
+index 9fdf21d..8e9a7f0 100644
 --- a/src/main/java/hudson/matrix/FilterScript.java
 +++ b/src/main/java/hudson/matrix/FilterScript.java
 @@ -1,7 +1,7 @@
@@ -33,6 +35,8 @@
      }
  
  }
+diff --git a/pom.xml b/pom.xml
+index d1edfce..a96abb0 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -13,9 +13,10 @@

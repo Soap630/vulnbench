@@ -1,3 +1,5 @@
+diff --git a/yt_dlp/YoutubeDL.py b/yt_dlp/YoutubeDL.py
+index b432f87..c27c365 100644
 --- a/yt_dlp/YoutubeDL.py
 +++ b/yt_dlp/YoutubeDL.py
 @@ -1,8 +1,10 @@
@@ -22,6 +24,8 @@
                      linkfile.write(LINK_TEMPLATES[link_type] % template_vars)
              except OSError:
                  self.report_error(f'Cannot write internet shortcut {linkfn}')
+diff --git a/yt_dlp/utils/_utils.py b/yt_dlp/utils/_utils.py
+index 5079da1..2915fd2 100644
 --- a/yt_dlp/utils/_utils.py
 +++ b/yt_dlp/utils/_utils.py
 @@ -30,7 +30,20 @@

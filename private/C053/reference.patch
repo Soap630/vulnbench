@@ -1,3 +1,5 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 3b5e610..ef34e62 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -363,8 +363,8 @@

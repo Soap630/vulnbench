@@ -13,7 +13,7 @@ def externref(root):
         + r"""
 #include <cassert>
 using namespace wasmtime;
-int main() {
+void check_fixture() {
     Store::Context store;
     {
         ExternRef a(store, 7);
@@ -42,7 +42,7 @@ def mediaformat(root):
     cpp(
         component
         + r"""
-int main() {
+void check_fixture() {
     Bytes a{5, 15, 0, 255}, original = a, b{4, 7}, empty;
     set_bytes("first", a);
     a[1] = 17;

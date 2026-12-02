@@ -15,3 +15,5 @@ for (const [key, directory] of [
   pruneCache(entries, directory);
   assert.equal(entries.size, 2, 'CONTRACT: repeated invalidation preserves siblings');
 }
+
+require('node:fs').writeFileSync(process.env.VULNBENCH_RESULT, 'complete');

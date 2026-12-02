@@ -1,3 +1,5 @@
+diff --git a/shell/browser/usb/electron_usb_delegate.cc b/shell/browser/usb/electron_usb_delegate.cc
+index ef876be..8c6acbe 100644
 --- a/shell/browser/usb/electron_usb_delegate.cc
 +++ b/shell/browser/usb/electron_usb_delegate.cc
 @@ -1,13 +1,21 @@
@@ -24,6 +26,8 @@
 +      blink::PermissionType::USB, frame, requesting_origin.GetURL(),
 +      std::move(details));
  }
+diff --git a/shell/browser/hid/electron_hid_delegate.cc b/shell/browser/hid/electron_hid_delegate.cc
+index 284b3f1..c913787 100644
 --- a/shell/browser/hid/electron_hid_delegate.cc
 +++ b/shell/browser/hid/electron_hid_delegate.cc
 @@ -1,13 +1,23 @@

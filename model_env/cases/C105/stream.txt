@@ -10,8 +10,9 @@ class ZstdDictDecompress {
 }
 class Zstd {
     static String events;
+    static long nextResult;
     static long loadDictDecompress(long s, byte[] d, int len) { events += "bytes" + len; return 0; }
-    static long loadFastDictDecompress(long s, ZstdDictDecompress d) { events += "dict"; return 0; }
+    static long loadFastDictDecompress(long s, ZstdDictDecompress d) { events += "dict"; return nextResult; }
     static long setDecompressionLongMax(long s, int v) { events += "limit" + v; return 0; }
     static boolean isError(long code) { return code != 0; }
 }

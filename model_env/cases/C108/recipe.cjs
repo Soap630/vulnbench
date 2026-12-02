@@ -4,7 +4,7 @@ module.exports = ({root, path}) => {
   const source = name => fs.readFileSync(path.join(root, name), 'utf8');
   const body = source('src/ipc/player.js');
   const registration = new vm.Script(body + '\n} register(null, {});');
-  return {play(filePath, subtitles, available, platform) {
+  return {play(filePath, subtitles, available, platform, seconds=0) {
     const calls = [];
     const paths = platform === 'win32' ? path.win32 : path.posix;
     const known = new Map([['Film.MP4', 'Library/Film.MP4'], ['Caption.srt', 'Library/Caption.srt'],
@@ -17,7 +17,7 @@ module.exports = ({root, path}) => {
        spawn:(_name,args)=>{calls.push(['player',...args]);return {unref(){}};},
        shell:{openPath:name=>calls.push(['fallback',name])}};
     registration.runInNewContext(env);
-    handler(null,{filePath,seconds:0,subtitlePaths:subtitles});
+    handler(null,{filePath,seconds,subtitlePaths:subtitles});
     return calls;
   }};
 };

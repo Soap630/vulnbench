@@ -15,7 +15,8 @@ module.exports = ({root, path, cjs}) => {
     };
     const deps = {fs: storage, path, '@electron/fuses': mock};
     if (fs.existsSync(path.join(root, 'setFuses.js'))) deps['./setFuses'] = cjs('setFuses.js', deps);
-    const hook = cjs(manifest.build.afterPack, deps).default;
+    const exported = cjs(manifest.build.afterPack, deps);
+    const hook = exported.default ?? exported;
     await hook({appOutDir: '/pack', electronPlatformName: platform, packager: {appInfo: {productFilename: product}}});
     return events;
   }

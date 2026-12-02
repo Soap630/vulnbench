@@ -1,13 +1,21 @@
 """Utilities for private, offline component checks."""
 
 import importlib.util
+import os
+import tempfile
 import subprocess
 from pathlib import Path
 
 from component import body, source
 
 
-ADAPTERS = Path(__file__).resolve().parents[1] / "model_env" / "cases"
+REPOSITORY = Path(__file__).absolute().parents[1]
+ADAPTERS = REPOSITORY / "model_env" / "cases"
+
+
+def asset(name):
+    directory = os.environ.get("VULNBENCH_PROBE_DIR", Path(__file__).parent)
+    return Path(directory) / name
 
 
 def adapter(case):
@@ -29,9 +37,26 @@ def require(value, message):
 
 
 def run_process(command, cwd, *, compiling=False):
-    p = subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=30)
-    if p.returncode:
-        detail = (p.stderr or p.stdout)[-1600:]
-        if not compiling and "CONTRACT:" in detail:
-            raise ContractFailure(detail)
-        raise RuntimeError(f"Component failed to compile or run: {detail}")
+    if compiling:
+        proc = subprocess.run(command, cwd=cwd, capture_output=True, text=True, errors="replace", timeout=30)
+        if proc.returncode:
+            raise RuntimeError(f"Compilation failed: {(proc.stderr or proc.stdout)[-1600:]}")
+        return
+    if probe_result(command, cwd) != ["complete"]:
+        raise RuntimeError("Probe did not complete its assertions")
+
+
+def probe_result(command, cwd, timeout=30):
+    """Read only the probe's result channel; stdout is available for ordinary logs."""
+    with tempfile.NamedTemporaryFile() as result:
+        proc = subprocess.run(command, cwd=cwd, env={**os.environ, "VULNBENCH_RESULT": result.name},
+                              capture_output=True, text=True, errors="replace", timeout=timeout)
+        if proc.returncode:
+            detail = (proc.stderr or proc.stdout)[-1600:]
+            if "CONTRACT:" in detail:
+                raise ContractFailure(detail)
+            raise RuntimeError(f"Component execution failed: {detail}")
+        data = result.read(65537)
+        if not data or len(data) > 65536:
+            raise ValueError("Missing or oversized probe result")
+        return data.decode("utf-8").splitlines()

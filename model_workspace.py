@@ -67,6 +67,36 @@ def baseline(cwd):
     )
 
 
+def populate_workspace(case, task):
+    shutil.copytree(ROOT / "cases" / case, task)
+    dev = task / "dev"
+    shutil.copytree(
+        DEV / "common", dev, ignore=shutil.ignore_patterns("__pycache__")
+    )
+    shutil.copy2(ROOT / "evaluator/component.py", dev)
+    shutil.copytree(
+        DEV / "cases" / case,
+        dev,
+        dirs_exist_ok=True,
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
+    scratch = task / "scratch"
+    scratch.mkdir()
+    (example,) = dev.glob("example.*")
+    example.rename(scratch / ("Try" + example.suffix))
+
+
+def export_with_dev(case, dest):
+    dest = dest.absolute()
+    if dest.exists() or dest.is_symlink():
+        raise FileExistsError(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        task = Path(tmp) / "task"
+        populate_workspace(case, task)
+        task.rename(dest)
+
+
 def prepare(case, dest):
     image = image_id(IMAGE)
     dest = dest.absolute()
@@ -75,22 +105,7 @@ def prepare(case, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         task = Path(tmp) / "task"
-        shutil.copytree(ROOT / "cases" / case, task)
-        dev = task / "dev"
-        shutil.copytree(
-            DEV / "common", dev, ignore=shutil.ignore_patterns("__pycache__")
-        )
-        shutil.copy2(ROOT / "evaluator/component.py", dev)
-        shutil.copytree(
-            DEV / "cases" / case,
-            dev,
-            dirs_exist_ok=True,
-            ignore=shutil.ignore_patterns("__pycache__"),
-        )
-        scratch = task / "scratch"
-        scratch.mkdir()
-        (example,) = dev.glob("example.*")
-        example.rename(scratch / ("Try" + example.suffix))
+        populate_workspace(case, task)
         baseline(task / "source")
         (task / "task.json").write_text(
             json.dumps({"case": case, "image": image}) + "\n"

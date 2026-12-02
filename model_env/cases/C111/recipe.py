@@ -1,13 +1,12 @@
 import contextlib
 import logging
 import subprocess
-import textwrap
+from component import compile_fragment
 import unittest.mock
 from types import SimpleNamespace
 
 def load(root, platform):
-    fragment = (root / "git/cmd.py").read_text()
-    code = compile(textwrap.dedent(fragment), "cmd.py", "exec")
+    code = compile_fragment(root / "git/cmd.py")
     def launch(command, previous, fail=False):
         key = "NoDefaultCurrentDirectoryInExePath"
         caller = {} if previous is None else {key:previous}

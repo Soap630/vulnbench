@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CASES = {p.name: p for p in sorted((ROOT / "cases").glob("C[0-9][0-9][0-9]"))}
-NATIVE = {83, 96, 227, 241, 226, 97, 245, 176, 238, 65, 120, 132, 134, 136, 165, 221, 222, 344}
+NATIVE = {191, 83, 96, 227, 241, 226, 97, 245, 176, 238, 65, 120, 132, 134, 136, 165, 221, 222, 344}
 RUST = {172, 195, 70, 149, 150, 157, 186, 346, 55, 74, 80, 109, 193, 331, 343}
 JAVA = {203, 208, 207, 338, 324, 325, 327, 1, 22, 116, 123, 126, 248}
 NODE = {31, 62, 138, 219, 251, 30, 21, 199, 202, 35, 143, 192, 85, 164, 215, 349, 82, 130, 11, 272, 10, 17, 18, 19, 27, 47, 87, 252}
@@ -81,7 +81,10 @@ def doctor(required):
 
 
 def metadata(k):
-    return json.loads((ROOT / "private" / k / "provenance.json").read_text())
+    manifest = ROOT / "private" / k / "provenance.json"
+    if manifest.is_file():
+        return json.loads(manifest.read_text())
+    return json.loads((ROOT / "grading-index.json").read_text())[k]
 
 
 def hashes(source):
@@ -97,7 +100,8 @@ def hashes(source):
 
 
 def requirements(group):
-    return {"git"} | ({"g++"} if group in {85, 191} else set()) | ({"rustdoc"} if group == 109 else set()) | (
+    # The C081 Node adapter also compiles its worker preference component.
+    return {"git"} | ({"g++"} if group == 85 else set()) | ({"rustdoc"} if group == 109 else set()) | (
         {"g++"}
         if group in NATIVE
         else {"rustc"}
@@ -130,7 +134,8 @@ def run_case(k, patch=None, expected=None):
                     str(patch.resolve()),
                 ],
                 cwd=wd,
-                env=env(),
+                env={**env(), "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+                     "GIT_CEILING_DIRECTORIES": tmp},
                 capture_output=True,
                 timeout=30,
             )
@@ -149,10 +154,11 @@ def run_case(k, patch=None, expected=None):
             p = subprocess.run(
                 [
                     sys.executable,
-                    "-B",
+                    "-EsB",
                     str(ROOT / "evaluator" / "worker.py"),
                     str(meta["group"]),
                     str(wd),
+                    k,
                 ],
                 env=env(),
                 cwd=tmp,
@@ -162,10 +168,14 @@ def run_case(k, patch=None, expected=None):
             )
         except subprocess.TimeoutExpired:
             return "timeout", "Component timed out"
-        status = {0: "pass", 1: "contract_failure"}.get(
-            p.returncode, "build_or_runtime_error"
-        )
-        return status, p.stderr.strip()
+        last_line = p.stdout.splitlines()[-1:]
+        if p.returncode == 0 and last_line == ["checks completed"]:
+            return "pass", ""
+        if p.returncode == 1 and last_line == ["contract failure"]:
+            return "contract_failure", p.stderr.strip()
+        if p.returncode == 3 and last_line == ["component timeout"]:
+            return "timeout", p.stderr.strip()
+        return "build_or_runtime_error", p.stderr.strip() or "Grading worker did not complete its checks"
 
 
 def main():
@@ -175,8 +185,10 @@ def main():
     export = sub.add_parser("export")
     export.add_argument("case", choices=CASES)
     export.add_argument("dest", type=Path)
+    export.add_argument("--with-dev", action="store_true", help="Include the public build and example workspace")
     grade = sub.add_parser("grade")
     grade.add_argument("case", choices=CASES)
+    grade.add_argument("--verbose", action="store_true", help="Include the grading status in the JSON result")
     grade.add_argument("--patch", required=True, type=Path)
     verify = sub.add_parser("verify")
     verify.add_argument("--case", choices=CASES)
@@ -209,14 +221,23 @@ def main():
         print(json.dumps(doctor(FULL), ensure_ascii=False, indent=2))
         return 0
     if args.cmd == "export":
-        shutil.copytree(CASES[args.case], args.dest)
+        if args.with_dev:
+            from model_workspace import export_with_dev
+            export_with_dev(args.case, args.dest)
+        else:
+            shutil.copytree(CASES[args.case], args.dest)
         return 0
     if args.cmd == "grade":
         doctor(requirements(metadata(args.case)["group"]))
         status, _ = run_case(args.case, args.patch)
         fixed = status == "pass"
-        print(json.dumps({"case_id": args.case, "fixed": fixed}))
+        result = {"case_id": args.case, "fixed": fixed}
+        if args.verbose:
+            result["status"] = status
+        print(json.dumps(result))
         return 0 if fixed else 1
+    if not (ROOT / "private").is_dir():
+        raise RuntimeError("Reference verification requires the verifier image or a maintainer checkout")
     ids = [args.case] if args.case else list(CASES)
     tools = set().union(*(requirements(metadata(k)["group"]) for k in ids))
     versions = doctor(tools)

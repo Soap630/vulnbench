@@ -2,6 +2,16 @@
 
 给模型一个 Issue 和修复前的生产源码，要求提交补丁。每题输出一个布尔值。115 题来自 115 个调查组和 76 个上游项目，覆盖仅跨平台 72 题、仅跨语言 34 题、两者兼具 9 题。
 
+当前版本的完整复验覆盖 C001–C115，逐题包含普通示例、编译诊断恢复、空补丁及参考补丁提交结果。[全量作答环境记录](reports/model-environment-current.json) · [双版本评分记录](reports/acceptance-current.json)
+
+## 使用与解读
+
+[质量复核记录](curation/quality-review.md)汇总了源码规模、已修正的评分问题、来源核验和适用范围。
+
+`cases.csv` 的 `task_type` 将 97 道代码题、4 道代码与配置混合题、9 道声明配置题和 5 道依赖题分开。可按子集和上游项目分别报告通过率。Electron 主仓库占 17 题，Wasmtime 占 9 题；同一上游提交涉及的不同题目应放在同一训练或测试分组。C070 的出处为上游修复提交，来源清单未记录 CVE/GHSA。每题测量给定组件的公开契约。小型片段适合测量局部修复，完整项目中的缺陷定位能力需另行评估。
+
+**源码许可。** 分发材料保留各上游的许可条款，见每题的 `licenses/`。C052 的 UnRAR 许可含使用范围限制，该源码不得用于开发与 RAR（WinRAR）兼容的归档程序。C036 同时附有 GPL 许可与例外文本，C049、C054 附有 AGPL 许可。复用、再分发或训练时应核对所选题目的具体文本。[C052 许可](cases/C052/licenses/LICENSE) · [C036 许可及例外](cases/C036/licenses) · [C049 许可](cases/C049/licenses) · [C054 许可](cases/C054/licenses)
+
 ## 第十一批
 
 新增 C087–C115 共 29 题。115 道正式题均通过修复前后双版本验收，29 道新题均通过独立作答环境验收。[115 题双版本验收](reports/acceptance-batch11.json) · [29 题作答环境验收](reports/model-environment-acceptance-batch11.json)
@@ -62,16 +72,16 @@
 
 新增 C066–C073 共 8 题。[作答环境验收](reports/model-environment-acceptance-batch9.json)
 
-| 正式题 | 调查组 | 项目 | 评分主题 |
-|---|---:|---|---|
-| [C066](cases/C066/ISSUE.md) | 215 | mattermost/desktop | 对桌面打包产物关闭命令行调试选项 |
-| [C067](cases/C067/ISSUE.md) | 150 | strawlab/iana-time-zone | 在 Darwin 后端复制时区名称并正确归还所有权 |
-| [C068](cases/C068/ISSUE.md) | 230 | open-telemetry/opentelemetry-go | 按 BSD 系统路径读取主机标识 |
-| [C069](cases/C069/ISSUE.md) | 338 | jdbi/jdbi | 统一两条 FreeMarker 配置入口的类解析策略 |
-| [C070](cases/C070/ISSUE.md) | 153 | eddie772tw/FH6-HorizonTuner | 将桌面主窗口的能力限定在本地使用 |
-| [C071](cases/C071/ISSUE.md) | 164 | steveseguin/electroncapture | 在打包钩子中配置桌面程序的 Electron Fuses |
-| [C072](cases/C072/ISSUE.md) | 349 | jupyterlab/jupyterlab-desktop | 在 JupyterLab Desktop 打包时设置运行选项 |
-| [C073](cases/C073/ISSUE.md) | 161 | bytecodealliance/wasmtime | 同步 WASI 工作区的能力库版本和 Cargo 锁文件 |
+| 正式题 | 调查组 | 评分主题 |
+|---|---:|---|
+| [C066](cases/C066/ISSUE.md) | 215 | 对桌面打包产物关闭命令行调试选项 |
+| [C067](cases/C067/ISSUE.md) | 150 | 在 Darwin 后端复制时区名称并正确归还所有权 |
+| [C068](cases/C068/ISSUE.md) | 230 | 按 BSD 系统路径读取主机标识 |
+| [C069](cases/C069/ISSUE.md) | 338 | 统一两条 FreeMarker 配置入口的类解析策略 |
+| [C070](cases/C070/ISSUE.md) | 153 | 将桌面主窗口的能力限定在本地使用 |
+| [C071](cases/C071/ISSUE.md) | 164 | 在打包钩子中配置桌面程序的 Electron Fuses |
+| [C072](cases/C072/ISSUE.md) | 349 | 在 JupyterLab Desktop 打包时设置运行选项 |
+| [C073](cases/C073/ISSUE.md) | 161 | 同步 WASI 工作区的能力库版本和 Cargo 锁文件 |
 
 ## 第八批
 
@@ -204,14 +214,14 @@ git -C source diff
 python3 bench.py collect /tmp/vulnbench-C010 --out /tmp/C010.patch
 docker build --platform linux/amd64 --target grader -t vulnbench-repair:batch11 .
 chmod a+r /tmp/C010.patch
-docker run --platform linux/amd64 --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+docker run --platform linux/amd64 --rm --network none --read-only --cap-drop ALL --cap-add SETUID --security-opt no-new-privileges \
   --tmpfs /tmp:exec,size=1g --mount type=bind,src=/tmp/C010.patch,dst=/submission.patch,readonly \
   vulnbench-repair:batch11 grade C010 --patch /submission.patch
 ```
 
 作答镜像只含工具链，构建上下文只含 Dockerfile 与工具链安装脚本。每题的作答容器固定使用准备时的镜像 ID，关闭外网，使用非特权用户。题面、许可证、开发入口和基线 Git 元数据只读，源码和草稿可写。容器内不分发 `tests/public/`、评分器及参考补丁。示例使用普通输入，供模型自由改写。开发适配器及其示例值是公开接口材料；维护者在单题目录之外保存评分输入和断言。公开仓库可查到参考答案，盲测时也需限制模型在容器之外的浏览、检索和宿主机工具。
 
-[逐题开发说明](model_env/cases/)记录每道题可以调用的接口。涉及操作系统、设备或 JNI 的组件使用本地替身；声明类题目提供解析入口。C006、C010、C028、C029、C035、C038、C040、C047、C051、C074 提供显式分支参数。构建机器使用机构 HTTPS 代理时，模型镜像命令支持 `--ca-file /etc/ssl/certs/ca-certificates.crt`。
+[逐题开发说明](model_env/cases/)记录每道题可以调用的接口。涉及操作系统、设备或 JNI 的组件使用本地替身；声明类题目提供解析入口。C006、C010、C028、C029、C035、C038、C040、C047、C051、C074、C090、C111 提供显式分支参数。构建机器使用机构 HTTPS 代理时，模型镜像命令支持 `--ca-file /etc/ssl/certs/ca-certificates.crt`。
 
 ### 用现有模型运行器试跑新题
 
@@ -231,6 +241,8 @@ python3 tools/run_agent.py --bench . --case C034 --smoke --out /tmp/C034-smoke
 
 ```sh
 python3 bench.py export C001 /tmp/C001-task
+# 导出可直接构建的题面、组件、公开适配器与普通示例
+python3 bench.py export C099 /tmp/C099-dev --with-dev
 ```
 
 模型在导出目录的 `source/` 内工作，提交以该目录为根的 Git unified diff。补丁可以新增生产源文件。打包的源码是历史组件切片，保留上游目录和相关调用方。Deno 和 Tauri 的两个 Rust 文件取自生产部分，到上游末尾的测试模块之前为止。逐文件投影规则与哈希位于来源清单。115 份清单共用[溯源格式](private/provenance.schema.json)。历史材料未记录的查询标识、许可证上游路径及 Git blob 用 `null` 表示，分发的许可证可用 SHA-256 核验。
@@ -251,7 +263,11 @@ python3 bench.py verify
 python3 bench.py grade C001 --patch private/C001/reference.patch
 ```
 
+添加 `--verbose` 时 JSON 额外返回 `status`，区分 `pass`、`contract_failure`、`patch_error`、`timeout` 和 `build_or_runtime_error`。默认输出兼容既有调用方。
+
 正常结果为 `{"case_id":"C001","fixed":true}` 或 `{"case_id":"C001","fixed":false}`。通过全部该题隐藏检查计为修好；补丁应用失败、候选代码编译失败、超时或行为检查失败计为未修好。评分前会检查所需工具与基线哈希。缺少工具、基线损坏或读不到提交文件时返回运行错误。CLI 退出码 0 表示修好，1 表示未修好，2 表示运行错误。
+
+维护者可另行执行 `python3 tools/verify_variants.py --report variants.json`。每题对旧版提交无功能改动的非空补丁，对参考修复提交等价变体。报告区分替代 API、类型或诊断写法与仅增加空行的变体。[变体验收记录](reports/equivalent-repairs-current.json)
 
 `verify` 逐题核验源码哈希、执行旧版、重新从旧版应用参考补丁、核验修复后哈希，再运行同一组隐藏检查。旧版必须在目标行为或配置断言上失败；缺少依赖或编译失败不能作为成功验收的证据。`verify --case C001` 可复查单题，`verify --report run.json` 可保存一次运行。
 
@@ -289,14 +305,14 @@ python3 verify_model_env.py --jobs 2 --report run-model.json
 
 ## 隔离运行
 
-本地评分器会编译和执行候选补丁。对未审阅的外部提交，可使用随包的评分镜像，每次从独立容器启动。模型端持续使用单题目录。容器内含私有评测材料，应由维护者持有。
+本地直接运行评分器适用于已审阅的提交，使用当前宿主用户权限。对未审阅的外部提交，可使用随包的评分镜像，每次从独立容器启动。模型端持续使用单题目录。普通提交使用 `grader` 镜像，仅包含来源校验索引，不分发参考补丁。维护者复验使用另行构建的 `verifier` 镜像。评分主进程仅保留 SETUID，负责补丁应用、校验和结果收集。每个判分子进程先加载检查、准备本题探针，再永久切换到 UID 65534 编译或运行提交。该用户无权读取评分器目录和维护者答案目录。
 
 ```sh
-docker build --platform linux/amd64 -t vulnbench-repair:batch11 .
-docker run --platform linux/amd64 --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --tmpfs /tmp:exec,size=1g vulnbench-repair:batch11 verify
+docker build --platform linux/amd64 --target verifier -t vulnbench-verifier:batch11 .
+docker run --platform linux/amd64 --rm --network none --read-only --cap-drop ALL --cap-add SETUID --security-opt no-new-privileges \
+  --tmpfs /tmp:exec,size=1g vulnbench-verifier:batch11 verify
 ```
 
 若构建机器通过机构 HTTPS 代理访问官方发行站点，可在构建命令中加入 `--secret id=build-ca,src=/etc/ssl/certs/ca-certificates.crt`，在构建期间使用机构信任的证书链。
 
-评测单个模型提交时，把补丁只读挂载为 `/submission.patch`，用 `grade C001 --patch /submission.patch` 替换 `verify`。容器中的非特权用户需要对补丁文件有读取权限。
+评测单个提交请使用上文的 `--target grader` 构建命令，将补丁只读挂载为 `/submission.patch`，执行 `grade C001 --patch /submission.patch`。本题的探针和编译产物可被执行中的组件检查。独立结果通道能分离日志并检测检查未完成，不能为任意恶意程序的自报结果提供真实性证明。

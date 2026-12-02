@@ -1,10 +1,10 @@
 import ntpath
 import posixpath
-import textwrap
+from component import compile_fragment
 from types import SimpleNamespace
 
 def load(root, platform):
-    code = compile(textwrap.dedent((root / "mako/template.py").read_text()), "template.py", "exec")
+    code = compile_fragment(root / "mako/template.py")
     def normalize(name):
         host = ntpath if platform == "windows" else posixpath
         ns = {"self": SimpleNamespace(uri=name), "os": SimpleNamespace(path=host), "posixpath": posixpath}

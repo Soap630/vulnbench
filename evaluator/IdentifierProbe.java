@@ -23,7 +23,7 @@ class IdentifierProbe implements StreamSqlParserConstants {
             require(next.kind == S_IDENTIFIER && next.image.equals("station") &&
                     lexer.getNextToken().kind == EOF, "resume tokenization at the next field");
         }
-        for (String label : new String[]{"", "field notes", "sales-total", "bilan:jour"}) {
+        for (String label : new String[]{"", "field notes", "sales-total", "bilan:jour", "team@desk", "café"}) {
             var lexer = tokens("\"" + label + "\"");
             try {
                 require(lexer.getNextToken().kind != S_DOUBLE_QUOTED_IDENTIFIER, "enforce the field-name alphabet");

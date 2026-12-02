@@ -10,6 +10,8 @@ def static_files(root):
     name, events = observe(root, "static_files")
     require(name == "/collection/a.png", "Accepted file was lost")
     require(events[:1] == ["validate"], "Validate before metadata access")
+    status, events = observe(root, "static_files", True)
+    require(status == 404 and events[:1] == ["validate"], "Reject directories after validation")
 
 
 def blocked_names(root):

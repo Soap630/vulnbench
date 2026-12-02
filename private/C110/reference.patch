@@ -1,15 +1,21 @@
+diff --git a/electron/preload.ts b/electron/preload.ts
+index afe792b..ba0fa9d 100644
 --- a/electron/preload.ts
 +++ b/electron/preload.ts
 @@ -1,3 +1 @@
 -  exec: (command: string) => _send('EXEC', command),
 -
    updateTodayTasks: (tasks: any[]) => _send('TODAY_TASKS_UPDATED', tasks),
+diff --git a/electron/ipc-handler.ts b/electron/ipc-handler.ts
+index 8fac619..27bbd34 100644
 --- a/electron/ipc-handler.ts
 +++ b/electron/ipc-handler.ts
 @@ -1,3 +1,2 @@
    initGlobalShortcutsIpc();
 -  initExecIpc();
    initClipboardImageHandlers();
+diff --git a/electron/shared-with-frontend/ipc-events.const.ts b/electron/shared-with-frontend/ipc-events.const.ts
+index bdb3905..a505d5c 100644
 --- a/electron/shared-with-frontend/ipc-events.const.ts
 +++ b/electron/shared-with-frontend/ipc-events.const.ts
 @@ -1,5 +1,3 @@

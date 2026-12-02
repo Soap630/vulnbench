@@ -1,3 +1,5 @@
+diff --git a/shell/browser/browser.cc b/shell/browser/browser.cc
+index d4fc12b..9e6ed55 100644
 --- a/shell/browser/browser.cc
 +++ b/shell/browser/browser.cc
 @@ -1 +1,22 @@
@@ -23,6 +25,8 @@
 +  }
 +  return true;
 +}
+diff --git a/shell/browser/browser_win.cc b/shell/browser/browser_win.cc
+index 48b0353..51e3f28 100644
 --- a/shell/browser/browser_win.cc
 +++ b/shell/browser/browser_win.cc
 @@ -1,8 +1,8 @@

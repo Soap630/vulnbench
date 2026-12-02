@@ -1,3 +1,5 @@
+diff --git a/lib/browser/guest-window-manager.js b/lib/browser/guest-window-manager.js
+index 62d9c9a..47929e4 100644
 --- a/lib/browser/guest-window-manager.js
 +++ b/lib/browser/guest-window-manager.js
 @@ -1,2 +1,10 @@

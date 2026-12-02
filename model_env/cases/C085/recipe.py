@@ -17,9 +17,10 @@ def load(root, platform):
         raise FileNotFoundError(path)
 
     paths = SimpleNamespace(join=posixpath.join, commonpath=posixpath.commonpath,
+                            isabs=posixpath.isabs, normpath=posixpath.normpath, sep=posixpath.sep,
                             abspath=lambda p: record("absolute", p),
                             realpath=lambda p: record("real", p))
-    namespace = {"os": SimpleNamespace(path=paths, stat=stat, stat_result=object)}
+    namespace = {"os": SimpleNamespace(path=paths, sep=posixpath.sep, stat=stat, stat_result=object)}
     exec(compile(source.read_text(), source, "exec"), namespace)
 
     def lookup(name, follow=False):
