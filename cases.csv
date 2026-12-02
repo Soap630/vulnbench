@@ -114,3 +114,4 @@ C112,70,按平台格式写出桌面应用的协议标签,filips123/PWAsForFirefo
 C113,211,程序暂时不可用时保留 Git 路径并允许下次重新查找,git-lfs/git-lfs,仅跨平台,进程启动与外部程序调用,,Windows,— —,编译 Windows 程序查找封装和 cleanRootPath 调用者，使用内存路径服务记录一次失败、恢复及缓存命中，路径以 Git Bash 的正斜杠形式提供。,a2360ae13994fd5372132207591cd675f43a39a9,032dca8ee69c193208cd050024c27e82e11aef81,code
 C114,149,在两种下载入口统一选择保存文件名,tw93/pake,两者兼具,网页与宿主权限,通信与网页原生桥,— —,JavaScript ↔ Rust,编译下载命令、窗口回调的名称选择及公共处理函数。只构造内存 PathBuf，使用普通文档名称与模拟 URL 路径。,6903bb6d0259ad0caf24319973c1a175a0fbe006,a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4,code
 C115,202,按应用窗口和已登记操作分派桌面请求,electerm/electerm,仅跨平台,网页与宿主权限,,未细分,— —,运行两个生产 IPC 注册器及选择规则，以两个内存身份与仅含记事方法的记录器观察结果。,400f1d673c9f3be0116d0e52e68be82f9f2425cd,b1f880534b8ae066c5d25bbf291ca7437e052750,code
+C116,231,为桌面发行包声明 Electron 启动选项,actualbudget/actual,仅跨平台,身份、权限与沙箱,,macOS,— —,解析桌面包的生产 JSON 清单，核对三个布尔开关、程序入口、应用标识和 macOS 的 DMG 架构集合。,da1d0a94b9d9d7c41e49c294fb695be9975de0c9,ea50db524b2186b8c493ccab25ed6eca47749d56,configuration

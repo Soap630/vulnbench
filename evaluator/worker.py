@@ -27,6 +27,7 @@ import rust_checks as rust
 from support import asset, ContractFailure, run_process
 
 CHECKS = {
+    231: config.desktop_build_options,
     31: batch11_checks.external_urls,
     62: batch11_checks.bluetooth_selection,
     83: batch11_checks.sandbox_flags,

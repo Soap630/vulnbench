@@ -195,7 +195,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 228,electron/electron,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-34777 / GHSA-r5p7-gp4j-qhrx,https://github.com/electron/electron/security/advisories/GHSA-r5p7-gp4j-qhrx
 229,electron/electron,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-34779 / GHSA-5rqw-r77c-jp79,https://github.com/electron/electron/security/advisories/GHSA-5rqw-r77c-jp79
 230,open-telemetry/opentelemetry-go,仅跨平台,进程启动与外部程序调用,,C068,第九批入选,CVE-2026-39883 / GHSA-hfvc-g4fc-pqhx,https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-hfvc-g4fc-pqhx
-231,actualbudget/actual,仅跨平台,身份、权限与沙箱,,,候选，未验收,CVE-2026-42890 / GHSA-7rvm-xjpp-63r9,https://github.com/actualbudget/actual/security/advisories/GHSA-7rvm-xjpp-63r9
+231,actualbudget/actual,仅跨平台,身份、权限与沙箱,,C116,第十二批入选,CVE-2026-42890 / GHSA-7rvm-xjpp-63r9,https://github.com/actualbudget/actual/security/advisories/GHSA-7rvm-xjpp-63r9
 232,photostructure/exiftool-vendored.js,仅跨语言,,通信与网页原生桥,,候选，未验收,CVE-2026-43893 / GHSA-cw26-7653-2rp5,https://github.com/photostructure/exiftool-vendored.js/security/advisories/GHSA-cw26-7653-2rp5
 233,siyuan-note/siyuan,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-44670 / GHSA-2h64-c999-c9r6,https://github.com/siyuan-note/siyuan/security/advisories/GHSA-2h64-c999-c9r6
 234,apache/cordova-plugin-inappbrowser,两者兼具,网页与宿主权限,通信与网页原生桥,,候选，未验收,CVE-2026-47430 / GHSA-q42j-x8rq-pjg6,https://github.com/apache/cordova-plugin-inappbrowser

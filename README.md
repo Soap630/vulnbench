@@ -1,16 +1,24 @@
-# 历史源码安全修复 benchmark · 115 题
+# 历史源码安全修复 benchmark · 116 题
 
-给模型一个 Issue 和修复前的生产源码，要求提交补丁。每题输出一个布尔值。115 题来自 115 个调查组和 76 个上游项目，覆盖仅跨平台 72 题、仅跨语言 34 题、两者兼具 9 题。
+给模型一个 Issue 和修复前的生产源码，要求提交补丁。每题输出一个布尔值。116 题来自 116 个调查组和 77 个上游项目，覆盖仅跨平台 73 题、仅跨语言 34 题、两者兼具 9 题。
 
-当前版本的完整复验覆盖 C001–C115，逐题包含普通示例、编译诊断恢复、空补丁及参考补丁提交结果。[全量作答环境记录](reports/model-environment-current.json) · [双版本评分记录](reports/acceptance-current.json)
+此前的全量复验覆盖 C001–C115，逐题包含普通示例、编译诊断恢复、空补丁及参考补丁提交结果。[全量作答环境记录](reports/model-environment-current.json) · [双版本评分记录](reports/acceptance-current.json)
 
 ## 使用与解读
 
 [质量复核记录](curation/quality-review.md)汇总了源码规模、已修正的评分问题、来源核验和适用范围。
 
-`cases.csv` 的 `task_type` 将 97 道代码题、4 道代码与配置混合题、9 道声明配置题和 5 道依赖题分开。可按子集和上游项目分别报告通过率。Electron 主仓库占 17 题，Wasmtime 占 9 题；同一上游提交涉及的不同题目应放在同一训练或测试分组。C070 的出处为上游修复提交，来源清单未记录 CVE/GHSA。每题测量给定组件的公开契约。小型片段适合测量局部修复，完整项目中的缺陷定位能力需另行评估。
+`cases.csv` 的 `task_type` 将 97 道代码题、4 道代码与配置混合题、10 道声明配置题和 5 道依赖题分开。可按子集和上游项目分别报告通过率。Electron 主仓库占 17 题，Wasmtime 占 9 题；同一上游提交涉及的不同题目应放在同一训练或测试分组。C070 的出处为上游修复提交，来源清单未记录 CVE/GHSA。每题测量给定组件的公开契约。小型片段适合测量局部修复，完整项目中的缺陷定位能力需另行评估。
 
 **源码许可。** 分发材料保留各上游的许可条款，见每题的 `licenses/`。C052 的 UnRAR 许可含使用范围限制，该源码不得用于开发与 RAR（WinRAR）兼容的归档程序。C036 同时附有 GPL 许可与例外文本，C049、C054 附有 AGPL 许可。复用、再分发或训练时应核对所选题目的具体文本。[C052 许可](cases/C052/licenses/LICENSE) · [C036 许可及例外](cases/C036/licenses) · [C049 许可](cases/C049/licenses) · [C054 许可](cases/C054/licenses)
+
+## 第十二批
+
+| 正式题 | 原组 | 生产组件 |
+|---|---:|---|
+| [C116](cases/C116/ISSUE.md) | 231 | Actual 桌面包的 electron-builder 配置。核对三项启动开关、应用入口和 macOS DMG 目标。 |
+
+C116 单独完成了旧版与修复版评分、作答环境验收以及等价配置对照。[双版本评分](reports/acceptance-batch12.json) · [作答环境](reports/model-environment-acceptance-batch12.json) · [变体评分](reports/equivalent-repairs-batch12.json)
 
 ## 第十一批
 
@@ -181,14 +189,14 @@ C034 使用实际修改 Android 注册项的提交 `48d1c067`；该提交是上�
 
 | 面向谁 | 内容 |
 |---|---|
-| 参与者 | [115 个独立题目](cases/)和[单题示例](cases/C001/ISSUE.md)，每题提供 Issue、历史生产源码和许可证。 |
+| 参与者 | [116 个独立题目](cases/)和[单题示例](cases/C001/ISSUE.md)，每题提供 Issue、历史生产源码和许可证。 |
 | 评测维护者 | [题目索引](cases.csv)、[评分器](bench.py)、[回归检查](evaluator/)、[参考补丁与来源记录](private/)和[双版本验收结果](reports/acceptance-batch11.json)。 |
 
 本仓库公开完整评测套件。目录名 `private/` 表示维护者材料，其内容在 GitHub 上公开可读。做盲测时，请将单题导出到独立工作区，并限制答题模型访问含答案的仓库。
 
 ## 在独立环境中作答
 
-维护者在 Linux x86_64 主机上使用 Python 3、Git 和 Docker。首次构建时下载工具链，此后同一套本地镜像可供 115 题复用。每次作答使用一个新目录，模型的命令执行工具只连接该题容器。
+维护者在 Linux x86_64 主机上使用 Python 3、Git 和 Docker。首次构建时下载工具链，此后同一套本地镜像可供 116 题复用。每次作答使用一个新目录，模型的命令执行工具只连接该题容器。
 
 以下示例准备 C010。第一组命令由维护者在仓库根目录执行。
 
@@ -245,7 +253,7 @@ python3 bench.py export C001 /tmp/C001-task
 python3 bench.py export C099 /tmp/C099-dev --with-dev
 ```
 
-模型在导出目录的 `source/` 内工作，提交以该目录为根的 Git unified diff。补丁可以新增生产源文件。打包的源码是历史组件切片，保留上游目录和相关调用方。Deno 和 Tauri 的两个 Rust 文件取自生产部分，到上游末尾的测试模块之前为止。逐文件投影规则与哈希位于来源清单。115 份清单共用[溯源格式](private/provenance.schema.json)。历史材料未记录的查询标识、许可证上游路径及 Git blob 用 `null` 表示，分发的许可证可用 SHA-256 核验。
+模型在导出目录的 `source/` 内工作，提交以该目录为根的 Git unified diff。补丁可以新增生产源文件。打包的源码是历史组件切片，保留上游目录和相关调用方。Deno 和 Tauri 的两个 Rust 文件取自生产部分，到上游末尾的测试模块之前为止。逐文件投影规则与哈希位于来源清单。116 份清单共用[溯源格式](private/provenance.schema.json)。历史材料未记录的查询标识、许可证上游路径及 Git blob 用 `null` 表示，分发的许可证可用 SHA-256 核验。
 
 ## 验收与评分
 
@@ -273,7 +281,7 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 
 ### 复验作答和提交流程
 
-构建上述作答镜像和评分镜像后，维护者可以从零复验 115 题。
+构建上述作答镜像和评分镜像后，维护者可以从零复验 116 题。
 
 ```sh
 python3 verify_model_env.py --jobs 2 --report run-model.json
@@ -296,8 +304,8 @@ python3 verify_model_env.py --jobs 2 --report run-model.json
 | `cases/Cxxx/` | 单题题面、历史生产源码与许可证，供 `prepare` 和 `export` 读取 |
 | `model_env/cases/Cxxx/` | 各题的开发入口、平台替身、示例及使用说明 |
 | `verify_model_env.py`、`reports/model-environment-acceptance-batch*.json` | 作答环境验收命令与逐题实测结果 |
-| `cases.csv` | 115 题与附件组号、项目、平台、机制、验收范围及提交号的对应表 |
-| `inventory-302.csv` | 附件 302 组候选台账，标出十一批已纳入的 115 组 |
+| `cases.csv` | 116 题与附件组号、项目、平台、机制、验收范围及提交号的对应表 |
+| `inventory-302.csv` | 附件 302 组候选台账，标出十二批已纳入的 116 组 |
 | `private/Cxxx/provenance.json` | 原始公告、上游仓库、修复提交与父提交、两版文件的 Git blob 及分发内容 SHA-256 |
 | `private/Cxxx/reference.patch` | 在分发的生产组件上由两版真实源码生成的参考补丁 |
 | `evaluator/` | 私有回归检查、平台替身与执行器 |

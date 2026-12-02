@@ -1,9 +1,35 @@
 """Evaluate the actual build and platform configuration, offline."""
 
+import json
 import re
 import xml.etree.ElementTree as ET
 from component import ComponentError
 from support import require, source
+
+
+def desktop_build_options(root):
+    path = root / "packages/desktop-electron/package.json"
+    manifest = json.loads(path.read_bytes())
+    require(isinstance(manifest, dict), "Expected a desktop package manifest")
+    build = manifest.get("build")
+    require(isinstance(build, dict), "Expected a desktop build configuration")
+    fuses = build.get("electronFuses")
+    require(isinstance(fuses, dict), "Declare the desktop Electron fuse options")
+    for key in ("runAsNode", "enableNodeOptionsEnvironmentVariable", "enableNodeCliInspectArguments"):
+        require(fuses.get(key) is False, f"{key} must be disabled with a JSON boolean")
+    require(manifest.get("main") == "build/desktop-electron/index.js", "Preserve the desktop entry point")
+    require(build.get("appId") == "com.actualbudget.actual", "Preserve the application ID")
+    mac = build.get("mac")
+    require(isinstance(mac, dict), "Preserve the macOS package configuration")
+    targets = mac.get("target")
+    architectures = set()
+    for target in targets if isinstance(targets, list) else [targets]:
+        if isinstance(target, dict) and target.get("target") == "dmg":
+            arch = target.get("arch", [])
+            for item in arch if isinstance(arch, list) else [arch]:
+                if isinstance(item, str):
+                    architectures.add(item)
+    require({"x64", "arm64"} <= architectures, "Preserve both DMG architectures")
 
 
 def sdk_dependency(root):

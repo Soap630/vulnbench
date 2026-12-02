@@ -1,0 +1,16 @@
+{
+  "model_image": "sha256:6bd980658245ef0b62d07a8c66c00e3068286b4594f90a1de3811b45aca81e0b",
+  "grader_image": "sha256:691451bdf34f01c994f84b6dfc807ce31cc9eb1863cde43f61fc09013eeba254",
+  "cases": [
+    {
+      "case": "C116",
+      "platforms": [],
+      "dev_sha256": "1f652cad84d93908b6e958b0ec44cb6135add3a26e4eddb344a76470bfd50e9d",
+      "baseline_runs": true,
+      "diagnostic_and_recovery": true,
+      "repaired_runs": true,
+      "empty_patch": "contract_failure",
+      "collected_reference": "pass"
+    }
+  ]
+}

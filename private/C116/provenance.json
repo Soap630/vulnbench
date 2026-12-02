@@ -1,0 +1,66 @@
+{
+  "case_id": "C116",
+  "group": 231,
+  "title": "为桌面发行包声明 Electron 启动选项",
+  "description": "桌面发行包须在 electron-builder 的构建清单中显式关闭独立 Node 启动、通过环境变量传入 Node 选项和 Node 命令行调试三项开关。保留桌面程序入口、应用标识，以及同时面向 x64 和 arm64 的 macOS DMG 打包目标。",
+  "repo": "actualbudget/actual",
+  "upstream_repo": "actualbudget/actual",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "platform": "macOS",
+  "interaction": "— —",
+  "verification_scope": "解析桌面包的生产 JSON 清单，核对三个布尔开关、程序入口、应用标识和 macOS 的 DMG 架构集合。",
+  "identifiers": [
+    "CVE-2026-42890",
+    "GHSA-7rvm-xjpp-63r9"
+  ],
+  "sources": [
+    "https://github.com/actualbudget/actual/security/advisories/GHSA-7rvm-xjpp-63r9",
+    "https://github.com/actualbudget/actual/pull/7609",
+    "https://github.com/actualbudget/actual/commit/ea50db524b2186b8c493ccab25ed6eca47749d56",
+    "https://github.com/actualbudget/actual/tree/4c62e2a75d48deb06d45e7ed89a2b9ddfd187e3d"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "da1d0a94b9d9d7c41e49c294fb695be9975de0c9",
+  "fixed_commit": "ea50db524b2186b8c493ccab25ed6eca47749d56",
+  "upstream_commit_subject": "Enable stricter electron build options (#7609)",
+  "files": {
+    "base": {
+      "packages/desktop-electron/package.json": {
+        "git_blob": "836c50ae9d1ead83dbb746cb5129639e9a8c9510",
+        "sha256": "e4302150dd5c78954003f37e49ff55076afb011f46e15b561d33b483cdc4cbab"
+      }
+    },
+    "fixed": {
+      "packages/desktop-electron/package.json": {
+        "git_blob": "680bac5ffa69fbf8bfdf6a8c661c7c40026479da",
+        "sha256": "ab5fe8cc76807603a0a0bb69a713202fd2fecb1a99649fba51f0669bfa63f0af",
+        "upstream_lines": [
+          [
+            1,
+            49
+          ],
+          [
+            51,
+            135
+          ]
+        ]
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt"
+  ],
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": "LICENSE.txt",
+      "base_git_blob": "3898f370d3cef6eaa0cbe60b936512bba6383cfa",
+      "sha256": "71e4b3053e4622e1f5fc5d8aa5336350de32ead39247924c596d659b89b47b6f"
+    }
+  },
+  "projection": "父版本清单完整保留。修复后清单按行号直接拼接，略去同次提交中独立的签名后处理钩子。",
+  "release_tag": "v26.5.0",
+  "release_commit": "4c62e2a75d48deb06d45e7ed89a2b9ddfd187e3d",
+  "release_scope": "发行提交包含所选生产修复。发行清单与完整修复清单仅版本字段不同，build 配置完全相同。"
+}

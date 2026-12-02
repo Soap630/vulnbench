@@ -1,0 +1,15 @@
+diff --git a/packages/desktop-electron/package.json b/packages/desktop-electron/package.json
+--- a/packages/desktop-electron/package.json
++++ b/packages/desktop-electron/package.json
+@@ -47,6 +47,11 @@
+       "!build/loot-core/lib-dist/electron/{browser,bundle.mobile*}"
+     ],
+     "beforePack": "./build/desktop-electron/beforePackHook.js",
++    "electronFuses": {
++      "runAsNode": false,
++      "enableNodeOptionsEnvironmentVariable": false,
++      "enableNodeCliInspectArguments": false
++    },
+     "mac": {
+       "category": "public.app-category.finance",
+       "icon": "icons/icon.icns",
