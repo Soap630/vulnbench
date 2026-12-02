@@ -4,13 +4,9 @@ import json
 from pathlib import Path
 
 from batch8_checks import observe
-from support import require
+from support import require, same_json
 
 PROBES = "batch9_probes"
-
-
-def same_json(first, second):
-    return json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
 
 
 def packaging(root):

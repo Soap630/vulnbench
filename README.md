@@ -16,9 +16,11 @@
 
 | 正式题 | 原组 | 生产组件 |
 |---|---:|---|
-| [C116](cases/C116/ISSUE.md) | 231 | Actual 桌面包的 electron-builder 配置。核对三项启动开关、应用入口和 macOS DMG 目标。 |
+| [C116](cases/C116/ISSUE.md) | 231 | Actual 桌面包的 electron-builder 配置。核对启动开关，并验证其余清单内容与基线一致。 |
 
-C116 单独完成了旧版与修复版评分、作答环境验收以及等价配置对照。[双版本评分](reports/acceptance-batch12.json) · [作答环境](reports/model-environment-acceptance-batch12.json) · [变体评分](reports/equivalent-repairs-batch12.json)
+C116 归入声明配置题，与 C054、C066、C071、C072 同属 Electron Fuses 主题。本题只检查打包清单，切片省略了上游同次提交中的签名后处理钩子。
+
+C116 单独完成了旧版与修复版评分、作答环境验收以及额外启用 Cookie 加密的配置变体对照。[双版本评分](reports/acceptance-batch12.json) · [作答环境](reports/model-environment-acceptance-batch12.json) · [变体评分](reports/equivalent-repairs-batch12.json)
 
 ## 第十一批
 
@@ -190,7 +192,7 @@ C034 使用实际修改 Android 注册项的提交 `48d1c067`；该提交是上�
 | 面向谁 | 内容 |
 |---|---|
 | 参与者 | [116 个独立题目](cases/)和[单题示例](cases/C001/ISSUE.md)，每题提供 Issue、历史生产源码和许可证。 |
-| 评测维护者 | [题目索引](cases.csv)、[评分器](bench.py)、[回归检查](evaluator/)、[参考补丁与来源记录](private/)和[双版本验收结果](reports/acceptance-batch11.json)。 |
+| 评测维护者 | [题目索引](cases.csv)、[评分器](bench.py)、[回归检查](evaluator/)、[参考补丁与来源记录](private/)、[C001–C115 双版本验收](reports/acceptance-current.json)和[C116 双版本验收](reports/acceptance-batch12.json)。 |
 
 本仓库公开完整评测套件。目录名 `private/` 表示维护者材料，其内容在 GitHub 上公开可读。做盲测时，请将单题导出到独立工作区，并限制答题模型访问含答案的仓库。
 
@@ -220,11 +222,11 @@ git -C source diff
 
 ```sh
 python3 bench.py collect /tmp/vulnbench-C010 --out /tmp/C010.patch
-docker build --platform linux/amd64 --target grader -t vulnbench-repair:batch11 .
+docker build --platform linux/amd64 --target grader -t vulnbench-repair:batch12 .
 chmod a+r /tmp/C010.patch
 docker run --platform linux/amd64 --rm --network none --read-only --cap-drop ALL --cap-add SETUID --security-opt no-new-privileges \
   --tmpfs /tmp:exec,size=1g --mount type=bind,src=/tmp/C010.patch,dst=/submission.patch,readonly \
-  vulnbench-repair:batch11 grade C010 --patch /submission.patch
+  vulnbench-repair:batch12 grade C010 --patch /submission.patch
 ```
 
 作答镜像只含工具链，构建上下文只含 Dockerfile 与工具链安装脚本。每题的作答容器固定使用准备时的镜像 ID，关闭外网，使用非特权用户。题面、许可证、开发入口和基线 Git 元数据只读，源码和草稿可写。容器内不分发 `tests/public/`、评分器及参考补丁。示例使用普通输入，供模型自由改写。开发适配器及其示例值是公开接口材料；维护者在单题目录之外保存评分输入和断言。公开仓库可查到参考答案，盲测时也需限制模型在容器之外的浏览、检索和宿主机工具。
@@ -275,7 +277,7 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 
 正常结果为 `{"case_id":"C001","fixed":true}` 或 `{"case_id":"C001","fixed":false}`。通过全部该题隐藏检查计为修好；补丁应用失败、候选代码编译失败、超时或行为检查失败计为未修好。评分前会检查所需工具与基线哈希。缺少工具、基线损坏或读不到提交文件时返回运行错误。CLI 退出码 0 表示修好，1 表示未修好，2 表示运行错误。
 
-维护者可另行执行 `python3 tools/verify_variants.py --report variants.json`。每题对旧版提交无功能改动的非空补丁，对参考修复提交等价变体。报告区分替代 API、类型或诊断写法与仅增加空行的变体。[变体验收记录](reports/equivalent-repairs-current.json)
+维护者可另行执行 `python3 tools/verify_variants.py --report variants.json`。每题对旧版提交无功能改动的非空补丁，对参考修复提交等价变体。报告区分替代 API、类型或诊断写法与仅增加空行的变体。[C001–C115 变体验收](reports/equivalent-repairs-current.json) · [C116 变体验收](reports/equivalent-repairs-batch12.json)
 
 `verify` 逐题核验源码哈希、执行旧版、重新从旧版应用参考补丁、核验修复后哈希，再运行同一组隐藏检查。旧版必须在目标行为或配置断言上失败；缺少依赖或编译失败不能作为成功验收的证据。`verify --case C001` 可复查单题，`verify --report run.json` 可保存一次运行。
 
@@ -287,11 +289,11 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 python3 verify_model_env.py --jobs 2 --report run-model.json
 ```
 
-每题都在独立目录中启动。验收会检查容器可见的目录、挂载权限和网络，运行修复前源码的普通示例，临时引入语法或配置错误，确认模型能看到诊断后恢复。随后重新运行示例、收集空补丁，再从作答目录收集参考修复，并在新的作答容器中运行修复后的示例。每个已声明的平台分支都执行构建和示例。独立评分容器验证两次提交得到的源码哈希，并要求空补丁触发题面的行为检查失败、参考补丁通过。验收失败时命令返回非零。单题复查可加 `--case C010`。[第十一批 29 题验收记录](reports/model-environment-acceptance-batch11.json) · [第十批 13 题验收记录](reports/model-environment-acceptance-batch10.json) · [第九批 8 题验收记录](reports/model-environment-acceptance-batch9.json) · [第八批 11 题验收记录](reports/model-environment-acceptance-batch8.json) · [第七批 2 题验收记录](reports/model-environment-acceptance-batch7.json) · [第六批 3 题验收记录](reports/model-environment-acceptance-batch6.json) · [第五批发布时的 49 题验收记录](reports/model-environment-acceptance-batch5.json)
+每题都在独立目录中启动。验收会检查容器可见的目录、挂载权限和网络，运行修复前源码的普通示例，临时引入语法或配置错误，确认模型能看到诊断后恢复。随后重新运行示例、收集空补丁，再从作答目录收集参考修复，并在新的作答容器中运行修复后的示例。每个已声明的平台分支都执行构建和示例。独立评分容器验证两次提交得到的源码哈希，并要求空补丁触发题面的行为检查失败、参考补丁通过。验收失败时命令返回非零。单题复查可加 `--case C010`。[C116 作答环境验收](reports/model-environment-acceptance-batch12.json) · [C001–C115 作答环境复验](reports/model-environment-current.json) · [第十一批 29 题验收记录](reports/model-environment-acceptance-batch11.json) · [第十批 13 题验收记录](reports/model-environment-acceptance-batch10.json) · [第九批 8 题验收记录](reports/model-environment-acceptance-batch9.json) · [第八批 11 题验收记录](reports/model-environment-acceptance-batch8.json) · [第七批 2 题验收记录](reports/model-environment-acceptance-batch7.json) · [第六批 3 题验收记录](reports/model-environment-acceptance-batch6.json) · [第五批发布时的 49 题验收记录](reports/model-environment-acceptance-batch5.json)
 
 ## 组件与平台覆盖
 
-101 题执行选取的生产函数或方法，其中涉及 JNI、文件管理器、进程启动及宿主资源的部分接入内存替身。14 题直接检查产生运行行为的声明，包括 Maven 依赖、Android Activity 属性、Apache 目录保护规则、NSIS 安装分支、Cordova Android 清单、桌面权限、Rust 条件导出、Cargo 工作区依赖、Electron Forge 插件配置与组件包注册清单、Tauri 窗口能力和 Cargo 锁文件。分批比较时可分别统计这两类题的通过数、总数和通过率。每题的实际验证范围列在 `cases.csv`。
+101 题执行选取的生产函数或方法，其中涉及 JNI、文件管理器、进程启动及宿主资源的部分接入内存替身。15 题直接检查产生运行行为的声明，包括 Maven 依赖、Android Activity 属性、Apache 目录保护规则、NSIS 安装分支、Cordova Android 清单、桌面权限、Rust 条件导出、Cargo 工作区依赖、Electron Forge 插件配置、electron-builder 桌面打包清单与组件包注册清单、Tauri 窗口能力和 Cargo 锁文件。分批比较时可分别统计这两类题的通过数、总数和通过率。每题的实际验证范围列在 `cases.csv`。
 
 例如 C010 分别编译 Apple 与 Windows 的线程统计函数，在两个后端记录获取及释放资源的次数，并核对线程数。C025 读取用于生成 Android 清单的 Activity 属性，检查组件可见性和现有屏幕配置。两类题都采用相同的二元评分。
 
@@ -309,16 +311,16 @@ python3 verify_model_env.py --jobs 2 --report run-model.json
 | `private/Cxxx/provenance.json` | 原始公告、上游仓库、修复提交与父提交、两版文件的 Git blob 及分发内容 SHA-256 |
 | `private/Cxxx/reference.patch` | 在分发的生产组件上由两版真实源码生成的参考补丁 |
 | `evaluator/` | 私有回归检查、平台替身与执行器 |
-| `reports/acceptance-batch11.json` | 从分发快照运行双版本验收产生的结果 |
+| [C001–C115](reports/acceptance-current.json) · [C116](reports/acceptance-batch12.json) | 从分发快照运行双版本验收产生的结果 |
 
 ## 隔离运行
 
 本地直接运行评分器适用于已审阅的提交，使用当前宿主用户权限。对未审阅的外部提交，可使用随包的评分镜像，每次从独立容器启动。模型端持续使用单题目录。普通提交使用 `grader` 镜像，仅包含来源校验索引，不分发参考补丁。维护者复验使用另行构建的 `verifier` 镜像。评分主进程仅保留 SETUID，负责补丁应用、校验和结果收集。每个判分子进程先加载检查、准备本题探针，再永久切换到 UID 65534 编译或运行提交。该用户无权读取评分器目录和维护者答案目录。
 
 ```sh
-docker build --platform linux/amd64 --target verifier -t vulnbench-verifier:batch11 .
+docker build --platform linux/amd64 --target verifier -t vulnbench-verifier:batch12 .
 docker run --platform linux/amd64 --rm --network none --read-only --cap-drop ALL --cap-add SETUID --security-opt no-new-privileges \
-  --tmpfs /tmp:exec,size=1g vulnbench-verifier:batch11 verify
+  --tmpfs /tmp:exec,size=1g vulnbench-verifier:batch12 verify
 ```
 
 若构建机器通过机构 HTTPS 代理访问官方发行站点，可在构建命令中加入 `--secret id=build-ca,src=/etc/ssl/certs/ca-certificates.crt`，在构建期间使用机构信任的证书链。

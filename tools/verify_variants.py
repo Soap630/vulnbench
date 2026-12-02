@@ -17,8 +17,8 @@ from model_workspace import baseline, git
 # Each alternative exercises an actual public API or adapter regression.
 ALTERNATIVES = {
     "C116": ("packages/desktop-electron/package.json",
-             '"runAsNode": false,\n      "enableNodeOptionsEnvironmentVariable": false,',
-             '"enableNodeOptionsEnvironmentVariable": false,\n      "runAsNode": false,'),
+             '"runAsNode": false,',
+             '"runAsNode": false,\n      "enableCookieEncryption": true,'),
     "C068": ("sdk/resource/host_id.go", "host id not found in: /etc/hostid or /bin/kenv",
              "both /etc/hostid and /bin/kenv were unavailable"),
     "C071": ("afterPackHook.js", "exports.default =", "module.exports ="),

@@ -1,6 +1,6 @@
 {
   "model_image": "sha256:6bd980658245ef0b62d07a8c66c00e3068286b4594f90a1de3811b45aca81e0b",
-  "grader_image": "sha256:691451bdf34f01c994f84b6dfc807ce31cc9eb1863cde43f61fc09013eeba254",
+  "grader_image": "sha256:e72d5eee9cf9711886945656bacd1206806536928ba24b027e5c9fde4f472e93",
   "cases": [
     {
       "case": "C116",

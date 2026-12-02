@@ -1,6 +1,7 @@
 """Utilities for private, offline component checks."""
 
 import importlib.util
+import json
 import os
 import tempfile
 import subprocess
@@ -29,6 +30,10 @@ def adapter(case):
 
 class ContractFailure(AssertionError):
     """The component ran but violated its public contract."""
+
+
+def same_json(first, second):
+    return json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
 
 
 def require(value, message):

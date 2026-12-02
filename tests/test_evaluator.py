@@ -12,11 +12,52 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "evaluator"))
 
 from component import ComponentError, body, compile_fragment, definitions
+from config_checks import desktop_build_options
 from observations import observe
 from support import ContractFailure, probe_result, run_process
 
 
 class EvaluatorTests(unittest.TestCase):
+    def test_c116_rejects_damaged_package_manifests(self):
+        name = Path("packages/desktop-electron/package.json")
+        baseline = (ROOT / "cases/C116/source" / name).read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / name
+            path.parent.mkdir(parents=True)
+            for keys, value in [
+                (("build", "mac", "hardenedRuntime"), False),
+                (("build", "mac", "hardenedRuntime"), 1),
+                (("build", "mac", "target"), []),
+                (("scripts",), None),
+                (("dependencies",), None),
+                (("build", "files"), None),
+                (("build", "beforePack"), None),
+                (("build", "linux"), None),
+                (("build", "win"), None),
+                (("build", "electronFuses", "runAsNode"), 0),
+                (("build", "electronFuses", "enableNodeCliInspectArguments"), None),
+                (("build", "electronFuses", "enableCookieEncryption"), "true"),
+                (("build", "electronFuses", "unknownFuse"), True),
+            ]:
+                with self.subTest(keys=keys, value=value):
+                    manifest = json.loads(baseline)
+                    manifest["build"]["electronFuses"] = {
+                        "runAsNode": False,
+                        "enableNodeOptionsEnvironmentVariable": False,
+                        "enableNodeCliInspectArguments": False,
+                    }
+                    parent = manifest
+                    for key in keys[:-1]:
+                        parent = parent[key]
+                    if value is None:
+                        del parent[keys[-1]]
+                    else:
+                        parent[keys[-1]] = value
+                    path.write_text(json.dumps(manifest))
+                    with self.assertRaises(ContractFailure):
+                        desktop_build_options(root)
+
     def test_incomplete_observation(self):
         # Successful interpreter shutdown without a result is never a completed observation.
         finished = subprocess.CompletedProcess(

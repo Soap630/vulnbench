@@ -2,7 +2,7 @@
   "case_id": "C116",
   "group": 231,
   "title": "为桌面发行包声明 Electron 启动选项",
-  "description": "桌面发行包须在 electron-builder 的构建清单中显式关闭独立 Node 启动、通过环境变量传入 Node 选项和 Node 命令行调试三项开关。保留桌面程序入口、应用标识，以及同时面向 x64 和 arm64 的 macOS DMG 打包目标。",
+  "description": "请在桌面包 package.json 的 build.electronFuses 中，用 JSON 布尔值 false 显式关闭独立 Node 启动、通过环境变量传入 Node 选项和 Node 命令行调试。可以声明 electron-builder 26.8.1 支持的其他布尔开关。该对象之外的清单内容须与原始配置一致，包括脚本、依赖、打包钩子、macOS 硬化运行时和各平台打包目标。",
   "repo": "actualbudget/actual",
   "upstream_repo": "actualbudget/actual",
   "category": "仅跨平台",
@@ -10,7 +10,7 @@
   "language_mechanism": "",
   "platform": "macOS",
   "interaction": "— —",
-  "verification_scope": "解析桌面包的生产 JSON 清单，核对三个布尔开关、程序入口、应用标识和 macOS 的 DMG 架构集合。",
+  "verification_scope": "核对 build.electronFuses 的三个必需开关和可选开关的名称与类型，并按 JSON 内容比对清单的其余配置。",
   "identifiers": [
     "CVE-2026-42890",
     "GHSA-7rvm-xjpp-63r9"
