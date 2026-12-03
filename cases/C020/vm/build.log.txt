@@ -1,0 +1,21 @@
++ tar -xzf /build/go.tar.gz -C /build/home
++ export GOPATH=/build/gopath GOROOT=/build/home/go
++ GOPATH=/build/gopath
++ GOROOT=/build/home/go
++ export PATH=/build/home/go/bin:/usr/local/bin:/usr/bin:/bin GOTOOLCHAIN=local GOPROXY=file:///build/home/modules GOSUMDB=off GOMAXPROCS=2
++ PATH=/build/home/go/bin:/usr/local/bin:/usr/bin:/bin
++ GOTOOLCHAIN=local
++ GOPROXY=file:///build/home/modules
++ GOSUMDB=off
++ GOMAXPROCS=2
++ mkdir -p /build/home/modules
++ tar -xf /build/modules.tar.gz -C /build/home/modules
++ test -f vendor/modules.txt
++ read -r target
++ case "$target" in
++ GOOS=windows
++ GOARCH=amd64
++ CGO_ENABLED=0
++ go build -buildvcs=false -trimpath -o /build/output/git-sizer.exe .
+go: downloading github.com/spf13/pflag v1.0.5
+go: downloading github.com/cli/safeexec v1.0.0

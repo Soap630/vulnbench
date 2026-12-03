@@ -1,0 +1,20 @@
+++ sed -n 's/^version=//p' gradle.properties
++ version=7.5.7
++ test 7.5.7 = 7.5.7
++ mkdir -p /build/classes /build/output/lib
++ find src/main/java -name '*.java'
++ sort
++ javac --release 8 -cp /build/slf4j-api.jar -d /build/classes @/build/java-sources
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
++ test -d src/main/resources
++ jar --create --file /build/output/junrar-7.5.7.jar -C /build/classes .
++ cp /build/slf4j-api.jar /build/output/lib/
++ cat
++ java -cp /build/output/junrar-7.5.7.jar:/build/output/lib/slf4j-api.jar /build/Load.java
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+com.github.junrar.Junrar

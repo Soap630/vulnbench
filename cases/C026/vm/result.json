@@ -1,0 +1,19 @@
+{
+  "case_id": "C026",
+  "fixed_commit": "8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1",
+  "source_sha256": "4b68a67ab39eeba978a6c69da3c83db26e79dd6ebff82eec8470a655e228ef0b",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "backend": "uml",
+  "kernel": "7.3.4",
+  "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+  "memory_mib": 1536,
+  "scope": "Grav production distribution including its locked Composer libraries, platform requirements and CLI version check on Debian amd64",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "65de55a019be760f74b9011e802b37ece09daebf400c5060a746bd5da9964305",
+  "rootfs_file": "build-root.ext4",
+  "boot_script_sha256": "1a28913ffc986b5ae8d012fda7c3f6b0e385b963aa07e5e5c0cf8587780e3c2b",
+  "recipe_sha256": "3890a46e24e450a05fa4b6f111d3d15377a7fa6d2c4d57b5939f294209b97d63",
+  "artifact_sha256": "d7f83df9e315126db868f0a63d7935bb7cebc4bfd0ca55d2fa46fb07ef446f16"
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "C005",
+  "project": "jitsi/jitsi-meet-electron-sdk",
+  "fixed_commit": "144080fdddad2d11f7380475d4ac9bcf379cd035",
+  "source_url": "https://github.com/jitsi/jitsi-meet-electron-sdk/tree/144080fdddad2d11f7380475d4ac9bcf379cd035",
+  "archive_sha256": "146ffbe831180a3c5c1b4ee967b9d9678c3df2723f498507e8cdfb46a8e752fa",
+  "dependencies_sha256": "c6afc88d0d6832c57ad0d8e52a94b7961d8a1954e90d36df4398d69ea59df2a2",
+  "scope": "Install dependencies and package the npm distribution on Linux amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "qemu",
+    "kernel": "qemu-linux",
+    "kernel_sha256": "fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1",
+    "initrd": "qemu-initrd",
+    "initrd_sha256": "e69e59d1c9f111563cd2efb194809f517747769e6a07818a5dc7f7271ab18aab"
+  },
+  "release_asset": {
+    "name": "C005.tar",
+    "sha256": "1484e537298f7342c59483a011d450240f5a29d05274738fed0af6fae51620d8",
+    "bytes": 12298240
+  },
+  "artifact_sha256": "f1b7da5d44d699d699c433cd282bdbe0719ffc745007ca8fd7a6741569f26cbc",
+  "artifacts": [
+    {
+      "name": "./jitsi-electron-sdk-10.0.4.tgz",
+      "bytes": 40083
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C005",
+    "inputs/C005"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C005",
+    "--kernel",
+    "inputs/C005/qemu-linux",
+    "--rootfs",
+    "inputs/C005/debian-build.ext4",
+    "--source-archive",
+    "inputs/C005/source.tar.gz",
+    "--dependencies",
+    "inputs/C005/dependencies",
+    "--out",
+    "runs/C005",
+    "--initrd",
+    "inputs/C005/qemu-initrd"
+  ],
+  "original_build_log_sha256": "549931c33f1dd817bfe68b936014091ac02aa245182f8fd65b3ef844c6498608"
+}

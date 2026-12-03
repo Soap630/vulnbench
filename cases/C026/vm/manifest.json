@@ -1,0 +1,54 @@
+{
+  "case_id": "C026",
+  "project": "getgrav/grav",
+  "fixed_commit": "8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1",
+  "source_url": "https://github.com/getgrav/grav/tree/8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1",
+  "archive_sha256": "4b68a67ab39eeba978a6c69da3c83db26e79dd6ebff82eec8470a655e228ef0b",
+  "dependencies_sha256": "65de55a019be760f74b9011e802b37ece09daebf400c5060a746bd5da9964305",
+  "scope": "Grav production distribution including its locked Composer libraries, platform requirements and CLI version check on Debian amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-7.3.4.uml",
+    "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C026.tar",
+    "sha256": "dae45584c8e8f89b32b8e9ecf8fb628bd59dfa0b4944c9770f4971108e1164b4",
+    "bytes": 49561600
+  },
+  "artifact_sha256": "d7f83df9e315126db868f0a63d7935bb7cebc4bfd0ca55d2fa46fb07ef446f16",
+  "artifacts": [
+    {
+      "name": "./grav.tar.gz",
+      "bytes": 13403690
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C026",
+    "inputs/C026"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C026",
+    "--kernel",
+    "inputs/C026/linux-7.3.4.uml",
+    "--rootfs",
+    "inputs/C026/debian-build.ext4",
+    "--source-archive",
+    "inputs/C026/source.tar.gz",
+    "--dependencies",
+    "inputs/C026/dependencies",
+    "--out",
+    "runs/C026",
+    "--memory-mib",
+    "1536"
+  ],
+  "original_build_log_sha256": "e39f863413e30e0f6dea560d302f9a8b103d238c84b2801e72b0f2a8ccf5cedd"
+}

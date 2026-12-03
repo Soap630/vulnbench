@@ -1,0 +1,15 @@
+{
+  "case_id": "C003",
+  "fixed_commit": "3b1abfae650056edfabcbe0a0df5954d390521e6",
+  "source_sha256": "2b0b7c5336894cfa36efa8ca9830959b614cf3078488755e589c3ce9f6ea49dd",
+  "guest": "Debian 13 amd64 (QEMU)",
+  "kernel": "6.12.118+deb13-cloud-amd64",
+  "kernel_sha256": "fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9",
+  "scope": "Install dependencies and package the npm distribution on Linux amd64",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "88fc047a114ca493188cd1dceddf6404455ea5eef2a934d7584d7eb6b2f3f98e",
+  "recipe_sha256": "e9f365ded67fbbbb16659cca5dda1e6f554383397816ddab4cdac731eded52ee",
+  "artifact_sha256": "77890313899c7276222a5aeffbf47a48c37813461834517c9960d6e6a0b2cffa"
+}

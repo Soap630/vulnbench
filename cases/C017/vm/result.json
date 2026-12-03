@@ -1,0 +1,15 @@
+{
+  "case_id": "C017",
+  "fixed_commit": "8404ea5fe5df40fc34aa1e51403dd6fce0778b8a",
+  "source_sha256": "69b5fc56ba19deb7b2f842d44eb1ed0c36d08f81d4ab713e0797c36ff2df43f3",
+  "guest": "Debian 13 amd64 (User Mode Linux)",
+  "kernel": "6.12.101",
+  "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+  "scope": "Pillow wheel with native imaging extension, installed dependencies and isolated native import on Debian amd64",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "6360fd689a5ba9028f4a7b36e3ec350b8a22b0a6d8f246831974b03801e73ee3",
+  "recipe_sha256": "85be4f4ad0f65b014d2c684af08eb992c9da820ef3e67b3979ef5236d5161c1c",
+  "artifact_sha256": "20450bd3dfa6eb78a0c0b4de723b8d1318f94805b939be71ff2233ebabdf365d"
+}

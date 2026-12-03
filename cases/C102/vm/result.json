@@ -1,0 +1,19 @@
+{
+  "case_id": "C102",
+  "fixed_commit": "dd08685ef913a32e76fb27f43470035c06758646",
+  "source_sha256": "eb34a0ae491c9907fc5f1de04d2b9d0d626372411842dd96097840132051dabe",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "backend": "qemu",
+  "kernel": "6.12.118+deb13-cloud-amd64",
+  "kernel_sha256": "fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9",
+  "memory_mib": 2048,
+  "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "63d53f9ec6829a0cae0670bf339c45cf389c27eae2bcd8f65b18631b1df55707",
+  "rootfs_file": "debian-build.ext4",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "recipe_sha256": "172976de19b532eab93d5a73eea71ab21bfc5757ecda5a11bbbf1e3dcde08a0b",
+  "artifact_sha256": "ce61caa6e47eb206e56069643f8f6bd8fab9137e646d960a84f690e10fc15c29"
+}

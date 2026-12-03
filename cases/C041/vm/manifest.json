@@ -1,0 +1,52 @@
+{
+  "case_id": "C041",
+  "project": "tox-dev/filelock",
+  "fixed_commit": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
+  "source_url": "https://github.com/tox-dev/filelock/tree/5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
+  "archive_sha256": "439b54a44cde340ce0672e130d9723bfb5cdc432a6f61052c658c470534c354e",
+  "dependencies_sha256": "81ab366cde5aecf623dc94244de764b1a2dbde4d74db30f24730cb013d5199fd",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Windows",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-minimal.ext4",
+    "rootfs_sha256": "ee21a7c2f12e10bd4f0754deab841bf7cd133a50c9d8e1feddecf23efd3f18ac"
+  },
+  "release_asset": {
+    "name": "C041.tar",
+    "sha256": "12b0644a2b30f3f578343298d9554c143a976d5d5d9f961b0edff5e78d0d26bc",
+    "bytes": 4065280
+  },
+  "artifact_sha256": "262c78f934b6af0328c03199d69142f725c9f417d56dc805ae1f5a3abedfa388",
+  "artifacts": [
+    {
+      "name": "./filelock-0.0.0+benchmark-py3-none-any.whl",
+      "bytes": 160332
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C041",
+    "inputs/C041"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C041",
+    "--kernel",
+    "inputs/C041/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C041/debian-minimal.ext4",
+    "--source-archive",
+    "inputs/C041/source.tar.gz",
+    "--dependencies",
+    "inputs/C041/dependencies",
+    "--out",
+    "runs/C041"
+  ],
+  "original_build_log_sha256": "a12e707153112a524909faeb95080ac468c8c796de098834bbc54878e521b02e"
+}

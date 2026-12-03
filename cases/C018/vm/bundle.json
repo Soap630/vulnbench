@@ -1,0 +1,9 @@
+{
+  "case_id": "C018",
+  "fixed_commit": "dbd86d04b8dd716e1c2bc626be54189997d910da",
+  "files": {
+    "repository.tar.gz": "2b3781fda5d8fb90a29ee67e457926cd36c5449fbfa0ca0cc40dab2e4586f6c8",
+    "settings.xml": "e5fbe1b12eaf6b1b27f6837b525c8f60a9720112c6d46200fef289c1a2ad19a1",
+    "jdk.tar.gz": "2837aee74267e02106ee6006809bb0de23ccfa43bf5005621517194b79975695"
+  }
+}

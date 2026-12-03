@@ -1,0 +1,52 @@
+{
+  "case_id": "C006",
+  "project": "ardaku/whoami",
+  "fixed_commit": "d6ee13ed9e818aa51b8d86d95e8009a376289a40",
+  "source_url": "https://github.com/ardaku/whoami/tree/d6ee13ed9e818aa51b8d86d95e8009a376289a40",
+  "archive_sha256": "3f5016fcc924f1812abd4bcad6202ff1c66a0fe89b660f7aebefb5170b9fc992",
+  "dependencies_sha256": "8763c950ef9f41af1e8a2c12d9fdb573c9aa38eb6ffb6de63f0926eb19fa06e5",
+  "scope": "Release Rust library for Linux amd64",
+  "case_platform": "BSD、Unix/POSIX 或其他 Unix 系统",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C006.tar",
+    "sha256": "efc150e07f0ad2d49d1e8038f27e2180646d12f98a14ad5e90c376eeb863862b",
+    "bytes": 2252800
+  },
+  "artifact_sha256": "8d33a086d9c4aa177bbdbdc2c5999dadfece59124c092fc773c89020c6597047",
+  "artifacts": [
+    {
+      "name": "./libwhoami.rlib",
+      "bytes": 231208
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C006",
+    "inputs/C006"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C006",
+    "--kernel",
+    "inputs/C006/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C006/debian-build.ext4",
+    "--source-archive",
+    "inputs/C006/source.tar.gz",
+    "--dependencies",
+    "inputs/C006/dependencies",
+    "--out",
+    "runs/C006"
+  ],
+  "original_build_log_sha256": "b7aa958b0bfb84d9e11e73ae769f222c9b1699c2b836d3eb61cb4e1d4194a391"
+}

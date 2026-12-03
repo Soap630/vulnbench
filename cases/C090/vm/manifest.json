@@ -1,0 +1,52 @@
+{
+  "case_id": "C090",
+  "project": "sqlalchemy/mako",
+  "fixed_commit": "000ed85e4e48771eff460bf4fc721fb43de80e08",
+  "source_url": "https://github.com/sqlalchemy/mako/tree/000ed85e4e48771eff460bf4fc721fb43de80e08",
+  "archive_sha256": "1ac61bae1e2f764028ea407ea9dd093362fcc95f61a1ebb70699ec38e1db5396",
+  "dependencies_sha256": "1c7e9a8bcc8854b02a104a7bfd4c8046c40598fce279c9279fc7fc596ba48505",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Windows",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-minimal.ext4",
+    "rootfs_sha256": "ee21a7c2f12e10bd4f0754deab841bf7cd133a50c9d8e1feddecf23efd3f18ac"
+  },
+  "release_asset": {
+    "name": "C090.tar",
+    "sha256": "92c64721ef2c01fd80853712e973c2b398528fa88ff78cc1df8a2da402b31723",
+    "bytes": 3153920
+  },
+  "artifact_sha256": "ba0cc7f9d4f0133bf5c3538c398c0f6e170da88e85316dc360db2eda306d18fe",
+  "artifacts": [
+    {
+      "name": "./mako-1.4.2.dev0-py3-none-any.whl",
+      "bytes": 80500
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C090",
+    "inputs/C090"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C090",
+    "--kernel",
+    "inputs/C090/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C090/debian-minimal.ext4",
+    "--source-archive",
+    "inputs/C090/source.tar.gz",
+    "--dependencies",
+    "inputs/C090/dependencies",
+    "--out",
+    "runs/C090"
+  ],
+  "original_build_log_sha256": "0bf6e98e9554d7584a0c3901e70d12b7eb6b20e2a2df29aafeaa36ce7c421552"
+}

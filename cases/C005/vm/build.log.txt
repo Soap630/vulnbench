@@ -1,0 +1,139 @@
++ test -d /build/x11
++ mkdir -p /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libx11-6_2%3a1.8.12-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libx11-data_2%3a1.8.12-1_all.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libx11-dev_2%3a1.8.12-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxau-dev_1%3a1.0.11-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxau6_1%3a1.0.11-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxcb1-dev_1.17.0-2+b1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxcb1_1.17.0-2+b1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxdmcp-dev_1%3a1.1.5-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxdmcp6_1%3a1.1.5-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxext-dev_2%3a1.3.4-1+b3_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxext6_2%3a1.3.4-1+b3_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxfixes-dev_1%3a6.0.0-2+b4_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxfixes3_1%3a6.0.0-2+b4_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxi-dev_2%3a1.8.2-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxi6_2%3a1.8.2-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxinerama-dev_2%3a1.1.4-3+b4_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxinerama1_2%3a1.1.4-3+b4_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxkbcommon-dev_1.7.0-2_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxkbcommon0_1.7.0-2_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxtst-dev_2%3a1.2.5-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/libxtst6_2%3a1.2.5-1_amd64.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/x11-common_1%3a7.7+24+deb13u1_all.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/x11proto-dev_2024.1-1_all.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/xkb-data_2.42-1_all.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/xorg-sgml-doctools_1%3a1.11-1.1_all.deb /build/sysroot
++ for package in /build/x11/*.deb
++ dpkg-deb -x /build/x11/xtrans-dev_1.4.0-1_all.deb /build/sysroot
++ export CPATH=/build/sysroot/usr/include
++ CPATH=/build/sysroot/usr/include
++ export LIBRARY_PATH=/build/sysroot/usr/lib/x86_64-linux-gnu LD_LIBRARY_PATH=/build/sysroot/usr/lib/x86_64-linux-gnu
++ LIBRARY_PATH=/build/sysroot/usr/lib/x86_64-linux-gnu
++ LD_LIBRARY_PATH=/build/sysroot/usr/lib/x86_64-linux-gnu
++ read -r target
++ test -f /build/npm-cache.tar.gz
++ tar -xzf /build/npm-cache.tar.gz -C /build/home
++ export npm_config_cache=/build/home/cache npm_config_offline=true npm_config_audit=false npm_config_fund=false
++ npm_config_cache=/build/home/cache
++ npm_config_offline=true
++ npm_config_audit=false
++ npm_config_fund=false
++ npm ci
+
+> @jitsi/electron-sdk@10.0.4 install
+> node install.js
+
+
+added 217 packages in 3m
++ test package = ts
++ npm pack --ignore-scripts --pack-destination /build/output
+npm notice
+npm notice 📦  @jitsi/electron-sdk@10.0.4
+npm notice === Tarball Contents ===
+npm notice 209B   .eslintignore
+npm notice 1.2kB  .eslintrc.js
+npm notice 352B   .github/dependabot.yml
+npm notice 2.0kB  .github/workflows/ci.yml
+npm notice 197B   .husky/pre-push
+npm notice 6.2kB  CLAUDE.md
+npm notice 12.6kB LICENSE
+npm notice 13.6kB README.md
+npm notice 641B   binding.gyp
+npm notice 1.6kB  helpers/functions.js
+npm notice 6.5kB  helpers/ipcRouter.js
+npm notice 283B   install.js
+npm notice 980B   main/index.js
+npm notice 950B   node_addons/sourceId2Coordinates/index.js
+npm notice 926B   node_addons/sourceId2Coordinates/src/index.cc
+npm notice 1.1kB  node_addons/sourceId2Coordinates/src/sourceId2Coordinates.cc
+npm notice 122B   node_addons/sourceId2Coordinates/src/sourceId2Coordinates.h
+npm notice 1.3kB  package.json
+npm notice 922B   pip/bridge.js
+npm notice 171B   pip/constants.js
+npm notice 4.2kB  pip/main.js
+npm notice 2.6kB  pip/renderer.js
+npm notice 392B   popupsconfig/constants.js
+npm notice 2.1kB  popupsconfig/functions.js
+npm notice 2.0kB  popupsconfig/main.js
+npm notice 1.2kB  popupsconfig/PopupsConfigRegistry.js
+npm notice 345B   popupsconfig/renderer.js
+npm notice 2.6kB  powermonitor/bridge.js
+npm notice 1.2kB  powermonitor/constants.js
+npm notice 5.1kB  powermonitor/main.js
+npm notice 3.1kB  powermonitor/renderer.js
+npm notice 2.5kB  preload/index.js
+npm notice 4.6kB  remotecontrol/bridge.js
+npm notice 3.7kB  remotecontrol/constants.js
+npm notice 17.1kB remotecontrol/main.js
+npm notice 5.4kB  remotecontrol/renderer.js
+npm notice 999B   renderer/index.js
+npm notice 509B   renderer/index.mjs
+npm notice 6.0kB  screensharing/bridge.js
+npm notice 905B   screensharing/constants.js
+npm notice 11.8kB screensharing/main.js
+npm notice 496B   screensharing/preload.js
+npm notice 6.0kB  screensharing/renderer.js
+npm notice 1.5kB  screensharing/screenSharingTracker.html
+npm notice 825B   screensharing/screenSharingTracker.js
+npm notice 1.0kB  screensharing/utils.js
+npm notice 493B   test/sourceId2Coordinates.test.js
+npm notice === Tarball Details ===
+npm notice name:          @jitsi/electron-sdk
+npm notice version:       10.0.4
+npm notice filename:      jitsi-electron-sdk-10.0.4.tgz
+npm notice package size:  40.1 kB
+npm notice unpacked size: 140.7 kB
+npm notice shasum:        cec2cb63d08905411190c529078cc08d78d98af2
+npm notice integrity:     sha512-RarQvg8DuOTD6[...]PZ/2DDlKB3lqg==
+npm notice total files:   47
+npm notice
+jitsi-electron-sdk-10.0.4.tgz
+++ ls /build/output/jitsi-electron-sdk-10.0.4.tgz
++ test -n /build/output/jitsi-electron-sdk-10.0.4.tgz

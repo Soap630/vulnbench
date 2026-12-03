@@ -1,0 +1,168 @@
++ python3 -m venv --without-pip /build/environment
++ . /build/environment/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/build/environment
+++ VIRTUAL_ENV=/build/environment
+++ _OLD_VIRTUAL_PATH=/usr/local/bin:/usr/bin:/bin
+++ PATH=/build/environment/bin:/usr/local/bin:/usr/bin:/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT=environment
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(environment) '
+++ export PS1
+++ hash -r
++ set -- /build/wheels/pip-25.3-py3-none-any.whl
++ PYTHONPATH=/build/wheels/pip-25.3-py3-none-any.whl
++ python -m pip install --no-index --no-deps --ignore-installed /build/wheels/pip-25.3-py3-none-any.whl
+Processing /build/wheels/pip-25.3-py3-none-any.whl
+Installing collected packages: pip
+Successfully installed pip-25.3
++ export PIP_NO_INDEX=1 PIP_FIND_LINKS=/build/wheels PIP_DISABLE_PIP_VERSION_CHECK=1
++ PIP_NO_INDEX=1
++ PIP_FIND_LINKS=/build/wheels
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ export SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+benchmark POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0+benchmark
++ SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+benchmark
++ POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0+benchmark
++ python -m pip install --require-hashes -r /build/dependencies.txt
+Looking in links: /build/wheels
+Processing /build/wheels/aiofiles-25.1.0-py3-none-any.whl (from -r /build/dependencies.txt (line 1))
+Processing /build/wheels/aiohappyeyeballs-2.7.1-py3-none-any.whl (from -r /build/dependencies.txt (line 2))
+Processing /build/wheels/aiohttp-3.14.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 3))
+Processing /build/wheels/aiosignal-1.4.0-py3-none-any.whl (from -r /build/dependencies.txt (line 4))
+Processing /build/wheels/annotated_doc-0.0.7-py3-none-any.whl (from -r /build/dependencies.txt (line 5))
+Processing /build/wheels/annotated_types-0.8.0-py3-none-any.whl (from -r /build/dependencies.txt (line 6))
+Processing /build/wheels/anyio-4.16.0-py3-none-any.whl (from -r /build/dependencies.txt (line 7))
+Processing /build/wheels/attrs-26.1.0-py3-none-any.whl (from -r /build/dependencies.txt (line 8))
+Processing /build/wheels/bidict-0.24.1-py3-none-any.whl (from -r /build/dependencies.txt (line 9))
+Processing /build/wheels/certifi-2026.11.20-py3-none-any.whl (from -r /build/dependencies.txt (line 10))
+Processing /build/wheels/click-8.5.1-py3-none-any.whl (from -r /build/dependencies.txt (line 11))
+Processing /build/wheels/docutils-0.23.1-py3-none-any.whl (from -r /build/dependencies.txt (line 12))
+Processing /build/wheels/dunamai-1.26.5-py3-none-any.whl (from -r /build/dependencies.txt (line 13))
+Processing /build/wheels/fastapi-0.165.0-py3-none-any.whl (from -r /build/dependencies.txt (line 14))
+Processing /build/wheels/frozenlist-1.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from -r /build/dependencies.txt (line 15))
+Processing /build/wheels/h11-0.16.0-py3-none-any.whl (from -r /build/dependencies.txt (line 16))
+Processing /build/wheels/httpcore-1.0.9-py3-none-any.whl (from -r /build/dependencies.txt (line 17))
+Processing /build/wheels/httptools-0.9.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from -r /build/dependencies.txt (line 18))
+Processing /build/wheels/httpx-0.29.0-py3-none-any.whl (from -r /build/dependencies.txt (line 19))
+Processing /build/wheels/idna-3.20-py3-none-any.whl (from -r /build/dependencies.txt (line 20))
+Processing /build/wheels/ifaddr-0.2.0-py3-none-any.whl (from -r /build/dependencies.txt (line 21))
+Processing /build/wheels/itsdangerous-2.2.0-py3-none-any.whl (from -r /build/dependencies.txt (line 22))
+Processing /build/wheels/jinja2-3.1.6-py3-none-any.whl (from -r /build/dependencies.txt (line 23))
+Processing /build/wheels/lxml-6.2.1-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 24))
+Processing /build/wheels/lxml_html_clean-0.4.7-py3-none-any.whl (from -r /build/dependencies.txt (line 25))
+Processing /build/wheels/markdown2-2.5.6-py3-none-any.whl (from -r /build/dependencies.txt (line 26))
+Processing /build/wheels/markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 27))
+Processing /build/wheels/multidict-7.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 28))
+Processing /build/wheels/opentelemetry_api-1.45.3-py3-none-any.whl (from -r /build/dependencies.txt (line 29))
+Processing /build/wheels/orjson-3.13.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /build/dependencies.txt (line 30))
+Processing /build/wheels/packaging-26.4-py3-none-any.whl (from -r /build/dependencies.txt (line 31))
+Requirement already satisfied: pip==25.3 in /build/environment/lib/python3.13/site-packages (from -r /build/dependencies.txt (line 32)) (25.3)
+Processing /build/wheels/poetry_core-2.5.0-py3-none-any.whl (from -r /build/dependencies.txt (line 33))
+Processing /build/wheels/poetry_dynamic_versioning-1.10.1-py3-none-any.whl (from -r /build/dependencies.txt (line 34))
+Processing /build/wheels/propcache-0.5.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 35))
+Processing /build/wheels/pydantic-2.14.4-py3-none-any.whl (from -r /build/dependencies.txt (line 36))
+Processing /build/wheels/pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r /build/dependencies.txt (line 37))
+Processing /build/wheels/pygments-2.21.0-py3-none-any.whl (from -r /build/dependencies.txt (line 38))
+Processing /build/wheels/python_dotenv-1.2.4-py3-none-any.whl (from -r /build/dependencies.txt (line 39))
+Processing /build/wheels/python_engineio-4.15.2-py3-none-any.whl (from -r /build/dependencies.txt (line 40))
+Processing /build/wheels/python_multipart-0.0.34-py3-none-any.whl (from -r /build/dependencies.txt (line 41))
+Processing /build/wheels/python_socketio-5.19.0-py3-none-any.whl (from -r /build/dependencies.txt (line 42))
+Processing /build/wheels/pyyaml-6.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 43))
+Processing /build/wheels/simple_websocket-1.1.0-py3-none-any.whl (from -r /build/dependencies.txt (line 44))
+Processing /build/wheels/starlette-1.10.0-py3-none-any.whl (from -r /build/dependencies.txt (line 45))
+Processing /build/wheels/tomlkit-0.15.3-py3-none-any.whl (from -r /build/dependencies.txt (line 46))
+Processing /build/wheels/typing_extensions-4.16.0-py3-none-any.whl (from -r /build/dependencies.txt (line 47))
+Processing /build/wheels/typing_inspection-0.4.5-py3-none-any.whl (from -r /build/dependencies.txt (line 48))
+Processing /build/wheels/uvicorn-0.55.0-py3-none-any.whl (from -r /build/dependencies.txt (line 49))
+Processing /build/wheels/uvloop-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 50))
+Processing /build/wheels/watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /build/dependencies.txt (line 51))
+Processing /build/wheels/websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from -r /build/dependencies.txt (line 52))
+Processing /build/wheels/wheel-0.48.0-py3-none-any.whl (from -r /build/dependencies.txt (line 53))
+Processing /build/wheels/wsproto-1.3.2-py3-none-any.whl (from -r /build/dependencies.txt (line 54))
+Processing /build/wheels/yarl-1.25.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 55))
+Installing collected packages: ifaddr, websockets, uvloop, typing_extensions, tomlkit, PyYAML, python-multipart, python-dotenv, Pygments, propcache, poetry-core, packaging, orjson, multidict, MarkupSafe, markdown2, lxml, itsdangerous, idna, httptools, h11, frozenlist, docutils, click, certifi, bidict, attrs, annotated-types, annotated-doc, aiohappyeyeballs, aiofiles, yarl, wsproto, wheel, uvicorn, typing-inspection, pydantic_core, opentelemetry-api, lxml_html_clean, Jinja2, httpcore, dunamai, anyio, aiosignal, watchfiles, starlette, simple-websocket, pydantic, poetry-dynamic-versioning, httpx, aiohttp, python-engineio, fastapi, python-socketio
+
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.4 Pygments-2.21.0 aiofiles-25.1.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 bidict-0.24.1 certifi-2026.11.20 click-8.5.1 docutils-0.23.1 dunamai-1.26.5 fastapi-0.165.0 frozenlist-1.8.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.20 ifaddr-0.2.0 itsdangerous-2.2.0 lxml-6.2.1 lxml_html_clean-0.4.7 markdown2-2.5.6 multidict-7.2.1 opentelemetry-api-1.45.3 orjson-3.13.0 packaging-26.4 poetry-core-2.5.0 poetry-dynamic-versioning-1.10.1 propcache-0.5.4 pydantic-2.14.4 pydantic_core-2.50.5 python-dotenv-1.2.4 python-engineio-4.15.2 python-multipart-0.0.34 python-socketio-5.19.0 simple-websocket-1.1.0 starlette-1.10.0 tomlkit-0.15.3 typing-inspection-0.4.5 typing_extensions-4.16.0 uvicorn-0.55.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4 wheel-0.48.0 wsproto-1.3.2 yarl-1.25.1
++ python -m pip wheel --no-deps --no-build-isolation -w /build/output .
+Looking in links: /build/wheels
+Processing /build/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: nicegui
+  Building wheel for nicegui (pyproject.toml): started
+  Building wheel for nicegui (pyproject.toml): finished with status 'done'
+  Created wheel for nicegui: filename=nicegui-0.0.0+benchmark-py3-none-any.whl size=19711818 sha256=6644abc6684a325e73188a3ee3eb7da219f66b77b9d9e295344d9dd46a06b308
+  Stored in directory: /tmp/pip-ephem-wheel-cache-89osdosd/wheels/4e/40/f0/edb52b82df973a64000a2b892976eec29e2769134f5c4a1109
+Successfully built nicegui
++ python -m pip install /build/output/nicegui-0.0.0+benchmark-py3-none-any.whl
+Looking in links: /build/wheels
+Processing /build/output/nicegui-0.0.0+benchmark-py3-none-any.whl
+Requirement already satisfied: Pygments<3.0.0,>=2.20.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (2.21.0)
+Requirement already satisfied: aiofiles>=23.1.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (25.1.0)
+Requirement already satisfied: aiohttp>=3.13.4 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (3.14.5)
+Requirement already satisfied: certifi>=2024.7.4 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (2026.11.20)
+Requirement already satisfied: docutils>=0.19.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (0.23.1)
+Requirement already satisfied: fastapi!=0.123.5,>=0.109.1 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (0.165.0)
+Requirement already satisfied: h11>=0.16.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (0.16.0)
+Requirement already satisfied: httpx>=0.24.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (0.29.0)
+Requirement already satisfied: ifaddr>=0.2.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (0.2.0)
+Requirement already satisfied: itsdangerous<3,>=2.1.2 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (2.2.0)
+Requirement already satisfied: jinja2<4,>=3.1.6 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (3.1.6)
+Requirement already satisfied: lxml-html-clean>=0.4.4 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (0.4.7)
+Requirement already satisfied: markdown2!=2.4.11,>=2.4.7 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (2.5.6)
+Requirement already satisfied: orjson>=3.11.5 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (3.13.0)
+Requirement already satisfied: pydantic-core>=2.35.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (2.50.5)
+Requirement already satisfied: python-engineio>=4.12.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (4.15.2)
+Requirement already satisfied: python-multipart>=0.0.22 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (0.0.34)
+Requirement already satisfied: python-socketio>=5.14.0 in /build/environment/lib/python3.13/site-packages (from python-socketio[asyncio-client]>=5.14.0->nicegui==0.0.0+benchmark) (5.19.0)
+Requirement already satisfied: starlette>=0.49.1 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (1.10.0)
+Requirement already satisfied: typing-extensions>=4.0.0 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (4.16.0)
+Requirement already satisfied: uvicorn>=0.22.0 in /build/environment/lib/python3.13/site-packages (from uvicorn[standard]>=0.22.0->nicegui==0.0.0+benchmark) (0.55.0)
+Requirement already satisfied: watchfiles>=0.18.1 in /build/environment/lib/python3.13/site-packages (from nicegui==0.0.0+benchmark) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /build/environment/lib/python3.13/site-packages (from jinja2<4,>=3.1.6->nicegui==0.0.0+benchmark) (3.0.4)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /build/environment/lib/python3.13/site-packages (from aiohttp>=3.13.4->nicegui==0.0.0+benchmark) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /build/environment/lib/python3.13/site-packages (from aiohttp>=3.13.4->nicegui==0.0.0+benchmark) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /build/environment/lib/python3.13/site-packages (from aiohttp>=3.13.4->nicegui==0.0.0+benchmark) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /build/environment/lib/python3.13/site-packages (from aiohttp>=3.13.4->nicegui==0.0.0+benchmark) (1.8.0)
+Requirement already satisfied: multidict<8.0,>=4.5 in /build/environment/lib/python3.13/site-packages (from aiohttp>=3.13.4->nicegui==0.0.0+benchmark) (7.2.1)
+Requirement already satisfied: propcache>=0.2.0 in /build/environment/lib/python3.13/site-packages (from aiohttp>=3.13.4->nicegui==0.0.0+benchmark) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.25.1 in /build/environment/lib/python3.13/site-packages (from aiohttp>=3.13.4->nicegui==0.0.0+benchmark) (1.25.1)
+Requirement already satisfied: idna>=2.0 in /build/environment/lib/python3.13/site-packages (from yarl<2.0,>=1.25.1->aiohttp>=3.13.4->nicegui==0.0.0+benchmark) (3.20)
+Requirement already satisfied: anyio>=4.1.0 in /build/environment/lib/python3.13/site-packages (from fastapi!=0.123.5,>=0.109.1->nicegui==0.0.0+benchmark) (4.16.0)
+Requirement already satisfied: pydantic>=2.9.0 in /build/environment/lib/python3.13/site-packages (from fastapi!=0.123.5,>=0.109.1->nicegui==0.0.0+benchmark) (2.14.4)
+Requirement already satisfied: typing-inspection>=0.4.2 in /build/environment/lib/python3.13/site-packages (from fastapi!=0.123.5,>=0.109.1->nicegui==0.0.0+benchmark) (0.4.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in /build/environment/lib/python3.13/site-packages (from fastapi!=0.123.5,>=0.109.1->nicegui==0.0.0+benchmark) (0.0.7)
+Requirement already satisfied: opentelemetry-api>=1.44.0 in /build/environment/lib/python3.13/site-packages (from fastapi!=0.123.5,>=0.109.1->nicegui==0.0.0+benchmark) (1.45.3)
+Requirement already satisfied: httpcore==1.* in /build/environment/lib/python3.13/site-packages (from httpx>=0.24.0->nicegui==0.0.0+benchmark) (1.0.9)
+Requirement already satisfied: lxml>=6.1.1 in /build/environment/lib/python3.13/site-packages (from lxml-html-clean>=0.4.4->nicegui==0.0.0+benchmark) (6.2.1)
+Requirement already satisfied: annotated-types>=0.6.0 in /build/environment/lib/python3.13/site-packages (from pydantic>=2.9.0->fastapi!=0.123.5,>=0.109.1->nicegui==0.0.0+benchmark) (0.8.0)
+Requirement already satisfied: simple-websocket>=0.10.0 in /build/environment/lib/python3.13/site-packages (from python-engineio>=4.12.0->nicegui==0.0.0+benchmark) (1.1.0)
+Requirement already satisfied: bidict>=0.21.0 in /build/environment/lib/python3.13/site-packages (from python-socketio>=5.14.0->python-socketio[asyncio-client]>=5.14.0->nicegui==0.0.0+benchmark) (0.24.1)
+Requirement already satisfied: wsproto in /build/environment/lib/python3.13/site-packages (from simple-websocket>=0.10.0->python-engineio>=4.12.0->nicegui==0.0.0+benchmark) (1.3.2)
+Requirement already satisfied: click>=7.0 in /build/environment/lib/python3.13/site-packages (from uvicorn>=0.22.0->uvicorn[standard]>=0.22.0->nicegui==0.0.0+benchmark) (8.5.1)
+Requirement already satisfied: httptools>=0.8.0 in /build/environment/lib/python3.13/site-packages (from uvicorn[standard]>=0.22.0->nicegui==0.0.0+benchmark) (0.9.0)
+Requirement already satisfied: python-dotenv>=0.13 in /build/environment/lib/python3.13/site-packages (from uvicorn[standard]>=0.22.0->nicegui==0.0.0+benchmark) (1.2.4)
+Requirement already satisfied: pyyaml>=5.1 in /build/environment/lib/python3.13/site-packages (from uvicorn[standard]>=0.22.0->nicegui==0.0.0+benchmark) (6.0.4)
+Requirement already satisfied: uvloop>=0.15.1 in /build/environment/lib/python3.13/site-packages (from uvicorn[standard]>=0.22.0->nicegui==0.0.0+benchmark) (0.23.0)
+Requirement already satisfied: websockets>=13.0 in /build/environment/lib/python3.13/site-packages (from uvicorn[standard]>=0.22.0->nicegui==0.0.0+benchmark) (17.4)
+Installing collected packages: nicegui
+Successfully installed nicegui-0.0.0+benchmark
++ python -m pip check
+No broken requirements found.
++ cd /build/home
+++ cat /build/module
++ python -I -c 'import importlib,sys; print(importlib.import_module(sys.argv[1]).__file__)' nicegui
+/build/environment/lib/python3.13/site-packages/nicegui/__init__.py

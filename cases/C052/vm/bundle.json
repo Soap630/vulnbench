@@ -1,0 +1,10 @@
+{
+  "case_id": "C052",
+  "fixed_commit": "947ff1d33f00f940aa68ae2593500291d799d954",
+  "files": {
+    "slf4j-api.jar": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+  },
+  "sources": {
+    "slf4j-api.jar": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar"
+  }
+}

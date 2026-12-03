@@ -1,0 +1,7 @@
+{
+  "case_id": "C006",
+  "fixed_commit": "d6ee13ed9e818aa51b8d86d95e8009a376289a40",
+  "files": {
+    "vendor.tar.gz": "02bdd556abfa31a1ff80f40c4e02c18871b4f0d57680fc217d94a85364ba4ca3"
+  }
+}

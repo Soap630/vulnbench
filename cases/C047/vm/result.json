@@ -1,0 +1,17 @@
+{
+  "case_id": "C047",
+  "fixed_commit": "be38da5c0191adb77f661f769ffff2fbc7ddf6cd",
+  "source_sha256": "22539105e6d63686669eaf0f292b9c059c2643752b2f34b5c36f464ea46201e1",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "backend": "uml",
+  "kernel": "7.3.4",
+  "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+  "memory_mib": 1536,
+  "scope": "Linux amd64 application executable",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "8c4fb5cb37afe58ce4b91bc49d4e719b73676eb910efd73285eaa95c5d2671cc",
+  "recipe_sha256": "e512fe8f13dcb8ab73e7acddb2b129e74bb8d7426c7176369c4442522d3f79a0",
+  "artifact_sha256": "6933615f61cf680393427c7065cd8aa882fe9f101cea98fbc37b1f15400a9909"
+}

@@ -1,0 +1,86 @@
+{
+  "case_id": "C007",
+  "project": "aws/aws-iot-device-sdk-java-v2",
+  "fixed_commit": "67950ad2a02f2f9355c310b69dc9226b017f32f2",
+  "source_url": "https://github.com/aws/aws-iot-device-sdk-java-v2/tree/67950ad2a02f2f9355c310b69dc9226b017f32f2",
+  "archive_sha256": "8e049a3272c08a9e2b41bdaa3bc7ad01242094a9d6714245895ae59cbaec45d3",
+  "dependencies_sha256": "43a2239987d891247474410920241fe8d5f5bebc7198a5664c3f3bee40fea570",
+  "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64",
+  "case_platform": "Unix/POSIX 或其他 Unix 系统",
+  "image": {
+    "backend": "qemu",
+    "kernel": "qemu-linux",
+    "kernel_sha256": "fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1",
+    "initrd": "qemu-initrd",
+    "initrd_sha256": "e69e59d1c9f111563cd2efb194809f517747769e6a07818a5dc7f7271ab18aab"
+  },
+  "release_asset": {
+    "name": "C007.tar",
+    "sha256": "054229b04fc07902d949bf4a8e1c0dc4a36263bc527c1a0bfd69baa2fb36de11",
+    "bytes": 38912000
+  },
+  "artifact_sha256": "aabc2b3fee87e3c02d2ceda054cf145f3b4a6108337fe5b2b403ee685bdb18bf",
+  "artifacts": [
+    {
+      "name": "./sdk/target/aws-iot-device-sdk-1.0.0-SNAPSHOT.jar",
+      "bytes": 335374
+    },
+    {
+      "name": "./samples/Jobs/target/Jobs-1.0-SNAPSHOT.jar",
+      "bytes": 9677
+    },
+    {
+      "name": "./samples/PubSubStress/target/PubSubStress-1.0-SNAPSHOT.jar",
+      "bytes": 11194
+    },
+    {
+      "name": "./samples/RawPubSub/target/RawPubSub-1.0-SNAPSHOT.jar",
+      "bytes": 8497
+    },
+    {
+      "name": "./samples/BasicPubSub/target/BasicPubSub-1.0-SNAPSHOT.jar",
+      "bytes": 9346
+    },
+    {
+      "name": "./samples/Greengrass/target/Greengrass-1.0-SNAPSHOT.jar",
+      "bytes": 9159
+    },
+    {
+      "name": "./samples/Identity/target/Identity-1.0-SNAPSHOT.jar",
+      "bytes": 9815
+    },
+    {
+      "name": "./samples/Shadow/target/Shadow-1.0-SNAPSHOT.jar",
+      "bytes": 10479
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C007",
+    "inputs/C007"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C007",
+    "--kernel",
+    "inputs/C007/qemu-linux",
+    "--rootfs",
+    "inputs/C007/debian-build.ext4",
+    "--source-archive",
+    "inputs/C007/source.tar.gz",
+    "--dependencies",
+    "inputs/C007/dependencies",
+    "--out",
+    "runs/C007",
+    "--initrd",
+    "inputs/C007/qemu-initrd",
+    "--memory-mib",
+    "2048"
+  ],
+  "original_build_log_sha256": "c6ee27f564fa020b613205886e5bafe2c2d227cec063da2993f67cd6594d6738"
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "C016",
+  "project": "thumbor/thumbor",
+  "fixed_commit": "447e192e3fb92e64c12e5354a56a4a7133f69d73",
+  "source_url": "https://github.com/thumbor/thumbor/tree/447e192e3fb92e64c12e5354a56a4a7133f69d73",
+  "archive_sha256": "3278a0c6347cb1b6698912cd17d3bf7a81e485984b26dc2baef657d942702678",
+  "dependencies_sha256": "4acd5e5687041b2ad91eb4e21a4272ea56eda4bb75cdf608a10ea98635bb3485",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "—",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C016.tar",
+    "sha256": "8f6dc68ce698718894dce1b17d2f7c7361fd6026fa29ba54161a426efb6a5f7b",
+    "bytes": 48455680
+  },
+  "artifact_sha256": "512af8fb969940cf4866ab3ecb2e84dfb24aabc19164bbcb9d63635d5bad385a",
+  "artifacts": [
+    {
+      "name": "./thumbor-7.7.7-cp313-cp313-linux_x86_64.whl",
+      "bytes": 8276472
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C016",
+    "inputs/C016"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C016",
+    "--kernel",
+    "inputs/C016/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C016/debian-build.ext4",
+    "--source-archive",
+    "inputs/C016/source.tar.gz",
+    "--dependencies",
+    "inputs/C016/dependencies",
+    "--out",
+    "runs/C016"
+  ],
+  "original_build_log_sha256": "8d7266819c8ec4174a8e822baf36e565f6c618bec9a57f87803d9ecb9fe9bd64"
+}

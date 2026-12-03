@@ -1,0 +1,71 @@
++ read -r target
++ test -f /build/npm-cache.tar.gz
++ tar -xzf /build/npm-cache.tar.gz -C /build/home
++ export npm_config_cache=/build/home/cache npm_config_offline=true npm_config_audit=false npm_config_fund=false
++ npm_config_cache=/build/home/cache
++ npm_config_offline=true
++ npm_config_audit=false
++ npm_config_fund=false
++ npm ci
+npm WARN old lockfile
+npm WARN old lockfile The package-lock.json file was created with an old version of npm,
+npm WARN old lockfile so supplemental metadata must be fetched from the registry.
+npm WARN old lockfile
+npm WARN old lockfile This is a one-time fix-up, please be patient...
+npm WARN old lockfile
+npm WARN deprecated tap@14.11.0: Versions of tap before v18 are no longer maintained. Please upgrade.
+npm WARN deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm WARN deprecated har-validator@5.1.5: this library is no longer supported
+npm WARN deprecated glob@7.1.4: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm WARN deprecated glob@7.1.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm WARN deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm WARN deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+
+added 294 packages in 31s
++ test package = ts
++ npm pack --ignore-scripts --pack-destination /build/output
+npm notice
+npm notice 📦  tar@5.0.9
+npm notice === Tarball Contents ===
+npm notice 765B   LICENSE
+npm notice 44.1kB README.md
+npm notice 683B   index.js
+npm notice 2.4kB  lib/create.js
+npm notice 2.9kB  lib/extract.js
+npm notice 921B   lib/get-write-flag.js
+npm notice 9.0kB  lib/header.js
+npm notice 772B   lib/high-level-opt.js
+npm notice 2.2kB  lib/large-numbers.js
+npm notice 3.1kB  lib/list.js
+npm notice 5.3kB  lib/mkdir.js
+npm notice 624B   lib/mode-fix.js
+npm notice 410B   lib/normalize-windows-path.js
+npm notice 9.4kB  lib/pack.js
+npm notice 14.2kB lib/parse.js
+npm notice 3.4kB  lib/path-reservations.js
+npm notice 4.0kB  lib/pax.js
+npm notice 2.8kB  lib/read-entry.js
+npm notice 5.5kB  lib/replace.js
+npm notice 427B   lib/strip-absolute-path.js
+npm notice 577B   lib/strip-trailing-slashes.js
+npm notice 1.1kB  lib/types.js
+npm notice 24.4kB lib/unpack.js
+npm notice 852B   lib/update.js
+npm notice 701B   lib/warn-mixin.js
+npm notice 533B   lib/winchars.js
+npm notice 15.2kB lib/write-entry.js
+npm notice 1.4kB  package.json
+npm notice === Tarball Details ===
+npm notice name:          tar
+npm notice version:       5.0.9
+npm notice filename:      tar-5.0.9.tgz
+npm notice package size:  40.6 kB
+npm notice unpacked size: 157.6 kB
+npm notice shasum:        513f167507e74740465a079fea1631ccfac6a87f
+npm notice integrity:     sha512-qfumbge3yO5lF[...]Dy95jIjA3ZOJQ==
+npm notice total files:   28
+npm notice
+tar-5.0.9.tgz
+++ ls /build/output/tar-5.0.9.tgz
++ test -n /build/output/tar-5.0.9.tgz

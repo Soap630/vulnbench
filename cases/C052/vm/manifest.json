@@ -1,0 +1,58 @@
+{
+  "case_id": "C052",
+  "project": "junrar/junrar",
+  "fixed_commit": "947ff1d33f00f940aa68ae2593500291d799d954",
+  "source_url": "https://github.com/junrar/junrar/tree/947ff1d33f00f940aa68ae2593500291d799d954",
+  "archive_sha256": "9e4e2c1d1e53b7adb2b88a2116009d62a9afcbfe1766018f4108e9d83e9749df",
+  "dependencies_sha256": "b017deaf4104f87632531cc3951aee49ef5ba37e14f8564a397d1742d11838bb",
+  "scope": "Production JAR from every Java source and resource using javac --release 8 and the declared SLF4J dependency, with a public class loading check; Gradle release tasks excluded",
+  "case_platform": "跨平台",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-7.3.4.uml",
+    "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C052.tar",
+    "sha256": "388b783b854c3788c45e32d0b326c8d901e97a7f2113ad6d51bc8250dfd4cb03",
+    "bytes": 6297600
+  },
+  "artifact_sha256": "c497ab31d4b95e7d0551b19fa105203f3c0a32f868d13a046503ab62869425a6",
+  "artifacts": [
+    {
+      "name": "./lib/slf4j-api.jar",
+      "bytes": 69908
+    },
+    {
+      "name": "./junrar-7.5.7.jar",
+      "bytes": 147617
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C052",
+    "inputs/C052"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C052",
+    "--kernel",
+    "inputs/C052/linux-7.3.4.uml",
+    "--rootfs",
+    "inputs/C052/debian-build.ext4",
+    "--source-archive",
+    "inputs/C052/source.tar.gz",
+    "--dependencies",
+    "inputs/C052/dependencies",
+    "--out",
+    "runs/C052",
+    "--memory-mib",
+    "1536"
+  ],
+  "original_build_log_sha256": "79cf6f1315389bdc84d6ad0a1ed977d13465e11da2a4d1ab42687666e856eea4"
+}

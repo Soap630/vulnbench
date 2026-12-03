@@ -1,0 +1,14 @@
+{
+  "case_id": "C085",
+  "fixed_commit": "fd53168a7767b6b55ba5af787fd88f49e33cabc5",
+  "source_sha256": "e86e1814d20c65dd33e8f9a8aaa47a471d900a7ce3fce4321d596d800066fe21",
+  "guest": "Debian 13 amd64 (User Mode Linux)",
+  "kernel": "6.12.101",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "8a082ddefd6e3016c6b45a6a245b7ae8039da018f8a9a0a72e99404ee17d4120",
+  "recipe_sha256": "619a077bc88077c7c61e41810130ce59d23460a171790fc550f2eed48c75b445",
+  "artifact_sha256": "5a066f413813128766157ad4616d51f339d872a461d23cb093ac9010c6edb5fb"
+}

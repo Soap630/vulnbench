@@ -1,0 +1,72 @@
++ tar -xzf /build/go.tar.gz -C /build/home
++ export GOPATH=/build/gopath GOROOT=/build/home/go
++ GOPATH=/build/gopath
++ GOROOT=/build/home/go
++ export PATH=/build/home/go/bin:/usr/local/bin:/usr/bin:/bin GOTOOLCHAIN=local GOPROXY=file:///build/home/modules GOSUMDB=off GOMAXPROCS=2
++ PATH=/build/home/go/bin:/usr/local/bin:/usr/bin:/bin
++ GOTOOLCHAIN=local
++ GOPROXY=file:///build/home/modules
++ GOSUMDB=off
++ GOMAXPROCS=2
++ mkdir -p /build/home/modules
++ tar -xf /build/modules.tar.gz -C /build/home/modules
++ test -f vendor/modules.txt
++ read -r target
++ case "$target" in
++ go build -buildvcs=false -trimpath -o /build/output/stripe ./cmd/stripe
+go: downloading github.com/google/go-querystring v1.1.0
+go: downloading github.com/google/uuid v1.3.0
+go: downloading github.com/sirupsen/logrus v1.8.1
+go: downloading github.com/spf13/cobra v1.2.1
+go: downloading github.com/briandowns/spinner v1.16.0
+go: downloading github.com/gorilla/handlers v1.5.1
+go: downloading github.com/spf13/afero v1.6.0
+go: downloading github.com/spf13/pflag v1.0.5
+go: downloading github.com/spf13/viper v1.9.0
+go: downloading golang.org/x/term v0.0.0-20210927222741-03fcf44c2211
+go: downloading golang.org/x/sys v0.0.0-20211102061401-a2f17f7b995c
+go: downloading github.com/logrusorgru/aurora v2.0.3+incompatible
+go: downloading github.com/tidwall/pretty v1.2.0
+go: downloading github.com/google/go-github/v28 v28.1.1
+go: downloading github.com/fatih/color v1.13.0
+go: downloading github.com/felixge/httpsnoop v1.0.2
+go: downloading golang.org/x/text v0.3.7
+go: downloading github.com/fsnotify/fsnotify v1.5.1
+go: downloading github.com/magiconair/properties v1.8.5
+go: downloading github.com/mitchellh/mapstructure v1.4.2
+go: downloading github.com/spf13/cast v1.4.1
+go: downloading github.com/spf13/jwalterweatherman v1.1.0
+go: downloading github.com/subosito/gotenv v1.2.0
+go: downloading gopkg.in/ini.v1 v1.63.2
+go: downloading github.com/manifoldco/promptui v0.9.0
+go: downloading github.com/BurntSushi/toml v0.4.1
+go: downloading github.com/mitchellh/go-homedir v1.1.0
+go: downloading github.com/x-cray/logrus-prefixed-formatter v0.5.2
+go: downloading github.com/imdario/mergo v0.3.12
+go: downloading github.com/joho/godotenv v1.4.0
+go: downloading github.com/tidwall/gjson v1.11.0
+go: downloading gopkg.in/yaml.v2 v2.4.0
+go: downloading google.golang.org/grpc v1.41.0
+go: downloading github.com/gorilla/websocket v1.4.2
+go: downloading google.golang.org/protobuf v1.27.1
+go: downloading golang.org/x/crypto v0.0.0-20210921155107-089bfa567519
+go: downloading github.com/mattn/go-colorable v0.1.11
+go: downloading github.com/mattn/go-isatty v0.0.14
+go: downloading github.com/hashicorp/hcl v1.0.0
+go: downloading github.com/pelletier/go-toml v1.9.4
+go: downloading github.com/chzyer/readline v0.0.0-20180603132655-2972be24d48e
+go: downloading github.com/otiai10/copy v1.6.0
+go: downloading gopkg.in/src-d/go-git.v4 v4.13.1
+go: downloading github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d
+go: downloading github.com/tidwall/match v1.1.1
+go: downloading golang.org/x/net v0.0.0-20211101193420-4a448f8816b3
+go: downloading google.golang.org/genproto v0.0.0-20211101144312-62acf1d99145
+go: downloading github.com/sergi/go-diff v1.2.0
+go: downloading gopkg.in/src-d/go-billy.v4 v4.3.2
+go: downloading github.com/golang/protobuf v1.5.2
+go: downloading github.com/emirpasic/gods v1.12.0
+go: downloading github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99
+go: downloading github.com/src-d/gcfg v1.4.0
+go: downloading github.com/kevinburke/ssh_config v1.1.0
+go: downloading github.com/xanzy/ssh-agent v0.3.1
+go: downloading gopkg.in/warnings.v0 v0.1.2

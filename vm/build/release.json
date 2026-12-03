@@ -1,0 +1,36 @@
+{
+  "tag": "vm-fixed-builds-31-v1",
+  "download_base": "https://github.com/Soap630/vulnbench/releases/download/vm-fixed-builds-31-v1",
+  "guest_files": {
+    "linux-6.12.101.uml": {
+      "asset": "linux-6.12.101.uml",
+      "sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+      "unpacked_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7"
+    },
+    "linux-7.3.4.uml": {
+      "asset": "linux-7.3.4.uml",
+      "sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+      "unpacked_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1"
+    },
+    "debian-build.ext4": {
+      "asset": "debian-build.ext4.zst",
+      "sha256": "bbd60fd63fa38f848805bdd9d6bcbe45e1aa7f01c61a739d55d188390b96fdfe",
+      "unpacked_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+    },
+    "debian-minimal.ext4": {
+      "asset": "debian-minimal.ext4.zst",
+      "sha256": "2ef89c13a3bd94ca857dd7b13ae4a1f349688214bed5ea02d347a142af9a8f62",
+      "unpacked_sha256": "ee21a7c2f12e10bd4f0754deab841bf7cd133a50c9d8e1feddecf23efd3f18ac"
+    },
+    "qemu-linux": {
+      "asset": "qemu-linux",
+      "sha256": "fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9",
+      "unpacked_sha256": "fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9"
+    },
+    "qemu-initrd": {
+      "asset": "qemu-initrd",
+      "sha256": "e69e59d1c9f111563cd2efb194809f517747769e6a07818a5dc7f7271ab18aab",
+      "unpacked_sha256": "e69e59d1c9f111563cd2efb194809f517747769e6a07818a5dc7f7271ab18aab"
+    }
+  }
+}

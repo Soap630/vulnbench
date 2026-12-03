@@ -1,0 +1,54 @@
+{
+  "case_id": "C047",
+  "project": "stripe/stripe-cli",
+  "fixed_commit": "be38da5c0191adb77f661f769ffff2fbc7ddf6cd",
+  "source_url": "https://github.com/stripe/stripe-cli/tree/be38da5c0191adb77f661f769ffff2fbc7ddf6cd",
+  "archive_sha256": "22539105e6d63686669eaf0f292b9c059c2643752b2f34b5c36f464ea46201e1",
+  "dependencies_sha256": "8c4fb5cb37afe58ce4b91bc49d4e719b73676eb910efd73285eaa95c5d2671cc",
+  "scope": "Linux amd64 application executable",
+  "case_platform": "Windows、Linux、macOS",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-7.3.4.uml",
+    "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C047.tar",
+    "sha256": "4a88165690654d139a84163682b4bed2b573ab03c90d77c117616fe1dd46fc3d",
+    "bytes": 116449280
+  },
+  "artifact_sha256": "6933615f61cf680393427c7065cd8aa882fe9f101cea98fbc37b1f15400a9909",
+  "artifacts": [
+    {
+      "name": "./stripe",
+      "bytes": 27816626
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C047",
+    "inputs/C047"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C047",
+    "--kernel",
+    "inputs/C047/linux-7.3.4.uml",
+    "--rootfs",
+    "inputs/C047/debian-build.ext4",
+    "--source-archive",
+    "inputs/C047/source.tar.gz",
+    "--dependencies",
+    "inputs/C047/dependencies",
+    "--out",
+    "runs/C047",
+    "--memory-mib",
+    "1536"
+  ],
+  "original_build_log_sha256": "6cbc6dba38e8d52318d6839fecceacc0fd5e4607a65f0870efa7d636f341cb3e"
+}

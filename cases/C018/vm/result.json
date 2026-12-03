@@ -1,0 +1,19 @@
+{
+  "case_id": "C018",
+  "fixed_commit": "dbd86d04b8dd716e1c2bc626be54189997d910da",
+  "source_sha256": "6bfd370c52ce019ccbc984381ba0da17278cc2154a372060bf08f8d777634d35",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "backend": "uml",
+  "kernel": "7.3.4",
+  "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+  "memory_mib": 1536,
+  "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "1f0ddfa2fb3fc183d63c473fba19b505a14c2ac321afaa206db93231554fe6ce",
+  "rootfs_file": "build-root.ext4",
+  "boot_script_sha256": "1a28913ffc986b5ae8d012fda7c3f6b0e385b963aa07e5e5c0cf8587780e3c2b",
+  "recipe_sha256": "6ca4c3804c8705316734a731fda9d734adadc75e8fdad00c0723de48affa3e37",
+  "artifact_sha256": "8884b73937e56ae525c80bfd4c5620972a1af19f9afbc9d230fd5c4737b35b65"
+}

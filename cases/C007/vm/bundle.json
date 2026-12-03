@@ -1,0 +1,8 @@
+{
+  "case_id": "C007",
+  "fixed_commit": "67950ad2a02f2f9355c310b69dc9226b017f32f2",
+  "files": {
+    "repository.tar.gz": "dd6ea55a8460baa09ae97544548e9f3c30d193af5e1439e33f1df57f2d9cd459",
+    "settings.xml": "e5fbe1b12eaf6b1b27f6837b525c8f60a9720112c6d46200fef289c1a2ad19a1"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "C085",
+  "project": "Kludex/starlette",
+  "fixed_commit": "fd53168a7767b6b55ba5af787fd88f49e33cabc5",
+  "source_url": "https://github.com/Kludex/starlette/tree/fd53168a7767b6b55ba5af787fd88f49e33cabc5",
+  "archive_sha256": "e86e1814d20c65dd33e8f9a8aaa47a471d900a7ce3fce4321d596d800066fe21",
+  "dependencies_sha256": "8a082ddefd6e3016c6b45a6a245b7ae8039da018f8a9a0a72e99404ee17d4120",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Windows",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-minimal.ext4",
+    "rootfs_sha256": "ee21a7c2f12e10bd4f0754deab841bf7cd133a50c9d8e1feddecf23efd3f18ac"
+  },
+  "release_asset": {
+    "name": "C085.tar",
+    "sha256": "43e8f111fde6df6cb1ff5871cd6a7f952a5148dc4b323ddb713a4a5192f0a08e",
+    "bytes": 5181440
+  },
+  "artifact_sha256": "5a066f413813128766157ad4616d51f339d872a461d23cb093ac9010c6edb5fb",
+  "artifacts": [
+    {
+      "name": "./starlette-1.0.1-py3-none-any.whl",
+      "bytes": 72898
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C085",
+    "inputs/C085"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C085",
+    "--kernel",
+    "inputs/C085/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C085/debian-minimal.ext4",
+    "--source-archive",
+    "inputs/C085/source.tar.gz",
+    "--dependencies",
+    "inputs/C085/dependencies",
+    "--out",
+    "runs/C085"
+  ],
+  "original_build_log_sha256": "f958b7c710792b7b315f0b6f5e5ae157a8eed233a1b616885039a91998d4c9c9"
+}

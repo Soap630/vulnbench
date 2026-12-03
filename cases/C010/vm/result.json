@@ -1,0 +1,14 @@
+{
+  "case_id": "C010",
+  "fixed_commit": "28860d4a38286609cb884c13b5b7941edc2390e5",
+  "source_sha256": "b61f05076bc1d51efd08d0f3760d1469e53d641adbff2df1f1c960783c90b33f",
+  "guest": "Debian 13 amd64 (User Mode Linux)",
+  "kernel": "6.12.101",
+  "scope": "Release Rust library for Linux amd64",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "ca511ec132ec957e815440f3e0b3a7b99b759b6696dce8c36b46fa7af9a4ac0f",
+  "recipe_sha256": "ee74dd8193d7c6f3b2bb2b50739329db6e34f9e03c9f91e6e02262d5fe2cc868",
+  "artifact_sha256": "065bfe0b2132354dfbc402c7e77cccdcd40eb592f4fa18479f82a52741264bd7"
+}
