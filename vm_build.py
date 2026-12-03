@@ -34,7 +34,12 @@ def register(sub):
 
 def digest(path):
     with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        if hasattr(hashlib, "file_digest"):
+            return hashlib.file_digest(f, "sha256").hexdigest()
+        h = hashlib.sha256()
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+        return h.hexdigest()
 
 
 def has_complete_artifacts(path):
@@ -224,9 +229,8 @@ def run(args):
         else:
             cmd = uml_command(kernel, rootfs, work, share, memory_mib)
         out.mkdir(parents=True, exist_ok=False)
-        with (
-            (out / "boot.log").open("wb") as log,
-            subprocess.Popen(
+        with (out / "boot.log").open("wb") as log:
+            with subprocess.Popen(
                 cmd,
                 cwd=work,
                 env={**os.environ, "TMPDIR": tmp},
@@ -234,14 +238,13 @@ def run(args):
                 stdin=subprocess.DEVNULL,
                 stdout=log,
                 stderr=subprocess.STDOUT,
-            ) as proc,
-        ):
-            try:
-                rc = proc.wait(timeout=args.timeout)
-            except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
-                rc = -1
+            ) as proc:
+                try:
+                    rc = proc.wait(timeout=args.timeout)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                    proc.wait()
+                    rc = -1
         for name in ("build.log", "artifacts.tar.gz"):
             source = output / name
             if source.is_file() and not source.is_symlink() and source.stat().st_size:

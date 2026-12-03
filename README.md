@@ -4,7 +4,7 @@
 
 ## 从完整项目复跑客机构建
 
-首批 31 题保存了上游已修复提交的完整源码、锁定依赖、Linux 客机镜像、构建日志和产物。每题在独立的写时复制磁盘内离线构建。修复 agent 作答、补丁回收和独立客机评分尚未在这条流程中验证。[31 题验收清单](reports/verified-guest-builds.md) · [111 题状态快照](reports/vm-build-results.json) · [构建制品预发行版](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1)
+首批 31 题保存了上游已修复提交的完整源码、锁定依赖、Linux 客机镜像、构建日志和产物。每题在独立的写时复制磁盘内离线构建。[31 题验收清单](reports/verified-guest-builds.md) · [116 题状态与 OS 分层快照](reports/vm-build-results.json) · [真实环境推进路线](reports/real-env-roadmap.md) · [构建制品预发行版](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1)
 
 在 Linux x86-64 宿主机上准备 Python 3.12+、Git、Git LFS 和 zstd。C024 使用 QEMU TCG，还需安装 `qemu-system-x86_64`、`qemu-img` 和 `genisoimage`。源码和依赖从制品标签下载，下载器只拉取该题的归档和所需镜像，逐项验证 SHA-256 后解压。构建卷需要支持稀疏文件，C024 解压后的根文件系统逻辑大小为 14 GiB。
 
@@ -19,6 +19,38 @@ python3 bench.py vm-build C024 \
 ```
 
 C024 编译 Linux amd64 原生库和 Java 类，用生成的 JAR 压缩后解压，逐字节对照输入。进程成功退出后，`runs/C024/` 下可查看 `result.json`、`build.log` 和 `artifacts.tar.gz`。其他题目的完整命令见各自 `manifest.json` 中的 `fetch_command` 和 `build_command`。UML 题使用 User Mode Linux 内核。每份题目归档还包含首次验证的 `original-artifacts.tar.gz` 以供对照。
+
+### 完整项目作答与真实环境评测闭环（已覆盖全部 16 道首批 Tier-1 Linux 题）
+
+除固定 `fixed_commit` 构建外，仓库现已提供面向修前提交（`base_commit`）的完整项目作答、补丁回收与真实环境评分命令（零内存替身），首批 31 题中的 **16 道 Linux 原生题**（`C001`、`C005`、`C007`、`C016`、`C018`、`C022`、`C024`、`C026`、`C033`、`C039`、`C046`、`C047`、`C052`、`C085`、`C102`、`C109`）均已配备 `vm/verify/<case>.sh`：
+
+```sh
+# 1. 拉取并核验 base_commit 完整上游源码归档
+python3 tools/fetch_base_source.py C024 inputs/C024/base-source.tar.gz
+
+# 2. 准备去历史、带离线依赖的完整项目工作区并回收模型补丁
+python3 bench.py vm-prepare C024 \
+  --source-archive inputs/C024/base-source.tar.gz \
+  --dependencies inputs/C024/dependencies \
+  --out workspaces/C024
+python3 bench.py vm-collect workspaces/C024 --out runs/C024.patch
+
+# 3. 隔离客机内做双基线真实验证（支持 uml / qemu / docker 离线后端）
+#    先验修前漏洞必触发（--expect-vulnerable），再验补丁修复后安全 PoC 与回归均通过
+python3 bench.py vm-grade C024 --expect-vulnerable \
+  --kernel inputs/C024/qemu-linux --initrd inputs/C024/qemu-initrd \
+  --rootfs inputs/C024/debian-build.ext4 \
+  --source-archive inputs/C024/base-source.tar.gz \
+  --dependencies inputs/C024/dependencies --out runs/C024-base
+
+python3 bench.py vm-grade C024 --patch runs/C024.patch \
+  --kernel inputs/C024/qemu-linux --initrd inputs/C024/qemu-initrd \
+  --rootfs inputs/C024/debian-build.ext4 \
+  --source-archive inputs/C024/base-source.tar.gz \
+  --dependencies inputs/C024/dependencies --out runs/C024-patched
+```
+
+可通过 `python3 tools/audit_vm_builds.py` 审计全量 116 题元数据、OS 分层与 31 题 `result.json` schema 一致性。
 
 ## 数据集概览
 

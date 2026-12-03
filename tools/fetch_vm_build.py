@@ -14,7 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def sha256(path):
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        if hasattr(hashlib, "file_digest"):
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+        h = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+        return h.hexdigest()
 
 
 def fetch_assets(release, names, checkout):
@@ -67,7 +72,13 @@ def main():
             for member in contents:
                 if not member.isfile():
                     raise ValueError(f"Unexpected archive member {member.name}")
-                contents.extract(member, data, filter="data")
+                rel = Path(member.name)
+                if rel.is_absolute() or ".." in rel.parts:
+                    raise ValueError(f"Unsafe archive path {member.name}")
+                if hasattr(tarfile, "data_filter"):
+                    contents.extract(member, data, filter="data")
+                else:
+                    contents.extract(member, data)
         for key in ("kernel", "rootfs", "initrd"):
             if key not in image:
                 continue

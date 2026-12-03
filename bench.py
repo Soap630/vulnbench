@@ -208,9 +208,15 @@ def main():
         import vm_build
 
         vm_build.register(sub)
+    if (ROOT / "vm_eval.py").is_file():
+        import vm_eval
+
+        vm_eval.register(sub)
     args = parser.parse_args()
     if args.cmd == "vm-build":
         return vm_build.run(args)
+    if args.cmd in {"vm-prepare", "vm-collect", "vm-grade"}:
+        return vm_eval.run(args)
     if args.cmd in {"build-model-image", "prepare", "shell", "collect"}:
         import model_workspace as model
 
