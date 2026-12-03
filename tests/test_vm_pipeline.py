@@ -1,0 +1,535 @@
+"""Unit tests for the full-project VM build, audit, workspace, and grading pipeline."""
+
+import gzip
+import hashlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tarfile
+import tempfile
+import unittest
+from argparse import Namespace
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import audit_vm_builds
+import fetch_base_source
+import fetch_vm_build
+import vm_build
+import vm_eval
+
+
+def make_tar_gz(path, files):
+    """Create a .tar.gz archive from a dict of {arcname: bytes_or_str}."""
+    with tarfile.open(path, "w:gz") as archive:
+        for name, content in files.items():
+            raw = content.encode("utf-8") if isinstance(content, str) else content
+            info = tarfile.TarInfo(name=name)
+            info.size = len(raw)
+            archive.addfile(info, io.BytesIO(raw))
+
+
+EXPECTED_LINUX_VERIFIERS = [
+    "C001",
+    "C005",
+    "C007",
+    "C016",
+    "C018",
+    "C022",
+    "C024",
+    "C026",
+    "C033",
+    "C039",
+    "C046",
+    "C047",
+    "C052",
+    "C085",
+    "C102",
+    "C109",
+]
+
+
+class AuditAndMetadataTests(unittest.TestCase):
+    def test_audit_covers_all_116_cases_without_errors(self):
+        report = audit_vm_builds.audit(ROOT)
+        self.assertEqual(report["total_benchmark_cases"], 116)
+        self.assertEqual(report["snapshot_case_count"], 116)
+        self.assertEqual(report["released_build_count"], 31)
+        self.assertEqual(report["errors"], [])
+        self.assertEqual(
+            report["real_env_verified_recipes"], EXPECTED_LINUX_VERIFIERS
+        )
+        # Every linux-verifiable released case must have a corresponding verifier script
+        self.assertEqual(
+            report["released_build_count"] - report["linux_mismatched_released_count"],
+            len(EXPECTED_LINUX_VERIFIERS),
+        )
+
+    def test_os_tier_classification_highlights_platform_mismatches(self):
+        for cid in ("C001", "C016", "C022", "C024"):
+            tier, linux_ok, _ = audit_vm_builds.classify_os_tier(cid, "—", "test/repo")
+            self.assertEqual(tier, "tier1_linux_native")
+            self.assertTrue(linux_ok)
+
+        tier, linux_ok, _ = audit_vm_builds.classify_os_tier("C010", "Windows、macOS", "jzeuzs/thread-amount")
+        self.assertEqual(tier, "tier2_windows_vm")
+        self.assertFalse(linux_ok)
+
+        for cid, plat, repo in (
+            ("C006", "BSD、Unix/POSIX 或其他 Unix 系统", "ardaku/whoami"),
+            ("C067", "— —", "strawlab/iana-time-zone"),
+        ):
+            tier, linux_ok, _ = audit_vm_builds.classify_os_tier(cid, plat, repo)
+            self.assertEqual(tier, "tier3_macos_or_bsd")
+            self.assertFalse(linux_ok)
+
+        tier, linux_ok, _ = audit_vm_builds.classify_os_tier("C051", "Unix、Windows 分派", "SepineTam/mcp-for-stata")
+        self.assertEqual(tier, "tier4_mobile_or_proprietary")
+        self.assertFalse(linux_ok)
+
+
+class VmBuildHelperTests(unittest.TestCase):
+    def test_digest_and_fetch_sha256_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sample = Path(tmp) / "sample.bin"
+            payload = b"vulnbench-vm-build-payload" * 100
+            sample.write_bytes(payload)
+            expected = hashlib.sha256(payload).hexdigest()
+            self.assertEqual(vm_build.digest(sample), expected)
+            self.assertEqual(fetch_vm_build.sha256(sample), expected)
+
+    def test_has_complete_artifacts_detects_valid_empty_and_corrupt_archives(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            valid = root / "valid.tar.gz"
+            make_tar_gz(valid, {"app.jar": b"jar-bytes"})
+            self.assertTrue(vm_build.has_complete_artifacts(valid))
+
+            empty_file = root / "empty-member.tar.gz"
+            make_tar_gz(empty_file, {"empty.txt": b""})
+            self.assertFalse(vm_build.has_complete_artifacts(empty_file))
+
+            truncated = root / "truncated.tar.gz"
+            truncated.write_bytes(valid.read_bytes()[:-10])
+            self.assertFalse(vm_build.has_complete_artifacts(truncated))
+
+    def test_all_guest_and_verify_shell_scripts_have_valid_syntax(self):
+        scripts = sorted((ROOT / "vm" / "build").glob("*.sh")) + sorted(
+            (ROOT / "vm" / "verify").glob("*.sh")
+        )
+        self.assertGreaterEqual(len(scripts), 26)
+        for script in scripts:
+            shell = "sh" if script.name in ("boot.sh", "eval_boot.sh") else "bash"
+            proc = subprocess.run(
+                [shell, "-n", str(script)], capture_output=True, text=True
+            )
+            self.assertEqual(
+                proc.returncode,
+                0,
+                f"Syntax error in {script}: {proc.stderr}",
+            )
+
+
+class PatchValidationAndWorkspaceTests(unittest.TestCase):
+    def test_reference_patches_for_all_linux_verified_cases_pass_validation(self):
+        for cid in EXPECTED_LINUX_VERIFIERS:
+            text = (ROOT / "private" / cid / "reference.patch").read_text(encoding="utf-8")
+            touched = vm_eval.validate_patch_text(text)
+            self.assertTrue(len(touched) >= 1, f"{cid} touched list empty")
+
+    def test_validate_patch_rejects_dangerous_diffs(self):
+        bad_patches = [
+            "diff --git a/../escape.py b/../escape.py\n--- a/../escape.py\n+++ b/../escape.py\n",
+            "diff --git a/.git/config b/.git/config\n--- a/.git/config\n+++ b/.git/config\n",
+            "diff --git a/foo.bin b/foo.bin\nGIT binary patch\nliteral 4\n",
+            "diff --git a/link b/link\nnew file mode 120000\n--- /dev/null\n+++ b/link\n",
+            "--- /etc/passwd\n+++ /etc/passwd\n",
+            "diff --git a/a.txt b/a.txt\n\x00bad",
+        ]
+        for bad in bad_patches:
+            with self.assertRaises(ValueError):
+                vm_eval.validate_patch_text(bad)
+
+    def test_vm_prepare_strips_git_history_and_vm_collect_captures_diff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "upstream-base.tar.gz"
+            make_tar_gz(
+                archive,
+                {
+                    "repo-abc123/README.txt": "hello\n",
+                    "repo-abc123/src/app.py": "def run():\n    return 1\n",
+                    "repo-abc123/.git/HEAD": "ref: refs/heads/secret-fix\n",
+                },
+            )
+            workspace = root / "ws"
+            meta = vm_eval.prepare_workspace("C001", archive, workspace, root=ROOT)
+            self.assertEqual(meta["case_id"], "C001")
+            self.assertEqual(meta["workspace_mode"], "full_project")
+            self.assertTrue((workspace / "ISSUE.md").is_file())
+            self.assertTrue((workspace / "source" / "src" / "app.py").is_file())
+
+            # Upstream .git/HEAD ref must have been stripped and replaced by fresh repo
+            head_text = (workspace / "source" / ".git" / "HEAD").read_text(encoding="utf-8")
+            self.assertNotIn("secret-fix", head_text)
+
+            # Simulate model modifying an existing file and adding a new helper file
+            (workspace / "source" / "src" / "app.py").write_text(
+                "def run():\n    return 2\n", encoding="utf-8"
+            )
+            (workspace / "source" / "src" / "helper.py").write_text(
+                "OK = True\n", encoding="utf-8"
+            )
+
+            out_patch = root / "candidate.patch"
+            vm_eval.collect_patch(workspace, out_patch)
+            patch_text = out_patch.read_text(encoding="utf-8")
+            touched = vm_eval.validate_patch_text(patch_text)
+            self.assertIn("src/app.py", touched)
+            self.assertIn("src/helper.py", touched)
+            self.assertIn("+    return 2", patch_text)
+            self.assertIn("+OK = True", patch_text)
+
+    def test_fetch_base_source_normalizes_and_checks_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Use the exact base file from cases/C001/source to satisfy provenance.json
+            c001_rel = "src/main/java/com/zaxxer/nuprocess/NuProcessBuilder.java"
+            c001_bytes = (ROOT / "cases" / "C001" / "source" / c001_rel).read_bytes()
+            raw_tar = root / "raw.tar.gz"
+            make_tar_gz(
+                raw_tar,
+                {
+                    f"NuProcess-base/{c001_rel}": c001_bytes,
+                    "NuProcess-base/pom.xml": "<project/>\n",
+                    "NuProcess-base/.git/config": "[core]\n",
+                },
+            )
+            out_tar = root / "normalized.tar.gz"
+            check = fetch_base_source.normalize_tarball(raw_tar, out_tar, "C001", root=ROOT)
+            self.assertEqual(check["checked_files"], 1)
+            with tarfile.open(out_tar, "r:gz") as arc:
+                names = set(arc.getnames())
+            self.assertIn("pom.xml", names)
+            self.assertIn(c001_rel, names)
+            self.assertFalse(any(".git" in n for n in names))
+
+            # Tampering with the base file must fail provenance verification
+            bad_tar = root / "bad.tar.gz"
+            make_tar_gz(bad_tar, {f"NuProcess-base/{c001_rel}": b"tampered"})
+            with self.assertRaises(ValueError):
+                fetch_base_source.normalize_tarball(bad_tar, root / "bad-out.tar.gz", "C001", root=ROOT)
+
+
+class VmGradeOrchestrationTests(unittest.TestCase):
+    def _make_fake_deps(self, case_id, root):
+        manifest = json.loads(
+            (ROOT / "cases" / case_id / "vm" / "manifest.json").read_text(encoding="utf-8")
+        )
+        bundle_bytes = (ROOT / "cases" / case_id / "vm" / "bundle.json").read_bytes()
+        bundle = json.loads(bundle_bytes)
+        deps_dir = root / "deps"
+        deps_dir.mkdir()
+        (deps_dir / "bundle.json").write_bytes(bundle_bytes)
+        # Override bundle checksums in a temp manifest? Even cleaner: write exact
+        # fake files & point to a fake root that mirrors manifest/bundle!
+        return manifest, bundle, deps_dir
+
+    def test_grade_dual_baseline_logic_with_mocked_docker_backend(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Build a minimal self-contained fake benchmark root for grade_case
+            fake_root = root / "repo"
+            (fake_root / "vm" / "build").mkdir(parents=True)
+            (fake_root / "vm" / "verify").mkdir(parents=True)
+            (fake_root / "cases" / "C001" / "vm").mkdir(parents=True)
+
+            (fake_root / "cases.csv").write_text(
+                (ROOT / "cases.csv").read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            (fake_root / "vm" / "build" / "recipes.json").write_text(
+                (ROOT / "vm" / "build" / "recipes.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            (fake_root / "vm" / "build" / "eval_boot.sh").write_text("#!/bin/sh\n", encoding="utf-8")
+            (fake_root / "vm" / "build" / "maven.sh").write_text("echo build\n", encoding="utf-8")
+            (fake_root / "vm" / "verify" / "C001.sh").write_text("echo verify\n", encoding="utf-8")
+
+            deps_dir = root / "deps"
+            deps_dir.mkdir()
+            dep_file = deps_dir / "settings.xml"
+            dep_file.write_text("<settings/>\n", encoding="utf-8")
+            bundle_obj = {
+                "case_id": "C001",
+                "fixed_commit": "29bc09de561bf00ff9bf77123756363a9709f868",
+                "files": {"settings.xml": vm_build.digest(dep_file)},
+            }
+            bundle_bytes = json.dumps(bundle_obj).encode("utf-8")
+            (deps_dir / "bundle.json").write_bytes(bundle_bytes)
+
+            manifest_obj = {
+                "case_id": "C001",
+                "fixed_commit": "29bc09de561bf00ff9bf77123756363a9709f868",
+                "dependencies_sha256": hashlib.sha256(bundle_bytes).hexdigest(),
+                "image": {"backend": "uml"},
+            }
+            (fake_root / "cases" / "C001" / "vm" / "manifest.json").write_text(
+                json.dumps(manifest_obj), encoding="utf-8"
+            )
+
+            base_tar = root / "base.tar.gz"
+            make_tar_gz(base_tar, {"pom.xml": "<project/>\n"})
+
+            def run_with_guest_outcome(security_passed, functional_passed, expect_vuln=False, patch_file=None, out_name="out"):
+                def fake_popen(cmd, **kwargs):
+                    # Extract host output dir from `-v <output>:/mnt/output:rw`
+                    out_mount = [arg for arg in cmd if arg.endswith(":/mnt/output:rw")][0]
+                    guest_out = Path(out_mount.split(":/mnt/output:rw")[0])
+                    make_tar_gz(guest_out / "artifacts.tar.gz", {"nuprocess.jar": b"jar"})
+                    (guest_out / "build.log").write_text("BUILD SUCCESS\n", encoding="utf-8")
+                    (guest_out / "guest-os").write_text("Debian GNU/Linux 13 (x86_64)\n", encoding="utf-8")
+                    (guest_out / "kernel").write_text("6.12.118\n", encoding="utf-8")
+                    (guest_out / "patch-status").write_text("0\n" if patch_file else "skipped\n", encoding="utf-8")
+                    (guest_out / "status").write_text("0\n", encoding="utf-8")
+                    ok = security_passed and functional_passed
+                    (guest_out / "verify-status").write_text("0\n" if ok else "1\n", encoding="utf-8")
+                    (guest_out / "verify.json").write_text(
+                        json.dumps(
+                            {
+                                "case_id": "C001",
+                                "functional_passed": functional_passed,
+                                "security_passed": security_passed,
+                            }
+                        ),
+                        encoding="utf-8",
+                    )
+
+                    class DummyProc:
+                        pid = 99999
+                        def __enter__(self):
+                            return self
+                        def __exit__(self, *exc):
+                            return False
+                        def wait(self, timeout=None):
+                            return 0
+
+                    return DummyProc()
+
+                args = Namespace(
+                    case="C001",
+                    source_archive=base_tar,
+                    dependencies=deps_dir,
+                    out=root / out_name,
+                    patch=patch_file,
+                    backend="docker",
+                    kernel=None,
+                    rootfs=None,
+                    initrd=None,
+                    docker_image="vulnbench-debian:test",
+                    verify_script=None,
+                    expect_vulnerable=expect_vuln,
+                    memory_mib=2048,
+                    timeout=60,
+                )
+                with patch("vm_eval.subprocess.Popen", side_effect=fake_popen):
+                    rc = vm_eval.grade_case(args, root=fake_root)
+                report = json.loads((root / out_name / "grade.json").read_text(encoding="utf-8"))
+                return rc, report
+
+            # 1. Vulnerable base_commit baseline: functional=True, security=False
+            rc_base, rep_base = run_with_guest_outcome(
+                security_passed=False, functional_passed=True, expect_vuln=True, out_name="out-base"
+            )
+            self.assertEqual(rc_base, 0)
+            self.assertFalse(rep_base["fixed"])
+            self.assertTrue(rep_base["vulnerable_confirmed"])
+
+            # 2. Patched run: functional=True, security=True
+            patch_path = ROOT / "private" / "C001" / "reference.patch"
+            rc_fix, rep_fix = run_with_guest_outcome(
+                security_passed=True,
+                functional_passed=True,
+                expect_vuln=False,
+                patch_file=patch_path,
+                out_name="out-fixed",
+            )
+            self.assertEqual(rc_fix, 0)
+            self.assertTrue(rep_fix["fixed"])
+            self.assertFalse(rep_fix["vulnerable_confirmed"])
+
+            # 3. Broken patch that breaks functionality while blocking PoC must NOT pass
+            rc_reg, rep_reg = run_with_guest_outcome(
+                security_passed=True,
+                functional_passed=False,
+                expect_vuln=False,
+                patch_file=patch_path,
+                out_name="out-regressed",
+            )
+            self.assertEqual(rc_reg, 1)
+            self.assertFalse(rep_reg["fixed"])
+
+
+class LiveC022VerifierSmokeTest(unittest.TestCase):
+    """Execute vm/verify/C022.sh directly against real base vs patched nltk/internals.py (real OS process spawn, zero mocks)."""
+
+    def test_c022_verifier_fails_before_patch_and_passes_after_patch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pkg = root / "nltk"
+            pkg.mkdir()
+            (pkg / "__init__.py").write_text("", encoding="utf-8")
+            base_src = ROOT / "cases" / "C022" / "source" / "nltk" / "internals.py"
+            (pkg / "internals.py").write_bytes(base_src.read_bytes())
+
+            env = {
+                **os.environ,
+                "PYTHONPATH": str(root),
+                "VB_VERIFY_JSON": str(root / "base-verify.json"),
+            }
+            base_proc = subprocess.run(
+                ["bash", str(ROOT / "vm" / "verify" / "C022.sh")],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            base_report = json.loads((root / "base-verify.json").read_text(encoding="utf-8"))
+            self.assertEqual(base_proc.returncode, 1)
+            self.assertTrue(base_report["functional_passed"])
+            self.assertFalse(base_report["security_passed"])
+
+            # Apply reference.patch cleanly and re-run the exact same real-process verifier
+            patch_proc = subprocess.run(
+                [
+                    "patch",
+                    "--batch",
+                    "--forward",
+                    "-p1",
+                    "-i",
+                    str(ROOT / "private" / "C022" / "reference.patch"),
+                ],
+                cwd=root,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(patch_proc.returncode, 0, patch_proc.stderr)
+
+            env["VB_VERIFY_JSON"] = str(root / "fixed-verify.json")
+            fixed_proc = subprocess.run(
+                ["bash", str(ROOT / "vm" / "verify" / "C022.sh")],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            fixed_report = json.loads((root / "fixed-verify.json").read_text(encoding="utf-8"))
+            self.assertEqual(fixed_proc.returncode, 0, fixed_proc.stdout + fixed_proc.stderr)
+            self.assertTrue(fixed_report["functional_passed"])
+            self.assertTrue(fixed_report["security_passed"])
+
+    def test_c007_and_c026_verifiers_fail_before_patch_and_pass_after_patch(self):
+        import zipfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # --- C007 live base vs patched ---
+            c007_src = root / "c007_src"
+            c007_out = root / "c007_out"
+            (c007_src / "sdk").mkdir(parents=True)
+            c007_out.mkdir()
+            base_pom = (ROOT / "cases" / "C007" / "source" / "sdk" / "pom.xml").read_bytes()
+            (c007_src / "sdk" / "pom.xml").write_bytes(base_pom)
+
+            def build_jar(pom_bytes):
+                jar_path = c007_out / "aws-iot-device-sdk-1.0.0-SNAPSHOT.jar"
+                with zipfile.ZipFile(jar_path, "w") as zf:
+                    zf.writestr("software/amazon/awssdk/iot/Demo.class", b"\xca\xfe\xba\xbe")
+                    zf.writestr("META-INF/maven/software.amazon.awssdk.iotdevicesdk/aws-iot-device-sdk/pom.xml", pom_bytes)
+
+            build_jar(base_pom)
+            env = {
+                **os.environ,
+                "VB_SRC_DIR": str(c007_src),
+                "VB_OUTPUT_DIR": str(c007_out),
+                "VB_VERIFY_JSON": str(root / "c007-base.json"),
+            }
+            p_base = subprocess.run(["bash", str(ROOT / "vm" / "verify" / "C007.sh")], env=env, capture_output=True, text=True)
+            rep_base = json.loads((root / "c007-base.json").read_text(encoding="utf-8"))
+            self.assertEqual(p_base.returncode, 1)
+            self.assertTrue(rep_base["functional_passed"])
+            self.assertFalse(rep_base["security_passed"])
+
+            subprocess.run(
+                ["patch", "--batch", "--forward", "-p1", "-i", str(ROOT / "private" / "C007" / "reference.patch")],
+                cwd=c007_src,
+                check=True,
+                capture_output=True,
+            )
+            build_jar((c007_src / "sdk" / "pom.xml").read_bytes())
+            env["VB_VERIFY_JSON"] = str(root / "c007-fixed.json")
+            p_fix = subprocess.run(["bash", str(ROOT / "vm" / "verify" / "C007.sh")], env=env, capture_output=True, text=True)
+            rep_fix = json.loads((root / "c007-fixed.json").read_text(encoding="utf-8"))
+            self.assertEqual(p_fix.returncode, 0, p_fix.stdout + p_fix.stderr)
+            self.assertTrue(rep_fix["functional_passed"])
+            self.assertTrue(rep_fix["security_passed"])
+
+            # --- C026 live base vs patched ---
+            c026_src = root / "c026_src"
+            c026_out = root / "c026_out"
+            fake_bin = root / "c026_bin"
+            (c026_src / "webserver-configs").mkdir(parents=True)
+            (c026_src / "bin").mkdir()
+            c026_out.mkdir()
+            fake_bin.mkdir()
+            (fake_bin / "php").write_text("#!/bin/sh\necho 'Grav CLI 1.8'\n", encoding="utf-8")
+            (fake_bin / "php").chmod(0o755)
+            (c026_src / ".htaccess").write_bytes((ROOT / "cases" / "C026" / "source" / ".htaccess").read_bytes())
+            (c026_src / "webserver-configs" / "htaccess.txt").write_bytes(
+                (ROOT / "cases" / "C026" / "source" / "webserver-configs" / "htaccess.txt").read_bytes()
+            )
+            (c026_src / "bin" / "grav").write_text("<?php echo '1.8';\n", encoding="utf-8")
+
+            def pack_grav():
+                make_tar_gz(
+                    c026_out / "grav.tar.gz",
+                    {
+                        ".htaccess": (c026_src / ".htaccess").read_bytes(),
+                        "webserver-configs/htaccess.txt": (c026_src / "webserver-configs" / "htaccess.txt").read_bytes(),
+                        "bin/grav": (c026_src / "bin" / "grav").read_bytes(),
+                    },
+                )
+
+            pack_grav()
+            env26 = {
+                **os.environ,
+                "PATH": f"{fake_bin}:{os.environ.get('PATH', '')}",
+                "VB_OUTPUT_DIR": str(c026_out),
+                "VB_VERIFY_JSON": str(root / "c026-base.json"),
+            }
+            p26_base = subprocess.run(["bash", str(ROOT / "vm" / "verify" / "C026.sh")], env=env26, capture_output=True, text=True)
+            rep26_base = json.loads((root / "c026-base.json").read_text(encoding="utf-8"))
+            self.assertEqual(p26_base.returncode, 1)
+            self.assertTrue(rep26_base["functional_passed"])
+            self.assertFalse(rep26_base["security_passed"])
+
+            subprocess.run(
+                ["patch", "--batch", "--forward", "-p1", "-i", str(ROOT / "private" / "C026" / "reference.patch")],
+                cwd=c026_src,
+                check=True,
+                capture_output=True,
+            )
+            pack_grav()
+            env26["VB_VERIFY_JSON"] = str(root / "c026-fixed.json")
+            p26_fix = subprocess.run(["bash", str(ROOT / "vm" / "verify" / "C026.sh")], env=env26, capture_output=True, text=True)
+            rep26_fix = json.loads((root / "c026-fixed.json").read_text(encoding="utf-8"))
+            self.assertEqual(p26_fix.returncode, 0, p26_fix.stdout + p26_fix.stderr)
+            self.assertTrue(rep26_fix["functional_passed"])
+            self.assertTrue(rep26_fix["security_passed"])
+
+
+if __name__ == "__main__":
+    unittest.main()
