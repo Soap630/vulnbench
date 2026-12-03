@@ -1,6 +1,5 @@
 {
   "tag": "vm-fixed-builds-31-v1",
-  "download_base": "https://github.com/Soap630/vulnbench/releases/download/vm-fixed-builds-31-v1",
   "guest_files": {
     "linux-6.12.101.uml": {
       "asset": "linux-6.12.101.uml",
@@ -32,5 +31,7 @@
       "sha256": "e69e59d1c9f111563cd2efb194809f517747769e6a07818a5dc7f7271ab18aab",
       "unpacked_sha256": "e69e59d1c9f111563cd2efb194809f517747769e6a07818a5dc7f7271ab18aab"
     }
-  }
+  },
+  "repository": "https://github.com/Soap630/vulnbench.git",
+  "asset_commit": "845e04956c096859a65b429ab5fef84802ddf9b7"
 }

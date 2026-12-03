@@ -2,6 +2,24 @@
 
 本仓库收录 **116 道**基于真实开源项目历史安全缺陷构建的离线修复任务（`C001`–`C116`），覆盖 **77 个上游项目**。每道题向模型提供中文问题描述（`ISSUE.md`）与修复前的生产源码，要求提交修复补丁（Git unified diff），由离线隔离评分器输出二元结果（`fixed: true/false`）。
 
+## 从完整项目复跑客机构建
+
+首批 31 题保存了上游已修复提交的完整源码、锁定依赖、Linux 客机镜像、构建日志和产物。每题在独立的写时复制磁盘内离线构建。修复 agent 作答、补丁回收和独立客机评分尚未在这条流程中验证。[31 题验收清单](reports/verified-guest-builds.md) · [111 题状态快照](reports/vm-build-results.json) · [构建制品预发行版](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1)
+
+在 Linux x86-64 宿主机上准备 Python 3.12+、Git、Git LFS 和 zstd。C024 使用 QEMU TCG，还需安装 `qemu-system-x86_64`、`qemu-img` 和 `genisoimage`。源码和依赖从制品标签下载，下载器只拉取该题的归档和所需镜像，逐项验证 SHA-256 后解压。构建卷需要支持稀疏文件，C024 解压后的根文件系统逻辑大小为 14 GiB。
+
+在仓库根目录执行以下命令。输入目录和运行输出目录均使用新路径。
+
+```sh
+python3 tools/fetch_vm_build.py C024 inputs/C024
+python3 bench.py vm-build C024 \
+  --kernel inputs/C024/qemu-linux --initrd inputs/C024/qemu-initrd \
+  --rootfs inputs/C024/debian-build.ext4 --source-archive inputs/C024/source.tar.gz \
+  --dependencies inputs/C024/dependencies --out runs/C024
+```
+
+C024 编译 Linux amd64 原生库和 Java 类，用生成的 JAR 压缩后解压，逐字节对照输入。进程成功退出后，`runs/C024/` 下可查看 `result.json`、`build.log` 和 `artifacts.tar.gz`。其他题目的完整命令见各自 `manifest.json` 中的 `fetch_command` 和 `build_command`。UML 题使用 User Mode Linux 内核。每份题目归档还包含首次验证的 `original-artifacts.tar.gz` 以供对照。
+
 ## 数据集概览
 
 116 道题目聚焦跨平台差异与跨语言边界引发的安全缺陷，按维度、任务类型和验证环境分布如下：

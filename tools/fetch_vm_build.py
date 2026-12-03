@@ -3,11 +3,10 @@
 import argparse
 import hashlib
 import json
-import shutil
+import os
 import subprocess
 import tarfile
 import tempfile
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,11 +17,25 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def fetch(url, expected, target):
-    with urllib.request.urlopen(url, timeout=180) as response, target.open("xb") as output:
-        shutil.copyfileobj(response, output)
-    if sha256(target) != expected:
-        raise ValueError(f"Download checksum mismatch for {target.name}")
+def fetch_assets(release, names, checkout):
+    """Fetch only this case's LFS objects from the immutable asset revision."""
+    subprocess.run(
+        ["git", "clone", "--quiet", "--depth=1", "--single-branch", "--branch",
+         release["tag"], release["repository"], str(checkout)],
+        env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}, check=True,
+    )
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=checkout, text=True
+    ).strip()
+    if revision != release["asset_commit"]:
+        raise ValueError("Asset tag does not match the published revision")
+    subprocess.run(["git", "lfs", "install", "--local"], cwd=checkout, check=True)
+    includes = ",".join("assets/" + name for name in names)
+    subprocess.run(["git", "lfs", "pull", "--include", includes, "--exclude", "", "origin"],
+                   cwd=checkout, check=True)
+    for name, checksum in names.items():
+        if sha256(checkout / "assets" / name) != checksum:
+            raise ValueError(f"Downloaded asset checksum mismatch for {name}")
 
 
 def main():
@@ -41,21 +54,26 @@ def main():
         data = work / "inputs"
         data.mkdir()
         case_asset = manifest["release_asset"]
-        archive = work / case_asset["name"]
-        fetch(assets["download_base"] + "/" + archive.name, case_asset["sha256"], archive)
+        image = manifest["image"]
+        names = {case_asset["name"]: case_asset["sha256"]}
+        for key in ("kernel", "rootfs", "initrd"):
+            if key in image:
+                entry = assets["guest_files"][image[key]]
+                names[entry["asset"]] = entry["sha256"]
+        checkout = work / "release"
+        fetch_assets(assets, names, checkout)
+        archive = checkout / "assets" / case_asset["name"]
         with tarfile.open(archive) as contents:
             for member in contents:
                 if not member.isfile():
                     raise ValueError(f"Unexpected archive member {member.name}")
                 contents.extract(member, data, filter="data")
-        image = manifest["image"]
         for key in ("kernel", "rootfs", "initrd"):
             if key not in image:
                 continue
             name = image[key]
             entry = assets["guest_files"][name]
-            dist = work / entry["asset"]
-            fetch(assets["download_base"] + "/" + dist.name, entry["sha256"], dist)
+            dist = checkout / "assets" / entry["asset"]
             dst = data / name
             if dist.suffix == ".zst":
                 subprocess.run(["zstd", "-dq", "--sparse", str(dist), "-o", str(dst)], check=True)
