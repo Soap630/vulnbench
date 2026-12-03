@@ -1,0 +1,334 @@
++ mkdir -p /build/php /build/bin
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/fontconfig-config_2.15.0-2.3_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/fonts-dejavu-core_2.37-8_all.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/fonts-dejavu-mono_2.37-8_all.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libabsl20240722_20240722.0-4_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libaom3_3.12.1-1+deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libargon2-1_0~20190702+dfsg-4+b2_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libavif16_1.2.1-1.2_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libdav1d7_1.5.1-1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libde265-0_1.0.15-1+deb13u2_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libdeflate0_1.23-2_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libfontconfig1_2.15.0-2.3_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libgav1-1_0.19.0-3+b1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libgcrypt20_1.11.0-7+deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libgd3_2.3.3-14~deb13u3_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libgpg-error0_1.51-4_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libheif-plugin-dav1d_1.23.6-2~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libheif-plugin-libde265_1.23.6-2~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libheif1_1.23.6-2~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libimagequant0_2.18.0-1+b2_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libjbig0_2.1-6.1+b2_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/liblerc4_4.0.0+ds-5_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libonig5_6.9.9-1+b1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/librav1e0.7_0.7.1-9+b2_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libsharpyuv0_1.5.0-0.1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libsvtav1enc2_2.3.0+dfsg-1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libtiff6_4.7.0-3+deb13u3_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libwebp7_1.5.0-0.1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libx11-6_2%3a1.8.12-1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libx11-data_2%3a1.8.12-1_all.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libxau6_1%3a1.0.11-1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libxcb1_1.17.0-2+b1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libxdmcp6_1%3a1.1.5-1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libxpm4_1%3a3.5.17-1+deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libxslt1.1_1.1.35-1.2+deb13u3_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libyuv0_0.0.1904.20250204-1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/libzip5_1.11.3-2_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php-common_2%3a96_all.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-cli_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-common_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-curl_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-gd_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-intl_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-mbstring_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-opcache_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-readline_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-xml_8.4.28-1~deb13u1_amd64.deb /build/php
++ for package in /build/debs/*.deb
++ dpkg-deb -x /build/debs/php8.4-zip_8.4.28-1~deb13u1_amd64.deb /build/php
++ export LD_LIBRARY_PATH=/build/php/usr/lib/x86_64-linux-gnu
++ LD_LIBRARY_PATH=/build/php/usr/lib/x86_64-linux-gnu
++ export PHPRC=/build/php.ini PHP_INI_SCAN_DIR=/build/empty COMPOSER_DISABLE_NETWORK=1 COMPOSER_HOME=/build/home/composer
++ PHPRC=/build/php.ini
++ PHP_INI_SCAN_DIR=/build/empty
++ COMPOSER_DISABLE_NETWORK=1
++ COMPOSER_HOME=/build/home/composer
++ mkdir -p /build/empty
++++ find /build/php -name curl.so -print -quit
+++ dirname /build/php/usr/lib/php/20240924/curl.so
++ extdir=/build/php/usr/lib/php/20240924
++ echo extension_dir=/build/php/usr/lib/php/20240924
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/ctype.so
++ echo extension=ctype
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/iconv.so
++ echo extension=iconv
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/mbstring.so
++ echo extension=mbstring
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/curl.so
++ echo extension=curl
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/gd.so
++ echo extension=gd
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/zip.so
++ echo extension=zip
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/dom.so
++ echo extension=dom
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/simplexml.so
++ echo extension=simplexml
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/xml.so
++ echo extension=xml
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/xmlreader.so
++ echo extension=xmlreader
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/xmlwriter.so
++ echo extension=xmlwriter
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/intl.so
++ echo extension=intl
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/fileinfo.so
++ echo extension=fileinfo
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/tokenizer.so
++ echo extension=tokenizer
++ for ext in ctype iconv mbstring curl gd zip dom simplexml xml xmlreader xmlwriter intl fileinfo tokenizer phar
++ test -f /build/php/usr/lib/php/20240924/phar.so
++ echo extension=phar
++ ln -s /build/php/usr/bin/php8.4 /build/bin/php
++ export PATH=/build/bin:/usr/local/bin:/usr/bin:/bin
++ PATH=/build/bin:/usr/local/bin:/usr/bin:/bin
++ cp composer.lock /build/upstream-composer.lock
++ python3 -
++ php /build/composer.phar install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+Installing dependencies from lock file
+Verifying lock file contents can be installed on current platform.
+Package operations: 63 installs, 0 updates, 0 removals
+  - Downloading antoligy/dom-string-iterators (v1.0.1)
+  - Downloading composer/ca-bundle (1.5.12)
+  - Downloading composer/semver (3.4.4)
+  - Downloading symfony/polyfill-php84 (v1.38.1)
+  - Downloading doctrine/deprecations (1.1.6)
+  - Downloading doctrine/collections (2.6.0)
+  - Downloading symfony/polyfill-ctype (v1.37.0)
+  - Downloading donatj/phpuseragentparser (v1.11.0)
+  - Downloading dragonmantank/cron-expression (v3.6.0)
+  - Downloading symfony/polyfill-iconv (v1.37.0)
+  - Downloading symfony/polyfill-mbstring (v1.38.1)
+  - Downloading erusev/parsedown (2.0.2)
+  - Downloading erusev/parsedown-extra (1.0.0)
+  - Downloading psr/log (3.0.2)
+  - Downloading filp/whoops (2.18.4)
+  - Downloading getgrav/cache (v2.0.1)
+  - Downloading getgrav/image (v4.1.0)
+  - Downloading symfony/polyfill-php80 (v1.37.0)
+  - Downloading symfony/deprecation-contracts (v3.7.0)
+  - Downloading ralouphie/getallheaders (3.0.3)
+  - Downloading psr/http-message (2.0)
+  - Downloading psr/http-factory (1.1.0)
+  - Downloading guzzlehttp/psr7 (2.11.0)
+  - Downloading itsgoingd/clockwork (v5.3.5)
+  - Downloading seld/cli-prompt (1.0.4)
+  - Downloading league/climate (3.10.1)
+  - Downloading miljar/php-exif (v0.6.5)
+  - Downloading monolog/monolog (3.10.0)
+  - Downloading multiavatar/multiavatar-php (v1.0.5)
+  - Downloading nyholm/psr7 (1.8.2)
+  - Downloading nyholm/psr7-server (1.1.0)
+  - Downloading symfony/var-dumper (v7.4.8)
+  - Downloading php-debugbar/php-debugbar (v2.2.6)
+  - Downloading psr/http-server-handler (1.0.2)
+  - Downloading psr/http-server-middleware (1.0.2)
+  - Downloading psr/simple-cache (3.0.0)
+  - Downloading rhukster/dom-sanitizer (1.0.11)
+  - Downloading symfony/yaml (v7.4.13)
+  - Downloading symfony/polyfill-php81 (v1.38.1)
+  - Downloading psr/container (2.0.2)
+  - Downloading pimple/pimple (v3.6.2)
+  - Downloading rockettheme/toolbox (v2.x-dev c569a53)
+  - Downloading symfony/var-exporter (v7.4.9)
+  - Downloading symfony/service-contracts (v3.7.0)
+  - Downloading psr/cache (3.0.0)
+  - Downloading symfony/cache-contracts (v3.7.0)
+  - Downloading symfony/cache (v7.4.13)
+  - Downloading symfony/polyfill-intl-normalizer (v1.38.0)
+  - Downloading symfony/polyfill-intl-grapheme (v1.38.1)
+  - Downloading symfony/string (v7.4.13)
+  - Downloading symfony/console (v7.4.13)
+  - Downloading symfony/dotenv (v7.4.11)
+  - Downloading psr/event-dispatcher (1.0.0)
+  - Downloading symfony/event-dispatcher-contracts (v3.7.0)
+  - Downloading symfony/event-dispatcher (v7.4.9)
+  - Downloading symfony/polyfill-php83 (v1.38.1)
+  - Downloading symfony/http-client-contracts (v3.7.0)
+  - Downloading symfony/http-client (v7.4.13)
+  - Downloading symfony/process (v7.4.13)
+  - Downloading tedivm/jshrink (v1.8.1)
+  - Downloading tubalmartin/cssmin (v4.1.1)
+  - Downloading twig/twig (3.x-dev 24d7a0e)
+  - Downloading willdurand/negotiation (3.1.0)
+    0 [>---------------------------]    0 [->--------------------------]
+  - Installing antoligy/dom-string-iterators (v1.0.1): Extracting archive
+  - Installing composer/ca-bundle (1.5.12): Extracting archive
+  - Installing composer/semver (3.4.4): Extracting archive
+  - Installing symfony/polyfill-php84 (v1.38.1): Extracting archive
+  - Installing doctrine/deprecations (1.1.6): Extracting archive
+  - Installing doctrine/collections (2.6.0): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+  - Installing donatj/phpuseragentparser (v1.11.0): Extracting archive
+  - Installing dragonmantank/cron-expression (v3.6.0): Extracting archive
+  - Installing symfony/polyfill-iconv (v1.37.0): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.38.1): Extracting archive
+  - Installing erusev/parsedown (2.0.2): Extracting archive
+  - Installing erusev/parsedown-extra (1.0.0): Extracting archive
+  - Installing psr/log (3.0.2): Extracting archive
+  - Installing filp/whoops (2.18.4): Extracting archive
+  - Installing getgrav/cache (v2.0.1): Extracting archive
+  - Installing getgrav/image (v4.1.0): Extracting archive
+  - Installing symfony/polyfill-php80 (v1.37.0): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.7.0): Extracting archive
+  - Installing ralouphie/getallheaders (3.0.3): Extracting archive
+  - Installing psr/http-message (2.0): Extracting archive
+  - Installing psr/http-factory (1.1.0): Extracting archive
+  - Installing guzzlehttp/psr7 (2.11.0): Extracting archive
+  - Installing itsgoingd/clockwork (v5.3.5): Extracting archive
+  - Installing seld/cli-prompt (1.0.4): Extracting archive
+  - Installing league/climate (3.10.1): Extracting archive
+  - Installing miljar/php-exif (v0.6.5): Extracting archive
+  - Installing monolog/monolog (3.10.0): Extracting archive
+  - Installing multiavatar/multiavatar-php (v1.0.5): Extracting archive
+  - Installing nyholm/psr7 (1.8.2): Extracting archive
+  - Installing nyholm/psr7-server (1.1.0): Extracting archive
+  - Installing symfony/var-dumper (v7.4.8): Extracting archive
+  - Installing php-debugbar/php-debugbar (v2.2.6): Extracting archive
+  - Installing psr/http-server-handler (1.0.2): Extracting archive
+  - Installing psr/http-server-middleware (1.0.2): Extracting archive
+  - Installing psr/simple-cache (3.0.0): Extracting archive
+  - Installing rhukster/dom-sanitizer (1.0.11): Extracting archive
+  - Installing symfony/yaml (v7.4.13): Extracting archive
+  - Installing symfony/polyfill-php81 (v1.38.1): Extracting archive
+  - Installing psr/container (2.0.2): Extracting archive
+  - Installing pimple/pimple (v3.6.2): Extracting archive
+  - Installing rockettheme/toolbox (v2.x-dev c569a53): Extracting archive
+  - Installing symfony/var-exporter (v7.4.9): Extracting archive
+  - Installing symfony/service-contracts (v3.7.0): Extracting archive
+  - Installing psr/cache (3.0.0): Extracting archive
+  - Installing symfony/cache-contracts (v3.7.0): Extracting archive
+  - Installing symfony/cache (v7.4.13): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.38.0): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.38.1): Extracting archive
+  - Installing symfony/string (v7.4.13): Extracting archive
+  - Installing symfony/console (v7.4.13): Extracting archive
+  - Installing symfony/dotenv (v7.4.11): Extracting archive
+  - Installing psr/event-dispatcher (1.0.0): Extracting archive
+  - Installing symfony/event-dispatcher-contracts (v3.7.0): Extracting archive
+  - Installing symfony/event-dispatcher (v7.4.9): Extracting archive
+  - Installing symfony/polyfill-php83 (v1.38.1): Extracting archive
+  - Installing symfony/http-client-contracts (v3.7.0): Extracting archive
+  - Installing symfony/http-client (v7.4.13): Extracting archive
+  - Installing symfony/process (v7.4.13): Extracting archive
+  - Installing tedivm/jshrink (v1.8.1): Extracting archive
+  - Installing tubalmartin/cssmin (v4.1.1): Extracting archive
+  - Installing twig/twig (3.x-dev 24d7a0e): Extracting archive
+  - Installing willdurand/negotiation (3.1.0): Extracting archive
+  0/63 [>---------------------------]   0%
+  8/63 [===>------------------------]  12%
+ 13/63 [=====>----------------------]  20%
+ 17/63 [=======>--------------------]  26%
+ 19/63 [========>-------------------]  30%
+ 24/63 [==========>-----------------]  38%
+ 30/63 [=============>--------------]  47%
+ 32/63 [==============>-------------]  50%
+ 38/63 [================>-----------]  60%
+ 44/63 [===================>--------]  69%
+ 45/63 [====================>-------]  71%
+ 54/63 [========================>---]  85%
+ 57/63 [=========================>--]  90%
+ 61/63 [===========================>]  96%
+ 63/63 [============================] 100%
+Generating optimized autoload files
+Warning: Ambiguous class resolution, "Pimple\Exception\FrozenServiceException" was found in both "/build/src/system/src/Pimple/Exception/FrozenServiceException.php" and "/build/src/vendor/pimple/pimple/src/Pimple/Exception/FrozenServiceException.php", the first will be used.
+Warning: Ambiguous class resolution, "Pimple\Exception\ExpectedInvokableException" was found in both "/build/src/system/src/Pimple/Exception/ExpectedInvokableException.php" and "/build/src/vendor/pimple/pimple/src/Pimple/Exception/ExpectedInvokableException.php", the first will be used.
+Warning: Ambiguous class resolution, "Pimple\Exception\UnknownIdentifierException" was found in both "/build/src/system/src/Pimple/Exception/UnknownIdentifierException.php" and "/build/src/vendor/pimple/pimple/src/Pimple/Exception/UnknownIdentifierException.php", the first will be used.
+Warning: Ambiguous class resolution, "Pimple\Exception\InvalidServiceIdentifierException" was found in both "/build/src/system/src/Pimple/Exception/InvalidServiceIdentifierException.php" and "/build/src/vendor/pimple/pimple/src/Pimple/Exception/InvalidServiceIdentifierException.php", the first will be used.
+Warning: Ambiguous class resolution, "Pimple\Psr11\ServiceLocator" was found in both "/build/src/system/src/Pimple/Psr11/ServiceLocator.php" and "/build/src/vendor/pimple/pimple/src/Pimple/Psr11/ServiceLocator.php", the first will be used.
+Warning: Ambiguous class resolution, "Pimple\Psr11\Container" was found in both "/build/src/system/src/Pimple/Psr11/Container.php" and "/build/src/vendor/pimple/pimple/src/Pimple/Psr11/Container.php", the first will be used.
+Warning: Ambiguous class resolution, "Pimple\ServiceProviderInterface" was found in both "/build/src/system/src/Pimple/ServiceProviderInterface.php" and "/build/src/vendor/pimple/pimple/src/Pimple/ServiceProviderInterface.php", the first will be used.
+Warning: Ambiguous class resolution, "Pimple\ServiceIterator" was found in both "/build/src/system/src/Pimple/ServiceIterator.php" and "/build/src/vendor/pimple/pimple/src/Pimple/ServiceIterator.php", the first will be used.
+Warning: Ambiguous class resolution, "Pimple\Container" was found in both "/build/src/system/src/Pimple/Container.php" and "/build/src/vendor/pimple/pimple/src/Pimple/Container.php", the first will be used.
+To resolve ambiguity in classes not under your control you can ignore them by path using exclude-from-classmap
+36 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
++ mv /build/upstream-composer.lock composer.lock
++ php /build/composer.phar check-platform-reqs --no-dev
+Checking non-dev platform requirements for packages in the vendor dir
+ext-ctype    *          success provided by symfony/polyfill-ctype
+ext-curl     8.4.28     success
+ext-dom      20031129   success
+ext-gd       8.4.28     success
+ext-iconv    *          success provided by symfony/polyfill-iconv
+ext-json     8.4.28     success
+ext-libxml   8.4.28     success
+ext-mbstring *          success provided by symfony/polyfill-mbstring
+ext-openssl  8.4.28     success
+ext-pcre     8.4.28     success
+ext-zip      1.22.8     success
+php          8.4.28     success
++ php bin/grav --version
+Grav CLI Application 2.0.3
++ tar czf /build/output/grav.tar.gz .

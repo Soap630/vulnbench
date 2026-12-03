@@ -1,0 +1,52 @@
+{
+  "case_id": "C033",
+  "project": "saghul/pycares",
+  "fixed_commit": "ebfd7d71eb8e74bc1057a361ea79a5906db510d4",
+  "source_url": "https://github.com/saghul/pycares/tree/ebfd7d71eb8e74bc1057a361ea79a5906db510d4",
+  "archive_sha256": "9a0be5274c8734280f4da6488b390aa4281d8984b328809aaebb46b09dcf7d34",
+  "dependencies_sha256": "ff34c584a73f7d3e0e8d5829112eec3146d4f39fa520ede3b0f81d47cf45bb36",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "—",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C033.tar",
+    "sha256": "65a92fd4ca931a74ce23f7cf0ebfebec8a9eb29cc027878cb731a15ac7fddebf",
+    "bytes": 4331520
+  },
+  "artifact_sha256": "9bd52d7284c378e9e67b84afca186715ec78f55c4a54ab9db3b7212dfe52da15",
+  "artifacts": [
+    {
+      "name": "./pycares-4.8.0-cp313-cp313-linux_x86_64.whl",
+      "bytes": 574858
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C033",
+    "inputs/C033"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C033",
+    "--kernel",
+    "inputs/C033/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C033/debian-build.ext4",
+    "--source-archive",
+    "inputs/C033/source.tar.gz",
+    "--dependencies",
+    "inputs/C033/dependencies",
+    "--out",
+    "runs/C033"
+  ],
+  "original_build_log_sha256": "ea358e4aa9867bfb379cd32b1b3f244ca4b52aa3b14702bed3335ba21bed934d"
+}

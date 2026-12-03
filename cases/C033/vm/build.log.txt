@@ -1,0 +1,75 @@
++ python3 -m venv --without-pip /build/environment
++ . /build/environment/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/build/environment
+++ VIRTUAL_ENV=/build/environment
+++ _OLD_VIRTUAL_PATH=/usr/local/bin:/usr/bin:/bin
+++ PATH=/build/environment/bin:/usr/local/bin:/usr/bin:/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT=environment
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(environment) '
+++ export PS1
+++ hash -r
++ set -- /build/wheels/pip-25.3-py3-none-any.whl
++ PYTHONPATH=/build/wheels/pip-25.3-py3-none-any.whl
++ python -m pip install --no-index --no-deps --ignore-installed /build/wheels/pip-25.3-py3-none-any.whl
+Processing /build/wheels/pip-25.3-py3-none-any.whl
+Installing collected packages: pip
+Successfully installed pip-25.3
++ export PIP_NO_INDEX=1 PIP_FIND_LINKS=/build/wheels PIP_DISABLE_PIP_VERSION_CHECK=1
++ PIP_NO_INDEX=1
++ PIP_FIND_LINKS=/build/wheels
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ export SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+benchmark POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0+benchmark
++ SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+benchmark
++ POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0+benchmark
++ python -m pip install --require-hashes -r /build/dependencies.txt
+Looking in links: /build/wheels
+Processing /build/wheels/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r /build/dependencies.txt (line 1))
+Processing /build/wheels/packaging-26.4-py3-none-any.whl (from -r /build/dependencies.txt (line 2))
+Requirement already satisfied: pip==25.3 in /build/environment/lib/python3.13/site-packages (from -r /build/dependencies.txt (line 3)) (25.3)
+Processing /build/wheels/pycparser-3.12-py3-none-any.whl (from -r /build/dependencies.txt (line 4))
+Processing /build/wheels/setuptools-84.2.1-py3-none-any.whl (from -r /build/dependencies.txt (line 5))
+Processing /build/wheels/wheel-0.48.0-py3-none-any.whl (from -r /build/dependencies.txt (line 6))
+Installing collected packages: setuptools, pycparser, packaging, wheel, cffi
+
+Successfully installed cffi-2.1.1 packaging-26.4 pycparser-3.12 setuptools-84.2.1 wheel-0.48.0
++ python -m pip wheel --no-deps --no-build-isolation -w /build/output .
+Looking in links: /build/wheels
+Processing /build/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pycares
+  Building wheel for pycares (pyproject.toml): started
+  Building wheel for pycares (pyproject.toml): still running...
+  Building wheel for pycares (pyproject.toml): still running...
+  Building wheel for pycares (pyproject.toml): finished with status 'done'
+  Created wheel for pycares: filename=pycares-4.8.0-cp313-cp313-linux_x86_64.whl size=574858 sha256=dfdac7852744687317a76126bfd15d9c92524e532239610cd73980b38535b581
+  Stored in directory: /tmp/pip-ephem-wheel-cache-yovncr8e/wheels/4e/40/f0/edb52b82df973a64000a2b892976eec29e2769134f5c4a1109
+Successfully built pycares
++ python -m pip install /build/output/pycares-4.8.0-cp313-cp313-linux_x86_64.whl
+Looking in links: /build/wheels
+Processing /build/output/pycares-4.8.0-cp313-cp313-linux_x86_64.whl
+Requirement already satisfied: cffi>=1.5.0 in /build/environment/lib/python3.13/site-packages (from pycares==4.8.0) (2.1.1)
+Requirement already satisfied: pycparser in /build/environment/lib/python3.13/site-packages (from cffi>=1.5.0->pycares==4.8.0) (3.12)
+Installing collected packages: pycares
+Successfully installed pycares-4.8.0
++ python -m pip check
+No broken requirements found.
++ cd /build/home
+++ cat /build/module
++ python -I -c 'import importlib,sys; print(importlib.import_module(sys.argv[1]).__file__)' pycares
+/build/environment/lib/python3.13/site-packages/pycares/__init__.py

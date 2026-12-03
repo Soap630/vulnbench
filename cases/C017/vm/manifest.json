@@ -1,0 +1,52 @@
+{
+  "case_id": "C017",
+  "project": "python-pillow/Pillow",
+  "fixed_commit": "8404ea5fe5df40fc34aa1e51403dd6fce0778b8a",
+  "source_url": "https://github.com/python-pillow/Pillow/tree/8404ea5fe5df40fc34aa1e51403dd6fce0778b8a",
+  "archive_sha256": "69b5fc56ba19deb7b2f842d44eb1ed0c36d08f81d4ab713e0797c36ff2df43f3",
+  "dependencies_sha256": "6360fd689a5ba9028f4a7b36e3ec350b8a22b0a6d8f246831974b03801e73ee3",
+  "scope": "Pillow wheel with native imaging extension, installed dependencies and isolated native import on Debian amd64",
+  "case_platform": "Windows",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C017.tar",
+    "sha256": "a32ed1d6e93dbfcd5f64074bc13d5ec4eea0484a5fad6da5985f1eca211da433",
+    "bytes": 52285440
+  },
+  "artifact_sha256": "20450bd3dfa6eb78a0c0b4de723b8d1318f94805b939be71ff2233ebabdf365d",
+  "artifacts": [
+    {
+      "name": "./pillow-12.3.0.dev0-cp313-cp313-linux_x86_64.whl",
+      "bytes": 1212235
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C017",
+    "inputs/C017"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C017",
+    "--kernel",
+    "inputs/C017/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C017/debian-build.ext4",
+    "--source-archive",
+    "inputs/C017/source.tar.gz",
+    "--dependencies",
+    "inputs/C017/dependencies",
+    "--out",
+    "runs/C017"
+  ],
+  "original_build_log_sha256": "ae6a58129569cc3e821fc86ea143509b787a2e83ceaa4ce7f32cfbdc85b5c59a"
+}

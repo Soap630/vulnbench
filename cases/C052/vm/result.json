@@ -1,0 +1,19 @@
+{
+  "case_id": "C052",
+  "fixed_commit": "947ff1d33f00f940aa68ae2593500291d799d954",
+  "source_sha256": "9e4e2c1d1e53b7adb2b88a2116009d62a9afcbfe1766018f4108e9d83e9749df",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "backend": "uml",
+  "kernel": "7.3.4",
+  "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+  "memory_mib": 1536,
+  "scope": "Production JAR from every Java source and resource using javac --release 8 and the declared SLF4J dependency, with a public class loading check; Gradle release tasks excluded",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "b017deaf4104f87632531cc3951aee49ef5ba37e14f8564a397d1742d11838bb",
+  "rootfs_file": "build-root.ext4",
+  "boot_script_sha256": "cbad0214ac3be87b809bffee1c14363fed1802d58884b5078bf2b5b5b3d64572",
+  "recipe_sha256": "4fc3970c3991e3a401e0cc34398c5bc616625c3c4806dcf235bd16d41d94c490",
+  "artifact_sha256": "c497ab31d4b95e7d0551b19fa105203f3c0a32f868d13a046503ab62869425a6"
+}

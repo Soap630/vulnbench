@@ -1,0 +1,82 @@
++ python3 -m venv --without-pip /build/environment
++ . /build/environment/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/build/environment
+++ VIRTUAL_ENV=/build/environment
+++ _OLD_VIRTUAL_PATH=/usr/local/bin:/usr/bin:/bin
+++ PATH=/build/environment/bin:/usr/local/bin:/usr/bin:/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT=environment
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(environment) '
+++ export PS1
+++ hash -r
++ set -- /build/wheels/pip-25.3-py3-none-any.whl
++ PYTHONPATH=/build/wheels/pip-25.3-py3-none-any.whl
++ python -m pip install --no-index --no-deps --ignore-installed /build/wheels/pip-25.3-py3-none-any.whl
+Processing /build/wheels/pip-25.3-py3-none-any.whl
+Installing collected packages: pip
+Successfully installed pip-25.3
++ export PIP_NO_INDEX=1 PIP_FIND_LINKS=/build/wheels PIP_DISABLE_PIP_VERSION_CHECK=1
++ PIP_NO_INDEX=1
++ PIP_FIND_LINKS=/build/wheels
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ export SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+benchmark POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0+benchmark
++ SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+benchmark
++ POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0+benchmark
++ python -m pip install --require-hashes -r /build/dependencies.txt
+Looking in links: /build/wheels
+Processing /build/wheels/click-8.5.1-py3-none-any.whl (from -r /build/dependencies.txt (line 1))
+Processing /build/wheels/cloudpickle-3.1.3-py3-none-any.whl (from -r /build/dependencies.txt (line 2))
+Processing /build/wheels/defusedxml-0.7.1-py2.py3-none-any.whl (from -r /build/dependencies.txt (line 3))
+Processing /build/wheels/joblib-1.6.0-py3-none-any.whl (from -r /build/dependencies.txt (line 4))
+Processing /build/wheels/packaging-26.4-py3-none-any.whl (from -r /build/dependencies.txt (line 5))
+Requirement already satisfied: pip==25.3 in /build/environment/lib/python3.13/site-packages (from -r /build/dependencies.txt (line 6)) (25.3)
+Processing /build/wheels/regex-2026.12.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 7))
+Processing /build/wheels/setuptools-84.2.1-py3-none-any.whl (from -r /build/dependencies.txt (line 8))
+Processing /build/wheels/tqdm-4.70.1-py3-none-any.whl (from -r /build/dependencies.txt (line 9))
+Processing /build/wheels/wheel-0.48.0-py3-none-any.whl (from -r /build/dependencies.txt (line 10))
+Installing collected packages: tqdm, setuptools, regex, packaging, defusedxml, cloudpickle, click, wheel, joblib
+
+Successfully installed click-8.5.1 cloudpickle-3.1.3 defusedxml-0.7.1 joblib-1.6.0 packaging-26.4 regex-2026.12.2 setuptools-84.2.1 tqdm-4.70.1 wheel-0.48.0
++ python -m pip wheel --no-deps --no-build-isolation -w /build/output .
+Looking in links: /build/wheels
+Processing /build/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: nltk
+  Building wheel for nltk (pyproject.toml): started
+  Building wheel for nltk (pyproject.toml): finished with status 'done'
+  Created wheel for nltk: filename=nltk-3.10.2-py3-none-any.whl size=1740957 sha256=36f1792f83a23b3e40ecc122e98bbcdc8fd0d2acd15206968896ca0879feb06b
+  Stored in directory: /tmp/pip-ephem-wheel-cache-zhf282h8/wheels/4e/40/f0/edb52b82df973a64000a2b892976eec29e2769134f5c4a1109
+Successfully built nltk
++ test -d /build/sdists
++ python -m pip install /build/output/nltk-3.10.2-py3-none-any.whl
+Looking in links: /build/wheels
+Processing /build/output/nltk-3.10.2-py3-none-any.whl
+Requirement already satisfied: defusedxml in /build/environment/lib/python3.13/site-packages (from nltk==3.10.2) (0.7.1)
+Requirement already satisfied: click in /build/environment/lib/python3.13/site-packages (from nltk==3.10.2) (8.5.1)
+Requirement already satisfied: joblib in /build/environment/lib/python3.13/site-packages (from nltk==3.10.2) (1.6.0)
+Requirement already satisfied: regex>=2021.8.3 in /build/environment/lib/python3.13/site-packages (from nltk==3.10.2) (2026.12.2)
+Requirement already satisfied: tqdm in /build/environment/lib/python3.13/site-packages (from nltk==3.10.2) (4.70.1)
+Requirement already satisfied: cloudpickle>=3.0 in /build/environment/lib/python3.13/site-packages (from joblib->nltk==3.10.2) (3.1.3)
+Installing collected packages: nltk
+Successfully installed nltk-3.10.2
++ python -m pip check
+No broken requirements found.
++ cd /build/home
+++ cat /build/module
++ python -I -c 'import importlib,sys; print(importlib.import_module(sys.argv[1]).__file__)' nltk
+/build/environment/lib/python3.13/site-packages/nltk/__init__.py

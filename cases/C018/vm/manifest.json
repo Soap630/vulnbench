@@ -1,0 +1,58 @@
+{
+  "case_id": "C018",
+  "project": "yawkat/lz4-java",
+  "fixed_commit": "dbd86d04b8dd716e1c2bc626be54189997d910da",
+  "source_url": "https://github.com/yawkat/lz4-java/tree/dbd86d04b8dd716e1c2bc626be54189997d910da",
+  "archive_sha256": "6bfd370c52ce019ccbc984381ba0da17278cc2154a372060bf08f8d777634d35",
+  "dependencies_sha256": "1f0ddfa2fb3fc183d63c473fba19b505a14c2ac321afaa206db93231554fe6ce",
+  "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64",
+  "case_platform": "—",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-7.3.4.uml",
+    "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C018.tar",
+    "sha256": "29d79eadbd925f95ec424f0d25c82ee9ed978c7020fd544a2773010ecb9ef09e",
+    "bytes": 256870400
+  },
+  "artifact_sha256": "8884b73937e56ae525c80bfd4c5620972a1af19f9afbc9d230fd5c4737b35b65",
+  "artifacts": [
+    {
+      "name": "./target/lz4-java-0.0.0-sources.jar",
+      "bytes": 108039
+    },
+    {
+      "name": "./target/lz4-java-0.0.0.jar",
+      "bytes": 210046
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C018",
+    "inputs/C018"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C018",
+    "--kernel",
+    "inputs/C018/linux-7.3.4.uml",
+    "--rootfs",
+    "inputs/C018/debian-build.ext4",
+    "--source-archive",
+    "inputs/C018/source.tar.gz",
+    "--dependencies",
+    "inputs/C018/dependencies",
+    "--out",
+    "runs/C018",
+    "--memory-mib",
+    "1536"
+  ],
+  "original_build_log_sha256": "586b2253ca686b4a419c79152d5db0f2645819af91ceee873969dcc7f0ce515e"
+}

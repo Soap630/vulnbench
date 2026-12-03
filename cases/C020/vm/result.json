@@ -1,0 +1,16 @@
+{
+  "case_id": "C020",
+  "fixed_commit": "38400d6ddd79325e956b00ff584cfcc8dd96d536",
+  "source_sha256": "08c0efe731edfe6a6f40752a6db46adc08728bc86f70fe13539c5ee3a9b624da",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "backend": "uml",
+  "kernel": "7.3.4",
+  "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+  "scope": "Windows amd64 executable built in Debian",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "593dfbaa4e568e6a8d4e8ee29e9b334aac265f9b46602473d82d92922416207c",
+  "recipe_sha256": "e512fe8f13dcb8ab73e7acddb2b129e74bb8d7426c7176369c4442522d3f79a0",
+  "artifact_sha256": "7d4f5bd2a5293cb47e87d06306c8f0c8a39dbdad11dbdfe3844e452e5f334dec"
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "C111",
+  "fixed_commit": "8b75434e2c8a082cdeb4971cc6f0ee2bafec45bc",
+  "files": {
+    "dependencies.txt": "cad9898166768763f246bafd0513e7c5ae77c11c75c9cc642daaf364291bb358",
+    "wheels/gitdb-4.0.12-py3-none-any.whl": "67073e15955400952c6565cc3e707c554a4eea2e428946f7a4c162fab9bd9bcf",
+    "wheels/packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "wheels/pip-25.3-py3-none-any.whl": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd",
+    "wheels/setuptools-84.2.1-py3-none-any.whl": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "wheels/smmap-5.0.3-py3-none-any.whl": "c106e05d5a61449cf6ba9a1e650227ecfb141590d2a98412103ff35d89fc7b2f",
+    "wheels/wheel-0.48.0-py3-none-any.whl": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab"
+  }
+}

@@ -1,0 +1,286 @@
++ test -f /build/jdk.tar.gz
++ tar -xf /build/repository.tar.gz -C /build/home
++ export 'MAVEN_OPTS=-Duser.home=/build/home -Xmx1000m'
++ MAVEN_OPTS='-Duser.home=/build/home -Xmx1000m'
++ mvn -v
+Apache Maven 3.9.9
+Maven home: /usr/share/maven
+Java version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.12.118+deb13-cloud-amd64", arch: "amd64", family: "unix"
++ mvn -o -B -ntp -s /build/settings.xml -Dmaven.repo.local=/build/home/repository -Dmaven.test.skip=true -Dmaven.javadoc.skip=true package
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] software.amazon.awssdk.iotdevicesdk:aws-iot-device-sdk             [jar]
+[INFO] software.amazon.awssdk.iotdevicesdk:BasicPubSub                    [jar]
+[INFO] software.amazon.awssdk.iotdevicesdk:Greengrass                     [jar]
+[INFO] software.amazon.awssdk.iotdevicesdk:Jobs                           [jar]
+[INFO] software.amazon.awssdk.iotdevicesdk:PubSubStress                   [jar]
+[INFO] software.amazon.awssdk.iotdevicesdk:RawPubSub                      [jar]
+[INFO] software.amazon.awssdk.iotdevicesdk:Shadow                         [jar]
+[INFO] software.amazon.awssdk.iotdevicesdk:Identity                       [jar]
+[INFO] sdk                                                                [pom]
+[INFO]
+[INFO] -------< software.amazon.awssdk.iotdevicesdk:aws-iot-device-sdk >-------
+[INFO] Building software.amazon.awssdk.iotdevicesdk:aws-iot-device-sdk 1.0.0-SNAPSHOT [1/9]
+[INFO]   from sdk/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- build-helper:3.2.0:add-source (add-sources) @ aws-iot-device-sdk ---
+[INFO] Source directory: /build/src/sdk/greengrass/event-stream-rpc-model/src/main added.
+[INFO] Source directory: /build/src/sdk/greengrass/event-stream-rpc-client/src/main added.
+[INFO] Source directory: /build/src/sdk/greengrass/greengrass-client/src/event-stream-rpc-java/client added.
+[INFO] Source directory: /build/src/sdk/greengrass/greengrass-client/src/event-stream-rpc-java/model added.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ aws-iot-device-sdk ---
+[INFO] skip non existing resourceDirectory /build/src/sdk/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ aws-iot-device-sdk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 222 source files with javac [debug target 1.8] to target/classes
+[WARNING] bootstrap class path not set in conjunction with -source 8
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] /build/src/sdk/greengrass/event-stream-rpc-client/src/main/java/software/amazon/awssdk/eventstreamrpc/EventStreamRPCConnection.java: Some input files use or override a deprecated API.
+[INFO] /build/src/sdk/greengrass/event-stream-rpc-client/src/main/java/software/amazon/awssdk/eventstreamrpc/EventStreamRPCConnection.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/src/sdk/greengrass/event-stream-rpc-client/src/main/java/software/amazon/awssdk/eventstreamrpc/EventStreamRPCClient.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/src/sdk/greengrass/event-stream-rpc-client/src/main/java/software/amazon/awssdk/eventstreamrpc/EventStreamRPCClient.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ aws-iot-device-sdk ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ aws-iot-device-sdk ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:2.17:test (default-test) @ aws-iot-device-sdk ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.1.2:jar (default-jar) @ aws-iot-device-sdk ---
+[INFO] Building jar: /build/src/sdk/target/aws-iot-device-sdk-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] ----------< software.amazon.awssdk.iotdevicesdk:BasicPubSub >-----------
+[INFO] Building software.amazon.awssdk.iotdevicesdk:BasicPubSub 1.0-SNAPSHOT [2/9]
+[INFO]   from samples/BasicPubSub/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ BasicPubSub ---
+[INFO] skip non existing resourceDirectory /build/src/samples/BasicPubSub/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ BasicPubSub ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug target 1.8] to target/classes
+[WARNING] bootstrap class path not set in conjunction with -source 8
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ BasicPubSub ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ BasicPubSub ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:2.17:test (default-test) @ BasicPubSub ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.1.2:jar (default-jar) @ BasicPubSub ---
+[INFO] Building jar: /build/src/samples/BasicPubSub/target/BasicPubSub-1.0-SNAPSHOT.jar
+[INFO]
+[INFO] -----------< software.amazon.awssdk.iotdevicesdk:Greengrass >-----------
+[INFO] Building software.amazon.awssdk.iotdevicesdk:Greengrass 1.0-SNAPSHOT [3/9]
+[INFO]   from samples/Greengrass/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ Greengrass ---
+[INFO] skip non existing resourceDirectory /build/src/samples/Greengrass/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ Greengrass ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug target 1.8] to target/classes
+[WARNING] bootstrap class path not set in conjunction with -source 8
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Greengrass ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ Greengrass ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:2.17:test (default-test) @ Greengrass ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.1.2:jar (default-jar) @ Greengrass ---
+[INFO] Building jar: /build/src/samples/Greengrass/target/Greengrass-1.0-SNAPSHOT.jar
+[INFO]
+[INFO] --------------< software.amazon.awssdk.iotdevicesdk:Jobs >--------------
+[INFO] Building software.amazon.awssdk.iotdevicesdk:Jobs 1.0-SNAPSHOT     [4/9]
+[INFO]   from samples/Jobs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ Jobs ---
+[INFO] skip non existing resourceDirectory /build/src/samples/Jobs/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ Jobs ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug target 1.8] to target/classes
+[WARNING] bootstrap class path not set in conjunction with -source 8
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Jobs ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ Jobs ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:2.17:test (default-test) @ Jobs ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.1.2:jar (default-jar) @ Jobs ---
+[INFO] Building jar: /build/src/samples/Jobs/target/Jobs-1.0-SNAPSHOT.jar
+[INFO]
+[INFO] ----------< software.amazon.awssdk.iotdevicesdk:PubSubStress >----------
+[INFO] Building software.amazon.awssdk.iotdevicesdk:PubSubStress 1.0-SNAPSHOT [5/9]
+[INFO]   from samples/PubSubStress/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ PubSubStress ---
+[INFO] skip non existing resourceDirectory /build/src/samples/PubSubStress/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ PubSubStress ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug target 1.8] to target/classes
+[WARNING] bootstrap class path not set in conjunction with -source 8
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ PubSubStress ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ PubSubStress ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:2.17:test (default-test) @ PubSubStress ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.1.2:jar (default-jar) @ PubSubStress ---
+[INFO] Building jar: /build/src/samples/PubSubStress/target/PubSubStress-1.0-SNAPSHOT.jar
+[INFO]
+[INFO] -----------< software.amazon.awssdk.iotdevicesdk:RawPubSub >------------
+[INFO] Building software.amazon.awssdk.iotdevicesdk:RawPubSub 1.0-SNAPSHOT [6/9]
+[INFO]   from samples/RawPubSub/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ RawPubSub ---
+[INFO] skip non existing resourceDirectory /build/src/samples/RawPubSub/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ RawPubSub ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug target 1.8] to target/classes
+[WARNING] bootstrap class path not set in conjunction with -source 8
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ RawPubSub ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ RawPubSub ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:2.17:test (default-test) @ RawPubSub ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.1.2:jar (default-jar) @ RawPubSub ---
+[INFO] Building jar: /build/src/samples/RawPubSub/target/RawPubSub-1.0-SNAPSHOT.jar
+[INFO]
+[INFO] -------------< software.amazon.awssdk.iotdevicesdk:Shadow >-------------
+[INFO] Building software.amazon.awssdk.iotdevicesdk:Shadow 1.0-SNAPSHOT   [7/9]
+[INFO]   from samples/Shadow/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ Shadow ---
+[INFO] skip non existing resourceDirectory /build/src/samples/Shadow/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ Shadow ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug target 1.8] to target/classes
+[WARNING] bootstrap class path not set in conjunction with -source 8
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Shadow ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ Shadow ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:2.17:test (default-test) @ Shadow ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.1.2:jar (default-jar) @ Shadow ---
+[INFO] Building jar: /build/src/samples/Shadow/target/Shadow-1.0-SNAPSHOT.jar
+[INFO]
+[INFO] ------------< software.amazon.awssdk.iotdevicesdk:Identity >------------
+[INFO] Building software.amazon.awssdk.iotdevicesdk:Identity 1.0-SNAPSHOT [8/9]
+[INFO]   from samples/Identity/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ Identity ---
+[INFO] skip non existing resourceDirectory /build/src/samples/Identity/src/main/resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ Identity ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug target 1.8] to target/classes
+[WARNING] bootstrap class path not set in conjunction with -source 8
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] /build/src/samples/Identity/src/main/java/identity/FleetProvisioningSample.java: /build/src/samples/Identity/src/main/java/identity/FleetProvisioningSample.java uses unchecked or unsafe operations.
+[INFO] /build/src/samples/Identity/src/main/java/identity/FleetProvisioningSample.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Identity ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ Identity ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:2.17:test (default-test) @ Identity ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.1.2:jar (default-jar) @ Identity ---
+[INFO] Building jar: /build/src/samples/Identity/target/Identity-1.0-SNAPSHOT.jar
+[INFO]
+[INFO] --------------< software.amazon.awssdk.iotdevicesdk:sdk >---------------
+[INFO] Building sdk 1.0-SNAPSHOT                                          [9/9]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO]
+[INFO] software.amazon.awssdk.iotdevicesdk:aws-iot-device-sdk 1.0.0-SNAPSHOT SUCCESS [05:18 min]
+[INFO] software.amazon.awssdk.iotdevicesdk:BasicPubSub 1.0-SNAPSHOT SUCCESS [ 14.013 s]
+[INFO] software.amazon.awssdk.iotdevicesdk:Greengrass 1.0-SNAPSHOT SUCCESS [ 10.426 s]
+[INFO] software.amazon.awssdk.iotdevicesdk:Jobs 1.0-SNAPSHOT SUCCESS [  8.543 s]
+[INFO] software.amazon.awssdk.iotdevicesdk:PubSubStress 1.0-SNAPSHOT SUCCESS [ 10.217 s]
+[INFO] software.amazon.awssdk.iotdevicesdk:RawPubSub 1.0-SNAPSHOT SUCCESS [ 11.279 s]
+[INFO] software.amazon.awssdk.iotdevicesdk:Shadow 1.0-SNAPSHOT SUCCESS [  7.818 s]
+[INFO] software.amazon.awssdk.iotdevicesdk:Identity 1.0-SNAPSHOT SUCCESS [  6.621 s]
+[INFO] sdk 1.0-SNAPSHOT ................................... SUCCESS [  0.072 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  06:33 min
+[INFO] Finished at: 2026-12-03T04:19:55Z
+[INFO] ------------------------------------------------------------------------
++ find . -type f '(' -path '*/target/*.jar' -o -path '*/target/*.hpi' ')' '!' -path '*/target/*/*' -exec cp --parents '{}' /build/output/ ';'
+++ find /build/output -type f -print -quit
++ test -n /build/output/sdk/target/aws-iot-device-sdk-1.0.0-SNAPSHOT.jar

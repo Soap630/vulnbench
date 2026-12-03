@@ -1,0 +1,113 @@
++ test -f /build/jdk.tar.gz
++ mkdir -p /build/jdk
++ tar xzf /build/jdk.tar.gz --strip-components=1 -C /build/jdk
++ export JAVA_HOME=/build/jdk PATH=/build/jdk/bin:/usr/local/bin:/usr/bin:/bin
++ JAVA_HOME=/build/jdk
++ PATH=/build/jdk/bin:/usr/local/bin:/usr/bin:/bin
++ tar -xf /build/repository.tar.gz -C /build/home
++ export 'MAVEN_OPTS=-Duser.home=/build/home -Xmx1000m'
++ MAVEN_OPTS='-Duser.home=/build/home -Xmx1000m'
++ mvn -v
+Apache Maven 3.9.9
+Maven home: /usr/share/maven
+Java version: 17.0.21.1, vendor: Azul Systems, Inc., runtime: /build/jdk
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "7.3.4", arch: "amd64", family: "unix"
++ mvn -o -B -ntp -s /build/settings.xml -Dmaven.repo.local=/build/home/repository -Dmaven.test.skip=true -Dmaven.javadoc.skip=true package
+[INFO] Scanning for projects...
+[INFO]
+[INFO] --- me.qoomon:maven-git-versioning-extension:9.11.0 [core extension] ---
+[WARNING] skip - project is not part of a git repository
+[INFO]
+[INFO] ------------------------< at.yawk.lz4:lz4-java >------------------------
+[INFO] Building LZ4 Java Compression 0.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- build-helper:3.6.0:add-source (add-extra-source-roots) @ lz4-java ---
+[INFO] Source directory: /build/src/src/java-unsafe added.
+[INFO] Source directory: /build/src/target/generated-sources/mvel added.
+[INFO]
+[INFO] --- antrun:3.1.0:run (mvel-generate-sources) @ lz4-java ---
+[INFO] Executing tasks
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/lz4/LZ4JavaSafeFastDecompressor.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/lz4/LZ4JavaSafeSafeDecompressor.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/lz4/LZ4JavaUnsafeFastDecompressor.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/lz4/LZ4JavaUnsafeSafeDecompressor.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/lz4/LZ4JavaSafeCompressor.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/lz4/LZ4JavaUnsafeCompressor.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/lz4/LZ4HCJavaSafeCompressor.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/lz4/LZ4HCJavaUnsafeCompressor.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/xxhash/XXHash32JavaSafe.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/xxhash/XXHash32JavaUnsafe.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/xxhash/XXHash64JavaSafe.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/xxhash/XXHash64JavaUnsafe.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/xxhash/StreamingXXHash32JavaSafe.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/xxhash/StreamingXXHash32JavaUnsafe.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/xxhash/StreamingXXHash64JavaSafe.java
+[INFO]      [java] Generating /build/src/target/generated-sources/mvel/net/jpountz/xxhash/StreamingXXHash64JavaUnsafe.java
+[INFO] Executed tasks
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ lz4-java ---
+[INFO] skip non existing resourceDirectory /build/src/src/resources
+[INFO]
+[INFO] --- antrun:3.1.0:run (build-jni-linux) @ lz4-java ---
+[INFO] Executing tasks
+[INFO]     [mkdir] Created dir: /build/src/target/classes/net/jpountz/util/linux/amd64
+[INFO]     [mkdir] Created dir: /build/src/target/native/linux/amd64
+[INFO]      [exec] /build/src/src/jni/net_jpountz_lz4_LZ4JNI.c: In function ‘Java_net_jpountz_lz4_LZ4JNI_LZ4_1decompress_1fast’:
+[INFO]      [exec] /build/src/src/jni/net_jpountz_lz4_LZ4JNI.c:224:3: warning: ‘LZ4_decompress_fast’ is deprecated: This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead [-Wdeprecated-declarations]
+[INFO]      [exec]   224 |   compressed = LZ4_decompress_fast(in + srcOff, out + destOff, destLen);
+[INFO]      [exec]       |   ^~~~~~~~~~
+[INFO]      [exec] In file included from /build/src/src/jni/net_jpountz_lz4_LZ4JNI.c:18:
+[INFO]      [exec] /build/src/src/lz4/lib/lz4.h:863:16: note: declared here
+[INFO]      [exec]   863 | LZ4LIB_API int LZ4_decompress_fast (const char* src, char* dst, int originalSize);
+[INFO]      [exec]       |                ^~~~~~~~~~~~~~~~~~~
+[INFO] Executed tasks
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ lz4-java ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 60 source files with javac [forked debug target 1.7] to target/classes
+[WARNING] [options] bootstrap class path not set in conjunction with -source 7
+[WARNING] [options] source value 7 is obsolete and will be removed in a future release
+[WARNING] [options] target value 7 is obsolete and will be removed in a future release
+[WARNING] [options] To suppress warnings about obsolete options, use -Xlint:-options.
+[WARNING] /build/src/src/java-unsafe/net/jpountz/util/UnsafeUtils.java:[24,15] Unsafe is internal proprietary API and may be removed in a future release
+[WARNING] /build/src/src/java-unsafe/net/jpountz/util/UnsafeUtils.java:[29,23] Unsafe is internal proprietary API and may be removed in a future release
+[WARNING] /build/src/src/java-unsafe/net/jpountz/util/UnsafeUtils.java:[39,24] Unsafe is internal proprietary API and may be removed in a future release
+[WARNING] /build/src/src/java-unsafe/net/jpountz/util/UnsafeUtils.java:[41,16] Unsafe is internal proprietary API and may be removed in a future release
+[INFO]
+[INFO] --- bnd:7.1.0:bnd-process (default) @ lz4-java ---
+[WARNING] /build/src/lz4-java.bnd [0:0]: Unknown directive 'version:' for namespace 'net.jpountz.lz4' in 'Export-Package'. Allowed directives are [uses:,mandatory:,include:,exclude:,-import:], and 'x-*'.
+[WARNING] /build/src/lz4-java.bnd [0:0]: Unknown directive 'version:' for namespace 'net.jpountz.util' in 'Export-Package'. Allowed directives are [uses:,mandatory:,include:,exclude:,-import:], and 'x-*'.
+[WARNING] /build/src/lz4-java.bnd [0:0]: Unknown directive 'version:' for namespace 'net.jpountz.util.linux.amd64' in 'Export-Package'. Allowed directives are [uses:,mandatory:,include:,exclude:,-import:], and 'x-*'.
+[WARNING] /build/src/lz4-java.bnd [0:0]: Unknown directive 'version:' for namespace 'net.jpountz.xxhash' in 'Export-Package'. Allowed directives are [uses:,mandatory:,include:,exclude:,-import:], and 'x-*'.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lz4-java ---
+[INFO] Not copying test resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ lz4-java ---
+[INFO] Not compiling test sources
+[INFO]
+[INFO] --- surefire:3.2.5:test (default-test) @ lz4-java ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ lz4-java ---
+[INFO] Building jar: /build/src/target/lz4-java-0.0.0.jar
+[INFO]
+[INFO] --- source:3.2.0:jar-no-fork (attach-sources) @ lz4-java ---
+[INFO] Building jar: /build/src/target/lz4-java-0.0.0-sources.jar
+[INFO]
+[INFO] --- javadoc:3.1.1:jar (attach-javadocs) @ lz4-java ---
+[INFO] Skipping javadoc generation
+[INFO]
+[INFO] --- gradle-module-metadata:1.2:gmm (default) @ lz4-java ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:02 min
+[INFO] Finished at: 2026-12-03T04:08:03Z
+[INFO] ------------------------------------------------------------------------
++ find . -type f '(' -path '*/target/*.jar' -o -path '*/target/*.hpi' ')' '!' -path '*/target/*/*' -exec cp --parents '{}' /build/output/ ';'
+++ find /build/output -type f -print -quit
++ test -n /build/output/target/lz4-java-0.0.0-sources.jar

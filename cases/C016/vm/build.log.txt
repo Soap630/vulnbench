@@ -1,0 +1,106 @@
++ python3 -m venv --without-pip /build/environment
++ . /build/environment/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/build/environment
+++ VIRTUAL_ENV=/build/environment
+++ _OLD_VIRTUAL_PATH=/usr/local/bin:/usr/bin:/bin
+++ PATH=/build/environment/bin:/usr/local/bin:/usr/bin:/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT=environment
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(environment) '
+++ export PS1
+++ hash -r
++ set -- /build/wheels/pip-25.3-py3-none-any.whl
++ PYTHONPATH=/build/wheels/pip-25.3-py3-none-any.whl
++ python -m pip install --no-index --no-deps --ignore-installed /build/wheels/pip-25.3-py3-none-any.whl
+Processing /build/wheels/pip-25.3-py3-none-any.whl
+Installing collected packages: pip
+Successfully installed pip-25.3
++ export PIP_NO_INDEX=1 PIP_FIND_LINKS=/build/wheels PIP_DISABLE_PIP_VERSION_CHECK=1
++ PIP_NO_INDEX=1
++ PIP_FIND_LINKS=/build/wheels
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ export SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+benchmark POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0+benchmark
++ SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+benchmark
++ POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0+benchmark
++ python -m pip install --require-hashes -r /build/dependencies.txt
+Looking in links: /build/wheels
+Processing /build/wheels/JpegIPTC-1.5-py3-none-any.whl (from -r /build/dependencies.txt (line 1))
+Processing /build/wheels/colorama-0.4.6-py2.py3-none-any.whl (from -r /build/dependencies.txt (line 2))
+Processing /build/wheels/libthumbor-2.0.2-py3-none-any.whl (from -r /build/dependencies.txt (line 3))
+Processing /build/wheels/packaging-26.4-py3-none-any.whl (from -r /build/dependencies.txt (line 4))
+Processing /build/wheels/piexif-1.1.3-py2.py3-none-any.whl (from -r /build/dependencies.txt (line 5))
+Processing /build/wheels/pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /build/dependencies.txt (line 6))
+Requirement already satisfied: pip==25.3 in /build/environment/lib/python3.13/site-packages (from -r /build/dependencies.txt (line 7)) (25.3)
+Processing /build/wheels/pytz-2026.6-py2.py3-none-any.whl (from -r /build/dependencies.txt (line 8))
+Processing /build/wheels/setuptools-84.2.1-py3-none-any.whl (from -r /build/dependencies.txt (line 9))
+Processing /build/wheels/six-1.17.0-py2.py3-none-any.whl (from -r /build/dependencies.txt (line 10))
+Processing /build/wheels/statsd-4.0.1-py2.py3-none-any.whl (from -r /build/dependencies.txt (line 11))
+Processing /build/wheels/thumbor_plugins_gifv-0.1.5-py3-none-any.whl (from -r /build/dependencies.txt (line 12))
+Processing /build/wheels/tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from -r /build/dependencies.txt (line 13))
+Processing /build/wheels/webcolors-1.13-py3-none-any.whl (from -r /build/dependencies.txt (line 14))
+Processing /build/wheels/wheel-0.48.0-py3-none-any.whl (from -r /build/dependencies.txt (line 15))
+Installing collected packages: statsd, pytz, JpegIPTC, webcolors, tornado, six, setuptools, pillow, piexif, packaging, colorama, wheel, thumbor-plugins-gifv, libthumbor
+
+Successfully installed JpegIPTC-1.5 colorama-0.4.6 libthumbor-2.0.2 packaging-26.4 piexif-1.1.3 pillow-12.3.0 pytz-2026.6 setuptools-84.2.1 six-1.17.0 statsd-4.0.1 thumbor-plugins-gifv-0.1.5 tornado-6.6.2 webcolors-1.13 wheel-0.48.0
++ python -m pip wheel --no-deps --no-build-isolation -w /build/output .
+Looking in links: /build/wheels
+Processing /build/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: thumbor
+  Building wheel for thumbor (pyproject.toml): started
+  Building wheel for thumbor (pyproject.toml): still running...
+  Building wheel for thumbor (pyproject.toml): finished with status 'done'
+  Created wheel for thumbor: filename=thumbor-7.7.7-cp313-cp313-linux_x86_64.whl size=8276472 sha256=ee0eccf0b0d66fc6ccc270b466d5971f179f9f307e888f4b15848435744b5b8f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-lzlzu1y4/wheels/4e/40/f0/edb52b82df973a64000a2b892976eec29e2769134f5c4a1109
+Successfully built thumbor
++ test -d /build/sdists
++ python -m pip wheel --no-deps --no-build-isolation -w /build/wheels /build/sdists/derpconf-0.8.4.tar.gz
+Looking in links: /build/wheels
+Processing /build/sdists/derpconf-0.8.4.tar.gz
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: derpconf
+  Building wheel for derpconf (pyproject.toml): started
+  Building wheel for derpconf (pyproject.toml): finished with status 'done'
+  Created wheel for derpconf: filename=derpconf-0.8.4-py3-none-any.whl size=5607 sha256=015c3f49fe98874b049a5dfb33984e73083586436529850cbf37e22108028054
+  Stored in directory: /build/home/.cache/pip/wheels/54/71/3f/ae1314cc2d8dc953e407c4b2030971b6f61357917a91451f75
+Successfully built derpconf
++ python -m pip install /build/output/thumbor-7.7.7-cp313-cp313-linux_x86_64.whl
+Looking in links: /build/wheels
+Processing /build/output/thumbor-7.7.7-cp313-cp313-linux_x86_64.whl
+Requirement already satisfied: colorama<1.0.0,>=0.4.6 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (0.4.6)
+Processing /build/wheels/derpconf-0.8.4-py3-none-any.whl (from thumbor==7.7.7)
+Requirement already satisfied: JpegIPTC<2.0.0,>=1.5 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (1.5)
+Requirement already satisfied: libthumbor<3.0.0,>=2.0.2 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (2.0.2)
+Requirement already satisfied: piexif<2.0.0,>=1.1.3 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (1.1.3)
+Requirement already satisfied: Pillow<13.0.0,>=10.4.0 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (12.3.0)
+Requirement already satisfied: pytz<2027.0.0,>=2023.3.post1 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (2026.6)
+Requirement already satisfied: statsd<5.0.0,>=4.0.1 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (4.0.1)
+Requirement already satisfied: thumbor-plugins-gifv<1.0.0,>=0.1.5 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (0.1.5)
+Requirement already satisfied: tornado<7.0.0,>=6.4 in /build/environment/lib/python3.13/site-packages (from thumbor==7.7.7) (6.6.2)
+Requirement already satisfied: six in /build/environment/lib/python3.13/site-packages (from derpconf<1.0.0,>=0.8.4->thumbor==7.7.7) (1.17.0)
+Requirement already satisfied: webcolors==1.*,>=1.13.0 in /build/environment/lib/python3.13/site-packages (from thumbor-plugins-gifv<1.0.0,>=0.1.5->thumbor==7.7.7) (1.13)
+Installing collected packages: derpconf, thumbor
+
+Successfully installed derpconf-0.8.4 thumbor-7.7.7
++ python -m pip check
+No broken requirements found.
++ cd /build/home
+++ cat /build/module
++ python -I -c 'import importlib,sys; print(importlib.import_module(sys.argv[1]).__file__)' thumbor
+/build/environment/lib/python3.13/site-packages/thumbor/__init__.py

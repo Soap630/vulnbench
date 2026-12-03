@@ -1,0 +1,52 @@
+{
+  "case_id": "C039",
+  "project": "isaacs/node-tar",
+  "fixed_commit": "d56f790bda9fea807dd80c5083f24771dbdd6eb1",
+  "source_url": "https://github.com/isaacs/node-tar/tree/d56f790bda9fea807dd80c5083f24771dbdd6eb1",
+  "archive_sha256": "c1ad72687f0c098230b55dd23f85ed7a52022a624d18e9e088356a94d432d056",
+  "dependencies_sha256": "9e76ef2d292cec5c742506e08c187e74b49df2197852c599eb5cba891dff3efb",
+  "scope": "Install dependencies and package the npm distribution on Linux amd64",
+  "case_platform": "桌面文件系统",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-7.3.4.uml",
+    "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C039.tar",
+    "sha256": "672cc674f73b286d42d5a2528f8f16a89ed5f4dd220ac3a1f11926649c0eae6d",
+    "bytes": 37232640
+  },
+  "artifact_sha256": "4ef8886aa76615136882f4da60330f257d9dbd393d5ceea3c1e011dd3e617d16",
+  "artifacts": [
+    {
+      "name": "./tar-5.0.9.tgz",
+      "bytes": 40573
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C039",
+    "inputs/C039"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C039",
+    "--kernel",
+    "inputs/C039/linux-7.3.4.uml",
+    "--rootfs",
+    "inputs/C039/debian-build.ext4",
+    "--source-archive",
+    "inputs/C039/source.tar.gz",
+    "--dependencies",
+    "inputs/C039/dependencies",
+    "--out",
+    "runs/C039"
+  ],
+  "original_build_log_sha256": "8592f2b7f04bb1c37dbbaf42fca7097096341dacc69338059e5e35cced794871"
+}

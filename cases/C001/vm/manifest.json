@@ -1,0 +1,52 @@
+{
+  "case_id": "C001",
+  "project": "brettwooldridge/NuProcess",
+  "fixed_commit": "29bc09de561bf00ff9bf77123756363a9709f868",
+  "source_url": "https://github.com/brettwooldridge/NuProcess/tree/29bc09de561bf00ff9bf77123756363a9709f868",
+  "archive_sha256": "cee0df7c9d0cf12e15dc0acf9af66339f7ffed0d67b1016a42263ab298dc54e0",
+  "dependencies_sha256": "6abafce728869cdbbae318b2bd0abf3a7ed243fd0535b3c3ec73ec0c464c3abc",
+  "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64",
+  "case_platform": "Unix/POSIX 或其他 Unix 系统",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-7.3.4.uml",
+    "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C001.tar",
+    "sha256": "7919e46fe41dfcf56dfaf5c29d7b685269f2c54b4e5803188fb5101be1bb967e",
+    "bytes": 223918080
+  },
+  "artifact_sha256": "4778bcff3757c3bbb4372e0ad12910de69150e0c6d1dd93fd86885c16c92846d",
+  "artifacts": [
+    {
+      "name": "./target/nuprocess-2.0.5-SNAPSHOT.jar",
+      "bytes": 92828
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C001",
+    "inputs/C001"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C001",
+    "--kernel",
+    "inputs/C001/linux-7.3.4.uml",
+    "--rootfs",
+    "inputs/C001/debian-build.ext4",
+    "--source-archive",
+    "inputs/C001/source.tar.gz",
+    "--dependencies",
+    "inputs/C001/dependencies",
+    "--out",
+    "runs/C001"
+  ],
+  "original_build_log_sha256": "d80fdf7081cc159b48465567a64b748d0ab0cabe9d46d423aa16bc70cb0875db"
+}

@@ -1,0 +1,48 @@
++ test -d /build/x11
++ read -r target
++ test -f /build/npm-cache.tar.gz
++ test package = ts
++ npm pack --ignore-scripts --pack-destination /build/output
+npm notice
+npm notice 📦  systeminformation@5.30.8
+npm notice === Tarball Contents ===
+npm notice 1.1kB   LICENSE
+npm notice 128.5kB README.md
+npm notice 8.2kB   lib/audio.js
+npm notice 15.6kB  lib/battery.js
+npm notice 11.4kB  lib/bluetooth.js
+npm notice 36.5kB  lib/bluetoothVendors.js
+npm notice 4.2kB   lib/cli.js
+npm notice 71.2kB  lib/cpu.js
+npm notice 26.8kB  lib/docker.js
+npm notice 7.9kB   lib/dockerSocket.js
+npm notice 64.7kB  lib/filesystem.js
+npm notice 49.6kB  lib/graphics.js
+npm notice 28.3kB  lib/index.d.ts
+npm notice 15.9kB  lib/index.js
+npm notice 7.7kB   lib/internet.js
+npm notice 25.9kB  lib/memory.js
+npm notice 72.5kB  lib/network.js
+npm notice 48.5kB  lib/osinfo.js
+npm notice 7.2kB   lib/printer.js
+npm notice 52.2kB  lib/processes.js
+npm notice 35.5kB  lib/system.js
+npm notice 10.6kB  lib/usb.js
+npm notice 13.2kB  lib/users.js
+npm notice 65.0kB  lib/util.js
+npm notice 4.9kB   lib/virtualbox.js
+npm notice 29.3kB  lib/wifi.js
+npm notice 1.9kB   package.json
+npm notice === Tarball Details ===
+npm notice name:          systeminformation
+npm notice version:       5.30.8
+npm notice filename:      systeminformation-5.30.8.tgz
+npm notice package size:  150.2 kB
+npm notice unpacked size: 844.2 kB
+npm notice shasum:        eb45854335571fef6ca3043fedbe280555a34f69
+npm notice integrity:     sha512-8DKNzQEGW7a+R[...]32xnSH/SHHjlQ==
+npm notice total files:   27
+npm notice
+systeminformation-5.30.8.tgz
+++ ls /build/output/systeminformation-5.30.8.tgz
++ test -n /build/output/systeminformation-5.30.8.tgz

@@ -1,0 +1,14 @@
+{
+  "case_id": "C001",
+  "fixed_commit": "29bc09de561bf00ff9bf77123756363a9709f868",
+  "source_sha256": "cee0df7c9d0cf12e15dc0acf9af66339f7ffed0d67b1016a42263ab298dc54e0",
+  "guest": "Debian 13 amd64 (User Mode Linux)",
+  "kernel": "7.3.4",
+  "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "6abafce728869cdbbae318b2bd0abf3a7ed243fd0535b3c3ec73ec0c464c3abc",
+  "recipe_sha256": "118442e1bdeefe4fc43b4c692e506912aa1015afd30e6a830eb548bddf7bbc68",
+  "artifact_sha256": "4778bcff3757c3bbb4372e0ad12910de69150e0c6d1dd93fd86885c16c92846d"
+}

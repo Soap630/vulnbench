@@ -1,0 +1,52 @@
+{
+  "case_id": "C046",
+  "project": "nltk/nltk",
+  "fixed_commit": "1a3cd1764ab3deb084fb66d0ffb4873717659538",
+  "source_url": "https://github.com/nltk/nltk/tree/1a3cd1764ab3deb084fb66d0ffb4873717659538",
+  "archive_sha256": "649afddc36555f2fce810acd2f14d8b48905b2fb83827581b42fd2cce641b011",
+  "dependencies_sha256": "ae5f825ea249f3609cd0bf53c19652428f7daa9906806dd3ca42d1fb08927cbc",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "桌面操作系统",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-minimal.ext4",
+    "rootfs_sha256": "ee21a7c2f12e10bd4f0754deab841bf7cd133a50c9d8e1feddecf23efd3f18ac"
+  },
+  "release_asset": {
+    "name": "C046.tar",
+    "sha256": "53b91fe598617eaa7c733baf719200806ec02bdfb198dad6dc8c8c83cefa5e59",
+    "bytes": 8990720
+  },
+  "artifact_sha256": "e2cde7149545ebe2491cd1ff758e6d85922e7d87cc310801d0109374ea4a0cbc",
+  "artifacts": [
+    {
+      "name": "./nltk-3.10.2-py3-none-any.whl",
+      "bytes": 1726102
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C046",
+    "inputs/C046"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C046",
+    "--kernel",
+    "inputs/C046/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C046/debian-minimal.ext4",
+    "--source-archive",
+    "inputs/C046/source.tar.gz",
+    "--dependencies",
+    "inputs/C046/dependencies",
+    "--out",
+    "runs/C046"
+  ],
+  "original_build_log_sha256": "66d3c83febf3a637f3a4ed6ebe9a12bae089d128645f3e95428fe7553880f52d"
+}

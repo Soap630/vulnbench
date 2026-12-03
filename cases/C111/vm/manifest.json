@@ -1,0 +1,52 @@
+{
+  "case_id": "C111",
+  "project": "gitpython-developers/GitPython",
+  "fixed_commit": "8b75434e2c8a082cdeb4971cc6f0ee2bafec45bc",
+  "source_url": "https://github.com/gitpython-developers/GitPython/tree/8b75434e2c8a082cdeb4971cc6f0ee2bafec45bc",
+  "archive_sha256": "596cbb397c77416f067a9f56e94ea053883380f03596cdfe3c04095baf619292",
+  "dependencies_sha256": "e26c7ce9130fcb1a80695c9e2acb552b19a5de1d36b2460dc4e741bdfba70e53",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Windows",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C111.tar",
+    "sha256": "852754f31f89fa5bebfa1b4e403dd7f28e6824640da13ba772c9379f76d10a38",
+    "bytes": 4034560
+  },
+  "artifact_sha256": "901e3180dc9eb8301f185f1d95b5191cc78b5faecad3286a070eefe55f0751b7",
+  "artifacts": [
+    {
+      "name": "./gitpython-3.1.32-py3-none-any.whl",
+      "bytes": 188803
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C111",
+    "inputs/C111"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C111",
+    "--kernel",
+    "inputs/C111/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C111/debian-build.ext4",
+    "--source-archive",
+    "inputs/C111/source.tar.gz",
+    "--dependencies",
+    "inputs/C111/dependencies",
+    "--out",
+    "runs/C111"
+  ],
+  "original_build_log_sha256": "81521e01c0041f94ae59613ad0aba3ab5a694b164ef8b26bc81d26964b474812"
+}

@@ -1,0 +1,58 @@
+{
+  "case_id": "C024",
+  "project": "luben/zstd-jni",
+  "fixed_commit": "b74ab242d640c40897e62aab4c744ddfad1f915f",
+  "source_url": "https://github.com/luben/zstd-jni/tree/b74ab242d640c40897e62aab4c744ddfad1f915f",
+  "archive_sha256": "ac15c78f492986485c3cd68cfb450dde9ade12204d5937d3866888c338f23b87",
+  "dependencies_sha256": "51692bf2164b44ffe354c5bd1ff8529a8f5b0290c829d7078c11d38b05280b35",
+  "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip",
+  "case_platform": "—",
+  "image": {
+    "backend": "qemu",
+    "kernel": "qemu-linux",
+    "kernel_sha256": "fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1",
+    "initrd": "qemu-initrd",
+    "initrd_sha256": "e69e59d1c9f111563cd2efb194809f517747769e6a07818a5dc7f7271ab18aab"
+  },
+  "release_asset": {
+    "name": "C024.tar",
+    "sha256": "dcdc56bca7714593b7562ab57742f7ae3897eaad1cb38210000acfda50fb92ef",
+    "bytes": 12206080
+  },
+  "artifact_sha256": "1e8b366a38212c81cc3f6d35e7b16ca6410c359b90b9246de97a6b10fcc4221c",
+  "artifacts": [
+    {
+      "name": "./zstd-jni-1.5.7-13-linux-amd64.jar",
+      "bytes": 285203
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C024",
+    "inputs/C024"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C024",
+    "--kernel",
+    "inputs/C024/qemu-linux",
+    "--rootfs",
+    "inputs/C024/debian-build.ext4",
+    "--source-archive",
+    "inputs/C024/source.tar.gz",
+    "--dependencies",
+    "inputs/C024/dependencies",
+    "--out",
+    "runs/C024",
+    "--initrd",
+    "inputs/C024/qemu-initrd",
+    "--memory-mib",
+    "2048"
+  ],
+  "original_build_log_sha256": "d6783b639e10472e8027d1d6f80632e91a7cc1485dd2fb2d4feb9aa6b1b7a83e"
+}

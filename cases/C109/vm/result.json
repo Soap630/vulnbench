@@ -1,0 +1,19 @@
+{
+  "case_id": "C109",
+  "fixed_commit": "b67d3715eec881038ccbaace2f2711419ac3e107",
+  "source_sha256": "494e54147634b4b0d57cdc1cc21d94860c23de874837c2a196e65320524a2160",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "backend": "uml",
+  "kernel": "6.12.101",
+  "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+  "memory_mib": 1536,
+  "scope": "Install dependencies and package the npm distribution on Linux amd64",
+  "build_status": "passed",
+  "vm_exit_code": 0,
+  "build_exit_code": "0",
+  "dependencies_sha256": "217e0bf60490a6bf079269211a7f14cfcb72abe72e3fdfcd5c8f7da9e985341b",
+  "rootfs_file": "debian-build.ext4",
+  "boot_script_sha256": "cbad0214ac3be87b809bffee1c14363fed1802d58884b5078bf2b5b5b3d64572",
+  "recipe_sha256": "e9f365ded67fbbbb16659cca5dda1e6f554383397816ddab4cdac731eded52ee",
+  "artifact_sha256": "0495fd7a329561bd4e1f9bc3b4639c4f32bf70567baf522a278f788dc23c874b"
+}

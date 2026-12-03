@@ -1,0 +1,52 @@
+{
+  "case_id": "C010",
+  "project": "jzeuzs/thread-amount",
+  "fixed_commit": "28860d4a38286609cb884c13b5b7941edc2390e5",
+  "source_url": "https://github.com/jzeuzs/thread-amount/tree/28860d4a38286609cb884c13b5b7941edc2390e5",
+  "archive_sha256": "b61f05076bc1d51efd08d0f3760d1469e53d641adbff2df1f1c960783c90b33f",
+  "dependencies_sha256": "ca511ec132ec957e815440f3e0b3a7b99b759b6696dce8c36b46fa7af9a4ac0f",
+  "scope": "Release Rust library for Linux amd64",
+  "case_platform": "Windows、macOS",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C010.tar",
+    "sha256": "6667abc507588f4a15e8c123794cb367350c5240d90177e55102de2dd34e9493",
+    "bytes": 11243520
+  },
+  "artifact_sha256": "065bfe0b2132354dfbc402c7e77cccdcd40eb592f4fa18479f82a52741264bd7",
+  "artifacts": [
+    {
+      "name": "./libthread_amount.rlib",
+      "bytes": 31142
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C010",
+    "inputs/C010"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C010",
+    "--kernel",
+    "inputs/C010/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C010/debian-build.ext4",
+    "--source-archive",
+    "inputs/C010/source.tar.gz",
+    "--dependencies",
+    "inputs/C010/dependencies",
+    "--out",
+    "runs/C010"
+  ],
+  "original_build_log_sha256": "13c06c333b74296c67582eb8cca10070ec9643e11d98365581e350bb955db613"
+}

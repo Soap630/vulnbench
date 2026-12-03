@@ -1,0 +1,52 @@
+{
+  "case_id": "C084",
+  "project": "bitbonsai/mcpvault",
+  "fixed_commit": "b9ea91a1c6d6adfec3e9e0483d9d79669e927fa8",
+  "source_url": "https://github.com/bitbonsai/mcpvault/tree/b9ea91a1c6d6adfec3e9e0483d9d79669e927fa8",
+  "archive_sha256": "ce5308562e97de9d6892b22f24bfe4ee3958481646f8a3cca950f2bbce5f2e38",
+  "dependencies_sha256": "2e5f0f22c1fcb84e603e5014d1421fa94bf3a5b13eca42f5b312299ffb7365b9",
+  "scope": "Install dependencies and package the npm distribution on Linux amd64",
+  "case_platform": "Windows、macOS",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C084.tar",
+    "sha256": "bdf206848a2df3fba8c90e9e2b43711c247cfee3a8df20d1393b144934c3b869",
+    "bytes": 33648640
+  },
+  "artifact_sha256": "b9b93b665848cb1297c84211448522c0aadc20d56fc266ef241bd6bffed00fae",
+  "artifacts": [
+    {
+      "name": "./bitbonsai-mcpvault-0.11.4.tgz",
+      "bytes": 29521
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C084",
+    "inputs/C084"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C084",
+    "--kernel",
+    "inputs/C084/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C084/debian-build.ext4",
+    "--source-archive",
+    "inputs/C084/source.tar.gz",
+    "--dependencies",
+    "inputs/C084/dependencies",
+    "--out",
+    "runs/C084"
+  ],
+  "original_build_log_sha256": "03a880e752666995ac230475cbb136a537b455a54462de6f79d76de96ac75789"
+}

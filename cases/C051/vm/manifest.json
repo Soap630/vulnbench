@@ -1,0 +1,52 @@
+{
+  "case_id": "C051",
+  "project": "SepineTam/mcp-for-stata",
+  "fixed_commit": "e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+  "source_url": "https://github.com/SepineTam/mcp-for-stata/tree/e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+  "archive_sha256": "55ba031340d8b280725754094e4b6b115a8e34c844e2d5b2b5f28e3e6547e5a5",
+  "dependencies_sha256": "dc830aad34cb17c8de48169b7682d8afaced9b73ae739bc9a6ea2957494e2549",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Unix、Windows 分派",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-minimal.ext4",
+    "rootfs_sha256": "ee21a7c2f12e10bd4f0754deab841bf7cd133a50c9d8e1feddecf23efd3f18ac"
+  },
+  "release_asset": {
+    "name": "C051.tar",
+    "sha256": "09c1415a1888e0ade328fafbdb9e4e589edffdbf9ac62df4c4864b5241511e97",
+    "bytes": 49489920
+  },
+  "artifact_sha256": "d1a5985f9523dce635ecc4546c8c4d07ff99a0a490b0c456b00c752a14ab1332",
+  "artifacts": [
+    {
+      "name": "./stata_mcp-1.17.2-py3-none-any.whl",
+      "bytes": 139060
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C051",
+    "inputs/C051"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C051",
+    "--kernel",
+    "inputs/C051/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C051/debian-minimal.ext4",
+    "--source-archive",
+    "inputs/C051/source.tar.gz",
+    "--dependencies",
+    "inputs/C051/dependencies",
+    "--out",
+    "runs/C051"
+  ],
+  "original_build_log_sha256": "0ed66d4ae99d3ab432864a5d0ab2939c846daafd7611b22c9b2831c7cdef89a8"
+}

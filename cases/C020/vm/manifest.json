@@ -1,0 +1,52 @@
+{
+  "case_id": "C020",
+  "project": "github/git-sizer",
+  "fixed_commit": "38400d6ddd79325e956b00ff584cfcc8dd96d536",
+  "source_url": "https://github.com/github/git-sizer/tree/38400d6ddd79325e956b00ff584cfcc8dd96d536",
+  "archive_sha256": "08c0efe731edfe6a6f40752a6db46adc08728bc86f70fe13539c5ee3a9b624da",
+  "dependencies_sha256": "593dfbaa4e568e6a8d4e8ee29e9b334aac265f9b46602473d82d92922416207c",
+  "scope": "Windows amd64 executable built in Debian",
+  "case_platform": "Windows",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-7.3.4.uml",
+    "kernel_sha256": "70f313be8f9286f9f218b9a056bab36ef6375ab0acb130f94d82a48009204be1",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "release_asset": {
+    "name": "C020.tar",
+    "sha256": "53fd2d65ff38f9f1fd4291ea470e29305ed27ff1c126fb174a55704b7468bba0",
+    "bytes": 69775360
+  },
+  "artifact_sha256": "7d4f5bd2a5293cb47e87d06306c8f0c8a39dbdad11dbdfe3844e452e5f334dec",
+  "artifacts": [
+    {
+      "name": "./git-sizer.exe",
+      "bytes": 4483584
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C020",
+    "inputs/C020"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C020",
+    "--kernel",
+    "inputs/C020/linux-7.3.4.uml",
+    "--rootfs",
+    "inputs/C020/debian-build.ext4",
+    "--source-archive",
+    "inputs/C020/source.tar.gz",
+    "--dependencies",
+    "inputs/C020/dependencies",
+    "--out",
+    "runs/C020"
+  ],
+  "original_build_log_sha256": "d79e7dca10296dd4336cdcf7b2b847c7d74b413c6376c117cecc7992265b7606"
+}

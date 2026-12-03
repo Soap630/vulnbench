@@ -1,0 +1,62 @@
++ test -f /build/jdk.tar.gz
++ mkdir -p /build/jdk
++ tar xzf /build/jdk.tar.gz --strip-components=1 -C /build/jdk
++ export JAVA_HOME=/build/jdk PATH=/build/jdk/bin:/usr/local/bin:/usr/bin:/bin
++ JAVA_HOME=/build/jdk
++ PATH=/build/jdk/bin:/usr/local/bin:/usr/bin:/bin
++ tar -xf /build/repository.tar.gz -C /build/home
++ export 'MAVEN_OPTS=-Duser.home=/build/home -Xmx1000m'
++ MAVEN_OPTS='-Duser.home=/build/home -Xmx1000m'
++ mvn -v
+Apache Maven 3.9.9
+Maven home: /usr/share/maven
+Java version: 17.0.21.1, vendor: Azul Systems, Inc., runtime: /build/jdk
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "7.3.4", arch: "amd64", family: "unix"
++ mvn -o -B -ntp -s /build/settings.xml -Dmaven.repo.local=/build/home/repository -DskipTests package
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------------< com.zaxxer:nuprocess >------------------------
+[INFO] Building NuProcess 2.0.5-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] -------------------------------[ bundle ]-------------------------------
+[INFO]
+[INFO] --- resources:3.2.0:resources (default-resources) @ nuprocess ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /build/src/src/main/resources
+[INFO]
+[INFO] --- compiler:3.10.1:compile (default-compile) @ nuprocess ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 35 source files to /build/src/target/classes
+[INFO] /build/src/src/main/java/com/zaxxer/nuprocess/internal/LibC.java: Some input files use or override a deprecated API.
+[INFO] /build/src/src/main/java/com/zaxxer/nuprocess/internal/LibC.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/src/src/main/java/com/zaxxer/nuprocess/osx/LibKevent.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/src/src/main/java/com/zaxxer/nuprocess/osx/LibKevent.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ nuprocess ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /build/src/src/test/resources
+[INFO]
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ nuprocess ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 11 source files to /build/src/target/test-classes
+[INFO] /build/src/src/test/java/com/zaxxer/nuprocess/FastExitingProcessTest.java: /build/src/src/test/java/com/zaxxer/nuprocess/FastExitingProcessTest.java uses or overrides a deprecated API.
+[INFO] /build/src/src/test/java/com/zaxxer/nuprocess/FastExitingProcessTest.java: Recompile with -Xlint:deprecation for details.
+[INFO]
+[INFO] --- surefire:2.22.2:test (default-test) @ nuprocess ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- bundle:5.1.4:bundle (default-bundle) @ nuprocess ---
+[INFO] Building bundle: /build/src/target/nuprocess-2.0.5-SNAPSHOT.jar
+[INFO] Writing manifest: /build/src/target/classes/META-INF/MANIFEST.MF
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  26.439 s
+[INFO] Finished at: 2026-12-03T03:41:10Z
+[INFO] ------------------------------------------------------------------------
++ find . -type f '(' -path '*/target/*.jar' -o -path '*/target/*.hpi' ')' '!' -path '*/target/*/*' -exec cp --parents '{}' /build/output/ ';'
+++ find /build/output -type f -print -quit
++ test -n /build/output/target/nuprocess-2.0.5-SNAPSHOT.jar

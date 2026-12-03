@@ -1,0 +1,109 @@
+++ cat version
++ version=1.5.7-13
++ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
++ JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
++ test -r /usr/lib/jvm/java-21-openjdk-amd64/include/jni.h
++ export CPATH=/usr/lib/jvm/java-21-openjdk-amd64/include:/usr/lib/jvm/java-21-openjdk-amd64/include/linux
++ CPATH=/usr/lib/jvm/java-21-openjdk-amd64/include:/usr/lib/jvm/java-21-openjdk-amd64/include/linux
++ dpkg-deb -x /build/lld.deb /build/linker
++ mkdir -p /build/bin /build/classes/linux/amd64
++ ln -s /build/linker/usr/lib/llvm-19/bin/lld /build/bin/ld.lld
++ export PATH=/build/bin:/usr/local/bin:/usr/bin:/bin
++ PATH=/build/bin:/usr/local/bin:/usr/bin:/bin
++ cmake -S . -B /build/native -G Ninja -DCMAKE_BUILD_TYPE=Release
+CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- The C compiler identification is GNU 14.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Could NOT find JNI (missing: AWT)
+-- Performing Test COMPILER_SUPPORTS_OZ
+-- Performing Test COMPILER_SUPPORTS_OZ - Success
+-- Configuring done (17.5s)
+-- Generating done (0.5s)
+-- Build files have been written to: /build/native
++ cmake --build /build/native -j2
+[1/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/common/debug.c.o
+[2/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/common/error_private.c.o
+[3/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/common/entropy_common.c.o
+[4/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/common/pool.c.o
+[5/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/common/fse_decompress.c.o
+[6/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/common/threading.c.o
+[7/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/common/zstd_common.c.o
+[8/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/common/xxhash.c.o
+[9/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/hist.c.o
+[10/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/fse_compress.c.o
+[11/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/huf_compress.c.o
+[12/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_compress_literals.c.o
+[13/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_compress_sequences.c.o
+[14/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_compress_superblock.c.o
+[15/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_compress.c.o
+[16/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_double_fast.c.o
+[17/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_fast.c.o
+[18/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_ldm.c.o
+[19/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_opt.c.o
+[20/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_preSplit.c.o
+[21/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstdmt_compress.c.o
+[22/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/decompress/huf_decompress.c.o
+[23/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/decompress/zstd_ddict.c.o
+[24/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/decompress/zstd_decompress.c.o
+[25/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/compress/zstd_lazy.c.o
+[26/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/dictBuilder/cover.c.o
+[27/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/decompress/zstd_decompress_block.c.o
+[28/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/dictBuilder/fastcover.c.o
+[29/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/dictBuilder/divsufsort.c.o
+[30/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/jni_bufferdecompress_zstd.c.o
+[31/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/dictBuilder/zdict.c.o
+[32/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/jni_directbuffercompress_zstd.c.o
+[33/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/jni_directbufferdecompress_zstd.c.o
+[34/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/jni_inputstream_zstd.c.o
+[35/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/jni_outputstream_zstd.c.o
+[36/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/jni_zdict.c.o
+[37/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/jni_fast_zstd.c.o
+[38/40] Building ASM object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/decompress/huf_decompress_amd64.S.o
+[39/40] Building C object CMakeFiles/zstd-jni-1.5.7-13.dir/src/main/native/jni_zstd.c.o
+[40/40] Linking C shared library libzstd-jni-1.5.7-13.so
++ cp /build/native/libzstd-jni-1.5.7-13.so /build/classes/linux/amd64/
++ printf 'package com.github.luben.zstd.util; public class ZstdVersion { public static final String VERSION = "%s"; }\n' 1.5.7-13
++ find src/main/java -name '*.java'
++ javac -cp /build/annotations.jar -d /build/classes @/build/sources /build/ZstdVersion.java
+src/main/java/com/github/luben/zstd/SharedDictBase.java:6: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() {
+                   ^
+src/main/java/com/github/luben/zstd/util/Native.java:73: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+        AccessController.doPrivileged(new PrivilegedAction<Void>() {
+        ^
+src/main/java/com/github/luben/zstd/util/Native.java:82: warning: [removal] AccessController in java.security has been deprecated and marked for removal
+        AccessController.doPrivileged(new PrivilegedAction<Void>() {
+        ^
+src/main/java/com/github/luben/zstd/ZstdInputStream.java:53: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() throws Throwable {
+                   ^
+src/main/java/com/github/luben/zstd/ZstdDirectBufferDecompressingStream.java:82: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() throws Throwable {
+                   ^
+src/main/java/com/github/luben/zstd/ZstdDirectBufferCompressingStream.java:77: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() throws Throwable {
+                   ^
+src/main/java/com/github/luben/zstd/ZstdBufferDecompressingStream.java:83: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() throws Throwable {
+                   ^
+src/main/java/com/github/luben/zstd/ZstdOutputStream.java:92: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    protected void finalize() throws Throwable {
+                   ^
+8 warnings
++ jar --create --file /build/output/zstd-jni-1.5.7-13-linux-amd64.jar -C /build/classes .
++ cat
++ java -cp /build/output/zstd-jni-1.5.7-13-linux-amd64.jar /build/RoundTrip.java

@@ -1,0 +1,52 @@
+{
+  "case_id": "C013",
+  "project": "zauberzeug/nicegui",
+  "fixed_commit": "d38a702e3af2da5b0708f689be8d71413fc77056",
+  "source_url": "https://github.com/zauberzeug/nicegui/tree/d38a702e3af2da5b0708f689be8d71413fc77056",
+  "archive_sha256": "0a49fdbf78fdb81a1673182e93d507fa736c48722acd8e64c0b4d5c11cdcb3b3",
+  "dependencies_sha256": "9a6e407fccfba8786c454a6a47a86340b13bd141883a9dfd936a1cade427af80",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Windows",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-minimal.ext4",
+    "rootfs_sha256": "ee21a7c2f12e10bd4f0754deab841bf7cd133a50c9d8e1feddecf23efd3f18ac"
+  },
+  "release_asset": {
+    "name": "C013.tar",
+    "sha256": "5fa163824d3cf01474d6d6c9936f1a68a8f93c4c8d78db595426b45b07414031",
+    "bytes": 65822720
+  },
+  "artifact_sha256": "7d7c38cde370da80ec736187ec4a1bf028573c0f6e3371cbe708e2f262a48306",
+  "artifacts": [
+    {
+      "name": "./nicegui-0.0.0+benchmark-py3-none-any.whl",
+      "bytes": 19711818
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C013",
+    "inputs/C013"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C013",
+    "--kernel",
+    "inputs/C013/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C013/debian-minimal.ext4",
+    "--source-archive",
+    "inputs/C013/source.tar.gz",
+    "--dependencies",
+    "inputs/C013/dependencies",
+    "--out",
+    "runs/C013"
+  ],
+  "original_build_log_sha256": "65055abe8623e18ba3009cb16eaa9310a765a2eaa8474ef1f3a1ea124bbe040b"
+}

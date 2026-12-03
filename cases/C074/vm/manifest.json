@@ -1,0 +1,52 @@
+{
+  "case_id": "C074",
+  "project": "theupdateframework/python-tuf",
+  "fixed_commit": "8ed4414946041030b264871ac41b929cf15774a5",
+  "source_url": "https://github.com/theupdateframework/python-tuf/tree/8ed4414946041030b264871ac41b929cf15774a5",
+  "archive_sha256": "b8d4dd97e517b9ff74b5bc08a7e988c2e5a49d6ff4fed633ef9563bf3728bc08",
+  "dependencies_sha256": "e658105c3157e4cc67ffb64cd84b4c10432d68aea64fd2414e3adb0a0739d43b",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Windows",
+  "image": {
+    "backend": "uml",
+    "kernel": "linux-6.12.101.uml",
+    "kernel_sha256": "ed60d5664ca55b18b461bc35634f87bc9baecf39026db8ecbba8eeef67412aa7",
+    "rootfs": "debian-minimal.ext4",
+    "rootfs_sha256": "ee21a7c2f12e10bd4f0754deab841bf7cd133a50c9d8e1feddecf23efd3f18ac"
+  },
+  "release_asset": {
+    "name": "C074.tar",
+    "sha256": "8b31186c9e5433602880b05fa0cb9a1fea6e3a083bdd3b3a62e113a89ae5e6d5",
+    "bytes": 3491840
+  },
+  "artifact_sha256": "eed4fd9d0e27bc2d304d32d564b1d4fd75bde44f6ac0427f6e5e62a8d64a07fe",
+  "artifacts": [
+    {
+      "name": "./tuf-6.0.0-py3-none-any.whl",
+      "bytes": 55277
+    }
+  ],
+  "fetch_command": [
+    "python3",
+    "tools/fetch_vm_build.py",
+    "C074",
+    "inputs/C074"
+  ],
+  "build_command": [
+    "python3",
+    "bench.py",
+    "vm-build",
+    "C074",
+    "--kernel",
+    "inputs/C074/linux-6.12.101.uml",
+    "--rootfs",
+    "inputs/C074/debian-minimal.ext4",
+    "--source-archive",
+    "inputs/C074/source.tar.gz",
+    "--dependencies",
+    "inputs/C074/dependencies",
+    "--out",
+    "runs/C074"
+  ],
+  "original_build_log_sha256": "9340f00d3b2f0af6539262e66e44b27afb36f29c8421d2084d006f524a45741a"
+}
