@@ -1,0 +1,150 @@
+{
+  "C001": {
+    "engine": "maven",
+    "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64"
+  },
+  "C003": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Install dependencies and package the npm distribution on Linux amd64"
+  },
+  "C005": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Install dependencies and package the npm distribution on Linux amd64"
+  },
+  "C006": {
+    "engine": "rust",
+    "target": "whoami",
+    "scope": "Release Rust library for Linux amd64"
+  },
+  "C007": {
+    "engine": "maven",
+    "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64"
+  },
+  "C010": {
+    "engine": "rust",
+    "target": "thread-amount",
+    "scope": "Release Rust library for Linux amd64"
+  },
+  "C013": {
+    "engine": "python",
+    "module": "nicegui",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C016": {
+    "engine": "python",
+    "module": "thumbor",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C017": {
+    "engine": "python",
+    "module": "PIL._imaging",
+    "scope": "Pillow wheel with native imaging extension, installed dependencies and isolated native import on Debian amd64"
+  },
+  "C018": {
+    "engine": "maven",
+    "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64"
+  },
+  "C020": {
+    "engine": "go",
+    "target": "git-sizer",
+    "scope": "Windows amd64 executable built in Debian"
+  },
+  "C022": {
+    "engine": "python",
+    "module": "nltk",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C024": {
+    "engine": "jni",
+    "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
+  },
+  "C026": {
+    "engine": "composer",
+    "scope": "Grav production distribution including its locked Composer libraries, platform requirements and CLI version check on Debian amd64"
+  },
+  "C033": {
+    "engine": "python",
+    "module": "pycares",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C039": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Install dependencies and package the npm distribution on Linux amd64"
+  },
+  "C041": {
+    "engine": "python",
+    "module": "filelock",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C043": {
+    "engine": "python",
+    "module": "filelock",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C046": {
+    "engine": "python",
+    "module": "nltk",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C047": {
+    "engine": "go",
+    "target": "stripe",
+    "scope": "Linux amd64 application executable"
+  },
+  "C051": {
+    "engine": "python",
+    "module": "stata_mcp",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C052": {
+    "engine": "junrar",
+    "scope": "Production JAR from every Java source and resource using javac --release 8 and the declared SLF4J dependency, with a public class loading check"
+  },
+  "C067": {
+    "engine": "rust",
+    "target": "iana-time-zone",
+    "scope": "Release Rust library for Linux amd64"
+  },
+  "C074": {
+    "engine": "python",
+    "module": "tuf",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C084": {
+    "engine": "node",
+    "target": "ts",
+    "scope": "Install dependencies and package the npm distribution on Linux amd64"
+  },
+  "C085": {
+    "engine": "python",
+    "module": "starlette",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C090": {
+    "engine": "python",
+    "module": "mako",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C092": {
+    "engine": "python",
+    "module": "mako",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C102": {
+    "engine": "jni",
+    "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
+  },
+  "C109": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Install dependencies and package the npm distribution on Linux amd64"
+  },
+  "C111": {
+    "engine": "python",
+    "module": "git",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  }
+}

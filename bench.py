@@ -204,7 +204,13 @@ def main():
     collect = sub.add_parser("collect")
     collect.add_argument("task", type=Path)
     collect.add_argument("--out", required=True, type=Path)
+    if (ROOT / "vm_build.py").is_file():
+        import vm_build
+
+        vm_build.register(sub)
     args = parser.parse_args()
+    if args.cmd == "vm-build":
+        return vm_build.run(args)
     if args.cmd in {"build-model-image", "prepare", "shell", "collect"}:
         import model_workspace as model
 
