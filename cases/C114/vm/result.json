@@ -1,0 +1,19 @@
+{
+  "case_id": "C114",
+  "fixed_commit": "a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4",
+  "scope": "Offline native Rust compilation and verification of Pake download filename sanitization on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "dac5fdbabf49b74dc35a2082a72030c2e7919909a0f975f269923ed6d6735c46",
+  "dependencies_sha256": "750f2a49f31c9773d1df7d1f71870ee976c05a5dfeffd4d8d92bf42e2213bb22",
+  "recipe_sha256": "28509b654e0060220cf86c121ec5b1aaa913242304c4f6a1ac3aa732dff13ccf",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "75acfb5f8ea9157233eec5cac18e651a2fa902a2fdaf0b9ae961adb76768dd6f"
+}

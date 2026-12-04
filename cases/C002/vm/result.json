@@ -1,0 +1,19 @@
+{
+  "case_id": "C002",
+  "fixed_commit": "7da442bb286e0c29e1c9e1add6727b7cbf434f1a",
+  "scope": "Offline TypeScript compilation of target production module(s) with tsc on Linux amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "5b113ba3a6b7fef7a07ecee81e00f33e5f501114104d5e3f215eda766f8812e9",
+  "dependencies_sha256": "977a7b557107020d01847384e3fa7dbc66793f856d1fbc72775fa3f2e638bcc5",
+  "recipe_sha256": "02cf81a1487969c807697f5dd01334fd5a9812860c9c0881689692760ac3fd67",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "55811b2fcfc6cd756fe8fdfe04759d89ab2db78fb0fe75a2ff2c04d535cc9cf2"
+}

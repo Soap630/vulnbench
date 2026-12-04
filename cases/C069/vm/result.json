@@ -1,0 +1,19 @@
+{
+  "case_id": "C069",
+  "fixed_commit": "1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
+  "scope": "Offline Maven package of jdbi3-freemarker reactor module on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "4cdc16a99d7962d37ce0b7dc4c9183671630872eaa381e9c5782a6c3b0c3ec84",
+  "dependencies_sha256": "cd02d6d767ded98fa1d88e192a872ab17e13f2da835dbde4e73cfd4a0556326a",
+  "recipe_sha256": "a98253ad924a026db60e06382dd6ad8d9acf64e556aab783a33ac6536bbd4949",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "a625b50b79e6c03a5d821d0b566102039dedcb3103a790bb6874f3c34d85d0a1"
+}

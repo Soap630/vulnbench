@@ -1,0 +1,19 @@
+{
+  "case_id": "C078",
+  "fixed_commit": "c06939448bcc2879fc3c4d328ff7dc63ed6b5009",
+  "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "662ab78a89fba0ccf8cb4dc94a4c9059fee3beff8c847baa2506f2e939b46663",
+  "dependencies_sha256": "35efbdb2091dc639d346572aa7342a6f0d6ae768c4c710a87e2bb54555fda8fb",
+  "recipe_sha256": "cd0727147a9086053b87f345d2a2d6b2d6a1f2bbade9035fc84b36bc58b14217",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "d1d18d30aa196d9f8b09ff6e314641513e8e037fc87e6eaf07fa65bb6031fb71"
+}

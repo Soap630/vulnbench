@@ -1,0 +1,8 @@
+{
+  "case_id": "C050",
+  "files": {
+    "types-node.tgz": "1df19e25d9a213763e4024bec8f90519f0dfaebf996e5db3cc8537fbfef5bc02",
+    "typescript.tgz": "72e75dbeb92c2e6eb9a34cb59d74fab5c2ee6f32a0324a89405f6165d5a08374"
+  },
+  "fixed_commit": "6ca07ffbe6fc0e8b8cdc968f228903ba0886f7c0"
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "C070",
+  "project": "eddie772tw/FH6-HorizonTuner",
+  "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
+  "base_commit": "fd5ce12215f447b86667ee1fe761e733ab48100b",
+  "source_url": "https://github.com/eddie772tw/FH6-HorizonTuner/tree/16444d0a298bbc796ca74eddb54ba63982337d32",
+  "dependencies_sha256": "d3105b46bd046aa0c22839926eb8542e450531cd64cb0a9e09b977758506ca39",
+  "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

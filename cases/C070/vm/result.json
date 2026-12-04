@@ -1,0 +1,19 @@
+{
+  "case_id": "C070",
+  "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
+  "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "7bd7e6d60c980b9468001927d8c1dd40b7e7ca923a1004ea037ee63e140e7e39",
+  "dependencies_sha256": "d3105b46bd046aa0c22839926eb8542e450531cd64cb0a9e09b977758506ca39",
+  "recipe_sha256": "1cd3d287a5da1bfab39eeff503c7cb2988398eb325f9806d5ee3755f5cb9ab0c",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "fb650794ad31ee1031ba0b2adb92a57bba800f3fa09c70bd1dce5752fd5151f9"
+}

@@ -39,13 +39,14 @@
       "project": "withastro/astro",
       "fixed_commit": "7da442bb286e0c29e1c9e1add6727b7cbf434f1a",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "7a1255f1e6149f9542f083681cf1654414606e41",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C002/vm/manifest.json"
     },
     {
       "case_id": "C003",
@@ -66,13 +67,14 @@
       "project": "electerm/electerm",
       "fixed_commit": "aa778818843b9c083bd711cd04644d102fcb5a42",
       "case_platform": "—",
-      "status": "preparation_failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "fde153d677a170c5816368f6586647f3af4ef284",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C004/vm/manifest.json"
     },
     {
       "case_id": "C005",
@@ -134,13 +136,14 @@
       "project": "gradio-app/gradio",
       "fixed_commit": "6b63fdec441b5c9bf910f910a2505d8defbb6bf8",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "345851d7a071b59f0e9b2cefd8c720a6747e9918",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C009/vm/manifest.json"
     },
     {
       "case_id": "C010",
@@ -497,13 +500,14 @@
       "project": "tw93/pake",
       "fixed_commit": "211e1eb9797adfe5f18b887fbd163dccc976a34a",
       "case_platform": "桌面 WebView",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "9c674e48bc16d7f0bc872dabfa67d0f17c377c68",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C036/vm/manifest.json"
     },
     {
       "case_id": "C037",
@@ -659,13 +663,14 @@
       "project": "AkashRajpurohit/clipper",
       "fixed_commit": "01743af56dab4004b0cabba843c3007145bdea14",
       "case_platform": "桌面操作系统",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "d133fde04b4029d69626852206c328363657ad4d",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C048/vm/manifest.json"
     },
     {
       "case_id": "C049",
@@ -685,13 +690,14 @@
       "project": "pnpm/pnpm",
       "fixed_commit": "6ca07ffbe6fc0e8b8cdc968f228903ba0886f7c0",
       "case_platform": "跨平台",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "8afbb1598445d37985d91fda18abb4795ae5062d",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C050/vm/manifest.json"
     },
     {
       "case_id": "C051",
@@ -778,52 +784,56 @@
       "project": "jenkinsci/matrix-project-plugin",
       "fixed_commit": "765fc39694b31f8dd6e3d27cf51d1708b5df2be7",
       "case_platform": "— —",
-      "status": "building",
+      "status": "passed",
       "in_release": false,
       "base_commit": "c6d6d277180bd5a2b19d665c91dbf18bd0778e66",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C057/vm/manifest.json"
     },
     {
       "case_id": "C058",
       "project": "jenkinsci/script-security-plugin",
       "fixed_commit": "2c5122e50742dd16492f9424992deb21cc07837c",
       "case_platform": "— —",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "a5590611108ac40c77c5d3c37d51007de17438e1",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C058/vm/manifest.json"
     },
     {
       "case_id": "C059",
       "project": "tauri-apps/plugins-workspace",
       "fixed_commit": "9cf0390a52497e273db1a1b613a0e26827aa327c",
       "case_platform": "Windows、Linux、macOS",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "4dd5c5143641be5af3cab7c1014b236ec597c166",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 Windows、Linux、macOS：Linux 分支可在 Debian 客机原生验证，Windows/macOS 分支需对应客机补测",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C059/vm/manifest.json"
     },
     {
       "case_id": "C060",
       "project": "FlowiseAI/Flowise",
       "fixed_commit": "f4e2794f6a576b94578f2fdafbf49c2fb304626c",
       "case_platform": "— —",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "42d593f8ca854471059051a7fdd89bf8d8ab7c12",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C060/vm/manifest.json"
     },
     {
       "case_id": "C061",
@@ -856,13 +866,14 @@
       "project": "jenkinsci/email-ext-plugin",
       "fixed_commit": "ffe44a4c1c1830325787d7ef5e9e19ebf9a936f9",
       "case_platform": "— —",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "ebfb97475ec6491f28b88a8b5acbb99ff36f4d7f",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C063/vm/manifest.json"
     },
     {
       "case_id": "C064",
@@ -935,26 +946,28 @@
       "project": "jdbi/jdbi",
       "fixed_commit": "1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
       "case_platform": "— —",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "83465acdbb9b4caff2ece46c938f4ce0d1b1a004",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C069/vm/manifest.json"
     },
     {
       "case_id": "C070",
       "project": "eddie772tw/FH6-HorizonTuner",
       "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "fd5ce12215f447b86667ee1fe761e733ab48100b",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C070/vm/manifest.json"
     },
     {
       "case_id": "C071",
@@ -1053,13 +1066,14 @@
       "project": "TriliumNext/Trilium",
       "fixed_commit": "c06939448bcc2879fc3c4d328ff7dc63ed6b5009",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "39a10ce30f559ae4f999d8f1f98b186e4e83bada",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C078/vm/manifest.json"
     },
     {
       "case_id": "C079",
@@ -1172,13 +1186,14 @@
       "project": "truelockmc/streambert",
       "fixed_commit": "8fd7eb1d358d1d69e57e51ddfa71b066b44ff616",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "1ef53636a3d7f17fb34ab61eff6bfddfcb7d6839",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C087/vm/manifest.json"
     },
     {
       "case_id": "C088",
@@ -1305,13 +1320,14 @@
       "project": "klembot/twinejs",
       "fixed_commit": "8e8a2bef5b1e20c58b99d22a2a4d8d867fb421cb",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "6675d7ba55b0be7cacb50b2e2a351e9954df7e4e",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C097/vm/manifest.json"
     },
     {
       "case_id": "C098",
@@ -1451,13 +1467,14 @@
       "project": "truelockmc/streambert",
       "fixed_commit": "43566ed031183b046675761c9813c5379b619269",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "ac838462fb494cb89784d354488e7c2ee4f10c8d",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C108/vm/manifest.json"
     },
     {
       "case_id": "C109",
@@ -1478,13 +1495,14 @@
       "project": "super-productivity/super-productivity",
       "fixed_commit": "97e97042cde2e33524c9ad50dd46312c56be0072",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "c7d6131db84ef6402e4e0d1591fbc7548b329b10",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C110/vm/manifest.json"
     },
     {
       "case_id": "C111",
@@ -1531,26 +1549,28 @@
       "project": "tw93/pake",
       "fixed_commit": "a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4",
       "case_platform": "— —",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "6903bb6d0259ad0caf24319973c1a175a0fbe006",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C114/vm/manifest.json"
     },
     {
       "case_id": "C115",
       "project": "electerm/electerm",
       "fixed_commit": "b1f880534b8ae066c5d25bbf291ca7437e052750",
       "case_platform": "未细分",
-      "status": "dependencies_cached",
+      "status": "passed",
       "in_release": false,
       "base_commit": "400f1d673c9f3be0116d0e52e68be82f9f2425cd",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C115/vm/manifest.json"
     },
     {
       "case_id": "C116",

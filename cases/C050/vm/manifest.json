@@ -1,0 +1,15 @@
+{
+  "case_id": "C050",
+  "project": "pnpm/pnpm",
+  "fixed_commit": "6ca07ffbe6fc0e8b8cdc968f228903ba0886f7c0",
+  "base_commit": "8afbb1598445d37985d91fda18abb4795ae5062d",
+  "source_url": "https://github.com/pnpm/pnpm/tree/6ca07ffbe6fc0e8b8cdc968f228903ba0886f7c0",
+  "dependencies_sha256": "a4e7dbf3767e0b4c2f07c2c95a43b24070f649a6fd6e2b3feab5948f08bffebc",
+  "scope": "Offline TypeScript compilation of target production module(s) with tsc on Linux amd64",
+  "case_platform": "跨平台",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

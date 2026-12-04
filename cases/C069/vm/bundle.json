@@ -1,0 +1,8 @@
+{
+  "case_id": "C069",
+  "files": {
+    "repository.tar.gz": "365f792d2152480b64ab313f8e3ae913bcccb05ee7fa0b668226361859b28ec1",
+    "settings.xml": "7500614b4fd1525a4666e852ca8a7ce6654c21c9a4258de0b7e385579ebfe2a2"
+  },
+  "fixed_commit": "1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2"
+}

@@ -3,10 +3,20 @@
     "engine": "maven",
     "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64"
   },
+  "C002": {
+    "engine": "ts_module",
+    "target": "packages/internal-helpers/src/path.ts",
+    "scope": "Offline TypeScript compilation of target production module(s) with tsc on Linux amd64"
+  },
   "C003": {
     "engine": "node",
     "target": "package",
     "scope": "Install dependencies and package the npm distribution on Linux amd64"
+  },
+  "C004": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Package the npm distribution on Linux amd64"
   },
   "C005": {
     "engine": "node",
@@ -21,6 +31,11 @@
   "C007": {
     "engine": "maven",
     "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64"
+  },
+  "C009": {
+    "engine": "python",
+    "module": "gradio",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
   "C010": {
     "engine": "rust",
@@ -79,6 +94,11 @@
     "module": "pycares",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
+  "C036": {
+    "engine": "config_pkg",
+    "target": "src-tauri/capabilities/default.json",
+    "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64"
+  },
   "C039": {
     "engine": "node",
     "target": "package",
@@ -109,6 +129,16 @@
     "target": "stripe",
     "scope": "Linux amd64 application executable"
   },
+  "C048": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Package the npm distribution on Linux amd64"
+  },
+  "C050": {
+    "engine": "ts_module",
+    "target": "store/cafs/src/parseTarball.ts",
+    "scope": "Offline TypeScript compilation of target production module(s) with tsc on Linux amd64"
+  },
   "C051": {
     "engine": "python",
     "module": "stata_mcp",
@@ -118,15 +148,56 @@
     "engine": "junrar",
     "scope": "Production JAR from every Java source and resource using javac --release 8 and the declared SLF4J dependency, with a public class loading check"
   },
+  "C057": {
+    "engine": "javac_jar",
+    "target": "matrix-project",
+    "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64"
+  },
+  "C058": {
+    "engine": "javac_jar",
+    "target": "script-security",
+    "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64"
+  },
+  "C059": {
+    "engine": "rust_module",
+    "target": "plugins/shell/src/config.rs plugins/shell/src/lib.rs",
+    "scope": "Offline native Rust compilation of tauri-plugin-shell config and open_scope validation on Debian amd64"
+  },
+  "C060": {
+    "engine": "config_pkg",
+    "target": "packages/components/package.json packages/components/src/index.ts",
+    "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64"
+  },
+  "C063": {
+    "engine": "javac_jar",
+    "target": "email-ext",
+    "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64"
+  },
   "C067": {
     "engine": "rust",
     "target": "iana-time-zone",
     "scope": "Release Rust library for Linux amd64"
   },
+  "C069": {
+    "engine": "maven",
+    "target": "freemarker",
+    "module": "-DskipTests -Dcheckstyle.skip=true -Dspotbugs.skip=true -Dpmd.skip=true -Denforcer.skip=true -Djacoco.skip=true",
+    "scope": "Offline Maven package of jdbi3-freemarker reactor module on Debian amd64"
+  },
+  "C070": {
+    "engine": "config_pkg",
+    "target": "frontend/src-tauri/tauri.conf.json",
+    "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64"
+  },
   "C074": {
     "engine": "python",
     "module": "tuf",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C078": {
+    "engine": "ts_transpile",
+    "target": "apps/client/src/services/utils.ts apps/client/src/services/note_autocomplete.ts apps/client/src/widgets/quick_search.ts",
+    "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64"
   },
   "C084": {
     "engine": "node",
@@ -137,6 +208,11 @@
     "engine": "python",
     "module": "starlette",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C087": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Package the npm distribution on Linux amd64"
   },
   "C090": {
     "engine": "python",
@@ -152,6 +228,11 @@
     "engine": "jni",
     "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
   },
+  "C097": {
+    "engine": "ts_transpile",
+    "target": "src/util/import.ts",
+    "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64"
+  },
   "C102": {
     "engine": "jni",
     "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
@@ -165,14 +246,34 @@
     "engine": "jni",
     "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
   },
+  "C108": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Package the npm distribution on Linux amd64"
+  },
   "C109": {
     "engine": "node",
     "target": "package",
     "scope": "Install dependencies and package the npm distribution on Linux amd64"
   },
+  "C110": {
+    "engine": "ts_transpile",
+    "target": "electron/shared-with-frontend/ipc-events.const.ts electron/preload.ts electron/ipc-handler.ts",
+    "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64"
+  },
   "C111": {
     "engine": "python",
     "module": "git",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C114": {
+    "engine": "rust_module",
+    "target": "src-tauri/src/util.rs src-tauri/src/app/invoke.rs src-tauri/src/app/window.rs",
+    "scope": "Offline native Rust compilation and verification of Pake download filename sanitization on Debian amd64"
+  },
+  "C115": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Package the npm distribution on Linux amd64"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "case_id": "C009",
+  "project": "gradio-app/gradio",
+  "fixed_commit": "6b63fdec441b5c9bf910f910a2505d8defbb6bf8",
+  "base_commit": "345851d7a071b59f0e9b2cefd8c720a6747e9918",
+  "source_url": "https://github.com/gradio-app/gradio/tree/6b63fdec441b5c9bf910f910a2505d8defbb6bf8",
+  "dependencies_sha256": "2a937a6e148bb5ab98c91edfac211600a15ef39ad44660a6399e3bf5963d813c",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "C002",
+  "project": "withastro/astro",
+  "fixed_commit": "7da442bb286e0c29e1c9e1add6727b7cbf434f1a",
+  "base_commit": "7a1255f1e6149f9542f083681cf1654414606e41",
+  "source_url": "https://github.com/withastro/astro/tree/7da442bb286e0c29e1c9e1add6727b7cbf434f1a",
+  "dependencies_sha256": "977a7b557107020d01847384e3fa7dbc66793f856d1fbc72775fa3f2e638bcc5",
+  "scope": "Offline TypeScript compilation of target production module(s) with tsc on Linux amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

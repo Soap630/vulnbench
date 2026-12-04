@@ -1,0 +1,19 @@
+{
+  "case_id": "C059",
+  "fixed_commit": "9cf0390a52497e273db1a1b613a0e26827aa327c",
+  "scope": "Offline native Rust compilation of tauri-plugin-shell config and open_scope validation on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "d46be234d131a367dca5016cdd4453d5b1ccfe162921274d7f3d4452b5be6884",
+  "dependencies_sha256": "886825777fd27b7b281d44f31d2b691f2f4ef19c88f385f9ca6e7a62cd61a1f5",
+  "recipe_sha256": "28509b654e0060220cf86c121ec5b1aaa913242304c4f6a1ac3aa732dff13ccf",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "03efd7daf4655ba6e1e55f2feab0b0683ad83175557dd5f9237ed830aa109c8a"
+}

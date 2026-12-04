@@ -1,0 +1,15 @@
+{
+  "case_id": "C108",
+  "project": "truelockmc/streambert",
+  "fixed_commit": "43566ed031183b046675761c9813c5379b619269",
+  "base_commit": "ac838462fb494cb89784d354488e7c2ee4f10c8d",
+  "source_url": "https://github.com/truelockmc/streambert/tree/43566ed031183b046675761c9813c5379b619269",
+  "dependencies_sha256": "00056c20a493c4b7c4a6928c0c9663028e868a91abfb4bdc0c555ab887e2c033",
+  "scope": "Package the npm distribution on Linux amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

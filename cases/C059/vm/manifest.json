@@ -1,0 +1,15 @@
+{
+  "case_id": "C059",
+  "project": "tauri-apps/plugins-workspace",
+  "fixed_commit": "9cf0390a52497e273db1a1b613a0e26827aa327c",
+  "base_commit": "4dd5c5143641be5af3cab7c1014b236ec597c166",
+  "source_url": "https://github.com/tauri-apps/plugins-workspace/tree/9cf0390a52497e273db1a1b613a0e26827aa327c",
+  "dependencies_sha256": "886825777fd27b7b281d44f31d2b691f2f4ef19c88f385f9ca6e7a62cd61a1f5",
+  "scope": "Offline native Rust compilation of tauri-plugin-shell config and open_scope validation on Debian amd64",
+  "case_platform": "Windows、Linux、macOS",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

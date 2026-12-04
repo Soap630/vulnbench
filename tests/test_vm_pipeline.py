@@ -37,8 +37,11 @@ def make_tar_gz(path, files):
 
 EXPECTED_LINUX_VERIFIERS = [
     "C001",
+    "C002",
+    "C004",
     "C005",
     "C007",
+    "C009",
     "C012",
     "C015",
     "C016",
@@ -47,17 +50,34 @@ EXPECTED_LINUX_VERIFIERS = [
     "C024",
     "C026",
     "C033",
+    "C036",
     "C039",
     "C042",
     "C046",
     "C047",
+    "C048",
+    "C050",
     "C052",
+    "C057",
+    "C058",
+    "C059",
+    "C060",
+    "C063",
+    "C069",
+    "C070",
+    "C078",
     "C085",
+    "C087",
     "C096",
+    "C097",
     "C102",
     "C104",
     "C105",
+    "C108",
     "C109",
+    "C110",
+    "C114",
+    "C115",
 ]
 
 
@@ -66,7 +86,7 @@ class AuditAndMetadataTests(unittest.TestCase):
         report = audit_vm_builds.audit(ROOT)
         self.assertEqual(report["total_benchmark_cases"], 116)
         self.assertEqual(report["snapshot_case_count"], 116)
-        self.assertEqual(report["released_build_count"], 37)
+        self.assertEqual(report["released_build_count"], 57)
         self.assertEqual(report["errors"], [])
         self.assertEqual(
             report["real_env_verified_recipes"], EXPECTED_LINUX_VERIFIERS

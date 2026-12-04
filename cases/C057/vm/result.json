@@ -1,0 +1,19 @@
+{
+  "case_id": "C057",
+  "fixed_commit": "765fc39694b31f8dd6e3d27cf51d1708b5df2be7",
+  "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "67f38871f2c3b09425fc257bd8117e3f0483984aef2b46e246a1c990a4076aad",
+  "dependencies_sha256": "df4cb9292250492bc8a50b915c16660b5eb21b35e64a1ae631f12838dc4fe074",
+  "recipe_sha256": "1313737e72de9bee8438884f1e7020aa27e7d90b0517704fd3fc7ed48afe48ed",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "f2fc01f4e7afe86c3e4af38cf67e664217628965201a7a077d52b80738c30c0d"
+}

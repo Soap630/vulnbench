@@ -1,0 +1,15 @@
+{
+  "case_id": "C078",
+  "project": "TriliumNext/Trilium",
+  "fixed_commit": "c06939448bcc2879fc3c4d328ff7dc63ed6b5009",
+  "base_commit": "39a10ce30f559ae4f999d8f1f98b186e4e83bada",
+  "source_url": "https://github.com/TriliumNext/Trilium/tree/c06939448bcc2879fc3c4d328ff7dc63ed6b5009",
+  "dependencies_sha256": "35efbdb2091dc639d346572aa7342a6f0d6ae768c4c710a87e2bb54555fda8fb",
+  "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

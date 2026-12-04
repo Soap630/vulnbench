@@ -1,0 +1,15 @@
+{
+  "case_id": "C048",
+  "project": "AkashRajpurohit/clipper",
+  "fixed_commit": "01743af56dab4004b0cabba843c3007145bdea14",
+  "base_commit": "d133fde04b4029d69626852206c328363657ad4d",
+  "source_url": "https://github.com/AkashRajpurohit/clipper/tree/01743af56dab4004b0cabba843c3007145bdea14",
+  "dependencies_sha256": "96cd19d9a5fd67b26a85729aa75e53f825b7fa3949792b78a39baf5f62896784",
+  "scope": "Package the npm distribution on Linux amd64",
+  "case_platform": "桌面操作系统",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

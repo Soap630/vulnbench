@@ -1,0 +1,19 @@
+{
+  "case_id": "C108",
+  "fixed_commit": "43566ed031183b046675761c9813c5379b619269",
+  "scope": "Package the npm distribution on Linux amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "3598cfc558953063004a15c789b6e35751777acd446d37bd9044993c8e9a0e92",
+  "dependencies_sha256": "00056c20a493c4b7c4a6928c0c9663028e868a91abfb4bdc0c555ab887e2c033",
+  "recipe_sha256": "e9f365ded67fbbbb16659cca5dda1e6f554383397816ddab4cdac731eded52ee",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "932cb246e9d58e240e7cd35ff8a4e103de6ec29f15a798ff3fc03a7f43ae273f"
+}

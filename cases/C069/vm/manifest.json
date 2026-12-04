@@ -1,0 +1,15 @@
+{
+  "case_id": "C069",
+  "project": "jdbi/jdbi",
+  "fixed_commit": "1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
+  "base_commit": "83465acdbb9b4caff2ece46c938f4ce0d1b1a004",
+  "source_url": "https://github.com/jdbi/jdbi/tree/1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
+  "dependencies_sha256": "cd02d6d767ded98fa1d88e192a872ab17e13f2da835dbde4e73cfd4a0556326a",
+  "scope": "Offline Maven package of jdbi3-freemarker reactor module on Debian amd64",
+  "case_platform": "— —",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}
