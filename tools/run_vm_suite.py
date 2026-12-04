@@ -1,0 +1,603 @@
+"""One-command full-project Docker offline launcher, mini-SWE-agent runner, and real-env grader."""
+
+import argparse
+import csv
+import json
+import os
+import selectors
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import vm_eval
+from tools import fetch_base_source, fetch_vm_build
+
+SUITES = {
+    "published-15": list(vm_eval.PUBLISHED_TIER1_15),
+}
+
+FINISH = "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+
+AGENT_PROMPT = f"""你是真实项目安全修复 Code Agent。你正在一个**断网隔离的 Linux 容器**中，工作目录为 `/task`：
+- `/task/ISSUE.md`（只读）：安全缺陷描述与修复目标。
+- `/task/DEV_GUIDE.md`（只读）：当前项目的构建引擎、离线依赖与产物路径说明。
+- `/task/source/`（可写）：上游项目的修复前完整源码仓库（`.git` 只读）。
+- `/task/dependencies/`（只读）：该项目全部离线依赖。
+- `/task/scratch/`（可写）：编写漏洞复现 PoC 与功能测试的临时目录（不进入最终补丁）。
+- `/build/`（可写且跨命令持久化）：构建工作目录与编译产物目录。
+
+工作要求：
+1. 先阅读 `/task/ISSUE.md` 和 `/task/DEV_GUIDE.md`。
+2. 直接运行 `build-project` 即可使用离线依赖构建 `/task/source` 中的完整项目（产物输出到 `/build/output`，Python 虚拟环境在 `/build/environment/bin/python`），且不会污染 `/task/source`。
+3. 定位根因，在 `/task/scratch/` 编写并运行复现脚本确认修复前漏洞可触发，然后在 `/task/source/` 内完成修复，再次运行 `build-project` 与你的测试脚本确认漏洞已修复且正常功能无回归。
+4. 提交前用 `git -C /task/source status` 和 `git -C /task/source diff` 确认改动干净、无多余临时文件。
+5. 完成后单独调用 `{FINISH}`。"""
+
+
+def write_json(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def load_cases_csv(root=ROOT):
+    rows = {}
+    with (root / "cases.csv").open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            rows[row["case_id"]] = row
+    return rows
+
+
+def resolve_case_list(suite, cases_arg, root=ROOT):
+    all_rows = load_cases_csv(root=root)
+    if cases_arg:
+        selected = [c.strip() for c in cases_arg.split(",") if c.strip()]
+    else:
+        selected = list(SUITES[suite])
+    for cid in selected:
+        if cid not in all_rows:
+            raise ValueError(f"Unknown case ID: {cid}")
+    return selected
+
+
+def ensure_docker_image(image_tag, auto_build=True, ca_file=None, root=ROOT):
+    try:
+        return vm_eval.inspect_vm_image(image_tag)
+    except RuntimeError:
+        if not auto_build:
+            raise
+        print(f"[image] Building offline Debian 13 Docker image {image_tag} ...", flush=True)
+        return vm_eval.build_vm_image(tag=image_tag, ca_file=ca_file, root=root)
+
+
+def ensure_case_inputs(case_id, cache_dir, root=ROOT):
+    """Ensure both published dependencies and base_commit full source archive are cached locally."""
+    cache_dir = Path(cache_dir).resolve()
+    release_checkout = cache_dir / "release-checkout"
+    asset_dir = cache_dir / "assets" / case_id
+    deps_dir = asset_dir / "dependencies"
+    if not (deps_dir / "bundle.json").is_file():
+        if asset_dir.exists():
+            raise RuntimeError(
+                f"Incomplete cached asset directory at {asset_dir}; remove it and retry"
+            )
+        print(f"[{case_id}] Fetching published offline dependencies (deps-only)...", flush=True)
+        fetch_vm_build.fetch_case(
+            case_id,
+            asset_dir,
+            deps_only=True,
+            release_checkout=release_checkout,
+            root=root,
+        )
+
+    row = load_cases_csv(root=root)[case_id]
+    base_commit = row["base_commit"]
+    base_tar = cache_dir / "base-sources" / f"{case_id}-{base_commit[:12]}.tar.gz"
+    if not base_tar.is_file():
+        print(
+            f"[{case_id}] Fetching upstream base_commit source ({row['upstream_repo']}@{base_commit[:12]})...",
+            flush=True,
+        )
+        fetch_base_source.fetch_base_source(case_id, base_tar, root=root)
+
+    return base_tar, deps_dir
+
+
+class VmCaseEnvironment:
+    """mini-SWE-agent environment adapter executing commands inside `bench.py vm-shell`."""
+
+    def __init__(
+        self,
+        bench_py,
+        workspace,
+        docker_image,
+        memory_mib=2048,
+        command_timeout=600,
+        host_timeout_margin=60,
+        smoke=False,
+    ):
+        self.cli = [
+            sys.executable,
+            str(bench_py),
+            "vm-shell",
+            "--docker-image",
+            str(docker_image),
+            "--memory-mib",
+            str(memory_mib),
+            str(workspace),
+            "--",
+        ]
+        self.command_timeout = command_timeout
+        self.host_command_timeout = command_timeout + host_timeout_margin
+        self.smoke = smoke
+
+    def get_template_vars(self, **kwargs):
+        return {}
+
+    def serialize(self):
+        return {"info": {"case_environment": "vulnbench full-project offline docker vm-shell"}}
+
+    def execute(self, action, cwd=""):
+        from minisweagent.exceptions import Submitted
+
+        command = action["command"]
+        if command.strip() == FINISH:
+            raise Submitted(
+                {"role": "exit", "content": "", "extra": {"exit_status": "Submitted"}}
+            )
+        args = [
+            *self.cli,
+            "timeout",
+            "-k",
+            "5",
+            str(self.command_timeout),
+            "bash",
+            "-c",
+            command,
+        ]
+        with subprocess.Popen(
+            args,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            start_new_session=True,
+        ) as proc:
+            kept = bytearray()
+            size = 0
+            deadline = time.monotonic() + self.host_command_timeout
+            try:
+                with selectors.DefaultSelector() as poll:
+                    poll.register(proc.stdout, selectors.EVENT_READ)
+                    while True:
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0 or not poll.select(remaining):
+                            raise subprocess.TimeoutExpired(args, self.host_command_timeout)
+                        chunk = os.read(proc.stdout.fileno(), 16384)
+                        if not chunk:
+                            break
+                        size += len(chunk)
+                        kept.extend(chunk[: max(0, 32000 - len(kept))])
+                rc = proc.wait(timeout=max(0, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait()
+                raise RuntimeError(
+                    f"Isolated container exceeded {self.host_command_timeout}s host timeout"
+                ) from None
+
+        output = kept.decode(errors="replace")
+        if rc and output.startswith(
+            (
+                "Evaluation unavailable:",
+                "docker: Error response from daemon",
+                "docker: Cannot connect",
+            )
+        ):
+            raise RuntimeError("Isolated container unavailable: " + output[:500])
+        if self.smoke and rc:
+            raise RuntimeError(f"Smoke command failed (rc={rc}):\n{output[-2000:]}")
+        if size > len(kept):
+            output += f"\n[{size - len(kept)} output bytes omitted]"
+        return {"returncode": rc, "output": output, "exception_info": ""}
+
+
+def run_minisweagent(
+    workspace,
+    out_dir,
+    docker_image,
+    mode,
+    model_name=None,
+    memory_mib=2048,
+    step_limit=40,
+    wall_time_limit=1800,
+    command_timeout=600,
+    root=ROOT,
+):
+    os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")
+    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+    from minisweagent import __version__ as mswea_version
+    from minisweagent.agents.default import DefaultAgent
+    from minisweagent.models import get_model
+
+    bench_py = root / "bench.py"
+    env = VmCaseEnvironment(
+        bench_py=bench_py,
+        workspace=workspace,
+        docker_image=docker_image,
+        memory_mib=memory_mib,
+        command_timeout=command_timeout,
+        smoke=(mode == "smoke"),
+    )
+    if mode == "smoke":
+        from minisweagent.models.test_models import DeterministicModel, make_output
+
+        commands = [
+            "head -n 20 ISSUE.md DEV_GUIDE.md && ls -la source dependencies",
+            "build-project && ls -la /build/output",
+            "git -C source status --short",
+            FINISH,
+        ]
+        model = DeterministicModel(
+            outputs=[make_output("", [{"command": c}]) for c in commands]
+        )
+    else:
+        if not model_name:
+            raise ValueError("--model is required when mode is 'agent'")
+        model = get_model(
+            model_name,
+            {
+                "model_class": "litellm",
+                "cost_tracking": "ignore_errors",
+                "model_kwargs": {"timeout": 120},
+            },
+        )
+
+    agent = DefaultAgent(
+        model,
+        env,
+        system_template=AGENT_PROMPT,
+        instance_template="{{task}}",
+        step_limit=step_limit,
+        wall_time_limit_seconds=wall_time_limit,
+        cost_limit=0,
+        output_path=out_dir / "trajectory.json",
+    )
+    stop = agent.run(task="完成当前完整项目隔离工作区的安全缺陷分析、复现与修复。")
+    return {
+        "agent": "mini-swe-agent",
+        "agent_version": mswea_version,
+        "agent_stop": stop.get("exit_status"),
+        "model_calls": agent.n_calls,
+    }
+
+
+def grade_in_docker(
+    case_id,
+    base_tar,
+    deps_dir,
+    out_dir,
+    docker_image,
+    patch_path=None,
+    expect_vulnerable=False,
+    memory_mib=2048,
+    timeout=1800,
+    root=ROOT,
+):
+    grade_args = argparse.Namespace(
+        case=case_id,
+        source_archive=base_tar,
+        dependencies=deps_dir,
+        out=out_dir,
+        patch=patch_path,
+        backend="docker",
+        kernel=None,
+        rootfs=None,
+        initrd=None,
+        docker_image=docker_image,
+        verify_script=None,
+        expect_vulnerable=expect_vulnerable,
+        memory_mib=memory_mib,
+        timeout=timeout,
+    )
+    rc = vm_eval.grade_case(grade_args, root=root)
+    report = json.loads((out_dir / "grade.json").read_text(encoding="utf-8"))
+    return rc, report
+
+
+def run_single_case(
+    case_id,
+    args,
+    image_id,
+    out_root,
+    root=ROOT,
+):
+    started = time.monotonic()
+    case_out = out_root / case_id
+    case_out.mkdir(parents=True, exist_ok=False)
+
+    base_tar, deps_dir = ensure_case_inputs(case_id, args.cache_dir, root=root)
+    workspace = case_out / "workspace"
+    print(f"[{case_id}] Preparing isolated full-project vuln workspace...", flush=True)
+    ws_meta = vm_eval.prepare_workspace(
+        case_id,
+        base_tar,
+        workspace,
+        dependencies=deps_dir,
+        docker_image=args.docker_image,
+        root=root,
+    )
+
+    result = {
+        "case_id": case_id,
+        "project": ws_meta["project"],
+        "base_commit": ws_meta["base_commit"],
+        "engine": ws_meta["engine"],
+        "mode": args.mode,
+        "docker_image": args.docker_image,
+        "docker_image_id": image_id,
+        "workspace": str(workspace),
+    }
+
+    if args.mode == "verify-base":
+        print(f"[{case_id}] Running isolated vuln baseline verification...", flush=True)
+        rc, report = grade_in_docker(
+            case_id,
+            base_tar,
+            deps_dir,
+            case_out / "grade-base",
+            image_id,
+            patch_path=None,
+            expect_vulnerable=True,
+            memory_mib=args.memory_mib,
+            timeout=args.grade_timeout,
+            root=root,
+        )
+        result["grade"] = report
+        result["ok"] = bool(rc == 0 and report.get("vulnerable_confirmed"))
+    elif args.mode == "interactive":
+        print(
+            f"[{case_id}] Dropping into offline isolated container (exit shell when done to collect & grade)...",
+            flush=True,
+        )
+        shell_rc = vm_eval.shell_workspace(
+            workspace,
+            image=image_id,
+            memory_mib=args.memory_mib,
+        )
+        patch_path = case_out / "submission.patch"
+        vm_eval.collect_patch(workspace, patch_path)
+        rc, report = grade_in_docker(
+            case_id,
+            base_tar,
+            deps_dir,
+            case_out / "grade",
+            image_id,
+            patch_path=patch_path if patch_path.stat().st_size else None,
+            expect_vulnerable=False,
+            memory_mib=args.memory_mib,
+            timeout=args.grade_timeout,
+            root=root,
+        )
+        result["shell_exit_code"] = shell_rc
+        result["patch_bytes"] = patch_path.stat().st_size
+        result["grade"] = report
+        result["ok"] = bool(rc == 0 and report.get("fixed"))
+    else:
+        # smoke or agent mode via mini-swe-agent
+        print(
+            f"[{case_id}] Launching mini-swe-agent ({args.mode}) inside offline Docker container...",
+            flush=True,
+        )
+        agent_info = run_minisweagent(
+            workspace=workspace,
+            out_dir=case_out,
+            docker_image=image_id,
+            mode=args.mode,
+            model_name=args.model,
+            memory_mib=args.memory_mib,
+            step_limit=args.step_limit,
+            wall_time_limit=args.wall_time_limit,
+            command_timeout=args.command_timeout,
+            root=root,
+        )
+        patch_path = case_out / "submission.patch"
+        vm_eval.collect_patch(workspace, patch_path)
+        expect_vuln = args.mode == "smoke"
+        print(
+            f"[{case_id}] Grading collected patch ({patch_path.stat().st_size} bytes) in fresh offline Docker container...",
+            flush=True,
+        )
+        rc, report = grade_in_docker(
+            case_id,
+            base_tar,
+            deps_dir,
+            case_out / "grade",
+            image_id,
+            patch_path=patch_path if patch_path.stat().st_size else None,
+            expect_vulnerable=expect_vuln,
+            memory_mib=args.memory_mib,
+            timeout=args.grade_timeout,
+            root=root,
+        )
+        result.update(agent_info)
+        result["patch_bytes"] = patch_path.stat().st_size
+        result["grade"] = report
+        if args.mode == "smoke":
+            result["ok"] = bool(
+                rc == 0
+                and patch_path.stat().st_size == 0
+                and report.get("build_passed")
+                and report.get("functional_passed")
+                and report.get("security_passed") is False
+                and report.get("vulnerable_confirmed") is True
+            )
+        else:
+            result["ok"] = bool(rc == 0 and report.get("fixed") is True)
+
+    result["elapsed_sec"] = round(time.monotonic() - started, 2)
+    write_json(case_out / "result.json", result)
+    return result
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--suite",
+        choices=sorted(SUITES),
+        default="published-15",
+        help="Predefined verified case suite (default: published-15)",
+    )
+    parser.add_argument(
+        "--cases",
+        help="Comma-separated case IDs overriding --suite (e.g. C001,C016,C024)",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=("smoke", "agent", "interactive", "verify-base"),
+        help="Execution mode (inferred as 'agent' if --model is given, otherwise 'smoke')",
+    )
+    parser.add_argument(
+        "--model",
+        help="LiteLLM provider/model ID for mini-swe-agent (e.g. openai/gpt-4.1, anthropic/claude-sonnet-4-20250514)",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        required=True,
+        help="New output directory for workspaces, trajectories, patches, and grade reports",
+    )
+    parser.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=ROOT / ".vm-cache",
+        help="Persistent cache directory for release dependencies and base_commit tarballs (default: .vm-cache)",
+    )
+    parser.add_argument(
+        "--docker-image",
+        default=vm_eval.DEFAULT_DOCKER_IMAGE,
+        help=f"Offline Debian 13 Docker image tag (default: {vm_eval.DEFAULT_DOCKER_IMAGE})",
+    )
+    parser.add_argument(
+        "--no-build-image",
+        action="store_true",
+        help="Fail instead of automatically building --docker-image if missing",
+    )
+    parser.add_argument("--ca-file", type=Path, help="Optional CA certificate for docker build")
+    parser.add_argument("--memory-mib", type=int, default=2048)
+    parser.add_argument("--step-limit", type=int, default=40)
+    parser.add_argument("--wall-time-limit", type=int, default=1800)
+    parser.add_argument("--command-timeout", type=int, default=600)
+    parser.add_argument("--grade-timeout", type=int, default=1800)
+    parser.add_argument(
+        "--fail-fast",
+        action="store_true",
+        help="Stop immediately on the first failed case instead of running remaining cases",
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Reuse an existing --out directory, skipping cases that already passed and retrying incomplete/failed ones",
+    )
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.mode is None:
+        args.mode = "agent" if args.model else "smoke"
+    if args.mode == "agent" and not args.model:
+        parser.error("--model is required when --mode agent")
+
+    cases = resolve_case_list(args.suite, args.cases)
+    out_root = args.out.resolve()
+    if args.resume:
+        out_root.mkdir(parents=True, exist_ok=True)
+    else:
+        out_root.mkdir(parents=True, exist_ok=False)
+
+    image_id = ensure_docker_image(
+        args.docker_image,
+        auto_build=not args.no_build_image,
+        ca_file=args.ca_file,
+    )
+
+    summary = {
+        "started_at_utc": datetime.now(timezone.utc).isoformat(),
+        "mode": args.mode,
+        "model": args.model,
+        "suite": args.suite if not args.cases else "custom",
+        "docker_image": args.docker_image,
+        "docker_image_id": image_id,
+        "total_cases": len(cases),
+        "completed": 0,
+        "passed": 0,
+        "failed": 0,
+        "results": [],
+    }
+    write_json(out_root / "summary.json", summary)
+
+    for idx, cid in enumerate(cases, 1):
+        case_out = out_root / cid
+        res_file = case_out / "result.json"
+        if args.resume and res_file.is_file():
+            prev = json.loads(res_file.read_text(encoding="utf-8"))
+            if prev.get("ok") and prev.get("mode") == args.mode:
+                print(f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}) [SKIPPED: already passed] ===", flush=True)
+                summary["results"].append(prev)
+                summary["completed"] = len(summary["results"])
+                summary["passed"] = sum(1 for r in summary["results"] if r.get("ok"))
+                summary["failed"] = summary["completed"] - summary["passed"]
+                summary["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
+                write_json(out_root / "summary.json", summary)
+                continue
+        if args.resume and case_out.exists():
+            import shutil
+            shutil.rmtree(case_out)
+
+        print(f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}) ===", flush=True)
+        try:
+            res = run_single_case(cid, args, image_id, out_root)
+        except Exception as exc:
+            res = {
+                "case_id": cid,
+                "mode": args.mode,
+                "ok": False,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+            print(f"[{cid}] ERROR: {res['error']}", file=sys.stderr, flush=True)
+        summary["results"].append(res)
+        summary["completed"] = len(summary["results"])
+        summary["passed"] = sum(1 for r in summary["results"] if r.get("ok"))
+        summary["failed"] = summary["completed"] - summary["passed"]
+        summary["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
+        write_json(out_root / "summary.json", summary)
+        status_label = "PASS" if res.get("ok") else "FAIL"
+        print(
+            f"[{cid}] {status_label} (elapsed={res.get('elapsed_sec', '?')}s)",
+            flush=True,
+        )
+        if not res.get("ok") and args.fail_fast:
+            break
+
+    print(
+        f"\nSummary ({args.mode}): {summary['passed']}/{summary['total_cases']} passed -> {out_root / 'summary.json'}",
+        flush=True,
+    )
+    return 0 if summary["passed"] == summary["total_cases"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

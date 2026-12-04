@@ -106,6 +106,7 @@ def _populate_submodules_via_git(repo, base_commit, stage, git_mirror=None):
 
 SUBMODULE_REQUIRED_REPOS = {
     "lz4/lz4-java",
+    "yawkat/lz4-java",
     "saghul/pycares",
     "luben/zstd-jni",
 }

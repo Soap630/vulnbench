@@ -1,5 +1,6 @@
 """Full-project workspace lifecycle and real-environment guest grading."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -8,6 +9,7 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import tarfile
 import tempfile
 import uuid
@@ -18,6 +20,27 @@ import vm_build
 ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "vm" / "build"
 VERIFY = ROOT / "vm" / "verify"
+
+DEFAULT_DOCKER_IMAGE = "vulnbench-vm-debian13:v1"
+VM_IMAGE_ROLE_LABEL = "vm-debian-build-v1"
+
+PUBLISHED_TIER1_15 = (
+    "C001",
+    "C005",
+    "C016",
+    "C018",
+    "C022",
+    "C024",
+    "C026",
+    "C033",
+    "C039",
+    "C046",
+    "C047",
+    "C052",
+    "C085",
+    "C102",
+    "C109",
+)
 
 RESERVED_INPUT_NAMES = {
     "project.tar.gz",
@@ -44,6 +67,21 @@ QEMU_EVAL_PORTS = (
 
 
 def register(sub):
+    build_img = sub.add_parser(
+        "vm-build-image",
+        help="Build the reproducible offline Debian 13 Docker image used by vm-shell and vm-grade",
+    )
+    build_img.add_argument(
+        "--tag",
+        default=DEFAULT_DOCKER_IMAGE,
+        help=f"Docker image tag to build (default: {DEFAULT_DOCKER_IMAGE})",
+    )
+    build_img.add_argument(
+        "--ca-file",
+        type=Path,
+        help="Optional custom CA certificate bundle for corporate HTTPS proxies",
+    )
+
     prep = sub.add_parser(
         "vm-prepare",
         help="Prepare an isolated full-project base_commit workspace for a model/agent",
@@ -56,6 +94,24 @@ def register(sub):
         type=Path,
         help="Optional offline dependency directory to copy into the workspace",
     )
+    prep.add_argument(
+        "--docker-image",
+        default=DEFAULT_DOCKER_IMAGE,
+        help=f"Default Docker image tag recorded in task.json (default: {DEFAULT_DOCKER_IMAGE})",
+    )
+
+    shell = sub.add_parser(
+        "vm-shell",
+        help="Run an interactive shell or command inside the offline isolated Docker container for a full-project workspace",
+    )
+    shell.add_argument("workspace", type=Path)
+    shell.add_argument(
+        "--docker-image",
+        help=f"Override Docker image tag (defaults to task.json or {DEFAULT_DOCKER_IMAGE})",
+    )
+    shell.add_argument("--memory-mib", type=int, default=2048)
+    shell.add_argument("--pids-limit", type=int, default=512)
+    shell.add_argument("command", nargs=argparse.REMAINDER)
 
     collect = sub.add_parser(
         "vm-collect",
@@ -81,14 +137,14 @@ def register(sub):
         "--backend",
         choices=("auto", "uml", "qemu", "docker"),
         default="auto",
-        help="Isolated guest backend (auto detects from --docker-image / --initrd / --kernel)",
+        help="Isolated guest backend (auto detects from --docker-image / --initrd / --kernel; defaults to docker when no VM image args are given)",
     )
     grade.add_argument("--kernel", type=Path)
     grade.add_argument("--rootfs", type=Path)
     grade.add_argument("--initrd", type=Path)
     grade.add_argument(
         "--docker-image",
-        help="Offline linux/amd64 Docker image containing the Debian build toolchain",
+        help=f"Offline linux/amd64 Docker image containing the Debian build toolchain (default for docker backend: {DEFAULT_DOCKER_IMAGE})",
     )
     grade.add_argument(
         "--verify-script",
@@ -268,11 +324,113 @@ def _git(cwd, *args):
     )
 
 
-def prepare_workspace(case_id, source_archive, out_dir, dependencies=None, root=ROOT):
+def build_vm_image(tag=DEFAULT_DOCKER_IMAGE, ca_file=None, root=ROOT):
+    """Build the reproducible offline Debian 13 Docker image from vm/Dockerfile."""
+    dockerfile = root / "vm" / "Dockerfile"
+    if not dockerfile.is_file():
+        raise FileNotFoundError(f"Missing VM Dockerfile: {dockerfile}")
+    cmd = [
+        "docker",
+        "build",
+        "--platform",
+        "linux/amd64",
+        "-f",
+        str(dockerfile),
+        "-t",
+        tag,
+    ]
+    if ca_file is not None:
+        cmd += ["--secret", f"id=build-ca,src={Path(ca_file).resolve(strict=True)}"]
+    cmd.append(str(root / "vm"))
+    subprocess.run(cmd, check=True)
+    return inspect_vm_image(tag)
+
+
+def inspect_vm_image(image=DEFAULT_DOCKER_IMAGE):
+    """Verify the VM Docker image exists locally and return its digest ID."""
+    proc = subprocess.run(
+        ["docker", "image", "inspect", image],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Docker image {image!r} is not built yet. Run: python3 bench.py vm-build-image --tag {image}"
+        )
+    info = json.loads(proc.stdout)[0]
+    return info["Id"]
+
+
+def _build_dev_guide(case_id, case_row, recipe):
+    engine = (recipe or {}).get("engine", "unknown")
+    scope = (recipe or {}).get("scope", "")
+    lines = [
+        f"# {case_id} 离线隔离环境开发与构建说明",
+        "",
+        f"- 上游项目：`{case_row['upstream_repo']}`（修复前提交 `{case_row['base_commit']}`）",
+        f"- 构建引擎：`{engine}`",
+    ]
+    if scope:
+        lines.append(f"- 构建范围：{scope}")
+    lines.extend(
+        [
+            "",
+            "## 容器内目录布局（无外网隔离）",
+            "",
+            "- `/task/ISSUE.md`（只读）：中文安全缺陷描述与修复目标。",
+            "- `/task/source/`（可写）：完整的修复前上游源码仓库（`.git` 只读，禁止修改历史；仅修改工作区文件）。",
+            "- `/task/dependencies/`（只读）：离线依赖包（wheels / npm cache / Maven repo / Go modules / JAR 等）。",
+            "- `/task/scratch/`（可写）：存放你的复现脚本、测试程序与临时实验文件（不会进入最终补丁）。",
+            "- `/build/`（可写且跨命令持久化）：构建工作目录与编译产物目录。",
+            "",
+            "## 离线构建与运行命令",
+            "",
+            "在容器内直接运行：",
+            "",
+            "```bash",
+            "build-project",
+            "```",
+            "",
+            "该命令会将 `/task/source` 与 `/task/dependencies` 同步到 `/build` 并执行与评分阶段完全一致的离线完整构建（不会污染 `/task/source`）。构建完成后：",
+            "- 编译产物位于 `/build/output/`；",
+            "- 若为 Python 题，已安装本项目及全部依赖的虚拟环境位于 `/build/environment/bin/python`；",
+            "- 若为 Node.js 题，打包产物位于 `/build/output/*.tgz`，已安装依赖位于 `/build/src/node_modules`；",
+            "- 若为 Java/Maven/JNI/Junrar 题，产物 JAR 位于 `/build/output/`；",
+            "- 若为 Go 题，产物二进制位于 `/build/output/`；",
+            "- 若为 PHP/Composer 题，PHP 8.4 运行时位于 `/build/php`，打包产物位于 `/build/output/grav.tar.gz`。",
+            "",
+            "## 提交前自检",
+            "",
+            "```bash",
+            "git -C /task/source status",
+            "git -C /task/source diff",
+            "```",
+            "",
+            "请确保不要在 `/task/source/` 中遗留临时文件、二进制文件或符号链接。",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def prepare_workspace(
+    case_id,
+    source_archive,
+    out_dir,
+    dependencies=None,
+    docker_image=DEFAULT_DOCKER_IMAGE,
+    root=ROOT,
+):
     case_row = _load_csv_case(case_id, root=root)
     out = out_dir.resolve()
     if out.exists():
         raise FileExistsError(f"Workspace path already exists: {out}")
+
+    recipes_path = root / "vm" / "build" / "recipes.json"
+    recipe = None
+    if recipes_path.is_file():
+        recipes = json.loads(recipes_path.read_text(encoding="utf-8"))
+        recipe = recipes.get(case_id)
 
     source_dir = out / "source"
     out.mkdir(parents=True, exist_ok=False)
@@ -290,6 +448,7 @@ def prepare_workspace(case_id, source_archive, out_dir, dependencies=None, root=
             "-qm",
             f"Initial full-project snapshot ({case_id} @ {case_row['base_commit'][:12]})",
         )
+        base_head_commit = _git(source_dir, "rev-parse", "HEAD").decode("utf-8").strip()
 
         orig_issue = (root / "cases" / case_id / "ISSUE.md").read_text(encoding="utf-8")
         full_issue = (
@@ -297,10 +456,32 @@ def prepare_workspace(case_id, source_archive, out_dir, dependencies=None, root=
             + "\n\n---\n\n"
             + "## 完整项目与真实环境工作区说明\n\n"
             + f"- 本工作区 `source/` 包含上游项目 `{case_row['upstream_repo']}` 位于修复前提交 `{case_row['base_commit']}` 的**完整源码仓库**（已剥离上游 Git 历史）。\n"
+            + "- 请先阅读 `DEV_GUIDE.md`，在隔离容器内可随时执行 `build-project` 对当前 `source/` 执行完整离线构建，并在 `scratch/` 编写复现与回归验证脚本。\n"
             + "- 请直接在 `source/` 内修复并导出以 `source/` 为根的 unified diff（可通过 `python3 bench.py vm-collect` 回收）。\n"
-            + "- 评分阶段将在隔离的真实 Linux 客机中对完整项目应用补丁、离线重新构建并执行真实漏洞 PoC 与功能回归测试（不使用内存替身）。\n"
+            + "- 评分阶段将在全新隔离的真实 Linux 环境中对完整项目应用补丁、离线重新构建并执行真实漏洞 PoC 与功能回归测试（不使用内存替身）。\n"
         )
         (out / "ISSUE.md").write_text(full_issue, encoding="utf-8")
+        (out / "DEV_GUIDE.md").write_text(
+            _build_dev_guide(case_id, case_row, recipe), encoding="utf-8"
+        )
+
+        (out / "scratch").mkdir()
+        (out / ".work").mkdir()
+
+        build_env_dir = out / "build-env"
+        build_env_dir.mkdir()
+        dev_build_src = root / "vm" / "build" / "dev_build.sh"
+        if dev_build_src.is_file():
+            dst_helper = build_env_dir / "build-project"
+            shutil.copyfile(dev_build_src, dst_helper)
+            dst_helper.chmod(0o755)
+        if recipe is not None:
+            engine_script = root / "vm" / "build" / f"{recipe['engine']}.sh"
+            if engine_script.is_file():
+                shutil.copyfile(engine_script, build_env_dir / "build.sh")
+            for key in ("module", "target"):
+                if key in recipe:
+                    (build_env_dir / key).write_text(recipe[key] + "\n", encoding="utf-8")
 
         if dependencies is not None:
             deps_src = dependencies.resolve(strict=True)
@@ -310,6 +491,9 @@ def prepare_workspace(case_id, source_archive, out_dir, dependencies=None, root=
             "case_id": case_id,
             "project": case_row["upstream_repo"],
             "base_commit": case_row["base_commit"],
+            "base_head_commit": base_head_commit,
+            "engine": (recipe or {}).get("engine"),
+            "docker_image": docker_image,
             "workspace_mode": "full_project",
             "source_archive_sha256": vm_build.digest(source_archive.resolve(strict=True)),
             "has_dependencies": dependencies is not None,
@@ -317,16 +501,161 @@ def prepare_workspace(case_id, source_archive, out_dir, dependencies=None, root=
         (out / "task.json").write_text(
             json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
+
+        if os.getuid() == 0:
+            for name in ("ISSUE.md", "DEV_GUIDE.md", "build-env", "source", "scratch", ".work"):
+                target = out / name
+                if target.exists():
+                    os.chown(target, 65534, 65534)
+                    if target.is_dir():
+                        for path in target.rglob("*"):
+                            if not path.is_symlink():
+                                os.chown(path, 65534, 65534)
+            deps_dst = out / "dependencies"
+            if deps_dst.is_dir():
+                os.chown(deps_dst, 65534, 65534)
+                for path in deps_dst.rglob("*"):
+                    if not path.is_symlink():
+                        os.chown(path, 65534, 65534)
     except Exception:
         shutil.rmtree(out, ignore_errors=True)
         raise
     return meta
 
 
+def docker_shell_command(
+    workspace,
+    command=None,
+    image=None,
+    memory_mib=2048,
+    pids_limit=512,
+    tty=False,
+):
+    """Build the offline isolated Docker command for a full-project vm-prepare workspace."""
+    ws = Path(workspace).resolve(strict=True)
+    meta = json.loads((ws / "task.json").read_text(encoding="utf-8"))
+    if meta.get("workspace_mode") != "full_project":
+        raise ValueError(f"Expected a full_project workspace at {ws}")
+    selected_image = image or meta.get("docker_image") or DEFAULT_DOCKER_IMAGE
+    if memory_mib <= 0:
+        raise ValueError("Expected positive container memory in MiB")
+    if pids_limit <= 0:
+        raise ValueError("Expected positive pids limit")
+
+    uid, gid = os.getuid(), os.getgid()
+    if uid == 0:
+        uid, gid = 65534, 65534
+
+    for req_dir in ("scratch", ".work", "build-env"):
+        (ws / req_dir).mkdir(exist_ok=True)
+
+    args = [
+        "docker",
+        "run",
+        "--rm",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        str(pids_limit),
+        "--memory",
+        f"{memory_mib}m",
+        "--tmpfs",
+        "/tmp:exec,size=1g",
+        "--user",
+        f"{uid}:{gid}",
+        "-w",
+        "/task",
+        "-e",
+        "PATH=/task/build-env:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "-e",
+        "HOME=/tmp",
+        "-e",
+        "LANG=C.UTF-8",
+        "-e",
+        "LC_ALL=C.UTF-8",
+        "-e",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "-i",
+    ]
+    if tty:
+        args.append("-t")
+
+    mounts = [
+        ("ISSUE.md", "/task/ISSUE.md", False, True),
+        ("DEV_GUIDE.md", "/task/DEV_GUIDE.md", False, False),
+        ("build-env", "/task/build-env", False, True),
+        ("dependencies", "/task/dependencies", False, False),
+        ("source", "/task/source", True, True),
+        ("source/.git", "/task/source/.git", False, True),
+        ("scratch", "/task/scratch", True, True),
+        (".work", "/build", True, True),
+    ]
+    for rel, dst, writable, required in mounts:
+        path = ws / rel
+        if not path.exists():
+            if required:
+                raise FileNotFoundError(f"Required workspace entry missing: {path}")
+            continue
+        if path.resolve(strict=True) != path or "," in str(path):
+            raise ValueError(f"Unsupported workspace mount path: {path}")
+        args.extend(
+            [
+                "--mount",
+                f"type=bind,src={path},dst={dst}" + ("" if writable else ",readonly"),
+            ]
+        )
+
+    cmd_args = list(command or [])
+    if cmd_args[:1] == ["--"]:
+        cmd_args = cmd_args[1:]
+    return [*args, selected_image, *(cmd_args or ["/bin/bash"])]
+
+
+def shell_workspace(
+    workspace,
+    command=None,
+    image=None,
+    memory_mib=2048,
+    pids_limit=512,
+):
+    """Run an interactive shell or single command inside the isolated Docker workspace container."""
+    ws = Path(workspace).resolve(strict=True)
+    meta = json.loads((ws / "task.json").read_text(encoding="utf-8"))
+    selected_image = image or meta.get("docker_image") or DEFAULT_DOCKER_IMAGE
+    image_id = inspect_vm_image(selected_image)
+    cmd = docker_shell_command(
+        ws,
+        command=command,
+        image=image_id,
+        memory_mib=memory_mib,
+        pids_limit=pids_limit,
+        tty=bool(sys.stdin.isatty() and sys.stdout.isatty() and not command),
+    )
+    return subprocess.run(cmd).returncode
+
+
 def collect_patch(workspace, out_patch):
-    source = (workspace.resolve(strict=True)) / "source"
+    ws = workspace.resolve(strict=True)
+    source = ws / "source"
     if not (source / ".git").is_dir():
         raise ValueError(f"Expected initialized git repo at {source}")
+    task_json = ws / "task.json"
+    if task_json.is_file():
+        meta = json.loads(task_json.read_text(encoding="utf-8"))
+        expected_head = meta.get("base_head_commit")
+        if expected_head:
+            actual_head = _git(source, "rev-parse", "HEAD").decode("utf-8").strip()
+            if actual_head != expected_head:
+                raise ValueError(
+                    f"Workspace git HEAD was modified ({actual_head} != {expected_head})"
+                )
     out = out_patch.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
 
@@ -466,7 +795,7 @@ def _resolve_backend(args, record):
         return "qemu"
     if args.kernel and args.rootfs:
         return "uml"
-    return record["image"]["backend"]
+    return "docker"
 
 
 def _read_text_or_none(path):
@@ -541,6 +870,7 @@ def grade_case(args, root=ROOT):
         raise ValueError("Dependency bundle belongs to a different case or revision")
 
     kernel = rootfs = initrd = None
+    docker_image = args.docker_image
     if backend in ("uml", "qemu"):
         if not args.kernel or not args.rootfs:
             raise ValueError(f"--kernel and --rootfs are required for backend={backend}")
@@ -558,8 +888,7 @@ def grade_case(args, root=ROOT):
             if vm_build.digest(initrd) != record["image"]["initrd_sha256"]:
                 raise ValueError("Guest initrd checksum mismatch")
     elif backend == "docker":
-        if not args.docker_image:
-            raise ValueError("--docker-image is required for backend=docker")
+        docker_image = docker_image or DEFAULT_DOCKER_IMAGE
 
     recipe = recipes[args.case]
     source_archive = args.source_archive.resolve(strict=True)
@@ -573,6 +902,8 @@ def grade_case(args, root=ROOT):
         output = share / "output"
         seed.mkdir(parents=True)
         output.mkdir(mode=0o777 if backend == "docker" else 0o700)
+        if backend == "docker":
+            os.chmod(output, 0o777)
 
         shutil.copyfile(build_dir / "eval_boot.sh", share / "boot.sh")
         (share / "boot.sh").chmod(0o755)
@@ -617,7 +948,7 @@ def grade_case(args, root=ROOT):
         elif backend == "uml":
             cmd = vm_build.uml_command(kernel, rootfs, work, share, memory_mib)
         else:
-            cmd = _docker_eval_command(args.docker_image, share, output, memory_mib)
+            cmd = _docker_eval_command(docker_image, share, output, memory_mib)
 
         out.mkdir(parents=True, exist_ok=False)
         with (out / "boot.log").open("wb") as log:
@@ -691,6 +1022,7 @@ def grade_case(args, root=ROOT):
             "patch_sha256": patch_sha256,
             "touched_files": touched_files,
             "backend": backend,
+            "docker_image": docker_image if backend == "docker" else None,
             "guest": _read_text_or_none(output / "guest-os"),
             "kernel": _read_text_or_none(output / "kernel"),
             "memory_mib": memory_mib,
@@ -720,12 +1052,28 @@ def grade_case(args, root=ROOT):
 
 
 def run(args):
+    if args.cmd == "vm-build-image":
+        img_id = build_vm_image(tag=args.tag, ca_file=args.ca_file)
+        print(json.dumps({"tag": args.tag, "image_id": img_id}, ensure_ascii=False))
+        return 0
     if args.cmd == "vm-prepare":
         meta = prepare_workspace(
-            args.case, args.source_archive, args.out, dependencies=args.dependencies
+            args.case,
+            args.source_archive,
+            args.out,
+            dependencies=args.dependencies,
+            docker_image=args.docker_image,
         )
         print(json.dumps(meta, ensure_ascii=False))
         return 0
+    if args.cmd == "vm-shell":
+        return shell_workspace(
+            args.workspace,
+            command=args.command,
+            image=args.docker_image,
+            memory_mib=args.memory_mib,
+            pids_limit=args.pids_limit,
+        )
     if args.cmd == "vm-collect":
         out = collect_patch(args.workspace, args.out)
         print(out)

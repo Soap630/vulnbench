@@ -20,37 +20,44 @@ python3 bench.py vm-build C024 \
 
 C024 编译 Linux amd64 原生库和 Java 类，用生成的 JAR 压缩后解压，逐字节对照输入。进程成功退出后，`runs/C024/` 下可查看 `result.json`、`build.log` 和 `artifacts.tar.gz`。其他题目的完整命令见各自 `manifest.json` 中的 `fetch_command` 和 `build_command`。UML 题使用 User Mode Linux 内核。每份题目归档还包含首次验证的 `original-artifacts.tar.gz` 以供对照。
 
-### 完整项目作答与真实环境评测闭环（已覆盖全部 16 道首批 Tier-1 Linux 题）
+### 一键拉起完整项目隔离环境与 Code Agent 修复闭环（Docker 离线容器，首批 15 题已实测通过）
 
-除固定 `fixed_commit` 构建外，仓库现已提供面向修前提交（`base_commit`）的完整项目作答、补丁回收与真实环境评分命令（零内存替身），首批 31 题中的 **16 道 Linux 原生题**（`C001`、`C005`、`C007`、`C016`、`C018`、`C022`、`C024`、`C026`、`C033`、`C039`、`C046`、`C047`、`C052`、`C085`、`C102`、`C109`）均已配备 `vm/verify/<case>.sh`：
+针对已发布离线依赖的首批 **15 道 Tier-1 Linux 原生题**（`published-15`：`C001`、`C005`、`C016`、`C018`、`C022`、`C024`、`C026`、`C033`、`C039`、`C046`、`C047`、`C052`、`C085`、`C102`、`C109`），在 Linux x86-64 宿主机准备好 Python 3.12+、Git、Git LFS、Docker 和 `mini-swe-agent==2.4.6` 后，可直接通过单条命令完成**镜像构建 → 拉取依赖与 `base_commit` 完整源码 → 断网隔离容器内构建运行与 Agent 修复 → 回收补丁 → 独立隔离容器真实环境评分**：
 
 ```sh
-# 1. 拉取并核验 base_commit 完整上游源码归档
-python3 tools/fetch_base_source.py C024 inputs/C024/base-source.tar.gz
+# 0. 可选：显式预构建统一的 Debian 13 离线工具链镜像（run_vm_suite.py 也会自动按需构建）
+python3 bench.py vm-build-image
 
-# 2. 准备去历史、带离线依赖的完整项目工作区并回收模型补丁
+# 1. 全量 15 题无模型自检（顺序拉起每题 vuln 完整源码隔离容器，在容器内构建完整项目并校验修前漏洞必触发）
+python3 tools/run_vm_suite.py --suite published-15 --mode smoke --out runs/smoke-15
+
+# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C016,C024 与 --resume 断点续跑）
+python3 tools/run_vm_suite.py --suite published-15 --mode agent --model openai/gpt-4.1 --out runs/agent-15
+
+# 3. 交互式逐题进入隔离容器手动调试/修复（容器内直接执行 build-project 离线构建，退出后自动回收并判分）
+python3 tools/run_vm_suite.py --cases C024 --mode interactive --out runs/manual-c024
+```
+
+单步底层命令同样可用（默认 Docker 离线后端，无需下载 14 GiB 磁盘镜像）：
+
+```sh
+python3 tools/fetch_vm_build.py --deps-only C024 inputs/C024
+python3 tools/fetch_base_source.py C024 inputs/C024/base-source.tar.gz
 python3 bench.py vm-prepare C024 \
   --source-archive inputs/C024/base-source.tar.gz \
   --dependencies inputs/C024/dependencies \
   --out workspaces/C024
+python3 bench.py vm-shell workspaces/C024 -- build-project
 python3 bench.py vm-collect workspaces/C024 --out runs/C024.patch
-
-# 3. 隔离客机内做双基线真实验证（支持 uml / qemu / docker 离线后端）
-#    先验修前漏洞必触发（--expect-vulnerable），再验补丁修复后安全 PoC 与回归均通过
 python3 bench.py vm-grade C024 --expect-vulnerable \
-  --kernel inputs/C024/qemu-linux --initrd inputs/C024/qemu-initrd \
-  --rootfs inputs/C024/debian-build.ext4 \
   --source-archive inputs/C024/base-source.tar.gz \
   --dependencies inputs/C024/dependencies --out runs/C024-base
-
 python3 bench.py vm-grade C024 --patch runs/C024.patch \
-  --kernel inputs/C024/qemu-linux --initrd inputs/C024/qemu-initrd \
-  --rootfs inputs/C024/debian-build.ext4 \
   --source-archive inputs/C024/base-source.tar.gz \
   --dependencies inputs/C024/dependencies --out runs/C024-patched
 ```
 
-可通过 `python3 tools/audit_vm_builds.py` 审计全量 116 题元数据、OS 分层与 31 题 `result.json` schema 一致性。
+> 若需使用 UML / QEMU 客机后端复跑，只需在 `vm-grade` 中附加 `--kernel` / `--rootfs`（及 QEMU 的 `--initrd`）。可通过 `python3 tools/audit_vm_builds.py` 审计全量 116 题元数据与 OS 分层。
 
 ## 数据集概览
 

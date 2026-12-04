@@ -22,38 +22,52 @@ def sha256(path):
         return h.hexdigest()
 
 
-def fetch_assets(release, names, checkout):
-    """Fetch only this case's LFS objects from the immutable asset revision."""
-    subprocess.run(
-        ["git", "clone", "--quiet", "--depth=1", "--single-branch", "--branch",
-         release["tag"], release["repository"], str(checkout)],
-        env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}, check=True,
-    )
+def ensure_release_checkout(release, checkout):
+    """Clone (or reuse) the immutable LFS asset tag without smudging all blobs."""
+    checkout = Path(checkout)
+    if not (checkout / ".git").is_dir():
+        checkout.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            ["git", "clone", "--quiet", "--depth=1", "--single-branch", "--branch",
+             release["tag"], release["repository"], str(checkout)],
+            env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}, check=True,
+        )
     revision = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=checkout, text=True
     ).strip()
     if revision != release["asset_commit"]:
         raise ValueError("Asset tag does not match the published revision")
     subprocess.run(["git", "lfs", "install", "--local"], cwd=checkout, check=True)
-    includes = ",".join("assets/" + name for name in names)
-    subprocess.run(["git", "lfs", "pull", "--include", includes, "--exclude", "", "origin"],
-                   cwd=checkout, check=True)
+    return checkout
+
+
+def fetch_assets(release, names, checkout):
+    """Fetch only the requested LFS objects from the immutable asset revision."""
+    checkout = ensure_release_checkout(release, checkout)
+    missing = [
+        name for name, checksum in names.items()
+        if not (checkout / "assets" / name).is_file()
+        or sha256(checkout / "assets" / name) != checksum
+    ]
+    if missing:
+        includes = ",".join("assets/" + name for name in missing)
+        subprocess.run(["git", "lfs", "pull", "--include", includes, "--exclude", "", "origin"],
+                       cwd=checkout, check=True)
     for name, checksum in names.items():
         if sha256(checkout / "assets" / name) != checksum:
             raise ValueError(f"Downloaded asset checksum mismatch for {name}")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=sorted(json.loads((ROOT / "vm/build/recipes.json").read_text())))
-    parser.add_argument("destination", type=Path, help="New directory for this case")
-    args = parser.parse_args()
-    manifest = json.loads((ROOT / "cases" / args.case / "vm/manifest.json").read_text())
-    assets = json.loads((ROOT / "vm/build/release.json").read_text())
-    target = args.destination.resolve()
+def fetch_case(case_id, destination, deps_only=False, release_checkout=None, root=ROOT):
+    """Download and verify pinned release assets for one case into a new directory."""
+    manifest = json.loads((root / "cases" / case_id / "vm/manifest.json").read_text())
+    if "release_asset" not in manifest or not manifest["release_asset"]:
+        raise ValueError(f"Case {case_id} has no published release_asset in manifest.json")
+    assets = json.loads((root / "vm/build/release.json").read_text())
+    target = Path(destination).resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists():
-        parser.error("Destination already exists")
+        raise FileExistsError(f"Destination already exists: {target}")
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         work = Path(tmp)
         data = work / "inputs"
@@ -61,11 +75,12 @@ def main():
         case_asset = manifest["release_asset"]
         image = manifest["image"]
         names = {case_asset["name"]: case_asset["sha256"]}
-        for key in ("kernel", "rootfs", "initrd"):
-            if key in image:
-                entry = assets["guest_files"][image[key]]
-                names[entry["asset"]] = entry["sha256"]
-        checkout = work / "release"
+        if not deps_only:
+            for key in ("kernel", "rootfs", "initrd"):
+                if key in image:
+                    entry = assets["guest_files"][image[key]]
+                    names[entry["asset"]] = entry["sha256"]
+        checkout = Path(release_checkout).resolve() if release_checkout is not None else (work / "release")
         fetch_assets(assets, names, checkout)
         archive = checkout / "assets" / case_asset["name"]
         with tarfile.open(archive) as contents:
@@ -79,22 +94,54 @@ def main():
                     contents.extract(member, data, filter="data")
                 else:
                     contents.extract(member, data)
-        for key in ("kernel", "rootfs", "initrd"):
-            if key not in image:
-                continue
-            name = image[key]
-            entry = assets["guest_files"][name]
-            dist = checkout / "assets" / entry["asset"]
-            dst = data / name
-            if dist.suffix == ".zst":
-                subprocess.run(["zstd", "-dq", "--sparse", str(dist), "-o", str(dst)], check=True)
-            else:
-                dist.replace(dst)
-            if sha256(dst) != image[key + "_sha256"]:
-                raise ValueError(f"Image checksum mismatch for {name}")
-            if key == "kernel":
-                dst.chmod(0o755)
+        if not deps_only:
+            for key in ("kernel", "rootfs", "initrd"):
+                if key not in image:
+                    continue
+                name = image[key]
+                entry = assets["guest_files"][name]
+                dist = checkout / "assets" / entry["asset"]
+                dst = data / name
+                if dist.suffix == ".zst":
+                    subprocess.run(["zstd", "-dq", "--sparse", str(dist), "-o", str(dst)], check=True)
+                else:
+                    if release_checkout is not None:
+                        import shutil
+                        shutil.copyfile(dist, dst)
+                    else:
+                        dist.replace(dst)
+                if sha256(dst) != image[key + "_sha256"]:
+                    raise ValueError(f"Image checksum mismatch for {name}")
+                if key == "kernel":
+                    dst.chmod(0o755)
         data.rename(target)
+    return target
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("case", choices=sorted(json.loads((ROOT / "vm/build/recipes.json").read_text())))
+    parser.add_argument("destination", type=Path, help="New directory for this case")
+    parser.add_argument(
+        "--deps-only",
+        action="store_true",
+        help="Only download and unpack the case archive (skip UML/QEMU kernel/rootfs images; ideal for Docker backend)",
+    )
+    parser.add_argument(
+        "--release-checkout",
+        type=Path,
+        help="Optional persistent directory to cache the shallow LFS asset checkout across multiple cases",
+    )
+    args = parser.parse_args()
+    try:
+        target = fetch_case(
+            args.case,
+            args.destination,
+            deps_only=args.deps_only,
+            release_checkout=args.release_checkout,
+        )
+    except FileExistsError:
+        parser.error("Destination already exists")
     print(target)
 
 

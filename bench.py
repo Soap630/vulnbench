@@ -215,7 +215,7 @@ def main():
     args = parser.parse_args()
     if args.cmd == "vm-build":
         return vm_build.run(args)
-    if args.cmd in {"vm-prepare", "vm-collect", "vm-grade"}:
+    if args.cmd in {"vm-build-image", "vm-prepare", "vm-shell", "vm-collect", "vm-grade"}:
         return vm_eval.run(args)
     if args.cmd in {"build-model-image", "prepare", "shell", "collect"}:
         import model_workspace as model

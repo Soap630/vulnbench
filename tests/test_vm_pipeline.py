@@ -590,5 +590,76 @@ class LiveC022VerifierSmokeTest(unittest.TestCase):
             self.assertTrue(rep26_fix["security_passed"])
 
 
+class DockerWorkspaceAndSuiteTests(unittest.TestCase):
+    def test_vm_prepare_creates_dev_guide_build_env_and_isolated_shell_cmd(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src_tar = root / "base.tar.gz"
+            make_tar_gz(src_tar, {"repo-abc/pom.xml": "<project/>\n"})
+            deps = root / "deps"
+            deps.mkdir()
+            (deps / "bundle.json").write_text('{"case_id":"C001","files":{}}', encoding="utf-8")
+
+            ws = root / "ws-C001"
+            meta = vm_eval.prepare_workspace("C001", src_tar, ws, dependencies=deps)
+            self.assertEqual(meta["engine"], "maven")
+            self.assertEqual(meta["docker_image"], vm_eval.DEFAULT_DOCKER_IMAGE)
+            self.assertTrue(meta["base_head_commit"])
+            self.assertTrue((ws / "DEV_GUIDE.md").is_file())
+            self.assertTrue((ws / "scratch").is_dir())
+            self.assertTrue((ws / ".work").is_dir())
+            self.assertTrue((ws / "build-env" / "build-project").is_file())
+            self.assertTrue((ws / "build-env" / "build.sh").is_file())
+
+            cmd = vm_eval.docker_shell_command(ws, command=["--", "build-project"])
+            self.assertIn("--network", cmd)
+            self.assertIn("none", cmd)
+            self.assertIn("--read-only", cmd)
+            self.assertIn("--cap-drop", cmd)
+            self.assertIn("ALL", cmd)
+            self.assertIn("no-new-privileges", cmd)
+            self.assertEqual(cmd[-1], "build-project")
+            joined = " ".join(cmd)
+            self.assertIn("dst=/task/source/.git,readonly", joined)
+            self.assertIn("dst=/task/dependencies,readonly", joined)
+            self.assertIn("dst=/task/build-env,readonly", joined)
+            self.assertIn("dst=/task/ISSUE.md,readonly", joined)
+            self.assertIn("dst=/build", joined)
+            self.assertNotIn("vm/verify", joined)
+            self.assertNotIn("/private", joined)
+
+            # Tampering with git HEAD inside workspace must be rejected by vm-collect
+            (ws / "source" / "pom.xml").write_text("<project><tampered/></project>\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(ws / "source"), "add", "pom.xml"], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(ws / "source"),
+                    "-c",
+                    "user.name=Evil",
+                    "-c",
+                    "user.email=evil@localhost",
+                    "commit",
+                    "-qm",
+                    "tamper",
+                ],
+                check=True,
+            )
+            with self.assertRaises(ValueError):
+                vm_eval.collect_patch(ws, root / "out.patch")
+
+    def test_published_15_suite_has_release_assets_and_verifiers(self):
+        from tools import run_vm_suite
+
+        cases = run_vm_suite.resolve_case_list("published-15", None)
+        self.assertEqual(len(cases), 15)
+        self.assertEqual(cases, list(vm_eval.PUBLISHED_TIER1_15))
+        for cid in cases:
+            manifest = json.loads((ROOT / "cases" / cid / "vm" / "manifest.json").read_text(encoding="utf-8"))
+            self.assertTrue(manifest.get("release_asset"), f"{cid} missing release_asset")
+            self.assertTrue((ROOT / "vm" / "verify" / f"{cid}.sh").is_file(), f"{cid} missing verify script")
+
+
 if __name__ == "__main__":
     unittest.main()
