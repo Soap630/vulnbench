@@ -1,0 +1,15 @@
+{
+  "case_id": "C012",
+  "project": "pypa/virtualenv",
+  "fixed_commit": "e5fc2e6e189a877ff559af288919e3525d13e5e0",
+  "base_commit": "f61b6ac872d6f4cd68914abad2b9c769e27ef6c2",
+  "source_url": "https://github.com/pypa/virtualenv/tree/e5fc2e6e189a877ff559af288919e3525d13e5e0",
+  "dependencies_sha256": "e9f5469731d6f5355dd512dada397459ef71ad28b162e7ef1a1b412bf35a921d",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "—",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

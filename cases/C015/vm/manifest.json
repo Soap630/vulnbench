@@ -1,0 +1,15 @@
+{
+  "case_id": "C015",
+  "project": "yt-dlp/yt-dlp",
+  "fixed_commit": "e578e265f7c6ca94a74b30e0d8d6196a4d19fb6a",
+  "base_commit": "3ba1534fa3f55ddb599a891b544ec96e5a15f3cc",
+  "source_url": "https://github.com/yt-dlp/yt-dlp/tree/e578e265f7c6ca94a74b30e0d8d6196a4d19fb6a",
+  "dependencies_sha256": "f2cc576bcafa1d52a2b416b4bdb1b9522071fe93ed71bb950803a251b0460be9",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Windows、macOS、Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

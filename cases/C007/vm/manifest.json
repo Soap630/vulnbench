@@ -82,5 +82,6 @@
     "--memory-mib",
     "2048"
   ],
-  "original_build_log_sha256": "c6ee27f564fa020b613205886e5bafe2c2d227cec063da2993f67cd6594d6738"
+  "original_build_log_sha256": "c6ee27f564fa020b613205886e5bafe2c2d227cec063da2993f67cd6594d6738",
+  "dual_dependencies_sha256": "bdd54ae6b44693b968142e76e60d6aab6263434ea8ce137ed870b8b8bbb71223"
 }

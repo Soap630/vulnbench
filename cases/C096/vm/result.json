@@ -1,0 +1,19 @@
+{
+  "case_id": "C096",
+  "fixed_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "b2ad599e228106813798bb8cfef6b7896acfde9c5e55cde64e9880b08ecef730",
+  "dependencies_sha256": "b66649191b8df9cdca90c02d38e029ef709cad1c0f88575e199aa18d95e7b5fc",
+  "recipe_sha256": "172976de19b532eab93d5a73eea71ab21bfc5757ecda5a11bbbf1e3dcde08a0b",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "27b184358463e442acacd08074998753c88d4cab40fce06c69a8ceefdc42351b"
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "C096",
+  "project": "luben/zstd-jni",
+  "fixed_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "base_commit": "efccbb7b02a297872deefc1a7ad3c16d42627fe6",
+  "source_url": "https://github.com/luben/zstd-jni/tree/0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "dependencies_sha256": "b66649191b8df9cdca90c02d38e029ef709cad1c0f88575e199aa18d95e7b5fc",
+  "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip",
+  "case_platform": "— —",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

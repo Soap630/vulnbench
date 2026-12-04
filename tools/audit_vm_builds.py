@@ -62,6 +62,11 @@ CASE_OS_OVERRIDES = {
         False,
         "Debian 下仅交叉编译出 Windows amd64 git-sizer.exe，未在 Windows 运行验证",
     ),
+    "C040": (
+        "tier2_windows_vm",
+        False,
+        "补丁仅修改 sys.platform == 'win32' 分支（open_read_without_oplock_wait），Linux 分支无行为差异",
+    ),
     "C051": (
         "tier4_mobile_or_proprietary",
         False,

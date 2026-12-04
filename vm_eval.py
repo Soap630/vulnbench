@@ -522,7 +522,16 @@ def grade_case(args, root=ROOT):
 
     deps = args.dependencies.resolve(strict=True)
     manifest_bytes = (deps / "bundle.json").read_bytes()
-    if hashlib.sha256(manifest_bytes).hexdigest() != record["dependencies_sha256"]:
+    actual_deps_sha = hashlib.sha256(manifest_bytes).hexdigest()
+    allowed_deps_shas = {
+        sha
+        for sha in (
+            record.get("dependencies_sha256"),
+            record.get("dual_dependencies_sha256"),
+        )
+        if sha
+    }
+    if actual_deps_sha not in allowed_deps_shas:
         raise ValueError("Dependency manifest checksum mismatch")
     dep_manifest = json.loads(manifest_bytes)
     if (

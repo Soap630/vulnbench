@@ -27,9 +27,19 @@
     "target": "thread-amount",
     "scope": "Release Rust library for Linux amd64"
   },
+  "C012": {
+    "engine": "python",
+    "module": "virtualenv",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
   "C013": {
     "engine": "python",
     "module": "nicegui",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C015": {
+    "engine": "python",
+    "module": "yt_dlp",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
   "C016": {
@@ -75,6 +85,11 @@
     "scope": "Install dependencies and package the npm distribution on Linux amd64"
   },
   "C041": {
+    "engine": "python",
+    "module": "filelock",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C042": {
     "engine": "python",
     "module": "filelock",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
@@ -133,7 +148,20 @@
     "module": "mako",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
+  "C096": {
+    "engine": "jni",
+    "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
+  },
   "C102": {
+    "engine": "jni",
+    "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
+  },
+  "C104": {
+    "engine": "python",
+    "module": "yt_dlp",
+    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
+  },
+  "C105": {
     "engine": "jni",
     "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
   },

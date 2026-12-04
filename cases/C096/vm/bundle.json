@@ -1,0 +1,8 @@
+{
+  "case_id": "C096",
+  "files": {
+    "annotations.jar": "27a770dc7ce50500918bb8c3c0660c98290630ec796b5e3cf6b90f403b3033c6",
+    "lld.deb": "756a805e8811d527dd2b5417f016c9342b8631fa9c1ddcd56265c13ae33bf3a4"
+  },
+  "fixed_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb"
+}

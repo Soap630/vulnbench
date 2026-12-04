@@ -1,0 +1,19 @@
+{
+  "case_id": "C104",
+  "fixed_commit": "b6590aaa1e3808155d69c9a79a797ae484163789",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "c18040240d31399c92f0c5c2695407b941ecd071a5ff1287f52a2f472b2cc896",
+  "dependencies_sha256": "b00f9cdf857e2e543674ece5780f679fc6755e71e0f3f610e60346585110e53a",
+  "recipe_sha256": "85be4f4ad0f65b014d2c684af08eb992c9da820ef3e67b3979ef5236d5161c1c",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "41d426d9fa021cc56c717d205d8b42f5739968220f70d922bdb361e48d6e8106"
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "C042",
+  "project": "tox-dev/filelock",
+  "fixed_commit": "e1e825b1992f69fb6b346dc395d5ae4893536c0a",
+  "base_commit": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
+  "source_url": "https://github.com/tox-dev/filelock/tree/e1e825b1992f69fb6b346dc395d5ae4893536c0a",
+  "dependencies_sha256": "59c34fc6bf22f45f908468eadd2dece5508e42cde750036ca6bc8802e8d49512",
+  "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
+  "case_platform": "Unix",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}
