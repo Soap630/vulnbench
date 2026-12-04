@@ -42,6 +42,50 @@ PUBLISHED_TIER1_15 = (
     "C109",
 )
 
+PUBLISHED_TIER1_L1_24 = (
+    "C001",
+    "C007",
+    "C009",
+    "C012",
+    "C015",
+    "C016",
+    "C018",
+    "C022",
+    "C024",
+    "C026",
+    "C033",
+    "C039",
+    "C042",
+    "C046",
+    "C047",
+    "C052",
+    "C069",
+    "C085",
+    "C086",
+    "C096",
+    "C102",
+    "C104",
+    "C105",
+    "C109",
+)
+
+PUBLISHED_TIER1_L2_12 = (
+    "C002",
+    "C005",
+    "C014",
+    "C037",
+    "C049",
+    "C050",
+    "C057",
+    "C058",
+    "C063",
+    "C080",
+    "C082",
+    "C093",
+)
+
+PUBLISHED_TIER1_L1L2_36 = tuple(sorted(PUBLISHED_TIER1_L1_24 + PUBLISHED_TIER1_L2_12))
+
 RESERVED_INPUT_NAMES = {
     "project.tar.gz",
     "build.sh",

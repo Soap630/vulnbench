@@ -1,7 +1,7 @@
 {
   "case_id": "C009",
   "files": {
-    "dependencies.txt": "76f04b70dce3c3233af57f4515c2b7bbfe10200c9fefc92482f05e11a7a0813f",
+    "dependencies.txt": "70d0657d8b0807742c182aad00aa1c0c5ae4eee11dfd5c7d07092e40790b2426",
     "wheels/aiofiles-23.2.1-py3-none-any.whl": "19297512c647d4b27a2cf7c34caa7e405c0d60b5560618a29a9fe027b18b0107",
     "wheels/annotated_doc-0.0.7-py3-none-any.whl": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
     "wheels/annotated_types-0.8.0-py3-none-any.whl": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
@@ -28,7 +28,7 @@
     "wheels/idna-3.21-py3-none-any.whl": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
     "wheels/jinja2-3.1.6-py3-none-any.whl": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
     "wheels/markdown_it_py-4.3.0-py3-none-any.whl": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
-    "wheels/markupsafe-2.1.5-cp313-cp313-linux_x86_64.whl": "88742ec61bb5dc4cb72d9bc3ebc04ea940529222b523a76c207820c0e33740e0",
+    "wheels/markupsafe-2.1.5-cp313-cp313-linux_x86_64.whl": "3cffedd20b2da71da3d524bfabcaec692f4a348bd901bfefa8bca5e5397b5318",
     "wheels/mdurl-0.1.2-py3-none-any.whl": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
     "wheels/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4",
     "wheels/opentelemetry_api-1.45.3-py3-none-any.whl": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",

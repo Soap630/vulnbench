@@ -33,5 +33,17 @@
     }
   },
   "repository": "https://github.com/Soap630/vulnbench.git",
-  "asset_commit": "845e04956c096859a65b429ab5fef84802ddf9b7"
+  "asset_commit": "845e04956c096859a65b429ab5fef84802ddf9b7",
+  "releases": {
+    "vm-fixed-builds-31-v1": {
+      "tag": "vm-fixed-builds-31-v1",
+      "repository": "https://github.com/Soap630/vulnbench.git",
+      "asset_commit": "845e04956c096859a65b429ab5fef84802ddf9b7"
+    },
+    "vm-deps-tier1-l1l2-v2": {
+      "tag": "vm-deps-tier1-l1l2-v2",
+      "repository": "https://github.com/Soap630/vulnbench.git",
+      "asset_commit": "a4fea737b7b2f2a36393293af6e1ede80158f02d"
+    }
+  }
 }

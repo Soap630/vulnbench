@@ -1,7 +1,7 @@
 {
   "case_id": "C015",
   "files": {
-    "dependencies.txt": "2da28e19e514c1bab6178c793cc2f61819c57580a682f31bbac75b5e14111a70",
+    "dependencies.txt": "8f8002c02dccc6d9b57e127be9a9dfc51f32a00a6735c4575c811c923a6d615a",
     "wheels/hatchling-1.33.0-py3-none-any.whl": "415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d",
     "wheels/packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
     "wheels/pathspec-1.1.1-py3-none-any.whl": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",

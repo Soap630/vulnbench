@@ -83,5 +83,12 @@
     "2048"
   ],
   "original_build_log_sha256": "c6ee27f564fa020b613205886e5bafe2c2d227cec063da2993f67cd6594d6738",
-  "dual_dependencies_sha256": "bdd54ae6b44693b968142e76e60d6aab6263434ea8ce137ed870b8b8bbb71223"
+  "dual_dependencies_sha256": "f4c20f76c789a05e1a4c46e4ab7fd9a4f0e5ccab89407165a9b35e4352537720",
+  "dual_release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C007-dual.tar",
+    "sha256": "72dd177152214909c46a8a4a5a574af1d12c8b75929952dd55a91241bc250aca",
+    "bytes": 65822720
+  },
+  "vm_fidelity": "L1_full_project"
 }

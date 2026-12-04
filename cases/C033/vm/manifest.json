@@ -48,5 +48,6 @@
     "--out",
     "runs/C033"
   ],
-  "original_build_log_sha256": "ea358e4aa9867bfb379cd32b1b3f244ca4b52aa3b14702bed3335ba21bed934d"
+  "original_build_log_sha256": "ea358e4aa9867bfb379cd32b1b3f244ca4b52aa3b14702bed3335ba21bed934d",
+  "vm_fidelity": "L1_full_project"
 }

@@ -52,5 +52,6 @@
     "--initrd",
     "inputs/C005/qemu-initrd"
   ],
-  "original_build_log_sha256": "549931c33f1dd817bfe68b936014091ac02aa245182f8fd65b3ef844c6498608"
+  "original_build_log_sha256": "549931c33f1dd817bfe68b936014091ac02aa245182f8fd65b3ef844c6498608",
+  "vm_fidelity": "L2_subsystem_compile"
 }

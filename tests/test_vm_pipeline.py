@@ -649,15 +649,32 @@ class DockerWorkspaceAndSuiteTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 vm_eval.collect_patch(ws, root / "out.patch")
 
-    def test_published_15_suite_has_release_assets_and_verifiers(self):
-        from tools import run_vm_suite
+    def test_published_suites_have_release_assets_checksums_and_verifiers(self):
+        from tools import fetch_vm_build, run_vm_suite
 
-        cases = run_vm_suite.resolve_case_list("published-15", None)
-        self.assertEqual(len(cases), 15)
-        self.assertEqual(cases, list(vm_eval.PUBLISHED_TIER1_15))
-        for cid in cases:
+        cases15 = run_vm_suite.resolve_case_list("published-15", None)
+        self.assertEqual(len(cases15), 15)
+        self.assertEqual(cases15, list(vm_eval.PUBLISHED_TIER1_15))
+
+        cases24 = run_vm_suite.resolve_case_list("l1-24", None)
+        cases12 = run_vm_suite.resolve_case_list("l2-12", None)
+        cases36 = run_vm_suite.resolve_case_list("tier1-l1l2-36", None)
+        self.assertEqual(len(cases24), 24)
+        self.assertEqual(len(cases12), 12)
+        self.assertEqual(len(cases36), 36)
+        self.assertEqual(set(cases24) | set(cases12), set(cases36))
+
+        assets = json.loads((ROOT / "vm" / "build" / "release.json").read_text(encoding="utf-8"))
+        for cid in cases36:
             manifest = json.loads((ROOT / "cases" / cid / "vm" / "manifest.json").read_text(encoding="utf-8"))
-            self.assertTrue(manifest.get("release_asset"), f"{cid} missing release_asset")
+            bundle_sha = hashlib.sha256((ROOT / "cases" / cid / "vm" / "bundle.json").read_bytes()).hexdigest()
+            asset = manifest.get("dual_release_asset") or manifest.get("release_asset")
+            self.assertTrue(asset, f"{cid} missing release_asset")
+            rel = fetch_vm_build.resolve_release(assets, asset.get("tag"))
+            self.assertTrue(rel.get("asset_commit"), f"{cid} unresolved release tag")
+            self.assertIn(manifest.get("vm_fidelity"), ("L1_full_project", "L2_subsystem_compile"))
+            if not manifest.get("dual_release_asset"):
+                self.assertEqual(manifest.get("dependencies_sha256"), bundle_sha, f"{cid} bundle sha mismatch")
             self.assertTrue((ROOT / "vm" / "verify" / f"{cid}.sh").is_file(), f"{cid} missing verify script")
 
 

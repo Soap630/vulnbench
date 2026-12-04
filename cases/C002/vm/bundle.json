@@ -1,7 +1,7 @@
 {
   "case_id": "C002",
   "files": {
-    "types-node.tgz": "1df19e25d9a213763e4024bec8f90519f0dfaebf996e5db3cc8537fbfef5bc02",
+    "types-node.tgz": "9f5a57c10be7c22d17c71b605ad3d69bafbbba188e526e57de56b21cc5a91582",
     "typescript.tgz": "72e75dbeb92c2e6eb9a34cb59d74fab5c2ee6f32a0324a89405f6165d5a08374"
   },
   "fixed_commit": "7da442bb286e0c29e1c9e1add6727b7cbf434f1a"

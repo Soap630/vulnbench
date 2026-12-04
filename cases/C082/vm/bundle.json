@@ -1,8 +1,8 @@
 {
   "case_id": "C082",
   "files": {
-    "go.tar.gz": "990e6b4bbba816dc3ee129eaeaf4b42f17c2800b88a2166c265ac1a200262282",
-    "gomodcache.tar.gz": "2b4fbe271feef9af741dca1fb900d72b56dd1fc841ab6958f7dc753257c4f1b2"
+    "go.tar.gz": "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
+    "gomodcache.tar.gz": "e44510a58896f7446d9cf69ea31a2a0546f355159f02ae29066c1fdd0df29acc"
   },
   "fixed_commit": "8503ba61ff51d48a7313896483d130eb6a5abfe0"
 }

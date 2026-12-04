@@ -4,12 +4,19 @@
   "fixed_commit": "7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9",
   "base_commit": "28f977f293591a4e837bd59ceb441f9f70349915",
   "source_url": "https://github.com/netty/netty-incubator-codec-ohttp/tree/7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9",
-  "dependencies_sha256": "73fff6c80b7ed43823a81b8356bc639e89ad9c458b56517cb405dbd485dbf1c4",
+  "dependencies_sha256": "9f814898ef4588bd20dc5d2e61e3766838f248df722ecb5e8c666b9d44d1ed98",
   "scope": "Offline javac compilation of Netty OHTTP HPKE and BoringSSL classes against Netty 4.1.132.Final on Debian amd64",
   "case_platform": "—",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C014.tar",
+    "sha256": "af385c1bd612ab644f247ef284bf3f9f3155cd477b1bfbbaa27a00d8b398b448",
+    "bytes": 2478080
+  },
+  "vm_fidelity": "L2_subsystem_compile"
 }

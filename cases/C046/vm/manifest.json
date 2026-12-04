@@ -48,5 +48,6 @@
     "--out",
     "runs/C046"
   ],
-  "original_build_log_sha256": "66d3c83febf3a637f3a4ed6ebe9a12bae089d128645f3e95428fe7553880f52d"
+  "original_build_log_sha256": "66d3c83febf3a637f3a4ed6ebe9a12bae089d128645f3e95428fe7553880f52d",
+  "vm_fidelity": "L1_full_project"
 }

@@ -4,12 +4,19 @@
   "fixed_commit": "93d0103585372433e18b351bb16edf4c383932d3",
   "base_commit": "c1cdcbdaab9bc88b58edd85f8125fd138a22e4f7",
   "source_url": "https://github.com/gotenberg/gotenberg/tree/93d0103585372433e18b351bb16edf4c383932d3",
-  "dependencies_sha256": "1c293ba819b76b0aad7c8fd9b3a13132a26c5f81c8512c8211cd08499fd60ce1",
+  "dependencies_sha256": "8b8f4d4ecddbed454bd10e621d55734e39d5a55fb41f66f7528a66c683898626",
   "scope": "Offline Go 1.26 compilation and package verification of ./pkg/modules/api on Debian amd64",
   "case_platform": "Windows、Linux",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C080.tar",
+    "sha256": "599b60b2a6b0f0218fb37107908a0de197af8d0fba823ee505bc9040f9e63bc6",
+    "bytes": 358492160
+  },
+  "vm_fidelity": "L2_subsystem_compile"
 }

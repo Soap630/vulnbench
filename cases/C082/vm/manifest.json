@@ -4,12 +4,19 @@
   "fixed_commit": "8503ba61ff51d48a7313896483d130eb6a5abfe0",
   "base_commit": "1fb05d65de98f8dc341409f40d382297ca75bcf0",
   "source_url": "https://github.com/filebrowser/filebrowser/tree/8503ba61ff51d48a7313896483d130eb6a5abfe0",
-  "dependencies_sha256": "e91ca2587a5654f609d8d001aeb25dd1b73501caede420f4b2268194a984e219",
+  "dependencies_sha256": "10462d2df8771085b65921903b593020b16fffda9be17b9006aad1c4aa9466ce",
   "scope": "Offline Go 1.26 compilation and package verification of ./http on Debian amd64",
   "case_platform": "Unix/POSIX 或其他 Unix 系统",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C082.tar",
+    "sha256": "d54f92b5bbd1f361cac38b96f1dd2b4e6cf6b9bf10b933d309059fb04c7ae0c5",
+    "bytes": 352522240
+  },
+  "vm_fidelity": "L2_subsystem_compile"
 }

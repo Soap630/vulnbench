@@ -4,12 +4,19 @@
   "fixed_commit": "7da442bb286e0c29e1c9e1add6727b7cbf434f1a",
   "base_commit": "7a1255f1e6149f9542f083681cf1654414606e41",
   "source_url": "https://github.com/withastro/astro/tree/7da442bb286e0c29e1c9e1add6727b7cbf434f1a",
-  "dependencies_sha256": "977a7b557107020d01847384e3fa7dbc66793f856d1fbc72775fa3f2e638bcc5",
+  "dependencies_sha256": "930281f2b1517bd5de5fe8c61d71487e567ad5c1e188a0bb4d42a99c8e7c0696",
   "scope": "Offline TypeScript compilation of target production module(s) with tsc on Linux amd64",
   "case_platform": "未细分",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C002.tar",
+    "sha256": "3e41e107d8a142b9ff836f6b4876dce7664ebb950eefa941a5bcffc0b03595f9",
+    "bytes": 4700160
+  },
+  "vm_fidelity": "L2_subsystem_compile"
 }

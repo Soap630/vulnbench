@@ -4,12 +4,19 @@
   "fixed_commit": "2c5122e50742dd16492f9424992deb21cc07837c",
   "base_commit": "a5590611108ac40c77c5d3c37d51007de17438e1",
   "source_url": "https://github.com/jenkinsci/script-security-plugin/tree/2c5122e50742dd16492f9424992deb21cc07837c",
-  "dependencies_sha256": "fd92432a546ee592523041abf644ac05b54b2704710c254713ee403a50e3419c",
+  "dependencies_sha256": "4ebb4729cdf6f11abc232da75ee317ac79d94463fc095ef610ccd0647588a538",
   "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64",
   "case_platform": "— —",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C058.tar",
+    "sha256": "4fc328bd50c657dc08637c983358a7a40cff79603534f853a5591c9565215bab",
+    "bytes": 36556800
+  },
+  "vm_fidelity": "L2_subsystem_compile"
 }

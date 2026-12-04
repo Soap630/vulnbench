@@ -20,6 +20,9 @@ import vm_eval
 from tools import fetch_base_source, fetch_vm_build
 
 SUITES = {
+    "tier1-l1l2-36": list(vm_eval.PUBLISHED_TIER1_L1L2_36),
+    "l1-24": list(vm_eval.PUBLISHED_TIER1_L1_24),
+    "l2-12": list(vm_eval.PUBLISHED_TIER1_L2_12),
     "published-15": list(vm_eval.PUBLISHED_TIER1_15),
 }
 
@@ -82,7 +85,7 @@ def ensure_docker_image(image_tag, auto_build=True, ca_file=None, root=ROOT):
 def ensure_case_inputs(case_id, cache_dir, root=ROOT):
     """Ensure both published dependencies and base_commit full source archive are cached locally."""
     cache_dir = Path(cache_dir).resolve()
-    release_checkout = cache_dir / "release-checkout"
+    release_checkout = cache_dir / "release-checkouts"
     asset_dir = cache_dir / "assets" / case_id
     deps_dir = asset_dir / "dependencies"
     if not (deps_dir / "bundle.json").is_file():
@@ -456,8 +459,8 @@ def build_parser():
     parser.add_argument(
         "--suite",
         choices=sorted(SUITES),
-        default="published-15",
-        help="Predefined verified case suite (default: published-15)",
+        default="tier1-l1l2-36",
+        help="Predefined verified case suite (default: tier1-l1l2-36; also l1-24, l2-12, published-15)",
     )
     parser.add_argument(
         "--cases",

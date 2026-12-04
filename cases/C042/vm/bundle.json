@@ -1,7 +1,7 @@
 {
   "case_id": "C042",
   "files": {
-    "dependencies.txt": "e610efd2f6fb0dc1974ce30c93c21dc44b3fd5a0fc5bdb0a2215ec0e2e0b8fae",
+    "dependencies.txt": "9f7ae3e3356c1b96f227cba9bf98437d6721823b9052deed62e5ee1fff933ba9",
     "wheels/hatch_vcs-0.5.0-py3-none-any.whl": "b49677dbdc597460cc22d01b27ab3696f5e16a21ecf2700fb01bc28e1f2a04a7",
     "wheels/hatchling-1.33.0-py3-none-any.whl": "415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d",
     "wheels/packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",

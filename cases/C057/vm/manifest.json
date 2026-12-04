@@ -4,12 +4,19 @@
   "fixed_commit": "765fc39694b31f8dd6e3d27cf51d1708b5df2be7",
   "base_commit": "c6d6d277180bd5a2b19d665c91dbf18bd0778e66",
   "source_url": "https://github.com/jenkinsci/matrix-project-plugin/tree/765fc39694b31f8dd6e3d27cf51d1708b5df2be7",
-  "dependencies_sha256": "df4cb9292250492bc8a50b915c16660b5eb21b35e64a1ae631f12838dc4fe074",
+  "dependencies_sha256": "a2e4668820ae4c097cbcd87edb2892d1759435daca340bdd808ff2e9f1acc649",
   "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64",
   "case_platform": "— —",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C057.tar",
+    "sha256": "93f17de250d1996e8b57ee53008196b85506b3a0fb7dacd3aec23a02a42e7ec2",
+    "bytes": 37038080
+  },
+  "vm_fidelity": "L2_subsystem_compile"
 }

@@ -4,12 +4,19 @@
   "fixed_commit": "a6b0724928a0c35a29640b18ad5bd547f5e2efa6",
   "base_commit": "0cfc08239a7a5a649a74099509d322c0af11da3b",
   "source_url": "https://github.com/xyproto/algernon/tree/a6b0724928a0c35a29640b18ad5bd547f5e2efa6",
-  "dependencies_sha256": "e2d0393c8b9d32ced0d52ef6f71e671d30d37e4e323b5f0099d909663ba953ce",
+  "dependencies_sha256": "0724d6b394740f8738ad811aca6dc4ee279f0a19cda19b1f51a81a413656c61c",
   "scope": "Offline Go 1.26 compilation and package verification of ./engine on Debian amd64",
   "case_platform": "未细分",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C093.tar",
+    "sha256": "018fde7d500be911c283f7079074e81107329cd6f1d02f4ecdb46c45e2895de0",
+    "bytes": 67010560
+  },
+  "vm_fidelity": "L2_subsystem_compile"
 }

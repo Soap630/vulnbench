@@ -54,5 +54,6 @@
     "--memory-mib",
     "2048"
   ],
-  "original_build_log_sha256": "d6783b639e10472e8027d1d6f80632e91a7cc1485dd2fb2d4feb9aa6b1b7a83e"
+  "original_build_log_sha256": "d6783b639e10472e8027d1d6f80632e91a7cc1485dd2fb2d4feb9aa6b1b7a83e",
+  "vm_fidelity": "L1_full_project"
 }

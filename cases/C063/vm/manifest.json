@@ -4,12 +4,19 @@
   "fixed_commit": "ffe44a4c1c1830325787d7ef5e9e19ebf9a936f9",
   "base_commit": "ebfb97475ec6491f28b88a8b5acbb99ff36f4d7f",
   "source_url": "https://github.com/jenkinsci/email-ext-plugin/tree/ffe44a4c1c1830325787d7ef5e9e19ebf9a936f9",
-  "dependencies_sha256": "ff860ceb2b162a1767857b4b47be29a98490c2951a19cbf170bf02e222855497",
+  "dependencies_sha256": "89c221a86280513fefbb1a8319f1a0ef14be6f69b5534184742dd4141df164b1",
   "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64",
   "case_platform": "— —",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C063.tar",
+    "sha256": "1d01857176fb14db4af61a45fbfd54e8cffecb0344feca7d27ac63ccbe58477e",
+    "bytes": 76328960
+  },
+  "vm_fidelity": "L2_subsystem_compile"
 }

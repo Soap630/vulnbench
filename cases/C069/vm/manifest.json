@@ -4,12 +4,19 @@
   "fixed_commit": "1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
   "base_commit": "83465acdbb9b4caff2ece46c938f4ce0d1b1a004",
   "source_url": "https://github.com/jdbi/jdbi/tree/1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
-  "dependencies_sha256": "cd02d6d767ded98fa1d88e192a872ab17e13f2da835dbde4e73cfd4a0556326a",
+  "dependencies_sha256": "144c68f5c2d6da3b5d2b82622d981513f2365ea2b2a5c4d9597b147b390c67db",
   "scope": "Offline Maven package of jdbi3-freemarker reactor module on Debian amd64",
   "case_platform": "— —",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C069.tar",
+    "sha256": "839ddac3e71970bcb2dc0b9684d98eb4078a07dba27ef51a2fb3eaf95133c104",
+    "bytes": 215060480
+  },
+  "vm_fidelity": "L1_full_project"
 }

@@ -4,12 +4,19 @@
   "fixed_commit": "b6590aaa1e3808155d69c9a79a797ae484163789",
   "base_commit": "bed3d58c5c1ff088584c5dac3c16eea4ff01c7b5",
   "source_url": "https://github.com/yt-dlp/yt-dlp/tree/b6590aaa1e3808155d69c9a79a797ae484163789",
-  "dependencies_sha256": "b00f9cdf857e2e543674ece5780f679fc6755e71e0f3f610e60346585110e53a",
+  "dependencies_sha256": "07c98c3bbf84a3e1793bb1bc493ee7042ab71077197afa52307cb0ef2f1fdd78",
   "scope": "Python distribution wheel, installed dependencies and import on Debian amd64",
   "case_platform": "Windows、Linux",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C104.tar",
+    "sha256": "00652a3708356454e50e1ac8ea826b9aa3344a104dcbcec8f39fd17dcfdb3c17",
+    "bytes": 2385920
+  },
+  "vm_fidelity": "L1_full_project"
 }

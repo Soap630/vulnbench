@@ -4,9 +4,11 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tarfile
 import tempfile
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,12 +60,65 @@ def fetch_assets(release, names, checkout):
             raise ValueError(f"Downloaded asset checksum mismatch for {name}")
 
 
+def fetch_https_asset(case_asset, cache_dir):
+    """Download a direct HTTPS GitHub Release asset and verify its SHA-256 checksum."""
+    cache_dir = Path(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    archive = cache_dir / case_asset["name"]
+    expected = case_asset["sha256"]
+    if archive.is_file() and sha256(archive) == expected:
+        return archive
+    tmp_path = archive.with_suffix(archive.suffix + ".part")
+    try:
+        urllib.request.urlretrieve(case_asset["url"], tmp_path)
+        if sha256(tmp_path) != expected:
+            raise ValueError(f"Downloaded asset checksum mismatch for {case_asset['name']}")
+        tmp_path.replace(archive)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink()
+        raise
+    return archive
+
+
+def resolve_release(assets, tag=None):
+    """Resolve tag metadata from vm/build/release.json (supports multi-tag releases)."""
+    if not tag or tag == assets.get("tag"):
+        return {
+            "tag": assets["tag"],
+            "repository": assets["repository"],
+            "asset_commit": assets["asset_commit"],
+        }
+    releases = assets.get("releases") or {}
+    if tag not in releases:
+        raise ValueError(f"Unknown release tag {tag!r} in vm/build/release.json")
+    return releases[tag]
+
+
+def _tag_checkout_dir(release_checkout, work, tag, default_tag):
+    if release_checkout is None:
+        return work / f"release-{tag}"
+    base = Path(release_checkout).resolve()
+    # Backward-compatible: if base is already a legacy single-tag git clone matching this tag, reuse it.
+    if tag == default_tag and (base / ".git").is_dir():
+        return base
+    return base / tag
+
+
 def fetch_case(case_id, destination, deps_only=False, release_checkout=None, root=ROOT):
     """Download and verify pinned release assets for one case into a new directory."""
     manifest = json.loads((root / "cases" / case_id / "vm/manifest.json").read_text())
-    if "release_asset" not in manifest or not manifest["release_asset"]:
+    case_asset = (
+        manifest.get("dual_release_asset")
+        if deps_only and manifest.get("dual_release_asset")
+        else manifest.get("release_asset")
+    )
+    if not case_asset:
         raise ValueError(f"Case {case_id} has no published release_asset in manifest.json")
     assets = json.loads((root / "vm/build/release.json").read_text())
+    default_tag = assets["tag"]
+    asset_release = resolve_release(assets, case_asset.get("tag"))
+    guest_release = resolve_release(assets, default_tag)
     target = Path(destination).resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists():
@@ -72,17 +127,42 @@ def fetch_case(case_id, destination, deps_only=False, release_checkout=None, roo
         work = Path(tmp)
         data = work / "inputs"
         data.mkdir()
-        case_asset = manifest["release_asset"]
         image = manifest["image"]
-        names = {case_asset["name"]: case_asset["sha256"]}
-        if not deps_only:
+
+        guest_checkout = None
+        if case_asset.get("url"):
+            dl_cache = (
+                Path(release_checkout).resolve() / "downloads"
+                if release_checkout is not None
+                else (work / "downloads")
+            )
+            archive = fetch_https_asset(case_asset, dl_cache)
+        else:
+            asset_checkout = _tag_checkout_dir(
+                release_checkout, work, asset_release["tag"], default_tag
+            )
+            names = {case_asset["name"]: case_asset["sha256"]}
+            if not deps_only and asset_release["tag"] == guest_release["tag"]:
+                for key in ("kernel", "rootfs", "initrd"):
+                    if key in image:
+                        entry = assets["guest_files"][image[key]]
+                        names[entry["asset"]] = entry["sha256"]
+                guest_checkout = asset_checkout
+            fetch_assets(asset_release, names, asset_checkout)
+            archive = asset_checkout / "assets" / case_asset["name"]
+
+        if not deps_only and guest_checkout is None:
+            guest_names = {}
             for key in ("kernel", "rootfs", "initrd"):
                 if key in image:
                     entry = assets["guest_files"][image[key]]
-                    names[entry["asset"]] = entry["sha256"]
-        checkout = Path(release_checkout).resolve() if release_checkout is not None else (work / "release")
-        fetch_assets(assets, names, checkout)
-        archive = checkout / "assets" / case_asset["name"]
+                    guest_names[entry["asset"]] = entry["sha256"]
+            if guest_names:
+                guest_checkout = _tag_checkout_dir(
+                    release_checkout, work, guest_release["tag"], default_tag
+                )
+                fetch_assets(guest_release, guest_names, guest_checkout)
+
         with tarfile.open(archive) as contents:
             for member in contents:
                 if not member.isfile():
@@ -94,19 +174,18 @@ def fetch_case(case_id, destination, deps_only=False, release_checkout=None, roo
                     contents.extract(member, data, filter="data")
                 else:
                     contents.extract(member, data)
-        if not deps_only:
+        if not deps_only and guest_checkout is not None:
             for key in ("kernel", "rootfs", "initrd"):
                 if key not in image:
                     continue
                 name = image[key]
                 entry = assets["guest_files"][name]
-                dist = checkout / "assets" / entry["asset"]
+                dist = guest_checkout / "assets" / entry["asset"]
                 dst = data / name
                 if dist.suffix == ".zst":
                     subprocess.run(["zstd", "-dq", "--sparse", str(dist), "-o", str(dst)], check=True)
                 else:
                     if release_checkout is not None:
-                        import shutil
                         shutil.copyfile(dist, dst)
                     else:
                         dist.replace(dst)

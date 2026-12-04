@@ -1,7 +1,7 @@
 {
   "case_id": "C049",
   "files": {
-    "libs.tar.gz": "c409fc8fbce1d9f8bae7436eb87ad29aefffa34841aa9f8e3d64f3a89f982f6f"
+    "libs.tar.gz": "10c5f3667bcb31d6d17d309a17665cadc0075f8de3a497b5662bc37a48a68eb3"
   },
   "fixed_commit": "8c1070b12c0a6c003903325cb2a1013347e2dbde"
 }

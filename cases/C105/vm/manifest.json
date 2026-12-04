@@ -11,5 +11,12 @@
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
-  }
+  },
+  "release_asset": {
+    "tag": "vm-deps-tier1-l1l2-v2",
+    "name": "C105.tar",
+    "sha256": "fe35ca29be1f39284dcc643b0832c9ac5fb178ecd2123ff1c20d513b42a213b7",
+    "bytes": 1413120
+  },
+  "vm_fidelity": "L1_full_project"
 }
