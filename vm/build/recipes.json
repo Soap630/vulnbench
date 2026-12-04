@@ -227,6 +227,11 @@
     "target": "packages/components/package.json packages/components/src/index.ts",
     "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64"
   },
+  "C061": {
+    "engine": "ts_transpile",
+    "target": "lib/browser/guest-window-manager.ts lib/browser/parse-features-string.ts",
+    "scope": "Offline TypeScript transpilation and Node.js 20 verification of Electron openGuestWindow inheritedSandboxFlags on Debian amd64"
+  },
   "C063": {
     "engine": "javac_jar",
     "target": "email-ext",
@@ -236,6 +241,11 @@
     "engine": "rust_module",
     "target": "cranelift/codegen/src/machinst/vcode.rs",
     "scope": "Offline native Rust compilation and verification of Cranelift VCodeBuilder reftyped_vregs alias resolution on Debian amd64"
+  },
+  "C065": {
+    "engine": "cpp_module",
+    "target": "Libraries/LibWeb/WebAssembly/WebAssembly.cpp",
+    "scope": "Offline C++20 AddressSanitizer compilation and UAF verification of Ladybird WebAssembly create_host_function on Debian amd64"
   },
   "C067": {
     "engine": "rust",
@@ -263,6 +273,11 @@
     "target": "packages/jupyterlab/jupyterlab_git/handlers.py",
     "scope": "Offline Python bytecode compilation and runtime dependency verification on Debian amd64"
   },
+  "C076": {
+    "engine": "ts_transpile",
+    "target": "lib/browser/guest-window-manager.js lib/common/parse-features-string.js",
+    "scope": "Offline JS syntax verification and Node.js 20 execution of Electron guest-window-manager mergeOptions webPreferences merging on Debian amd64"
+  },
   "C077": {
     "engine": "py_compile_pkg",
     "target": "qt/aqt/mediasrv.py",
@@ -282,6 +297,11 @@
     "engine": "go_pkg",
     "target": "./pkg/modules/api",
     "scope": "Offline Go 1.26 compilation and package verification of ./pkg/modules/api on Debian amd64"
+  },
+  "C081": {
+    "engine": "ts_transpile",
+    "target": "lib/browser/guest-window-manager.ts lib/browser/guest-view-manager.ts lib/browser/parse-features-string.ts",
+    "scope": "Offline TypeScript transpilation and Node.js 20 verification of Electron nodeIntegrationInWorker securityWebPreferences inheritance on Debian amd64"
   },
   "C082": {
     "engine": "go_pkg",
@@ -315,6 +335,11 @@
     "target": "package",
     "scope": "Package the npm distribution on Linux amd64"
   },
+  "C088": {
+    "engine": "ts_transpile",
+    "target": "lib/browser/api/web-contents.ts",
+    "scope": "Offline TypeScript transpilation and Node.js 20 verification of Electron WebContents select-bluetooth-device listenerCount check on Debian amd64"
+  },
   "C090": {
     "engine": "python",
     "module": "mako",
@@ -343,6 +368,11 @@
     "engine": "ts_transpile",
     "target": "src/util/import.ts",
     "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64"
+  },
+  "C100": {
+    "engine": "ts_transpile",
+    "target": "lib/browser/guest-window-manager.js lib/common/parse-features-string.js",
+    "scope": "Offline JS syntax verification and Node.js 20 execution of Electron GUEST_WINDOW_MANAGER_WINDOW_OPEN sandbox/nativeWindowOpen guard on Debian amd64"
   },
   "C102": {
     "engine": "jni",

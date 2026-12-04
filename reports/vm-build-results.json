@@ -1,13 +1,13 @@
 {
-  "captured_at_utc": "2026-12-04T08:16:43.750160+00:00",
+  "captured_at_utc": "2026-12-04T08:24:59.451724+00:00",
   "total_benchmark_cases": 116,
   "local_build_status_counts": {
-    "blocked_disk": 16,
+    "blocked_disk": 12,
     "dependencies_cached": 3,
     "failed": 6,
     "not_in_snapshot": 1,
-    "not_run": 10,
-    "passed": 80
+    "not_run": 8,
+    "passed": 86
   },
   "os_tier_counts": {
     "tier1_linux_native": 80,
@@ -15,8 +15,8 @@
     "tier3_macos_or_bsd": 11,
     "tier4_mobile_or_proprietary": 6
   },
-  "released_case_count": 80,
-  "real_env_verifier_count": 65,
+  "released_case_count": 86,
+  "real_env_verifier_count": 71,
   "cases": [
     {
       "case_id": "C001",
@@ -849,13 +849,14 @@
       "project": "electron/electron",
       "fixed_commit": "e26b2640e7795c42bfb111b76009cbb4327c9a69",
       "case_platform": "未细分",
-      "status": "blocked_disk",
+      "status": "passed",
       "in_release": false,
       "base_commit": "76ebfae3cea6eb7257e131c86f7971de699b2a5f",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C061/vm/manifest.json"
     },
     {
       "case_id": "C062",
@@ -903,13 +904,14 @@
       "project": "LadybirdBrowser/ladybird",
       "fixed_commit": "2f9dc7e9f35eed67dde3f9e8567d390dc4f0c665",
       "case_platform": "— —",
-      "status": "not_run",
+      "status": "passed",
       "in_release": false,
       "base_commit": "90ef2d42baef5310e79915786d0166188b0a379a",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C065/vm/manifest.json"
     },
     {
       "case_id": "C066",
@@ -1051,13 +1053,14 @@
       "project": "electron/electron",
       "fixed_commit": "519a02d8d4d28e8a467acb40fb26172a80c9454f",
       "case_platform": "未细分",
-      "status": "not_run",
+      "status": "passed",
       "in_release": false,
       "base_commit": "8ebd0ce1b18435f90f5f2e64a1d982d396e0d278",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C076/vm/manifest.json"
     },
     {
       "case_id": "C077",
@@ -1120,13 +1123,14 @@
       "project": "electron/electron",
       "fixed_commit": "6462a2e1dc4e6adffd3b7d9b9be1474c45dcbbe2",
       "case_platform": "未细分",
-      "status": "blocked_disk",
+      "status": "passed",
       "in_release": false,
       "base_commit": "d9c621587ac3d0d6f9369b64b05582e6e60f28b0",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C081/vm/manifest.json"
     },
     {
       "case_id": "C082",
@@ -1217,13 +1221,14 @@
       "project": "electron/electron",
       "fixed_commit": "105ab32645822dd76895de7b969df167fbfe77fa",
       "case_platform": "未细分",
-      "status": "blocked_disk",
+      "status": "passed",
       "in_release": false,
       "base_commit": "8e5e91cfc169244f454a4ef90dfe5a019642dff4",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C088/vm/manifest.json"
     },
     {
       "case_id": "C089",
@@ -1379,13 +1384,14 @@
       "project": "electron/electron",
       "fixed_commit": "7dfcb5ef0495cc34738e52c2ef13ecda5c998017",
       "case_platform": "未细分",
-      "status": "blocked_disk",
+      "status": "passed",
       "in_release": false,
       "base_commit": "0b3bf1e5566efe64c31d5b6aa07c0a8eb1c81836",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C100/vm/manifest.json"
     },
     {
       "case_id": "C101",

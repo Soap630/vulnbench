@@ -1,0 +1,19 @@
+{
+  "case_id": "C065",
+  "fixed_commit": "2f9dc7e9f35eed67dde3f9e8567d390dc4f0c665",
+  "scope": "Offline C++20 AddressSanitizer compilation and UAF verification of Ladybird WebAssembly create_host_function on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "0304712f4b1fcd7b87e72a29d6a268a2c8515bdfc96b842582d0b56bd00eade7",
+  "dependencies_sha256": "a8dd0db0b7caf414db17f42489de605273a16df93e31b0a701864b9adef46cf6",
+  "recipe_sha256": "4cad04d7953ced4bc1bf1fa0aae8fcfc19da013c6dfb0e925500d918c72e0f9a",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "3c0b4f0a5ab0f1f739a0adab15ddc1cdaafde9c764a9f01958ffeeb15def923f"
+}

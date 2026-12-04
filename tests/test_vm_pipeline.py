@@ -73,24 +73,30 @@ EXPECTED_LINUX_VERIFIERS = [
     "C058",
     "C059",
     "C060",
+    "C061",
     "C063",
     "C064",
+    "C065",
     "C069",
     "C070",
     "C075",
+    "C076",
     "C077",
     "C078",
     "C079",
     "C080",
+    "C081",
     "C082",
     "C083",
     "C085",
     "C086",
     "C087",
+    "C088",
     "C093",
     "C095",
     "C096",
     "C097",
+    "C100",
     "C102",
     "C104",
     "C105",
@@ -109,7 +115,7 @@ class AuditAndMetadataTests(unittest.TestCase):
         report = audit_vm_builds.audit(ROOT)
         self.assertEqual(report["total_benchmark_cases"], 116)
         self.assertEqual(report["snapshot_case_count"], 116)
-        self.assertEqual(report["released_build_count"], 80)
+        self.assertEqual(report["released_build_count"], 86)
         self.assertEqual(report["errors"], [])
         self.assertEqual(
             report["real_env_verified_recipes"], EXPECTED_LINUX_VERIFIERS

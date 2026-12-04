@@ -1,0 +1,15 @@
+{
+  "case_id": "C088",
+  "project": "electron/electron",
+  "fixed_commit": "105ab32645822dd76895de7b969df167fbfe77fa",
+  "base_commit": "8e5e91cfc169244f454a4ef90dfe5a019642dff4",
+  "source_url": "https://github.com/electron/electron/tree/105ab32645822dd76895de7b969df167fbfe77fa",
+  "dependencies_sha256": "133f522710702e6a907cf4dfbce9dcaa3aef83a06680250e8d11d17c2f0e9563",
+  "scope": "Offline TypeScript transpilation and Node.js 20 verification of Electron WebContents select-bluetooth-device listenerCount check on Debian amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

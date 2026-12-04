@@ -1,0 +1,15 @@
+{
+  "case_id": "C061",
+  "project": "electron/electron",
+  "fixed_commit": "e26b2640e7795c42bfb111b76009cbb4327c9a69",
+  "base_commit": "76ebfae3cea6eb7257e131c86f7971de699b2a5f",
+  "source_url": "https://github.com/electron/electron/tree/e26b2640e7795c42bfb111b76009cbb4327c9a69",
+  "dependencies_sha256": "018ecdea9ee177dbc4e3927ef5eae51e70c60a40b6dd84eb4c8c809d3a10e22e",
+  "scope": "Offline TypeScript transpilation and Node.js 20 verification of Electron openGuestWindow inheritedSandboxFlags on Debian amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

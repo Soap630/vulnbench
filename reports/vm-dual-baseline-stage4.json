@@ -1,0 +1,2130 @@
+{
+  "generated_at_utc": "2026-12-04T08:24:59.463820+00:00",
+  "stage": "stage4_complete",
+  "backend": "docker",
+  "docker_image": "vulnbench-debian-build:local",
+  "summary": {
+    "total_verified_cases": 71,
+    "dual_baseline_passed": 71,
+    "stage_added_cases": 6,
+    "tier1_total": 80,
+    "reclassified_non_linux": [
+      "C032",
+      "C040"
+    ],
+    "heavy_chromium_blocked": [
+      "C019",
+      "C044",
+      "C062",
+      "C089",
+      "C091",
+      "C099",
+      "C101",
+      "C103",
+      "C106"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "C001",
+      "upstream_repo": "brettwooldridge/NuProcess",
+      "base_commit": "4953d61e5fbf853583a52471d97e52e1ac33d6cd",
+      "fixed_commit": "29bc09de561bf00ff9bf77123756363a9709f868",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 20.2
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 18.14
+      }
+    },
+    {
+      "case_id": "C002",
+      "upstream_repo": "withastro/astro",
+      "base_commit": "7a1255f1e6149f9542f083681cf1654414606e41",
+      "fixed_commit": "7da442bb286e0c29e1c9e1add6727b7cbf434f1a",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C002",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 19.55
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 18.65
+      }
+    },
+    {
+      "case_id": "C004",
+      "upstream_repo": "electerm/electerm",
+      "base_commit": "fde153d677a170c5816368f6586647f3af4ef284",
+      "fixed_commit": "aa778818843b9c083bd711cd04644d102fcb5a42",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C004",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 2.92
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 2.8
+      }
+    },
+    {
+      "case_id": "C005",
+      "upstream_repo": "jitsi/jitsi-meet-electron-sdk",
+      "base_commit": "002dae740e63a225c0bc8ed7bd53ed7ce104ebc8",
+      "fixed_commit": "144080fdddad2d11f7380475d4ac9bcf379cd035",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 7.9
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 7.79
+      }
+    },
+    {
+      "case_id": "C007",
+      "upstream_repo": "aws/aws-iot-device-sdk-java-v2",
+      "base_commit": "c20e36ac61a35c17a83b31048cf1d64b921b87c0",
+      "fixed_commit": "67950ad2a02f2f9355c310b69dc9226b017f32f2",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C007",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 15.31
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 11.87
+      }
+    },
+    {
+      "case_id": "C009",
+      "upstream_repo": "gradio-app/gradio",
+      "base_commit": "345851d7a071b59f0e9b2cefd8c720a6747e9918",
+      "fixed_commit": "6b63fdec441b5c9bf910f910a2505d8defbb6bf8",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C009",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 42.9
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 42.34
+      }
+    },
+    {
+      "case_id": "C012",
+      "upstream_repo": "pypa/virtualenv",
+      "base_commit": "f61b6ac872d6f4cd68914abad2b9c769e27ef6c2",
+      "fixed_commit": "e5fc2e6e189a877ff559af288919e3525d13e5e0",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C012",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 10.09
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 10.2
+      }
+    },
+    {
+      "case_id": "C014",
+      "upstream_repo": "netty/netty-incubator-codec-ohttp",
+      "base_commit": "28f977f293591a4e837bd59ceb441f9f70349915",
+      "fixed_commit": "7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C014",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 6.91
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 6.89
+      }
+    },
+    {
+      "case_id": "C015",
+      "upstream_repo": "yt-dlp/yt-dlp",
+      "base_commit": "3ba1534fa3f55ddb599a891b544ec96e5a15f3cc",
+      "fixed_commit": "e578e265f7c6ca94a74b30e0d8d6196a4d19fb6a",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C015",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 13.73
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 13.48
+      }
+    },
+    {
+      "case_id": "C016",
+      "upstream_repo": "thumbor/thumbor",
+      "base_commit": "2c716119de986cfc68c7071af52a98187e006023",
+      "fixed_commit": "447e192e3fb92e64c12e5354a56a4a7133f69d73",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 21.77
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 21.99
+      }
+    },
+    {
+      "case_id": "C018",
+      "upstream_repo": "yawkat/lz4-java",
+      "base_commit": "5a5bd584a60058e64b8abd3cd0987b68d22d6392",
+      "fixed_commit": "dbd86d04b8dd716e1c2bc626be54189997d910da",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 32.66
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 30.32
+      }
+    },
+    {
+      "case_id": "C021",
+      "upstream_repo": "bytecodealliance/wasmtime",
+      "base_commit": "d02210b714962f2c66891a8ee9d5d034bfb626f1",
+      "fixed_commit": "100bfe27253d2ce5154ddddf66d06e30f3fa6824",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C021",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 17.09
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 16.86
+      }
+    },
+    {
+      "case_id": "C022",
+      "upstream_repo": "nltk/nltk",
+      "base_commit": "5f39cb391eda689af5c8de5e3a8e758776c9c9dd",
+      "fixed_commit": "8fa9650b6009aacfdebbc33d2a08d32c0858ea6c",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 13.59
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 13.7
+      }
+    },
+    {
+      "case_id": "C023",
+      "upstream_repo": "harfbuzz/harfbuzz",
+      "base_commit": "e0f6fbfadc9eab8008226c9324e9df8ed6c182e8",
+      "fixed_commit": "5e821de8256d01780566b5c8ab7886fae4c93da8",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C023",
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 21.02
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 20.89
+      }
+    },
+    {
+      "case_id": "C024",
+      "upstream_repo": "luben/zstd-jni",
+      "base_commit": "ff385b2f3c6a6911d993871faa077b1e89472509",
+      "fixed_commit": "b74ab242d640c40897e62aab4c744ddfad1f915f",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 21.17
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 20.56
+      }
+    },
+    {
+      "case_id": "C026",
+      "upstream_repo": "getgrav/grav",
+      "base_commit": "907116268ad4f48be7472c57f64981918578599a",
+      "fixed_commit": "8c9d1e7b6fd66ecea80a4bc3783fd41d36e22fb1",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "private/reference.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 10.45
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 11.6
+      }
+    },
+    {
+      "case_id": "C027",
+      "upstream_repo": "denoland/deno",
+      "base_commit": "81da8139af85a0cb7efa9050ae6b5461b3614077",
+      "fixed_commit": "2959e083912420988066a001c2b2d6732a1b562f",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C027",
+      "patch_source": "upstream:denoland/deno@81da8139af85..2959e0839124",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 20.98
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 21.22
+      }
+    },
+    {
+      "case_id": "C029",
+      "upstream_repo": "tauri-apps/tauri",
+      "base_commit": "28921cb8e89351ba04f8c19b7ae9c9abcd5a0d4c",
+      "fixed_commit": "066c09a6ea06f42f550d090715e06beb65cd5564",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C029",
+      "patch_source": "upstream:tauri-apps/tauri@28921cb8e893..066c09a6ea06",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 4.85
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 4.92
+      }
+    },
+    {
+      "case_id": "C031",
+      "upstream_repo": "bytecodealliance/wasmtime",
+      "base_commit": "7129b4b9a0bd0b3bfa4cb6c128e3735864b52103",
+      "fixed_commit": "adff9d9d0f09569203709d5687e5a7dc8e1ad0a3",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C031",
+      "patch_source": "upstream:bytecodealliance/wasmtime@7129b4b9a0bd..adff9d9d0f09",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 16.93
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 18.15
+      }
+    },
+    {
+      "case_id": "C033",
+      "upstream_repo": "saghul/pycares",
+      "base_commit": "ca0a4c9c59ec193630a5cac6f3f753d10dcbb8b5",
+      "fixed_commit": "ebfd7d71eb8e74bc1057a361ea79a5906db510d4",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "upstream:saghul/pycares@ca0a4c9c59ec..ebfd7d71eb8e",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 23.94
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 23.45
+      }
+    },
+    {
+      "case_id": "C036",
+      "upstream_repo": "tw93/pake",
+      "base_commit": "9c674e48bc16d7f0bc872dabfa67d0f17c377c68",
+      "fixed_commit": "211e1eb9797adfe5f18b887fbd163dccc976a34a",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C036",
+      "patch_source": "upstream:tw93/pake@9c674e48bc16..211e1eb9797a",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 2.19
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 2.25
+      }
+    },
+    {
+      "case_id": "C037",
+      "upstream_repo": "jenkinsci/script-security-plugin",
+      "base_commit": "7bc8d0640f1ef5467b11ae52cf3341d98792ada0",
+      "fixed_commit": "16c862ae9d4038a3edbd8bdfb0fd1401a509d56b",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C037",
+      "patch_source": "upstream:jenkinsci/script-security-plugin@7bc8d0640f1e..16c862ae9d40",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 7.69
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 7.89
+      }
+    },
+    {
+      "case_id": "C038",
+      "upstream_repo": "uutils/coreutils",
+      "base_commit": "2b1d40af7cdd9ba80b8f6a754067c1e966e1db7b",
+      "fixed_commit": "30239e69a328e76d2377f2a0bc02fbde61c34280",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C038",
+      "patch_source": "upstream:uutils/coreutils@2b1d40af7cdd..30239e69a328",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 7.63
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 7.83
+      }
+    },
+    {
+      "case_id": "C039",
+      "upstream_repo": "isaacs/node-tar",
+      "base_commit": "173800ddb104f5c74f241da0967b5992af9d45d7",
+      "fixed_commit": "d56f790bda9fea807dd80c5083f24771dbdd6eb1",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "upstream:isaacs/node-tar@173800ddb104..d56f790bda9f",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 15.17
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 14.57
+      }
+    },
+    {
+      "case_id": "C042",
+      "upstream_repo": "tox-dev/filelock",
+      "base_commit": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
+      "fixed_commit": "e1e825b1992f69fb6b346dc395d5ae4893536c0a",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C042",
+      "patch_source": "upstream:tox-dev/filelock@5e3f2ec0c5fb..e1e825b1992f",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 8.06
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 8.14
+      }
+    },
+    {
+      "case_id": "C046",
+      "upstream_repo": "nltk/nltk",
+      "base_commit": "474af1f5a94b1b8d53fc2b6defec3a2ce7633b74",
+      "fixed_commit": "1a3cd1764ab3deb084fb66d0ffb4873717659538",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "upstream:nltk/nltk@474af1f5a94b..1a3cd1764ab3",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 13.71
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 13.25
+      }
+    },
+    {
+      "case_id": "C047",
+      "upstream_repo": "stripe/stripe-cli",
+      "base_commit": "caa092dd99cb13c3360b94b0a9100b1a919e2a99",
+      "fixed_commit": "be38da5c0191adb77f661f769ffff2fbc7ddf6cd",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "upstream:stripe/stripe-cli@caa092dd99cb..be38da5c0191",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 116.92
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 113.04
+      }
+    },
+    {
+      "case_id": "C048",
+      "upstream_repo": "AkashRajpurohit/clipper",
+      "base_commit": "d133fde04b4029d69626852206c328363657ad4d",
+      "fixed_commit": "01743af56dab4004b0cabba843c3007145bdea14",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C048",
+      "patch_source": "upstream:AkashRajpurohit/clipper@d133fde04b40..01743af56dab",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 2.24
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 2.22
+      }
+    },
+    {
+      "case_id": "C049",
+      "upstream_repo": "yamcs/yamcs",
+      "base_commit": "614055b3fc97e334623a2672bb8446d35383bd2c",
+      "fixed_commit": "8c1070b12c0a6c003903325cb2a1013347e2dbde",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C049",
+      "patch_source": "upstream:yamcs/yamcs@614055b3fc97..8c1070b12c0a",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 11.67
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 11.78
+      }
+    },
+    {
+      "case_id": "C050",
+      "upstream_repo": "pnpm/pnpm",
+      "base_commit": "8afbb1598445d37985d91fda18abb4795ae5062d",
+      "fixed_commit": "6ca07ffbe6fc0e8b8cdc968f228903ba0886f7c0",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C050",
+      "patch_source": "upstream:pnpm/pnpm@8afbb1598445..6ca07ffbe6fc",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 8.61
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 8.97
+      }
+    },
+    {
+      "case_id": "C052",
+      "upstream_repo": "junrar/junrar",
+      "base_commit": "c7041fc07df2cc397ea46ba516933ee9725af250",
+      "fixed_commit": "947ff1d33f00f940aa68ae2593500291d799d954",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "upstream:junrar/junrar@c7041fc07df2..947ff1d33f00",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 27.27
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 27.4
+      }
+    },
+    {
+      "case_id": "C053",
+      "upstream_repo": "bytecodealliance/wasmtime",
+      "base_commit": "5554cc1a651da536af2cc46c7324bdc085b162e3",
+      "fixed_commit": "a32843fed4414c1524c8944a422c118a202bff90",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C053",
+      "patch_source": "upstream:bytecodealliance/wasmtime@5554cc1a651d..a32843fed441",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 46.6
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 45.94
+      }
+    },
+    {
+      "case_id": "C056",
+      "upstream_repo": "bytecodealliance/wasmtime",
+      "base_commit": "db1c043b526578fb55633debe17d558b2c07c47d",
+      "fixed_commit": "d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C056",
+      "patch_source": "upstream:bytecodealliance/wasmtime@db1c043b5265..d86b00736b9e",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 15.42
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 16.11
+      }
+    },
+    {
+      "case_id": "C057",
+      "upstream_repo": "jenkinsci/matrix-project-plugin",
+      "base_commit": "c6d6d277180bd5a2b19d665c91dbf18bd0778e66",
+      "fixed_commit": "765fc39694b31f8dd6e3d27cf51d1708b5df2be7",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C057",
+      "patch_source": "upstream:jenkinsci/matrix-project-plugin@c6d6d277180b..765fc39694b3",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 10.1
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 9.98
+      }
+    },
+    {
+      "case_id": "C058",
+      "upstream_repo": "jenkinsci/script-security-plugin",
+      "base_commit": "a5590611108ac40c77c5d3c37d51007de17438e1",
+      "fixed_commit": "2c5122e50742dd16492f9424992deb21cc07837c",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C058",
+      "patch_source": "upstream:jenkinsci/script-security-plugin@a5590611108a..2c5122e50742",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 9.87
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 9.77
+      }
+    },
+    {
+      "case_id": "C059",
+      "upstream_repo": "tauri-apps/plugins-workspace",
+      "base_commit": "4dd5c5143641be5af3cab7c1014b236ec597c166",
+      "fixed_commit": "9cf0390a52497e273db1a1b613a0e26827aa327c",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C059",
+      "patch_source": "upstream:tauri-apps/plugins-workspace@4dd5c5143641..9cf0390a5249",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 46.5
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 45.95
+      }
+    },
+    {
+      "case_id": "C060",
+      "upstream_repo": "FlowiseAI/Flowise",
+      "base_commit": "42d593f8ca854471059051a7fdd89bf8d8ab7c12",
+      "fixed_commit": "f4e2794f6a576b94578f2fdafbf49c2fb304626c",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C060",
+      "patch_source": "upstream:FlowiseAI/Flowise@42d593f8ca85..f4e2794f6a57",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 7.57
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 7.46
+      }
+    },
+    {
+      "case_id": "C061",
+      "upstream_repo": "electron/electron",
+      "base_commit": "76ebfae3cea6eb7257e131c86f7971de699b2a5f",
+      "fixed_commit": "e26b2640e7795c42bfb111b76009cbb4327c9a69",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C061",
+      "patch_source": "upstream:electron/electron@76ebfae3cea6..e26b2640e779",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 8.98
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 8.69
+      }
+    },
+    {
+      "case_id": "C063",
+      "upstream_repo": "jenkinsci/email-ext-plugin",
+      "base_commit": "ebfb97475ec6491f28b88a8b5acbb99ff36f4d7f",
+      "fixed_commit": "ffe44a4c1c1830325787d7ef5e9e19ebf9a936f9",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C063",
+      "patch_source": "upstream:jenkinsci/email-ext-plugin@ebfb97475ec6..ffe44a4c1c18",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 15.66
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 16.5
+      }
+    },
+    {
+      "case_id": "C064",
+      "upstream_repo": "bytecodealliance/wasmtime",
+      "base_commit": "df193d4501c20af7b31f713ba378231e954ba0ba",
+      "fixed_commit": "0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C064",
+      "patch_source": "upstream:bytecodealliance/wasmtime@df193d4501c2..0f04e8d22207",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 5.62
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 5.77
+      }
+    },
+    {
+      "case_id": "C065",
+      "upstream_repo": "LadybirdBrowser/ladybird",
+      "base_commit": "90ef2d42baef5310e79915786d0166188b0a379a",
+      "fixed_commit": "2f9dc7e9f35eed67dde3f9e8567d390dc4f0c665",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C065",
+      "patch_source": "upstream:LadybirdBrowser/ladybird@90ef2d42baef..2f9dc7e9f35e",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 52.05
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 56.38
+      }
+    },
+    {
+      "case_id": "C069",
+      "upstream_repo": "jdbi/jdbi",
+      "base_commit": "83465acdbb9b4caff2ece46c938f4ce0d1b1a004",
+      "fixed_commit": "1f1a5c5fe7d58bcdc11f7c02e00a39f497d11cc2",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C069",
+      "patch_source": "upstream:jdbi/jdbi@83465acdbb9b..1f1a5c5fe7d5",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 49.5
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 48.96
+      }
+    },
+    {
+      "case_id": "C070",
+      "upstream_repo": "eddie772tw/FH6-HorizonTuner",
+      "base_commit": "fd5ce12215f447b86667ee1fe761e733ab48100b",
+      "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C070",
+      "patch_source": "upstream:eddie772tw/FH6-HorizonTuner@fd5ce12215f4..16444d0a298b",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 15.07
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 15.45
+      }
+    },
+    {
+      "case_id": "C075",
+      "upstream_repo": "jupyterlab/jupyterlab-git",
+      "base_commit": "c6d37b88f36aa59aee317930b95e427fb9d6b09b",
+      "fixed_commit": "460035275b5963dc96e364e60ba6a73717fbd033",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C075",
+      "patch_source": "upstream:jupyterlab/jupyterlab-git@c6d37b88f36a..460035275b59",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 6.76
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 6.83
+      }
+    },
+    {
+      "case_id": "C076",
+      "upstream_repo": "electron/electron",
+      "base_commit": "8ebd0ce1b18435f90f5f2e64a1d982d396e0d278",
+      "fixed_commit": "519a02d8d4d28e8a467acb40fb26172a80c9454f",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C076",
+      "patch_source": "upstream:electron/electron@8ebd0ce1b184..519a02d8d4d2",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 4.17
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 4.41
+      }
+    },
+    {
+      "case_id": "C077",
+      "upstream_repo": "ankitects/anki",
+      "base_commit": "080d37c022351923d09d2f6a2ebed119d21ac549",
+      "fixed_commit": "b2b68d829e853da51b5de8aad6c13b53e90bc20d",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C077",
+      "patch_source": "upstream:ankitects/anki@080d37c02235..b2b68d829e85",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 11.62
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 11.58
+      }
+    },
+    {
+      "case_id": "C078",
+      "upstream_repo": "TriliumNext/Trilium",
+      "base_commit": "39a10ce30f559ae4f999d8f1f98b186e4e83bada",
+      "fixed_commit": "c06939448bcc2879fc3c4d328ff7dc63ed6b5009",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C078",
+      "patch_source": "upstream:TriliumNext/Trilium@39a10ce30f55..c06939448bcc",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 17.51
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 17.12
+      }
+    },
+    {
+      "case_id": "C079",
+      "upstream_repo": "bytecodealliance/wasmtime",
+      "base_commit": "8ffaab77ce3a5635d11750c96109bf804f36a784",
+      "fixed_commit": "61959b2774ad31ba37e0009ba966ce36e1ae954d",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C079",
+      "patch_source": "upstream:bytecodealliance/wasmtime@8ffaab77ce3a..61959b2774ad",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 47.24
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 50.38
+      }
+    },
+    {
+      "case_id": "C080",
+      "upstream_repo": "gotenberg/gotenberg",
+      "base_commit": "c1cdcbdaab9bc88b58edd85f8125fd138a22e4f7",
+      "fixed_commit": "93d0103585372433e18b351bb16edf4c383932d3",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C080",
+      "patch_source": "upstream:gotenberg/gotenberg@c1cdcbdaab9b..93d010358537",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 103.32
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 103.6
+      }
+    },
+    {
+      "case_id": "C081",
+      "upstream_repo": "electron/electron",
+      "base_commit": "d9c621587ac3d0d6f9369b64b05582e6e60f28b0",
+      "fixed_commit": "6462a2e1dc4e6adffd3b7d9b9be1474c45dcbbe2",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C081",
+      "patch_source": "upstream:electron/electron@d9c621587ac3..6462a2e1dc4e",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 8.91
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 8.73
+      }
+    },
+    {
+      "case_id": "C082",
+      "upstream_repo": "filebrowser/filebrowser",
+      "base_commit": "1fb05d65de98f8dc341409f40d382297ca75bcf0",
+      "fixed_commit": "8503ba61ff51d48a7313896483d130eb6a5abfe0",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C082",
+      "patch_source": "upstream:filebrowser/filebrowser@1fb05d65de98..8503ba61ff51",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 90.01
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 93.53
+      }
+    },
+    {
+      "case_id": "C083",
+      "upstream_repo": "dail8859/NotepadNext",
+      "base_commit": "c6ace0413206b9c413b9e851457464d52d227826",
+      "fixed_commit": "f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C083",
+      "patch_source": "upstream:dail8859/NotepadNext@c6ace0413206..f3ca1b10aca5",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 13.64
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 13.73
+      }
+    },
+    {
+      "case_id": "C085",
+      "upstream_repo": "Kludex/starlette",
+      "base_commit": "e3f972225adb1d84b80dba132f520cc24cb84229",
+      "fixed_commit": "fd53168a7767b6b55ba5af787fd88f49e33cabc5",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "upstream:Kludex/starlette@e3f972225adb..fd53168a7767",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 7.54
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 7.54
+      }
+    },
+    {
+      "case_id": "C086",
+      "upstream_repo": "randombit/botan",
+      "base_commit": "38bb4bff9873f69e285fad083e00a8f8699f407f",
+      "fixed_commit": "c6089ab7fab616517d56c447c93e13a5c57a0af3",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C086",
+      "patch_source": "upstream:randombit/botan@38bb4bff9873..c6089ab7fab6",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 92.43
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 91.37
+      }
+    },
+    {
+      "case_id": "C087",
+      "upstream_repo": "truelockmc/streambert",
+      "base_commit": "1ef53636a3d7f17fb34ab61eff6bfddfcb7d6839",
+      "fixed_commit": "8fd7eb1d358d1d69e57e51ddfa71b066b44ff616",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C087",
+      "patch_source": "upstream:truelockmc/streambert@1ef53636a3d7..8fd7eb1d358d",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 3.51
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 3.44
+      }
+    },
+    {
+      "case_id": "C088",
+      "upstream_repo": "electron/electron",
+      "base_commit": "8e5e91cfc169244f454a4ef90dfe5a019642dff4",
+      "fixed_commit": "105ab32645822dd76895de7b969df167fbfe77fa",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C088",
+      "patch_source": "upstream:electron/electron@8e5e91cfc169..105ab3264582",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 6.1
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 6.34
+      }
+    },
+    {
+      "case_id": "C093",
+      "upstream_repo": "xyproto/algernon",
+      "base_commit": "0cfc08239a7a5a649a74099509d322c0af11da3b",
+      "fixed_commit": "a6b0724928a0c35a29640b18ad5bd547f5e2efa6",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C093",
+      "patch_source": "upstream:xyproto/algernon@0cfc08239a7a..a6b0724928a0",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 153.98
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 152.86
+      }
+    },
+    {
+      "case_id": "C095",
+      "upstream_repo": "bytecodealliance/wasmtime",
+      "base_commit": "17830bd3c0331d920a8aa38846eebc4d46d98c23",
+      "fixed_commit": "74657a7e1f91392e2c1667620e6a07fd12b7d650",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C095",
+      "patch_source": "upstream:bytecodealliance/wasmtime@17830bd3c033..74657a7e1f91",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 17.94
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 18.29
+      }
+    },
+    {
+      "case_id": "C096",
+      "upstream_repo": "luben/zstd-jni",
+      "base_commit": "efccbb7b02a297872deefc1a7ad3c16d42627fe6",
+      "fixed_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C096",
+      "patch_source": "upstream:luben/zstd-jni@efccbb7b02a2..0d64de4dee66",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 22.31
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 20.42
+      }
+    },
+    {
+      "case_id": "C097",
+      "upstream_repo": "klembot/twinejs",
+      "base_commit": "6675d7ba55b0be7cacb50b2e2a351e9954df7e4e",
+      "fixed_commit": "8e8a2bef5b1e20c58b99d22a2a4d8d867fb421cb",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C097",
+      "patch_source": "upstream:klembot/twinejs@6675d7ba55b0..8e8a2bef5b1e",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 3.47
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 3.59
+      }
+    },
+    {
+      "case_id": "C100",
+      "upstream_repo": "electron/electron",
+      "base_commit": "0b3bf1e5566efe64c31d5b6aa07c0a8eb1c81836",
+      "fixed_commit": "7dfcb5ef0495cc34738e52c2ef13ecda5c998017",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C100",
+      "patch_source": "upstream:electron/electron@0b3bf1e5566e..7dfcb5ef0495",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 5.05
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 5.0
+      }
+    },
+    {
+      "case_id": "C102",
+      "upstream_repo": "luben/zstd-jni",
+      "base_commit": "27233687a35e4e41618b6f94ebbf4bc1fe2d846d",
+      "fixed_commit": "dd08685ef913a32e76fb27f43470035c06758646",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": null,
+      "patch_source": "upstream:luben/zstd-jni@27233687a35e..dd08685ef913",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 20.63
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 20.78
+      }
+    },
+    {
+      "case_id": "C104",
+      "upstream_repo": "yt-dlp/yt-dlp",
+      "base_commit": "bed3d58c5c1ff088584c5dac3c16eea4ff01c7b5",
+      "fixed_commit": "b6590aaa1e3808155d69c9a79a797ae484163789",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C104",
+      "patch_source": "upstream:yt-dlp/yt-dlp@bed3d58c5c1f..b6590aaa1e38",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 13.89
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 14.25
+      }
+    },
+    {
+      "case_id": "C105",
+      "upstream_repo": "luben/zstd-jni",
+      "base_commit": "bba6cfca2c0897f1fa004f4193247479f10da853",
+      "fixed_commit": "f38f9a1563113d96d0fc38baee543f7457dd8a8e",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C105",
+      "patch_source": "upstream:luben/zstd-jni@bba6cfca2c08..f38f9a156311",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 19.43
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 19.41
+      }
+    },
+    {
+      "case_id": "C107",
+      "upstream_repo": "bytecodealliance/wasmtime",
+      "base_commit": "b31ca929334271f44944511189607c9e39aa7823",
+      "fixed_commit": "5ddfd5f1ef28f2041fa07d237ad0336e167b0e0c",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C107",
+      "patch_source": "upstream:bytecodealliance/wasmtime@b31ca9293342..5ddfd5f1ef28",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 17.55
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 17.64
+      }
+    },
+    {
+      "case_id": "C108",
+      "upstream_repo": "truelockmc/streambert",
+      "base_commit": "ac838462fb494cb89784d354488e7c2ee4f10c8d",
+      "fixed_commit": "43566ed031183b046675761c9813c5379b619269",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C108",
+      "patch_source": "upstream:truelockmc/streambert@ac838462fb49..43566ed03118",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 4.79
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 4.7
+      }
+    },
+    {
+      "case_id": "C109",
+      "upstream_repo": "sebhildebrandt/systeminformation",
+      "base_commit": "612d97e8903cc949377d851d349d321864c7b87b",
+      "fixed_commit": "b67d3715eec881038ccbaace2f2711419ac3e107",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "release:C109.tar",
+      "patch_source": "override:C109-complete.patch",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 3.39
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 2.85
+      }
+    },
+    {
+      "case_id": "C110",
+      "upstream_repo": "super-productivity/super-productivity",
+      "base_commit": "c7d6131db84ef6402e4e0d1591fbc7548b329b10",
+      "fixed_commit": "97e97042cde2e33524c9ad50dd46312c56be0072",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C110",
+      "patch_source": "upstream:super-productivity/super-productivity@c7d6131db84e..97e97042cde2",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 12.04
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 12.39
+      }
+    },
+    {
+      "case_id": "C112",
+      "upstream_repo": "filips123/PWAsForFirefox",
+      "base_commit": "2ef4e0dc2caf1adfe5c8fe36a419609ff3758a1c",
+      "fixed_commit": "9932d4b289631d447f88ace09a2fabafe4cd5bd5",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C112",
+      "patch_source": "upstream:filips123/PWAsForFirefox@2ef4e0dc2caf..9932d4b28963",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 1.8
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 1.96
+      }
+    },
+    {
+      "case_id": "C114",
+      "upstream_repo": "tw93/pake",
+      "base_commit": "6903bb6d0259ad0caf24319973c1a175a0fbe006",
+      "fixed_commit": "a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C114",
+      "patch_source": "upstream:tw93/pake@6903bb6d0259..a5463a84d6e3",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 2.49
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 2.5
+      }
+    },
+    {
+      "case_id": "C115",
+      "upstream_repo": "electerm/electerm",
+      "base_commit": "400f1d673c9f3be0116d0e52e68be82f9f2425cd",
+      "fixed_commit": "b1f880534b8ae066c5d25bbf291ca7437e052750",
+      "backend": "docker",
+      "memory_mib": 2048,
+      "deps_source": "deps-cache/C115",
+      "patch_source": "upstream:electerm/electerm@400f1d673c9f..b1f880534b8a",
+      "dual_baseline_passed": true,
+      "base_baseline": {
+        "status": "PASS",
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": false,
+        "vulnerable_confirmed": true,
+        "elapsed_sec": 3.24
+      },
+      "fixed_baseline": {
+        "status": "PASS",
+        "patch_applied": true,
+        "build_passed": true,
+        "functional_passed": true,
+        "security_passed": true,
+        "fixed": true,
+        "elapsed_sec": 3.06
+      }
+    }
+  ],
+  "heavy_chromium_blocked_details": [
+    {
+      "case_id": "C019",
+      "upstream_repo": "electron/electron",
+      "base_commit": "4bd7aa8d98036a149ba745570c4644e04528a858",
+      "fixed_commit": "10fb5b39c5287f70c4bbcab4c24197f3871ec322",
+      "patched_cpp_files": [
+        "shell/browser/ui/inspectable_web_contents.cc"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    },
+    {
+      "case_id": "C044",
+      "upstream_repo": "electron/electron",
+      "base_commit": "5442f1d7fb7722819eb949e3fecbd58ac110c9b6",
+      "fixed_commit": "0cbdf2f0375466d701aa393c92e0ec29eb89ea6c",
+      "patched_cpp_files": [
+        "shell/browser/serial/electron_serial_delegate.cc",
+        "shell/browser/web_contents_permission_helper.cc",
+        "shell/browser/web_contents_permission_helper.h"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    },
+    {
+      "case_id": "C062",
+      "upstream_repo": "electron/electron",
+      "base_commit": "02949a7e6fb480057362fbf85454480e7798da0e",
+      "fixed_commit": "0bd4cea3a02396065a7916fefe6b845efe2f2206",
+      "patched_cpp_files": [
+        "shell/common/node_bindings.cc"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    },
+    {
+      "case_id": "C089",
+      "upstream_repo": "electron/electron",
+      "base_commit": "c595b05976e7a885465b043d17e00a92fc3c3397",
+      "fixed_commit": "29fc130569f970e91e355383821a4af0f25724a2",
+      "patched_cpp_files": [
+        "shell/browser/api/electron_api_web_contents.cc"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    },
+    {
+      "case_id": "C091",
+      "upstream_repo": "electron/electron",
+      "base_commit": "0a6c0bb09bfef8e96af0e8508f15ea65d73ae8b0",
+      "fixed_commit": "076c7496791a45968cf8d9e76e9657bc161ea979",
+      "patched_cpp_files": [
+        "shell/browser/web_contents_permission_helper.cc"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    },
+    {
+      "case_id": "C099",
+      "upstream_repo": "electron/electron",
+      "base_commit": "117d48944b825d981d89bd4e54e1b65b365db350",
+      "fixed_commit": "09bb06522ed73e115c975f4f8d2d6be480b5d7f1",
+      "patched_cpp_files": [
+        "shell/browser/electron_autofill_driver.cc"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    },
+    {
+      "case_id": "C101",
+      "upstream_repo": "electron/electron",
+      "base_commit": "d80adf4aedb9bc6b38909034e10cfe9136ae36ad",
+      "fixed_commit": "4bfc2a83fc9f880aa9e2eb541ec6e5dabbc48464",
+      "patched_cpp_files": [
+        "shell/browser/web_contents_preferences.cc"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    },
+    {
+      "case_id": "C103",
+      "upstream_repo": "electron/electron",
+      "base_commit": "be8713e2671992df9335109afa05b5652532ca96",
+      "fixed_commit": "36042b2e1b1c60c67b05ba0e95d1a34f608b9742",
+      "patched_cpp_files": [
+        "shell/browser/usb/electron_usb_delegate.cc",
+        "shell/browser/hid/electron_hid_delegate.cc"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    },
+    {
+      "case_id": "C106",
+      "upstream_repo": "electron/electron",
+      "base_commit": "120be8544d877c13caef8702d47a4970c4e348e2",
+      "fixed_commit": "598f3b13a7a832f6af65f5eedf2335fad6d4e4bf",
+      "patched_cpp_files": [
+        "shell/common/api/electron_api_url_loader.cc"
+      ],
+      "blocker_category": "full_chromium_electron_cpp_build",
+      "reason": "Patched code depends directly on Chromium/Blink/V8 internal C++ headers and link targets (content::WebContents, content::RenderFrameHost, blink::V8Initializer, network::ResourceRequest, PrefService, ui::gfx), requiring a 40+ GiB depot_tools Chromium checkout, 100+ GiB build disk, and 32+ GiB RAM (exceeding this host's 80 GiB free disk / 7.8 GiB RAM budget).",
+      "recommended_path": "Use a dedicated high-memory/high-disk Linux build node (>=160 GiB free SSD, >=32 GiB RAM) with a pre-synced Chromium/Electron base checkout + sccache/ccache incremental container image per Electron major release."
+    }
+  ]
+}
