@@ -1,0 +1,7 @@
+{
+  "case_id": "C014",
+  "files": {
+    "libs.tar.gz": "b496e62f29b9210a591dfd3c97be98130e817b2b859b06ca1a44efddaf04a637"
+  },
+  "fixed_commit": "7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9"
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "C021",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "100bfe27253d2ce5154ddddf66d06e30f3fa6824",
+  "base_commit": "d02210b714962f2c66891a8ee9d5d034bfb626f1",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/100bfe27253d2ce5154ddddf66d06e30f3fa6824",
+  "dependencies_sha256": "992dfda33a12c8e885c6efe5374cbe3fa50ac47d35900660a2576ea7f11eab1d",
+  "scope": "Offline native Rust compilation and verification of Wasmtime WASI p0/p1 fd_renumber async close on Debian amd64",
+  "case_platform": "—",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C027",
+  "fixed_commit": "2959e083912420988066a001c2b2d6732a1b562f",
+  "scope": "Offline native Rust compilation and verification of Deno EnvQueryDescriptor check_all on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "574ba77c84d9cbd703eead717a06f133d76117141cc8253192c749408a43ff40",
+  "dependencies_sha256": "64ad7067f09d6641c1c6144eeb7eec8fd123c1cc9f28426fce50d3dce9ad5ad4",
+  "recipe_sha256": "05b0b7a872b7353f1f25169d2cb03700dc9d5c8cd4281bfd869b9fa8d729ffbc",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "1d718743cb17c2bb571dc4da54bb6a74e38cb4a8358c2c7ab4aadada6f18e05a"
+}

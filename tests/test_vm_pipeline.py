@@ -43,39 +43,62 @@ EXPECTED_LINUX_VERIFIERS = [
     "C007",
     "C009",
     "C012",
+    "C014",
     "C015",
     "C016",
     "C018",
+    "C021",
     "C022",
+    "C023",
     "C024",
     "C026",
+    "C027",
+    "C029",
+    "C031",
     "C033",
     "C036",
+    "C037",
+    "C038",
     "C039",
     "C042",
     "C046",
     "C047",
     "C048",
+    "C049",
     "C050",
     "C052",
+    "C053",
+    "C056",
     "C057",
     "C058",
     "C059",
     "C060",
     "C063",
+    "C064",
     "C069",
     "C070",
+    "C075",
+    "C077",
     "C078",
+    "C079",
+    "C080",
+    "C082",
+    "C083",
     "C085",
+    "C086",
     "C087",
+    "C093",
+    "C095",
     "C096",
     "C097",
     "C102",
     "C104",
     "C105",
+    "C107",
     "C108",
     "C109",
     "C110",
+    "C112",
     "C114",
     "C115",
 ]
@@ -86,7 +109,7 @@ class AuditAndMetadataTests(unittest.TestCase):
         report = audit_vm_builds.audit(ROOT)
         self.assertEqual(report["total_benchmark_cases"], 116)
         self.assertEqual(report["snapshot_case_count"], 116)
-        self.assertEqual(report["released_build_count"], 57)
+        self.assertEqual(report["released_build_count"], 80)
         self.assertEqual(report["errors"], [])
         self.assertEqual(
             report["real_env_verified_recipes"], EXPECTED_LINUX_VERIFIERS
@@ -116,6 +139,10 @@ class AuditAndMetadataTests(unittest.TestCase):
             self.assertFalse(linux_ok)
 
         tier, linux_ok, _ = audit_vm_builds.classify_os_tier("C051", "Unix、Windows 分派", "SepineTam/mcp-for-stata")
+        self.assertEqual(tier, "tier4_mobile_or_proprietary")
+        self.assertFalse(linux_ok)
+
+        tier, linux_ok, _ = audit_vm_builds.classify_os_tier("C032", "—", "FFmpeg/FFmpeg")
         self.assertEqual(tier, "tier4_mobile_or_proprietary")
         self.assertFalse(linux_ok)
 

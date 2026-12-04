@@ -1,0 +1,15 @@
+{
+  "case_id": "C093",
+  "project": "xyproto/algernon",
+  "fixed_commit": "a6b0724928a0c35a29640b18ad5bd547f5e2efa6",
+  "base_commit": "0cfc08239a7a5a649a74099509d322c0af11da3b",
+  "source_url": "https://github.com/xyproto/algernon/tree/a6b0724928a0c35a29640b18ad5bd547f5e2efa6",
+  "dependencies_sha256": "e2d0393c8b9d32ced0d52ef6f71e671d30d37e4e323b5f0099d909663ba953ce",
+  "scope": "Offline Go 1.26 compilation and package verification of ./engine on Debian amd64",
+  "case_platform": "未细分",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

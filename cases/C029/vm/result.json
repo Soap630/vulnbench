@@ -1,0 +1,19 @@
+{
+  "case_id": "C029",
+  "fixed_commit": "066c09a6ea06f42f550d090715e06beb65cd5564",
+  "scope": "Offline native Rust compilation of Tauri Unix fs scope require_literal_leading_dot with glob crate on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "78d698f0aca7bd58038f08c46ad7c43944e38cec628eb3392caa1ebd959c9a1b",
+  "dependencies_sha256": "f3fd4d060e3d3a44425e4228603f8b1413a97b036b11f8c9d92a16746c8e8ddf",
+  "recipe_sha256": "19c63f1344c6c5f598e935439d997603e34565c8f6ba71674c51fa67b31096c7",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "bc1c6e78f491c89bee570de0baead1f81e59857590794eeec2efee2e2a2a8415"
+}

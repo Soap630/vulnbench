@@ -1,0 +1,19 @@
+{
+  "case_id": "C031",
+  "fixed_commit": "adff9d9d0f09569203709d5687e5a7dc8e1ad0a3",
+  "scope": "Offline C++17 compilation of Wasmtime C-API ExternRef RAII headers on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "97300fa290839c6245bfed19e150d8f5efc2ccc6c09e39fe12c0b8bfe61c776e",
+  "dependencies_sha256": "c5fd87d1379e2fda7857840ec124bf34f3eb78517da7c602518ec3e26d1004c6",
+  "recipe_sha256": "78e01478f5fee8dff3c5bcd6e33513e05d6c633fc796fb2dcf3501c867742e01",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "ab2114b3ae1b7dd96dfe411f5b07ad5c1962bd376f222968ba17b9ad2fce812c"
+}

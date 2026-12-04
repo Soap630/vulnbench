@@ -1,0 +1,19 @@
+{
+  "case_id": "C095",
+  "fixed_commit": "74657a7e1f91392e2c1667620e6a07fd12b7d650",
+  "scope": "Offline native Rust compilation and verification of Wasmtime WASI p2/p3 systemtime_from overflow check on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "717dbb681c2aca24c51238468713bb86387c4dd7e905e5ae578e8ddd19eae6d9",
+  "dependencies_sha256": "7262057bea8d1ae497c313e8e98ce6d3de07aced3dbdd5c16e7e02b22682cc1a",
+  "recipe_sha256": "19c63f1344c6c5f598e935439d997603e34565c8f6ba71674c51fa67b31096c7",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "5d26166d3377ad542cb27859a6932bba175bb4ee10247dae58565b85d4d646d4"
+}

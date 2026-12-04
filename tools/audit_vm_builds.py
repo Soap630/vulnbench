@@ -62,6 +62,11 @@ CASE_OS_OVERRIDES = {
         False,
         "Debian 下仅交叉编译出 Windows amd64 git-sizer.exe，未在 Windows 运行验证",
     ),
+    "C032": (
+        "tier4_mobile_or_proprietary",
+        False,
+        "漏洞位于 libavcodec/mediacodec_wrapper.c（Android MediaCodec JNI 封装，依赖 Android NDK <media/NdkMediaFormat.h>/<android/native_window_jni.h> 与 android.media.MediaFormat），超出 Debian Linux 客机范围",
+    ),
     "C040": (
         "tier2_windows_vm",
         False,

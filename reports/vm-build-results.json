@@ -1,24 +1,22 @@
 {
-  "captured_at_utc": "2026-12-03T05:17:28+00:00",
+  "captured_at_utc": "2026-12-04T08:16:43.750160+00:00",
   "total_benchmark_cases": 116,
   "local_build_status_counts": {
     "blocked_disk": 16,
-    "building": 1,
-    "dependencies_cached": 21,
-    "failed": 24,
-    "not_in_snapshot": 5,
-    "not_run": 15,
-    "passed": 33,
-    "preparation_failed": 1
+    "dependencies_cached": 3,
+    "failed": 6,
+    "not_in_snapshot": 1,
+    "not_run": 10,
+    "passed": 80
   },
   "os_tier_counts": {
-    "tier1_linux_native": 82,
-    "tier2_windows_vm": 18,
+    "tier1_linux_native": 80,
+    "tier2_windows_vm": 19,
     "tier3_macos_or_bsd": 11,
-    "tier4_mobile_or_proprietary": 5
+    "tier4_mobile_or_proprietary": 6
   },
-  "released_case_count": 31,
-  "real_env_verifier_count": 16,
+  "released_case_count": 80,
+  "real_env_verifier_count": 65,
   "cases": [
     {
       "case_id": "C001",
@@ -205,13 +203,14 @@
       "project": "netty/netty-incubator-codec-ohttp",
       "fixed_commit": "7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9",
       "case_platform": "—",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "28f977f293591a4e837bd59ceb441f9f70349915",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C014/vm/manifest.json"
     },
     {
       "case_id": "C015",
@@ -301,13 +300,14 @@
       "project": "bytecodealliance/wasmtime",
       "fixed_commit": "100bfe27253d2ce5154ddddf66d06e30f3fa6824",
       "case_platform": "—",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "d02210b714962f2c66891a8ee9d5d034bfb626f1",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C021/vm/manifest.json"
     },
     {
       "case_id": "C022",
@@ -328,13 +328,14 @@
       "project": "harfbuzz/harfbuzz",
       "fixed_commit": "5e821de8256d01780566b5c8ab7886fae4c93da8",
       "case_platform": "—",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "e0f6fbfadc9eab8008226c9324e9df8ed6c182e8",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C023/vm/manifest.json"
     },
     {
       "case_id": "C024",
@@ -382,13 +383,14 @@
       "project": "denoland/deno",
       "fixed_commit": "2959e083912420988066a001c2b2d6732a1b562f",
       "case_platform": "—",
-      "status": "not_run",
+      "status": "passed",
       "in_release": false,
       "base_commit": "81da8139af85a0cb7efa9050ae6b5461b3614077",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C027/vm/manifest.json"
     },
     {
       "case_id": "C028",
@@ -408,13 +410,14 @@
       "project": "tauri-apps/tauri",
       "fixed_commit": "066c09a6ea06f42f550d090715e06beb65cd5564",
       "case_platform": "Linux、macOS",
-      "status": "not_run",
+      "status": "passed",
       "in_release": false,
       "base_commit": "28921cb8e89351ba04f8c19b7ae9c9abcd5a0d4c",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 Linux、macOS：Linux 分支可在 Debian 客机原生验证，macOS 分支需对应宿主机补测",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C029/vm/manifest.json"
     },
     {
       "case_id": "C030",
@@ -434,13 +437,14 @@
       "project": "bytecodealliance/wasmtime",
       "fixed_commit": "adff9d9d0f09569203709d5687e5a7dc8e1ad0a3",
       "case_platform": "—",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "7129b4b9a0bd0b3bfa4cb6c128e3735864b52103",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C031/vm/manifest.json"
     },
     {
       "case_id": "C032",
@@ -450,9 +454,9 @@
       "status": "failed",
       "in_release": false,
       "base_commit": "d65fd5581d7e28dc063a35ccb7ef88ee0b7417f5",
-      "target_os_tier": "tier1_linux_native",
-      "linux_guest_verifiable": true,
-      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "target_os_tier": "tier4_mobile_or_proprietary",
+      "linux_guest_verifiable": false,
+      "platform_caveat": "漏洞位于 libavcodec/mediacodec_wrapper.c（Android MediaCodec JNI 封装，依赖 Android NDK <media/NdkMediaFormat.h>/<android/native_window_jni.h> 与 android.media.MediaFormat），超出 Debian Linux 客机范围",
       "has_real_env_verifier": false
     },
     {
@@ -514,26 +518,28 @@
       "project": "jenkinsci/script-security-plugin",
       "fixed_commit": "16c862ae9d4038a3edbd8bdfb0fd1401a509d56b",
       "case_platform": "JVM",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "7bc8d0640f1ef5467b11ae52cf3341d98792ada0",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C037/vm/manifest.json"
     },
     {
       "case_id": "C038",
       "project": "uutils/coreutils",
       "fixed_commit": "30239e69a328e76d2377f2a0bc02fbde61c34280",
       "case_platform": "Unix、Windows",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "2b1d40af7cdd9ba80b8f6a754067c1e966e1db7b",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 Unix、Windows：Linux 分支可在 Debian 客机原生验证，Windows/macOS 分支需对应客机补测",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C038/vm/manifest.json"
     },
     {
       "case_id": "C039",
@@ -677,13 +683,14 @@
       "project": "yamcs/yamcs",
       "fixed_commit": "8c1070b12c0a6c003903325cb2a1013347e2dbde",
       "case_platform": "JVM",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "614055b3fc97e334623a2672bb8446d35383bd2c",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C049/vm/manifest.json"
     },
     {
       "case_id": "C050",
@@ -732,13 +739,14 @@
       "project": "bytecodealliance/wasmtime",
       "fixed_commit": "a32843fed4414c1524c8944a422c118a202bff90",
       "case_platform": "macOS、Linux",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "5554cc1a651da536af2cc46c7324bdc085b162e3",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 macOS、Linux：Linux 分支可在 Debian 客机原生验证，macOS 分支需对应宿主机补测",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C053/vm/manifest.json"
     },
     {
       "case_id": "C054",
@@ -771,13 +779,14 @@
       "project": "bytecodealliance/wasmtime",
       "fixed_commit": "d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
       "case_platform": "— —",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "db1c043b526578fb55633debe17d558b2c07c47d",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C056/vm/manifest.json"
     },
     {
       "case_id": "C057",
@@ -880,13 +889,14 @@
       "project": "bytecodealliance/wasmtime",
       "fixed_commit": "0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
       "case_platform": "— —",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "df193d4501c20af7b31f713ba378231e954ba0ba",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C064/vm/manifest.json"
     },
     {
       "case_id": "C065",
@@ -1027,13 +1037,14 @@
       "project": "jupyterlab/jupyterlab-git",
       "fixed_commit": "460035275b5963dc96e364e60ba6a73717fbd033",
       "case_platform": "未细分",
-      "status": "not_run",
+      "status": "passed",
       "in_release": false,
       "base_commit": "c6d37b88f36aa59aee317930b95e427fb9d6b09b",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C075/vm/manifest.json"
     },
     {
       "case_id": "C076",
@@ -1053,13 +1064,14 @@
       "project": "ankitects/anki",
       "fixed_commit": "b2b68d829e853da51b5de8aad6c13b53e90bc20d",
       "case_platform": "— —",
-      "status": "not_run",
+      "status": "passed",
       "in_release": false,
       "base_commit": "080d37c022351923d09d2f6a2ebed119d21ac549",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C077/vm/manifest.json"
     },
     {
       "case_id": "C078",
@@ -1080,26 +1092,28 @@
       "project": "bytecodealliance/wasmtime",
       "fixed_commit": "61959b2774ad31ba37e0009ba966ce36e1ae954d",
       "case_platform": "— —",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "8ffaab77ce3a5635d11750c96109bf804f36a784",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C079/vm/manifest.json"
     },
     {
       "case_id": "C080",
       "project": "gotenberg/gotenberg",
       "fixed_commit": "93d0103585372433e18b351bb16edf4c383932d3",
       "case_platform": "Windows、Linux",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "c1cdcbdaab9bc88b58edd85f8125fd138a22e4f7",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 Windows、Linux：Linux 分支可在 Debian 客机原生验证，Windows/macOS 分支需对应客机补测",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C080/vm/manifest.json"
     },
     {
       "case_id": "C081",
@@ -1119,26 +1133,28 @@
       "project": "filebrowser/filebrowser",
       "fixed_commit": "8503ba61ff51d48a7313896483d130eb6a5abfe0",
       "case_platform": "Unix/POSIX 或其他 Unix 系统",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "1fb05d65de98f8dc341409f40d382297ca75bcf0",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C082/vm/manifest.json"
     },
     {
       "case_id": "C083",
       "project": "dail8859/NotepadNext",
       "fixed_commit": "f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
       "case_platform": "— —",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "c6ace0413206b9c413b9e851457464d52d227826",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C083/vm/manifest.json"
     },
     {
       "case_id": "C084",
@@ -1173,13 +1189,14 @@
       "project": "randombit/botan",
       "fixed_commit": "c6089ab7fab616517d56c447c93e13a5c57a0af3",
       "case_platform": "— —",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "38bb4bff9873f69e285fad083e00a8f8699f407f",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C086/vm/manifest.json"
     },
     {
       "case_id": "C087",
@@ -1267,13 +1284,14 @@
       "project": "xyproto/algernon",
       "fixed_commit": "a6b0724928a0c35a29640b18ad5bd547f5e2efa6",
       "case_platform": "未细分",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "0cfc08239a7a5a649a74099509d322c0af11da3b",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C093/vm/manifest.json"
     },
     {
       "case_id": "C094",
@@ -1293,13 +1311,14 @@
       "project": "bytecodealliance/wasmtime",
       "fixed_commit": "74657a7e1f91392e2c1667620e6a07fd12b7d650",
       "case_platform": "— —",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "17830bd3c0331d920a8aa38846eebc4d46d98c23",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C095/vm/manifest.json"
     },
     {
       "case_id": "C096",
@@ -1454,13 +1473,14 @@
       "project": "bytecodealliance/wasmtime",
       "fixed_commit": "5ddfd5f1ef28f2041fa07d237ad0336e167b0e0c",
       "case_platform": "— —",
-      "status": "failed",
+      "status": "passed",
       "in_release": false,
       "base_commit": "b31ca929334271f44944511189607c9e39aa7823",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C107/vm/manifest.json"
     },
     {
       "case_id": "C108",
@@ -1523,13 +1543,14 @@
       "project": "filips123/PWAsForFirefox",
       "fixed_commit": "9932d4b289631d447f88ace09a2fabafe4cd5bd5",
       "case_platform": "Linux、Windows",
-      "status": "not_run",
+      "status": "passed",
       "in_release": false,
       "base_commit": "2ef4e0dc2caf1adfe5c8fe36a419609ff3758a1c",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 Linux、Windows：Linux 分支可在 Debian 客机原生验证，Windows/macOS 分支需对应客机补测",
-      "has_real_env_verifier": false
+      "has_real_env_verifier": true,
+      "manifest": "cases/C112/vm/manifest.json"
     },
     {
       "case_id": "C113",

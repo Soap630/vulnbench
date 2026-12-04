@@ -1,0 +1,19 @@
+{
+  "case_id": "C080",
+  "fixed_commit": "93d0103585372433e18b351bb16edf4c383932d3",
+  "scope": "Offline Go 1.26 compilation and package verification of ./pkg/modules/api on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "8defa882d66a3b29d8b20bae0433d92643d8b8ffb1149e71e9c918fd53fc47bf",
+  "dependencies_sha256": "1c293ba819b76b0aad7c8fd9b3a13132a26c5f81c8512c8211cd08499fd60ce1",
+  "recipe_sha256": "558b43b5c2f99e5641dd3d3e9f10a4344a974858f7a57ecc0cb7d38c6fe71a90",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "7f84b4c4d4d1baa8ea6a0bbb1c9595590194683bfd984ea52bc746057404bb5b"
+}

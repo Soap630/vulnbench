@@ -1,0 +1,7 @@
+{
+  "case_id": "C023",
+  "files": {
+    "deps.tar.gz": "98b2771ea01f35b4785c2910f3bebfc23afa929d52f4ca538564b567fe0c28a5"
+  },
+  "fixed_commit": "5e821de8256d01780566b5c8ab7886fae4c93da8"
+}

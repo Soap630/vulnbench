@@ -1,0 +1,15 @@
+{
+  "case_id": "C064",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
+  "base_commit": "df193d4501c20af7b31f713ba378231e954ba0ba",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
+  "dependencies_sha256": "a3e366c4eda3f6eb7896eb935880957d444eefd5e90f07b72c2c4d35c45fa35b",
+  "scope": "Offline native Rust compilation and verification of Cranelift VCodeBuilder reftyped_vregs alias resolution on Debian amd64",
+  "case_platform": "— —",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

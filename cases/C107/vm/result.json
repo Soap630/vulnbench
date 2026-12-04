@@ -1,0 +1,19 @@
+{
+  "case_id": "C107",
+  "fixed_commit": "5ddfd5f1ef28f2041fa07d237ad0336e167b0e0c",
+  "scope": "Offline native Rust compilation and verification of Wasmtime WASI link_at/rename_at permission equality check on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "7ddc7b286946d37ac54a09fc826b8fe41036643579bf5849bee4f2088e94d653",
+  "dependencies_sha256": "4f5790a959c70fd7b31673e1fc3dbd3a13fa5728d5b8e0ea122b6f108e2e9554",
+  "recipe_sha256": "19c63f1344c6c5f598e935439d997603e34565c8f6ba71674c51fa67b31096c7",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "de0bde7aa33fa6ca9e4b01f4610c009496416131373fb6649ea38d051850d255"
+}

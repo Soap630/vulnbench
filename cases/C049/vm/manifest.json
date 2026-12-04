@@ -1,0 +1,15 @@
+{
+  "case_id": "C049",
+  "project": "yamcs/yamcs",
+  "fixed_commit": "8c1070b12c0a6c003903325cb2a1013347e2dbde",
+  "base_commit": "614055b3fc97e334623a2672bb8446d35383bd2c",
+  "source_url": "https://github.com/yamcs/yamcs/tree/8c1070b12c0a6c003903325cb2a1013347e2dbde",
+  "dependencies_sha256": "8acd89d20c0655ec748d05024eabe91475c547e3f06409a7dd17aa3a14eaae51",
+  "scope": "Offline javac compilation of Yamcs StreamSqlParserTokenManager and parser support classes on Debian amd64",
+  "case_platform": "JVM",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

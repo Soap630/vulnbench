@@ -1,0 +1,15 @@
+{
+  "case_id": "C086",
+  "project": "randombit/botan",
+  "fixed_commit": "c6089ab7fab616517d56c447c93e13a5c57a0af3",
+  "base_commit": "38bb4bff9873f69e285fad083e00a8f8699f407f",
+  "source_url": "https://github.com/randombit/botan/tree/c6089ab7fab616517d56c447c93e13a5c57a0af3",
+  "dependencies_sha256": "519ede8e9fb6e5171534f9ecff940e743b624c7652162e87d1716dc6556076fb",
+  "scope": "Offline C++20 Botan static library (ffi,aes) build on Debian amd64",
+  "case_platform": "— —",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

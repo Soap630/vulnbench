@@ -1,0 +1,15 @@
+{
+  "case_id": "C027",
+  "project": "denoland/deno",
+  "fixed_commit": "2959e083912420988066a001c2b2d6732a1b562f",
+  "base_commit": "81da8139af85a0cb7efa9050ae6b5461b3614077",
+  "source_url": "https://github.com/denoland/deno/tree/2959e083912420988066a001c2b2d6732a1b562f",
+  "dependencies_sha256": "64ad7067f09d6641c1c6144eeb7eec8fd123c1cc9f28426fce50d3dce9ad5ad4",
+  "scope": "Offline native Rust compilation and verification of Deno EnvQueryDescriptor check_all on Debian amd64",
+  "case_platform": "—",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

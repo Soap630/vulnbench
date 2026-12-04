@@ -1,0 +1,19 @@
+{
+  "case_id": "C075",
+  "fixed_commit": "460035275b5963dc96e364e60ba6a73717fbd033",
+  "scope": "Offline Python bytecode compilation and runtime dependency verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "cc6590e89610cf7eee6b13a1c8bb531ed69393f81eb67d67ee6a02a0ee7da5ed",
+  "dependencies_sha256": "1a574aa3808277231a2cee294379606e6682446da448d54d6dc73ab3b7ee52b6",
+  "recipe_sha256": "4d29e2d69a474420bea51f7fe4fc9d84d10848888655e39874a1455164de2e75",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "e7e47caefd61c9346de4914c70d16dfb4d2fa8d6f114d529e8e1c8793f1aaa3b"
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "C077",
+  "project": "ankitects/anki",
+  "fixed_commit": "b2b68d829e853da51b5de8aad6c13b53e90bc20d",
+  "base_commit": "080d37c022351923d09d2f6a2ebed119d21ac549",
+  "source_url": "https://github.com/ankitects/anki/tree/b2b68d829e853da51b5de8aad6c13b53e90bc20d",
+  "dependencies_sha256": "cd81010ef16713088b5f90ecfba77e99fd2db60867ffcd72c24c98738e4a2f4e",
+  "scope": "Offline Python bytecode compilation and runtime dependency verification on Debian amd64",
+  "case_platform": "— —",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "C112",
+  "project": "filips123/PWAsForFirefox",
+  "fixed_commit": "9932d4b289631d447f88ace09a2fabafe4cd5bd5",
+  "base_commit": "2ef4e0dc2caf1adfe5c8fe36a419609ff3758a1c",
+  "source_url": "https://github.com/filips123/PWAsForFirefox/tree/9932d4b289631d447f88ace09a2fabafe4cd5bd5",
+  "dependencies_sha256": "03585d90953ecf3704bffa980db464e288509a3f9345dbe551d8ec582e06bf94",
+  "scope": "Offline native Rust compilation and verification of PWAsForFirefox Linux desktop protocol sanitization on Debian amd64",
+  "case_platform": "Linux、Windows",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

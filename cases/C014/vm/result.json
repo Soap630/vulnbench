@@ -1,0 +1,19 @@
+{
+  "case_id": "C014",
+  "fixed_commit": "7ad38d5cc2827af7e067e5c1e1ac37cd4566dad9",
+  "scope": "Offline javac compilation of Netty OHTTP HPKE and BoringSSL classes against Netty 4.1.132.Final on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "d2cecf78e77ca5e57066dca11211acd7cc59b10cf7553e923a5882e70cb9ff9d",
+  "dependencies_sha256": "73fff6c80b7ed43823a81b8356bc639e89ad9c458b56517cb405dbd485dbf1c4",
+  "recipe_sha256": "32ead7ebc3d4ff98c0cddf9131bafc6a0905d4d209e64618d0bc1d45ccad97c5",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "1c4379472b7ecb852ee7aef2234fa8997dc5cfbcd321b4e6869d15d60163f0ec"
+}

@@ -1,18 +1,23 @@
 set -x
 mkdir -p /build/libs /build/classes /build/output/lib /build/gen-src
-tar -xzf /build/libs.tar.gz -C /build/libs
+if test -f /build/libs.tar.gz; then
+    tar -xzf /build/libs.tar.gz -C /build/libs
+fi
 target_name="app"
 if test -s /build/target; then
     read -r target_name < /build/target
 fi
-src_root="src/main/java"
+src_roots="src/main/java"
 if test -s /build/module; then
-    read -r src_root < /build/module
+    read -r src_roots < /build/module
 fi
-res_root="${src_root%/java}/resources"
-# Generate Jenkins localizer Messages.java classes offline from Messages.properties when present
-if test -d "$res_root"; then
-    python3 - "$res_root" /build/gen-src <<'PY'
+: > /build/java-sources
+for src_item in $src_roots; do
+    if test -d "$src_item"; then
+        res_root="${src_item%/java}/resources"
+        # Generate Jenkins localizer Messages.java classes offline from Messages.properties when present
+        if test -d "$res_root"; then
+            python3 - "$res_root" /build/gen-src <<'PY'
 import re, sys
 from pathlib import Path
 
@@ -25,7 +30,6 @@ for prop_file in sorted(res_root.rglob("Messages.properties")):
     if not pkg:
         continue
     keys = []
-    # Parse Java .properties (supporting line continuation with trailing backslash)
     raw_lines = prop_file.read_text(encoding="utf-8", errors="replace").splitlines()
     logical = []
     buf = ""
@@ -52,7 +56,6 @@ for prop_file in sorted(res_root.rglob("Messages.properties")):
         if method in seen:
             continue
         seen.add(method)
-        # Count max {N} placeholder index for parameter arity
         nums = [int(x) for x in re.findall(r"\{(\d+)(?:,[^}]*)?\}", v)]
         arity = (max(nums) + 1) if nums else 0
         keys.append((method, arity))
@@ -74,14 +77,33 @@ for prop_file in sorted(res_root.rglob("Messages.properties")):
     lines.append("}")
     (out_dir / "Messages.java").write_text("\n".join(lines) + "\n", encoding="utf-8")
 PY
-fi
-find "$src_root" /build/gen-src -name '*.java' | sort > /build/java-sources
+        fi
+        find "$src_item" -name '*.java' | sort >> /build/java-sources
+    elif test -f "$src_item"; then
+        printf '%s\n' "$src_item" >> /build/java-sources
+    else
+        echo "Missing Java source path: $src_item" >&2
+        exit 1
+    fi
+done
+find /build/gen-src -name '*.java' | sort >> /build/java-sources
 test -s /build/java-sources
 CP=$(find /build/libs -type f -name '*.jar' | sort | paste -sd: -)
-javac -proc:none -encoding UTF-8 -cp "$CP" -d /build/classes @/build/java-sources
-if test -d "$res_root"; then
-    cp -R "$res_root/." /build/classes/
+if test -n "$CP"; then
+    javac -proc:none -encoding UTF-8 -cp "$CP" -d /build/classes @/build/java-sources
+else
+    javac -proc:none -encoding UTF-8 -d /build/classes @/build/java-sources
 fi
+for src_item in $src_roots; do
+    if test -d "$src_item"; then
+        res_root="${src_item%/java}/resources"
+        if test -d "$res_root"; then
+            cp -R "$res_root/." /build/classes/
+        fi
+    fi
+done
 jar --create --file "/build/output/${target_name}.jar" -C /build/classes .
-cp /build/libs/*.jar /build/output/lib/
+if ls /build/libs/*.jar >/dev/null 2>&1; then
+    cp /build/libs/*.jar /build/output/lib/
+fi
 test -s "/build/output/${target_name}.jar"

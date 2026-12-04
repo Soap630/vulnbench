@@ -1,0 +1,15 @@
+{
+  "case_id": "C107",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "5ddfd5f1ef28f2041fa07d237ad0336e167b0e0c",
+  "base_commit": "b31ca929334271f44944511189607c9e39aa7823",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/5ddfd5f1ef28f2041fa07d237ad0336e167b0e0c",
+  "dependencies_sha256": "4f5790a959c70fd7b31673e1fc3dbd3a13fa5728d5b8e0ea122b6f108e2e9554",
+  "scope": "Offline native Rust compilation and verification of Wasmtime WASI link_at/rename_at permission equality check on Debian amd64",
+  "case_platform": "— —",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

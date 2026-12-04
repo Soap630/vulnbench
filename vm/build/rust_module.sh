@@ -49,6 +49,28 @@ for i in range(brace, len(src)):
 PY
         rm -f /build/harness/src/lib.rs
     fi
+    if test -f /build/harness/src/fs.rs && grep -q 'include!("fs_scope_extracted.rs")' /build/harness/src/main.rs; then
+        python3 - /build/harness/src/fs.rs /build/harness/src/fs_scope_extracted.rs <<'PY'
+import re, sys
+from pathlib import Path
+src = Path(sys.argv[1]).read_text(encoding="utf-8")
+m = re.search(r"let\s+require_literal_leading_dot\s*=\s*(match\s+scope\s*\{)", src)
+if not m:
+    raise SystemExit("require_literal_leading_dot match block not found in fs.rs")
+start = m.start(1)
+brace = src.find("{", m.end(1) - 1)
+depth = 0
+for i in range(brace, len(src)):
+    if src[i] == "{":
+        depth += 1
+    elif src[i] == "}":
+        depth -= 1
+        if depth == 0:
+            Path(sys.argv[2]).write_text(src[start:i + 1] + "\n", encoding="utf-8")
+            break
+PY
+        rm -f /build/harness/src/fs.rs
+    fi
     CARGO_HOME=/build/home/cargo cargo build --config /build/harness/.cargo/config.toml --manifest-path /build/harness/Cargo.toml --offline --release --target-dir /build/target-out
     cp /build/target-out/release/harness /build/output/harness
     test -x /build/output/harness

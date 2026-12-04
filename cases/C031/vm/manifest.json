@@ -1,0 +1,15 @@
+{
+  "case_id": "C031",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "adff9d9d0f09569203709d5687e5a7dc8e1ad0a3",
+  "base_commit": "7129b4b9a0bd0b3bfa4cb6c128e3735864b52103",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/adff9d9d0f09569203709d5687e5a7dc8e1ad0a3",
+  "dependencies_sha256": "c5fd87d1379e2fda7857840ec124bf34f3eb78517da7c602518ec3e26d1004c6",
+  "scope": "Offline C++17 compilation of Wasmtime C-API ExternRef RAII headers on Debian amd64",
+  "case_platform": "—",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

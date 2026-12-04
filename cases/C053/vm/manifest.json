@@ -1,0 +1,15 @@
+{
+  "case_id": "C053",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "a32843fed4414c1524c8944a422c118a202bff90",
+  "base_commit": "5554cc1a651da536af2cc46c7324bdc085b162e3",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/a32843fed4414c1524c8944a422c118a202bff90",
+  "dependencies_sha256": "04b8bb915868e1380bdc224e6d85a26a715939e665463922736b2d643656c4f8",
+  "scope": "Offline validation and packaging of Cargo manifest/lockfile artifacts on Debian amd64",
+  "case_platform": "macOS、Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

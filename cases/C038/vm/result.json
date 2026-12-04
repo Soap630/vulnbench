@@ -1,0 +1,19 @@
+{
+  "case_id": "C038",
+  "fixed_commit": "30239e69a328e76d2377f2a0bc02fbde61c34280",
+  "scope": "Offline Rust cfg evaluation and module verification for uucore safe_traversal on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "a004fe6da85cf077169f8b3b8a2049132e4da5c8072386fb646ae7892ed54e78",
+  "dependencies_sha256": "0c3c45831202bbb8cb6c090a51bd2c6681ece6721539217755f3bfb8e31b6e99",
+  "recipe_sha256": "28509b654e0060220cf86c121ec5b1aaa913242304c4f6a1ac3aa732dff13ccf",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "1a24e85e2d35c28c50ed722cdbe3c95dda4262a0ef60e92be15e7c3b09ac19b0"
+}

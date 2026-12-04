@@ -1,0 +1,10 @@
+{
+  "case_id": "C029",
+  "files": {
+    "harness-Cargo.lock": "e41ed72a63b6bcc7122d4c611232d211837b2fb7cc41ddb749c2506d39234887",
+    "harness-Cargo.toml": "8ce7cc2608eb4cf31fc9f0566c00f15291e90ac5539a0799fb17a3da03223238",
+    "harness-main.rs": "cd8edd80744bc62da38dfa54f02c6ff89ea05b404a8400ff3c40559c58b23f40",
+    "vendor.tar.gz": "f11dee32b6f8e80248d35b787caf885c51c2bc305faca8a62d3be9a677bd6e3a"
+  },
+  "fixed_commit": "066c09a6ea06f42f550d090715e06beb65cd5564"
+}

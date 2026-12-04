@@ -1,0 +1,19 @@
+{
+  "case_id": "C064",
+  "fixed_commit": "0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
+  "scope": "Offline native Rust compilation and verification of Cranelift VCodeBuilder reftyped_vregs alias resolution on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "a1d900849ea57480de12ecb7893de5f678198ef066b2a0fa58fba10cc1cbe863",
+  "dependencies_sha256": "a3e366c4eda3f6eb7896eb935880957d444eefd5e90f07b72c2c4d35c45fa35b",
+  "recipe_sha256": "19c63f1344c6c5f598e935439d997603e34565c8f6ba71674c51fa67b31096c7",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "0dd010fa70ef5552ecc4fd8930bef4ee43cbc35e3e7547f24fd8bd14a7764e69"
+}

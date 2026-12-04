@@ -1,0 +1,15 @@
+{
+  "case_id": "C083",
+  "project": "dail8859/NotepadNext",
+  "fixed_commit": "f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
+  "base_commit": "c6ace0413206b9c413b9e851457464d52d227826",
+  "source_url": "https://github.com/dail8859/NotepadNext/tree/f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
+  "dependencies_sha256": "52b267c6649a03175e64312065564289187e3ff1a3012ea3cf2ae239cdc55548",
+  "scope": "Offline C++20 compilation of NotepadNext LuaState against bundled Lua C library on Debian amd64",
+  "case_platform": "— —",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

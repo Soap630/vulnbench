@@ -1,0 +1,9 @@
+{
+  "case_id": "C075",
+  "files": {
+    "dependencies.txt": "92588a88cfea2da396fdbf9be6c2776624f11cf66b184f871a2a7abb4caaf3a5",
+    "wheels/pip-26.3-py3-none-any.whl": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "wheels/tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "5fa3f777a5679422e6147a730cc6fec4eb08affc2683716e6e3a297e18b2c4eb"
+  },
+  "fixed_commit": "460035275b5963dc96e364e60ba6a73717fbd033"
+}

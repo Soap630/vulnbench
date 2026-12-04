@@ -1,0 +1,15 @@
+{
+  "case_id": "C095",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "74657a7e1f91392e2c1667620e6a07fd12b7d650",
+  "base_commit": "17830bd3c0331d920a8aa38846eebc4d46d98c23",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/74657a7e1f91392e2c1667620e6a07fd12b7d650",
+  "dependencies_sha256": "7262057bea8d1ae497c313e8e98ce6d3de07aced3dbdd5c16e7e02b22682cc1a",
+  "scope": "Offline native Rust compilation and verification of Wasmtime WASI p2/p3 systemtime_from overflow check on Debian amd64",
+  "case_platform": "— —",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  }
+}

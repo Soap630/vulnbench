@@ -1,0 +1,19 @@
+{
+  "case_id": "C079",
+  "fixed_commit": "61959b2774ad31ba37e0009ba966ce36e1ae954d",
+  "scope": "Offline validation and packaging of Cargo manifest/lockfile artifacts on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "dcd53707e96d0ded104ce704b4d6cf1112944c02aa265e1d611d29828d9bcbfc",
+  "dependencies_sha256": "e2539afe1ad8b5f0ba7ea55851ac777f8d5bf44cba1e938a61fc4e79f52621de",
+  "recipe_sha256": "1cd3d287a5da1bfab39eeff503c7cb2988398eb325f9806d5ee3755f5cb9ab0c",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "ef73add70e0ea45d19c9e471e2d9fa32d5bf82a4dd9d8bb551f23c0b9ad1891b"
+}

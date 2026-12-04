@@ -1,0 +1,19 @@
+{
+  "case_id": "C083",
+  "fixed_commit": "f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
+  "scope": "Offline C++20 compilation of NotepadNext LuaState against bundled Lua C library on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "829ec576cb1b50a8acec13fc2211d43f7c8a191462d008ed6d0c60670c8c8dfe",
+  "dependencies_sha256": "52b267c6649a03175e64312065564289187e3ff1a3012ea3cf2ae239cdc55548",
+  "recipe_sha256": "78e01478f5fee8dff3c5bcd6e33513e05d6c633fc796fb2dcf3501c867742e01",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "8a820206d61626ad79f0df2c8185a19bb9a6f8d6be2736637f2edc1398a0a475"
+}

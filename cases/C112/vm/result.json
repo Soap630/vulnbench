@@ -1,0 +1,19 @@
+{
+  "case_id": "C112",
+  "fixed_commit": "9932d4b289631d447f88ace09a2fabafe4cd5bd5",
+  "scope": "Offline native Rust compilation and verification of PWAsForFirefox Linux desktop protocol sanitization on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 2048,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "87a431042824ff115a29d907c08d3e245320550f401c332deec76f2ecfd2d8d2",
+  "dependencies_sha256": "03585d90953ecf3704bffa980db464e288509a3f9345dbe551d8ec582e06bf94",
+  "recipe_sha256": "05b0b7a872b7353f1f25169d2cb03700dc9d5c8cd4281bfd869b9fa8d729ffbc",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "abf2114c335c417883aaab89de4f97243d531d89b5246bc6ba29fb08e1938bcc"
+}
