@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
 import subprocess
 import tarfile
 import tempfile
@@ -60,7 +61,50 @@ def verify_base_provenance(case_id, extracted_dir, root=ROOT):
     return {"checked_files": checked, "skipped_projected": skipped}
 
 
-def normalize_tarball(raw_tar, out_tar_gz, case_id, root=ROOT):
+def _populate_submodules_via_git(repo, base_commit, stage, git_mirror=None):
+    """Clone base_commit and initialize submodules into stage when .gitmodules is present."""
+    with tempfile.TemporaryDirectory(prefix="vb-submod-", ignore_cleanup_errors=True) as tmp:
+        clone_dir = Path(tmp) / "repo"
+        remote = str(git_mirror.resolve(strict=True)) if git_mirror is not None else f"https://github.com/{repo}.git"
+        subprocess.run(["git", "init", "-q", str(clone_dir)], check=True)
+        subprocess.run(["git", "-C", str(clone_dir), "remote", "add", "origin", remote], check=True)
+        subprocess.run(
+            ["git", "-C", str(clone_dir), "fetch", "--quiet", "--depth=1", "origin", base_commit],
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-C", str(clone_dir), "checkout", "--quiet", "FETCH_HEAD"],
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-C", str(clone_dir), "submodule", "update", "--init", "--recursive", "--depth=1"],
+            check=True,
+        )
+        # Copy populated submodule directories (without .git metadata) into stage
+        sub_paths = subprocess.check_output(
+            ["git", "-C", str(clone_dir), "config", "--file", ".gitmodules", "--get-regexp", r"^submodule\..*\.path$"],
+            text=True,
+        ).splitlines()
+        for line in sub_paths:
+            parts = line.split(None, 1)
+            if len(parts) != 2:
+                continue
+            rel = Path(parts[1].strip())
+            src_sub = clone_dir / rel
+            dst_sub = stage / rel
+            if not src_sub.is_dir():
+                continue
+            if dst_sub.exists():
+                shutil.rmtree(dst_sub)
+            shutil.copytree(
+                src_sub,
+                dst_sub,
+                symlinks=True,
+                ignore=shutil.ignore_patterns(".git"),
+            )
+
+
+def normalize_tarball(raw_tar, out_tar_gz, case_id, root=ROOT, repo=None, base_commit=None, git_mirror=None):
     with tempfile.TemporaryDirectory(prefix="vb-base-") as tmp:
         stage = Path(tmp) / "src"
         stage.mkdir()
@@ -94,6 +138,9 @@ def normalize_tarball(raw_tar, out_tar_gz, case_id, root=ROOT):
                 elif member.issym():
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.symlink_to(member.linkname)
+
+        if (stage / ".gitmodules").is_file() and repo and base_commit:
+            _populate_submodules_via_git(repo, base_commit, stage, git_mirror=git_mirror)
 
         prov_check = verify_base_provenance(case_id, stage, root=root)
         out_tar_gz.parent.mkdir(parents=True, exist_ok=True)
@@ -132,7 +179,9 @@ def fetch_base_source(case_id, destination, git_mirror=None, root=ROOT):
         else:
             url = f"https://github.com/{repo}/archive/{base_commit}.tar.gz"
             urllib.request.urlretrieve(url, raw_tar)
-        prov_check = normalize_tarball(raw_tar, out, case_id, root=root)
+        prov_check = normalize_tarball(
+            raw_tar, out, case_id, root=root, repo=repo, base_commit=base_commit, git_mirror=git_mirror
+        )
 
     return {
         "case_id": case_id,

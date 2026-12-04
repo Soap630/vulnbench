@@ -25,18 +25,26 @@ called = []
 ch = pycares.Channel(servers=["127.0.0.1"], timeout=0.2, tries=1)
 ch.gethostbyname("example.invalid", socket.AF_INET, lambda res, err: called.append((res, err)))
 ch.cancel()
-ch.destroy()
+if hasattr(ch, "close"):
+    ch.close()
+elif hasattr(ch, "destroy"):
+    ch.destroy()
 assert len(called) == 1, f"expected 1 callback, got {called}"
 """
 func_proc = subprocess.run([py, "-I", "-c", func_code], capture_output=True, text=True)
 functional_ok = func_proc.returncode == 0
 
-# 2. Security PoC A: calling gethostbyname on a destroyed Channel must raise RuntimeError cleanly
+# 2. Security PoC A: calling gethostbyname on a closed/destroyed Channel must raise RuntimeError cleanly
 #    (not crash/segfault or call into freed c-ares pointer).
 destroyed_code = """
 import socket, pycares
 ch = pycares.Channel(servers=["127.0.0.1"], timeout=0.2, tries=1)
-ch.destroy()
+if hasattr(ch, "close"):
+    ch.close()
+elif hasattr(ch, "destroy"):
+    ch.destroy()
+else:
+    raise SystemExit(13)
 try:
     ch.gethostbyname("example.invalid", socket.AF_INET, lambda r, e: None)
     raise SystemExit(10)
@@ -60,8 +68,12 @@ del ch
 gc.collect()
 alive = wref() is not None
 if alive:
-    wref().cancel()
-    wref().destroy()
+    ref = wref()
+    ref.cancel()
+    if hasattr(ref, "close"):
+        ref.close()
+    elif hasattr(ref, "destroy"):
+        ref.destroy()
 raise SystemExit(0 if alive else 12)
 """
 lifetime_proc = subprocess.run([py, "-I", "-c", lifetime_code], capture_output=True, text=True)

@@ -53,7 +53,7 @@ public class VerifyC052 {
         Path dest = root.resolve("sandbox").resolve("extract_dest");
         Files.createDirectories(dest);
 
-        LocalFolderExtractor extractor = new LocalFolderExtractor();
+        LocalFolderExtractor extractor = new LocalFolderExtractor(dest.toFile());
         Method createFile = LocalFolderExtractor.class.getDeclaredMethod("createFile", FileHeader.class, File.class);
         createFile.setAccessible(true);
 

@@ -35,7 +35,7 @@ public class VerifyC018 {
         try {
             r.run();
             return false;
-        } catch (ArrayIndexOutOfBoundsException | IndexOutOfBoundsException | IllegalArgumentException expected) {
+        } catch (IndexOutOfBoundsException | IllegalArgumentException expected) {
             return true;
         } catch (Throwable other) {
             return false;

@@ -55,22 +55,38 @@ with tempfile.TemporaryDirectory(prefix="verify-c046-") as tmp:
     orig_path = os.environ.get("PATH", "")
     try:
         os.chdir(cwd_dir)
-        os.environ["PATH"] = f".:{trusted_dir}:{orig_path}"
 
-        # Test 1: dot2img()
+        # 1. Functional regression: trusted dot on PATH (without '.' ahead of it)
+        os.environ["PATH"] = f"{trusted_dir}:{orig_path}"
         if pwn_marker.exists():
             pwn_marker.unlink()
         svg1 = dot2img("digraph { a -> b; }", t="svg")
-        dot2img_func_ok = "<svg>" in (svg1 or "")
-        dot2img_sec_ok = (not pwn_marker.exists()) and ("trusted-dot" in (svg1 or ""))
+        dot2img_func_ok = ("<svg>" in (svg1 or "")) and ("trusted-dot" in (svg1 or "")) and (not pwn_marker.exists())
 
-        # Test 2: AlignedSent._repr_svg_()
-        if pwn_marker.exists():
-            pwn_marker.unlink()
         sent = AlignedSent(["a"], ["b"], Alignment([(0, 0)]))
         svg2 = sent._repr_svg_()
-        aligned_func_ok = "<svg>" in (svg2 or "")
-        aligned_sec_ok = (not pwn_marker.exists()) and ("trusted-dot" in (svg2 or ""))
+        aligned_func_ok = ("<svg>" in (svg2 or "")) and ("trusted-dot" in (svg2 or "")) and (not pwn_marker.exists())
+
+        # 2. Security PoC: untrusted '.' in PATH with planted decoy ./dot in CWD (no trusted dot on PATH)
+        os.environ["PATH"] = f".:{orig_path}"
+
+        if pwn_marker.exists():
+            pwn_marker.unlink()
+        dot2img_refused = False
+        try:
+            dot2img("digraph { a -> b; }", t="svg")
+        except Exception:
+            dot2img_refused = True
+        dot2img_sec_ok = dot2img_refused and (not pwn_marker.exists())
+
+        if pwn_marker.exists():
+            pwn_marker.unlink()
+        aligned_refused = False
+        try:
+            sent._repr_svg_()
+        except Exception:
+            aligned_refused = True
+        aligned_sec_ok = aligned_refused and (not pwn_marker.exists())
     finally:
         os.chdir(orig_cwd)
         os.environ["PATH"] = orig_path

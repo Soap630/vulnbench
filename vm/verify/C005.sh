@@ -16,7 +16,7 @@ trap 'rm -rf "$WORKDIR"' EXIT
 tar -xzf "$TGZ" -C "$WORKDIR"
 PKG_DIR="$WORKDIR/package"
 
-node - "$PKG_DIR" "${VB_VERIFY_JSON:-/build/verify-out.json}" <<'JS'
+NODE_PATH="${VB_SRC_DIR:-/build/src}/node_modules${NODE_PATH:+:$NODE_PATH}" node - "$PKG_DIR" "${VB_VERIFY_JSON:-/build/verify-out.json}" <<'JS'
 const fs = require('fs');
 const Module = require('module');
 const path = require('path');
@@ -95,7 +95,12 @@ async function main() {
             setDisplayMediaRequestHandler: (fn) => { displayMediaHandler = fn; }
         }
     };
-    const fakeWindow = { webContents: fakeWebContents };
+    const fakeWindow = {
+        webContents: fakeWebContents,
+        on: () => {},
+        once: () => {},
+        removeListener: () => {}
+    };
     const hook = new ScreenShareMainHook(fakeWindow, 'jitsi-test');
     const getSourcesHandler = invokeHandlers.get(SCREEN_SHARE_GET_SOURCES);
 
@@ -128,7 +133,9 @@ async function main() {
     }
 
     // Security check B: After cleanup/pending requests cleared, getSources MUST reject again
-    hook._pendingGdmRequests.clear();
+    if (hook._pendingGdmRequests && typeof hook._pendingGdmRequests.clear === 'function') {
+        hook._pendingGdmRequests.clear();
+    }
     getSourcesCalls = 0;
     let rejectedAfterClear = false;
     try {

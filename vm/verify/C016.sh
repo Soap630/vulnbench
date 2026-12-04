@@ -8,7 +8,7 @@ if ! test -x "$PYTHON_BIN"; then
     PYTHON_BIN=python3
 fi
 
-"$PYTHON_BIN" - "${VB_VERIFY_JSON:-/build/verify-out.json}" <<'PY'
+"$PYTHON_BIN" -I - "${VB_VERIFY_JSON:-/build/verify-out.json}" <<'PY'
 import json
 import signal
 import subprocess
@@ -27,7 +27,8 @@ rgb = bytes([10, 20, 30] * 9)
 res = _convolution.apply("RGB", rgb, 3, 3, ("1",) * 9, 3, True)
 c_valid_ok = isinstance(res, (bytes, bytearray)) and len(res) == len(rgb)
 
-regex = Filter.pre_compile()
+Filter.pre_compile()
+regex = Filter.regex
 regex_valid_ok = regex.match("convolution(1;1;1;1;1;1;1;1;1,3,true)") is not None
 functional_ok = bool(c_valid_ok and regex_valid_ok)
 

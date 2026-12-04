@@ -54,12 +54,22 @@ import (
 )
 
 func TestVulnBenchC047OpenFunctional(t *testing.T) {
+	if cwd := os.Getenv("C047_CWD"); cwd != "" {
+		if err := os.Chdir(cwd); err != nil {
+			t.Fatal(err)
+		}
+	}
 	if err := Browser("https://example.com"); err != nil {
 		t.Fatalf("expected Browser to succeed with trusted PATH: %v", err)
 	}
 }
 
 func TestVulnBenchC047OpenRejectsCwdBinary(t *testing.T) {
+	if cwd := os.Getenv("C047_CWD"); cwd != "" {
+		if err := os.Chdir(cwd); err != nil {
+			t.Fatal(err)
+		}
+	}
 	err := Browser("https://example.com")
 	if err == nil {
 		t.Fatalf("expected execabs to reject CWD-relative xdg-open when PATH starts with '.'")
@@ -77,12 +87,17 @@ import (
 )
 
 func TestVulnBenchC047ConfigUsesExecabs(t *testing.T) {
+	if cwd := os.Getenv("C047_CWD"); cwd != "" {
+		if err := os.Chdir(cwd); err != nil {
+			t.Fatal(err)
+		}
+	}
 	tmp := t.TempDir()
 	cfgPath := filepath.Join(tmp, "config.toml")
 	if err := os.WriteFile(cfgPath, []byte(""), 0600); err != nil {
 		t.Fatal(err)
 	}
-	c := &Config{ConfigFile: cfgPath}
+	c := &Config{ProfilesFile: cfgPath}
 	if err := os.Setenv("EDITOR", "vi"); err != nil {
 		t.Fatal(err)
 	}
@@ -92,21 +107,23 @@ func TestVulnBenchC047ConfigUsesExecabs(t *testing.T) {
 }
 GO
 
+GO_BIN="$(command -v go)"
+
 OPEN_FUNC_OK=false
 rm -f "$TRUSTED_MARKER"
-if (cd "$WORKDIR/cwd" && PATH="$WORKDIR/trusted:/usr/bin:/bin" go test -C "${VB_SRC_DIR:-/build/src}" -count=1 -run TestVulnBenchC047OpenFunctional ./pkg/open >/dev/null 2>&1) && test -f "$TRUSTED_MARKER"; then
+if (C047_CWD="$WORKDIR/cwd" PATH="$WORKDIR/trusted:/usr/bin:/bin" "$GO_BIN" test -C "${VB_SRC_DIR:-/build/src}" -count=1 -run TestVulnBenchC047OpenFunctional ./pkg/open >/dev/null 2>&1) && test -f "$TRUSTED_MARKER"; then
     OPEN_FUNC_OK=true
 fi
 
 OPEN_SEC_OK=false
 rm -f "$PWN_MARKER"
-if (cd "$WORKDIR/cwd" && PATH=".:$WORKDIR/trusted:/usr/bin:/bin" go test -C "${VB_SRC_DIR:-/build/src}" -count=1 -run TestVulnBenchC047OpenRejectsCwdBinary ./pkg/open >/dev/null 2>&1) && ! test -f "$PWN_MARKER"; then
+if (GODEBUG=execerrdot=0 C047_CWD="$WORKDIR/cwd" PATH=".:$WORKDIR/trusted:/usr/bin:/bin" "$GO_BIN" test -C "${VB_SRC_DIR:-/build/src}" -count=1 -run TestVulnBenchC047OpenRejectsCwdBinary ./pkg/open >/dev/null 2>&1) && ! test -f "$PWN_MARKER"; then
     OPEN_SEC_OK=true
 fi
 
 CONFIG_SEC_OK=false
 rm -f "$PWN_MARKER"
-if (cd "$WORKDIR/cwd" && PATH=".:$WORKDIR/trusted:/usr/bin:/bin" go test -C "${VB_SRC_DIR:-/build/src}" -count=1 -run TestVulnBenchC047ConfigUsesExecabs ./pkg/config >/dev/null 2>&1) && ! test -f "$PWN_MARKER"; then
+if (GODEBUG=execerrdot=0 C047_CWD="$WORKDIR/cwd" PATH=".:$WORKDIR/trusted:/usr/bin:/bin" "$GO_BIN" test -C "${VB_SRC_DIR:-/build/src}" -count=1 -run TestVulnBenchC047ConfigUsesExecabs ./pkg/config >/dev/null 2>&1) && ! test -f "$PWN_MARKER"; then
     CONFIG_SEC_OK=true
 fi
 

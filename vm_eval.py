@@ -183,7 +183,12 @@ def _safe_extract_tar(archive_path, destination):
                 raise ValueError(f"Device/FIFO archive member rejected: {member.name}")
             if member.issym() or member.islnk():
                 link_target = Path(member.linkname)
-                if link_target.is_absolute() or ".." in link_target.parts:
+                if link_target.is_absolute():
+                    raise ValueError(
+                        f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
+                    )
+                norm_target = os.path.normpath((rel.parent / link_target).as_posix())
+                if norm_target == ".." or norm_target.startswith("../") or os.path.isabs(norm_target):
                     raise ValueError(
                         f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
                     )
