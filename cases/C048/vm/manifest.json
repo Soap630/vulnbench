@@ -5,11 +5,18 @@
   "base_commit": "d133fde04b4029d69626852206c328363657ad4d",
   "source_url": "https://github.com/AkashRajpurohit/clipper/tree/01743af56dab4004b0cabba843c3007145bdea14",
   "dependencies_sha256": "96cd19d9a5fd67b26a85729aa75e53f825b7fa3949792b78a39baf5f62896784",
-  "scope": "Package the npm distribution on Linux amd64",
-  "case_platform": "桌面操作系统",
+  "scope": "Offline Node.js packaging and Electron preload URL allowlist verification of clipper on Debian amd64",
+  "case_platform": "\u684c\u9762\u64cd\u4f5c\u7cfb\u7edf",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C048.tar",
+    "sha256": "267160189e534fa9c352d9153f905d104cc62c4617d5654fc734c8d60b2af770",
+    "bytes": 10240
   }
 }

@@ -4,12 +4,19 @@
   "fixed_commit": "5e821de8256d01780566b5c8ab7886fae4c93da8",
   "base_commit": "e0f6fbfadc9eab8008226c9324e9df8ed6c182e8",
   "source_url": "https://github.com/harfbuzz/harfbuzz/tree/5e821de8256d01780566b5c8ab7886fae4c93da8",
-  "dependencies_sha256": "44ac9a0d6a5b793f1891b340d62ff8d29ccb7d5920cbf201b3fa1cde9f74a392",
-  "scope": "Offline C++17 compilation of HarfBuzz Wasm API font/symbol-list modules on Debian amd64",
-  "case_platform": "—",
+  "dependencies_sha256": "79bda860907ea258fc05d0738a350d70f42ddc91f222bcf4ac47dab426c25eef",
+  "scope": "Offline C++17 compilation of HarfBuzz Wasm shaper API against official WAMR headers on Debian amd64",
+  "case_platform": "\u2014",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C023.tar",
+    "sha256": "dbe7b660ac02d05642b1db9f5d9646a433c5a58e702e0a61a5ea3837297b24a6",
+    "bytes": 30720
   }
 }

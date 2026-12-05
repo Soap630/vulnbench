@@ -4,12 +4,19 @@
   "fixed_commit": "0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
   "base_commit": "df193d4501c20af7b31f713ba378231e954ba0ba",
   "source_url": "https://github.com/bytecodealliance/wasmtime/tree/0f04e8d2220796bf2de183345ed83a9ae0d55ed9",
-  "dependencies_sha256": "a3e366c4eda3f6eb7896eb935880957d444eefd5e90f07b72c2c4d35c45fa35b",
-  "scope": "Offline native Rust compilation and verification of Cranelift VCodeBuilder reftyped_vregs alias resolution on Debian amd64",
-  "case_platform": "— —",
+  "dependencies_sha256": "815b3030df3c1780f014eb0b27fed881686c272994c5bef98d893dbd3949f65a",
+  "scope": "Offline Rust 1.100 Cargo compilation and VCodeBuilder reftyped_vregs verification of cranelift-codegen on Debian amd64",
+  "case_platform": "\u2014 \u2014",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-rust-v4",
+    "name": "C064.tar",
+    "sha256": "959bc5f55b811f49fc60a17750ac53437a7d37c96abd41c691e32bfe8850c633",
+    "size": 65331200
   }
 }

@@ -5,11 +5,18 @@
   "base_commit": "c7d6131db84ef6402e4e0d1591fbc7548b329b10",
   "source_url": "https://github.com/super-productivity/super-productivity/tree/97e97042cde2e33524c9ad50dd46312c56be0072",
   "dependencies_sha256": "fc0d4dbdf2870e3863781c7d45499b09cbec14fc791b695a3fc3c45d4762fa15",
-  "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64",
-  "case_platform": "未细分",
+  "scope": "Offline TypeScript 5.8 transpilation and Electron preload/IPC EXEC bridge removal verification of super-productivity on Debian amd64",
+  "case_platform": "\u672a\u7ec6\u5206",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C110.tar",
+    "sha256": "15c7dc83589ab34e28afc789d37b603cc27d2b9d6025c8eb2ddcf73daf494b5a",
+    "bytes": 4259840
   }
 }

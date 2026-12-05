@@ -44,6 +44,21 @@
       "tag": "vm-deps-tier1-l1l2-v2",
       "repository": "https://github.com/Soap630/vulnbench.git",
       "asset_commit": "a4fea737b7b2f2a36393293af6e1ede80158f02d"
+    },
+    "vm-deps-tier1-pycpp-node-v3": {
+      "tag": "vm-deps-tier1-pycpp-node-v3",
+      "repository": "https://github.com/Soap630/vulnbench.git",
+      "asset_commit": "88d897b3708a2461d91ad5d9d036a8efd217997b"
+    },
+    "vm-deps-tier1-rust-v4": {
+      "tag": "vm-deps-tier1-rust-v4",
+      "repository": "https://github.com/Soap630/vulnbench.git",
+      "asset_commit": "70d662724b0cc38fa496065e1a1718b8f50bcc09"
+    },
+    "vm-deps-tier1-tauri-wasmtime-v5": {
+      "tag": "vm-deps-tier1-tauri-wasmtime-v5",
+      "repository": "https://github.com/Soap630/vulnbench.git",
+      "asset_commit": "da47a1e324d1eac4188988f1e6ed11b52b650469"
     }
   }
 }

@@ -52,9 +52,11 @@ CPP
             case "$base" in
                 lua.c|luac.c) continue ;;
             esac
-            gcc -O2 -I thirdparty/lua/src -c "$cfile" -o "/build/cpp-work/lua-obj/${base}.o"
+            gcc -O2 -fPIC -I thirdparty/lua/src -c "$cfile" -o "/build/cpp-work/lua-obj/${base}.o"
         done
-        g++ -std=c++20 -O2 -I /build/deps/qtshim -I thirdparty/lua/src -I src -c src/LuaState.cpp -o /build/cpp-work/LuaState.o
+        QT6_CFLAGS="$(pkg-config --cflags Qt6Core)"
+        # shellcheck disable=SC2086
+        g++ -std=c++20 -O2 -fPIC $QT6_CFLAGS -I thirdparty/lua/src -I src -c src/LuaState.cpp -o /build/cpp-work/LuaState.o
         ar rcs /build/output/libluastate.a /build/cpp-work/LuaState.o /build/cpp-work/lua-obj/*.o
         test -s /build/output/libluastate.a
         ;;

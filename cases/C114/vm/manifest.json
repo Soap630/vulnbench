@@ -4,12 +4,19 @@
   "fixed_commit": "a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4",
   "base_commit": "6903bb6d0259ad0caf24319973c1a175a0fbe006",
   "source_url": "https://github.com/tw93/pake/tree/a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4",
-  "dependencies_sha256": "750f2a49f31c9773d1df7d1f71870ee976c05a5dfeffd4d8d92bf42e2213bb22",
-  "scope": "Offline native Rust compilation and verification of Pake download filename sanitization on Debian amd64",
-  "case_platform": "— —",
+  "dependencies_sha256": "b3f9024bb710a2b992505e9c7b77c97510012053bdfea5983ec1019565dbde55",
+  "scope": "Offline Rust 1.100 Cargo full build and download filename traversal verification of Pake on Debian amd64",
+  "case_platform": "\u2014 \u2014",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-tauri-wasmtime-v5",
+    "name": "C114.tar",
+    "sha256": "2bfe020c9791786fd71e75c62e540ce246981c5ab18726ebc168beeb68f650c0",
+    "size": 96808960
   }
 }

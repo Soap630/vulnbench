@@ -5,11 +5,18 @@
   "base_commit": "39a10ce30f559ae4f999d8f1f98b186e4e83bada",
   "source_url": "https://github.com/TriliumNext/Trilium/tree/c06939448bcc2879fc3c4d328ff7dc63ed6b5009",
   "dependencies_sha256": "35efbdb2091dc639d346572aa7342a6f0d6ae768c4c710a87e2bb54555fda8fb",
-  "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64",
-  "case_platform": "未细分",
+  "scope": "Offline TypeScript 5.8 transpilation and search icon HTML escaping XSS verification of TriliumNext on Debian amd64",
+  "case_platform": "\u672a\u7ec6\u5206",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C078.tar",
+    "sha256": "3178a9b51ddeeb6202de621dda0550c2e4b0af25af4e9f670c67a088bcabf386",
+    "bytes": 4259840
   }
 }

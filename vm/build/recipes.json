@@ -16,7 +16,7 @@
   "C004": {
     "engine": "node",
     "target": "package",
-    "scope": "Package the npm distribution on Linux amd64"
+    "scope": "Offline Node.js packaging and real Linux filesystem cp/mv/rmrf shell-injection verification of electerm on Debian amd64"
   },
   "C005": {
     "engine": "node",
@@ -83,9 +83,9 @@
     "scope": "Windows amd64 executable built in Debian"
   },
   "C021": {
-    "engine": "rust_module",
-    "target": "crates/wasi/src/p0.rs crates/wasi/src/p1.rs",
-    "scope": "Offline native Rust compilation and verification of Wasmtime WASI p0/p1 fd_renumber async close on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi --features p0,p1",
+    "scope": "Offline Rust 1.100 Cargo compilation and WasiP1Ctx fd_renumber resource-leak verification of wasmtime-wasi on Debian amd64"
   },
   "C022": {
     "engine": "python",
@@ -96,7 +96,7 @@
     "engine": "cpp_module",
     "module": "harfbuzz_wasm",
     "target": "src/hb-wasm-api-font.hh src/hb-wasm-api-list.hh src/hb-wasm-api.h",
-    "scope": "Offline C++17 compilation of HarfBuzz Wasm API font/symbol-list modules on Debian amd64"
+    "scope": "Offline C++17 compilation of HarfBuzz Wasm shaper API against official WAMR headers on Debian amd64"
   },
   "C024": {
     "engine": "jni",
@@ -107,20 +107,20 @@
     "scope": "Grav production distribution including its locked Composer libraries, platform requirements and CLI version check on Debian amd64"
   },
   "C027": {
-    "engine": "rust_module",
-    "target": "runtime/permissions/lib.rs",
-    "scope": "Offline native Rust compilation and verification of Deno EnvQueryDescriptor check_all on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p deno_permissions",
+    "scope": "Offline Rust 1.100 Cargo compilation and permission check_all verification of deno_permissions on Debian amd64"
   },
   "C029": {
-    "engine": "rust_module",
-    "target": "core/tauri/src/scope/fs.rs",
-    "scope": "Offline native Rust compilation of Tauri Unix fs scope require_literal_leading_dot with glob crate on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p tauri --no-default-features",
+    "scope": "Offline Rust 1.100 Cargo compilation and Unix fs scope dotfile verification of tauri on Debian amd64"
   },
   "C031": {
     "engine": "cpp_module",
     "module": "wasmtime_cpp",
     "target": "crates/c-api/include/wasmtime/val.hh crates/c-api/include/wasmtime/val.h",
-    "scope": "Offline C++17 compilation of Wasmtime C-API ExternRef RAII headers on Debian amd64"
+    "scope": "Offline C++17 compilation and RAII ExternRef verification of Wasmtime C-API headers on Debian amd64"
   },
   "C033": {
     "engine": "python",
@@ -138,9 +138,9 @@
     "scope": "Production JAR from all Java sources compiled offline with javac and pom.xml dependency verification on Debian amd64"
   },
   "C038": {
-    "engine": "rust_module",
-    "target": "src/uucore/src/lib/features.rs src/uucore/src/lib/lib.rs",
-    "scope": "Offline Rust cfg evaluation and module verification for uucore safe_traversal on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p uucore",
+    "scope": "Offline Rust 1.100 Cargo compilation and safe_traversal verification of uucore on Debian amd64"
   },
   "C039": {
     "engine": "node",
@@ -175,7 +175,7 @@
   "C048": {
     "engine": "node",
     "target": "package",
-    "scope": "Package the npm distribution on Linux amd64"
+    "scope": "Offline Node.js packaging and Electron preload URL allowlist verification of clipper on Debian amd64"
   },
   "C049": {
     "engine": "javac_jar",
@@ -198,14 +198,14 @@
     "scope": "Production JAR from every Java source and resource using javac --release 8 and the declared SLF4J dependency, with a public class loading check"
   },
   "C053": {
-    "engine": "config_pkg",
-    "target": "Cargo.toml",
-    "scope": "Offline validation and packaging of Cargo manifest/lockfile artifacts on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi",
+    "scope": "Offline Rust 1.100 Cargo compilation and cargo metadata cap-std/cap-fs-ext >= 4.0.3 verification of wasmtime-wasi on Debian amd64"
   },
   "C056": {
-    "engine": "rust_module",
-    "target": "crates/wasi-http/src/types_impl.rs crates/wasi-http/src/types.rs",
-    "scope": "Offline native Rust compilation and verification of Wasmtime wasi-http HostFields::new field_size_limit on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi-http",
+    "scope": "Offline Rust 1.100 Cargo compilation and HostFields field_size_limit verification of wasmtime-wasi-http on Debian amd64"
   },
   "C057": {
     "engine": "javac_jar",
@@ -218,9 +218,9 @@
     "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64"
   },
   "C059": {
-    "engine": "rust_module",
-    "target": "plugins/shell/src/config.rs plugins/shell/src/lib.rs",
-    "scope": "Offline native Rust compilation of tauri-plugin-shell config and open_scope validation on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p tauri-plugin-shell",
+    "scope": "Offline Rust 1.100 Cargo compilation and OpenScope validation verification of tauri-plugin-shell on Debian amd64"
   },
   "C060": {
     "engine": "config_pkg",
@@ -238,9 +238,9 @@
     "scope": "Production JAR from all Java sources compiled offline with javac against resolved Maven dependency JARs on Debian amd64"
   },
   "C064": {
-    "engine": "rust_module",
-    "target": "cranelift/codegen/src/machinst/vcode.rs",
-    "scope": "Offline native Rust compilation and verification of Cranelift VCodeBuilder reftyped_vregs alias resolution on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p cranelift-codegen --features x86",
+    "scope": "Offline Rust 1.100 Cargo compilation and VCodeBuilder reftyped_vregs verification of cranelift-codegen on Debian amd64"
   },
   "C065": {
     "engine": "cpp_module",
@@ -271,7 +271,7 @@
   "C075": {
     "engine": "py_compile_pkg",
     "target": "packages/jupyterlab/jupyterlab_git/handlers.py",
-    "scope": "Offline Python bytecode compilation and runtime dependency verification on Debian amd64"
+    "scope": "Offline Python 3.13 bytecode compilation and real jupyter_server/tornado runtime verification of jupyterlab_git on Debian amd64"
   },
   "C076": {
     "engine": "ts_transpile",
@@ -281,17 +281,17 @@
   "C077": {
     "engine": "py_compile_pkg",
     "target": "qt/aqt/mediasrv.py",
-    "scope": "Offline Python bytecode compilation and runtime dependency verification on Debian amd64"
+    "scope": "Offline Python 3.13 bytecode compilation and real Flask/Waitress local HTTP server CSP verification of Anki mediasrv on Debian amd64"
   },
   "C078": {
     "engine": "ts_transpile",
     "target": "apps/client/src/services/utils.ts apps/client/src/services/note_autocomplete.ts apps/client/src/widgets/quick_search.ts",
-    "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64"
+    "scope": "Offline TypeScript 5.8 transpilation and search icon HTML escaping XSS verification of TriliumNext on Debian amd64"
   },
   "C079": {
-    "engine": "config_pkg",
-    "target": "Cargo.toml Cargo.lock",
-    "scope": "Offline validation and packaging of Cargo manifest/lockfile artifacts on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi-http",
+    "scope": "Offline Rust 1.100 Cargo compilation and cargo metadata http >= 1.5.0 verification of wasmtime-wasi-http on Debian amd64"
   },
   "C080": {
     "engine": "go_pkg",
@@ -312,7 +312,7 @@
     "engine": "cpp_module",
     "module": "notepadnext_lua",
     "target": "src/LuaState.cpp src/LuaState.h src/NotepadNextApplication.cpp",
-    "scope": "Offline C++20 compilation of NotepadNext LuaState against bundled Lua C library on Debian amd64"
+    "scope": "Offline C++20 compilation of NotepadNext LuaState linked against real Debian 13 Qt6Core and bundled Lua 5.x on Debian amd64"
   },
   "C084": {
     "engine": "node",
@@ -333,7 +333,7 @@
   "C087": {
     "engine": "node",
     "target": "package",
-    "scope": "Package the npm distribution on Linux amd64"
+    "scope": "Offline Node.js packaging and Electron IPC open-external protocol verification of streambert on Debian amd64"
   },
   "C088": {
     "engine": "ts_transpile",
@@ -356,9 +356,9 @@
     "scope": "Offline Go 1.26 compilation and package verification of ./engine on Debian amd64"
   },
   "C095": {
-    "engine": "rust_module",
-    "target": "crates/wasi/src/p2/host/filesystem.rs crates/wasi/src/p3/filesystem/host.rs",
-    "scope": "Offline native Rust compilation and verification of Wasmtime WASI p2/p3 systemtime_from overflow check on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi",
+    "scope": "Offline Rust 1.100 Cargo compilation and p2/p3 systemtime_from overflow verification of wasmtime-wasi on Debian amd64"
   },
   "C096": {
     "engine": "jni",
@@ -367,7 +367,7 @@
   "C097": {
     "engine": "ts_transpile",
     "target": "src/util/import.ts",
-    "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64"
+    "scope": "Offline TypeScript 5.8 transpilation and real jsdom HTML5 DOMParser XSS verification of twinejs on Debian amd64"
   },
   "C100": {
     "engine": "ts_transpile",
@@ -388,14 +388,14 @@
     "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with a compression round trip"
   },
   "C107": {
-    "engine": "rust_module",
-    "target": "crates/wasi/src/filesystem.rs",
-    "scope": "Offline native Rust compilation and verification of Wasmtime WASI link_at/rename_at permission equality check on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi",
+    "scope": "Offline Rust 1.100 Cargo compilation and link_at/rename_at permission equality verification of wasmtime-wasi on Debian amd64"
   },
   "C108": {
     "engine": "node",
     "target": "package",
-    "scope": "Package the npm distribution on Linux amd64"
+    "scope": "Offline Node.js packaging and real mpv PATH probe argument-injection verification of streambert on Debian amd64"
   },
   "C109": {
     "engine": "node",
@@ -405,7 +405,7 @@
   "C110": {
     "engine": "ts_transpile",
     "target": "electron/shared-with-frontend/ipc-events.const.ts electron/preload.ts electron/ipc-handler.ts",
-    "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64"
+    "scope": "Offline TypeScript 5.8 transpilation and Electron preload/IPC EXEC bridge removal verification of super-productivity on Debian amd64"
   },
   "C111": {
     "engine": "python",
@@ -413,18 +413,18 @@
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
   "C112": {
-    "engine": "rust_module",
-    "target": "native/src/utils.rs native/src/integrations/implementation/linux.rs",
-    "scope": "Offline native Rust compilation and verification of PWAsForFirefox Linux desktop protocol sanitization on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "--manifest-path native/Cargo.toml",
+    "scope": "Offline Rust 1.100 Cargo full build and Linux desktop entry verification of PWAsForFirefox on Debian amd64"
   },
   "C114": {
-    "engine": "rust_module",
-    "target": "src-tauri/src/util.rs src-tauri/src/app/invoke.rs src-tauri/src/app/window.rs",
-    "scope": "Offline native Rust compilation and verification of Pake download filename sanitization on Debian amd64"
+    "engine": "cargo_pkg",
+    "target": "--manifest-path src-tauri/Cargo.toml",
+    "scope": "Offline Rust 1.100 Cargo full build and download filename traversal verification of Pake on Debian amd64"
   },
   "C115": {
     "engine": "node",
     "target": "package",
-    "scope": "Package the npm distribution on Linux amd64"
+    "scope": "Offline Node.js packaging and Electron IPC sender/allowlist verification of electerm on Debian amd64"
   }
 }

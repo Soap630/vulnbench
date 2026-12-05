@@ -4,12 +4,19 @@
   "fixed_commit": "8e8a2bef5b1e20c58b99d22a2a4d8d867fb421cb",
   "base_commit": "6675d7ba55b0be7cacb50b2e2a351e9954df7e4e",
   "source_url": "https://github.com/klembot/twinejs/tree/8e8a2bef5b1e20c58b99d22a2a4d8d867fb421cb",
-  "dependencies_sha256": "27236274a5d71869ebde33e93853c34fa970b91079cabe4d9fe17c9ce27a9069",
-  "scope": "Offline TypeScript syntax-checked transpilation of target production modules on Linux amd64",
-  "case_platform": "未细分",
+  "dependencies_sha256": "9f6fbf0e79a1a9fe708309dbf81940b99a0f09f9d4b08e3738c531c5f92d7f70",
+  "scope": "Offline TypeScript 5.8 transpilation and real jsdom HTML5 DOMParser XSS verification of twinejs on Debian amd64",
+  "case_platform": "\u672a\u7ec6\u5206",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C097.tar",
+    "sha256": "4ccaeef1e8c14f5ccc250277f2481811dd0eb2125395af74cb9da0d9edbc4216",
+    "bytes": 7331840
   }
 }

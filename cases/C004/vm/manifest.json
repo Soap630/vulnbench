@@ -5,11 +5,18 @@
   "base_commit": "fde153d677a170c5816368f6586647f3af4ef284",
   "source_url": "https://github.com/electerm/electerm/tree/aa778818843b9c083bd711cd04644d102fcb5a42",
   "dependencies_sha256": "fad7a02bd75783d38fde12aafc8d9a5d0da3c3c760eabce5ae434f05b054306c",
-  "scope": "Package the npm distribution on Linux amd64",
-  "case_platform": "—",
+  "scope": "Offline Node.js packaging and real Linux filesystem cp/mv/rmrf shell-injection verification of electerm on Debian amd64",
+  "case_platform": "\u2014",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C004.tar",
+    "sha256": "4cc1a609febbeab7859ff139ae0c140dc538c31c62a953e37e6ac0947bcf0b17",
+    "bytes": 10240
   }
 }

@@ -20,24 +20,26 @@ python3 bench.py vm-build C024 \
 
 C024 编译 Linux amd64 原生库和 Java 类，用生成的 JAR 压缩后解压，逐字节对照输入。进程成功退出后，`runs/C024/` 下可查看 `result.json`、`build.log` 和 `artifacts.tar.gz`。其他题目的完整命令见各自 `manifest.json` 中的 `fetch_command` 和 `build_command`。UML 题使用 User Mode Linux 内核。每份题目归档还包含首次验证的 `original-artifacts.tar.gz` 以供对照。
 
-### 一键拉起完整项目隔离环境与 Code Agent 修复闭环（Docker 离线容器，36 道 L1/L2 题全可复现）
+### 一键拉起完整项目隔离环境与 Code Agent 修复闭环（Docker 离线容器，62 道 Linux 题全可复现）
 
-针对已发布离线依赖的全部 **36 道 Tier-1 L1/L2 Linux 原生题**（制品见 [v1 预发行版](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1) 与 [v2 L1/L2 补全预发行版](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-l1l2-v2)），按保真度分为：
-- **`l1-24`（24 道真·完整项目构建）**：`C001`、`C007`、`C009`、`C012`、`C015`、`C016`、`C018`、`C022`、`C024`、`C026`、`C033`、`C039`、`C042`、`C046`、`C047`、`C052`、`C069`、`C085`、`C086`、`C096`、`C102`、`C104`、`C105`、`C109`
-- **`l2-12`（12 道子包/模块真实编译）**：`C002`、`C005`、`C014`、`C037`、`C049`、`C050`、`C057`、`C058`、`C063`、`C080`、`C082`、`C093`
-- **`tier1-l1l2-36`（默认，全量 36 题）** · **`published-15`（首批 15 题子集）**
+针对已发布离线依赖的全部 **62 道 Tier-1 Linux 原生代码/依赖题**（统一基于 `vulnbench-vm-debian13:v2` 离线容器镜像，含 `rustc 1.100`/`cargo`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/Meson` 等完整工具链），制品分 5 个 SHA-256 校验的 Git LFS 预发行版托管：[v1 首批 15 题](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1) · [v2 L1/L2 21 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-l1l2-v2) · [v3 Py/C++/Qt6/Node/Electron-IPC 13 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-pycpp-node-v3) · [v4 Rust/Cargo 8 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-rust-v4) · [v5 Tauri/Wasmtime 5 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-tauri-wasmtime-v5)。按保真度分为：
+- **`l1-26`（26 道真·完整项目构建）**：`C001`、`C007`、`C009`、`C012`、`C015`、`C016`、`C018`、`C022`、`C024`、`C026`、`C033`、`C039`、`C042`、`C046`、`C047`、`C052`、`C069`、`C085`、`C086`、`C096`、`C102`、`C104`、`C105`、`C109`、`C112`、`C114`
+- **`l2-36`（36 道真实子包/模块/Crate 编译与运行验收）**：`C002`、`C004`、`C005`、`C014`、`C021`、`C023`、`C027`、`C029`、`C031`、`C037`、`C038`、`C048`、`C049`、`C050`、`C053`、`C056`、`C057`、`C058`、`C059`、`C063`、`C064`、`C075`、`C077`、`C078`、`C079`、`C080`、`C082`、`C083`、`C087`、`C093`、`C095`、`C097`、`C107`、`C108`、`C110`、`C115`
+- **`tier1-linux-62`（默认，全量 62 题）** · 亦保留 `tier1-l1l2-36`、`l1-24`、`l2-12`、`published-15` 等历史子集名称
+- 注：其余 18 道 Tier-1 Linux 题为超大型浏览器内核单仓（14 道 `electron/electron` + 1 道 `LadybirdBrowser/ladybird` `C065`）与 3 道纯声明式配置题（`C036`、`C060`、`C070`），暂不纳入容器离线全量构建套件。
 
 在 Linux x86-64 宿主机准备好 Python 3.12+、Git、Git LFS、Docker 和 `mini-swe-agent==2.4.6` 后，可直接通过单条命令完成**镜像构建 → 拉取依赖与 `base_commit` 完整源码 → 断网隔离容器内构建运行与 Agent 修复 → 回收补丁 → 独立隔离容器真实环境评分**：
 
 ```sh
-# 0. 可选：显式预构建统一的 Debian 13 离线工具链镜像（run_vm_suite.py 也会自动按需构建）
+# 0. 可选：显式预构建统一的 Debian 13 离线工具链镜像 vulnbench-vm-debian13:v2（run_vm_suite.py 也会自动按需构建）
 python3 bench.py vm-build-image
 
-# 1. 全量 36 题（或 --suite l1-24 / --suite published-15）无模型自检：顺序拉起每题 vuln 完整源码隔离容器，构建完整项目并校验修前漏洞必触发
-python3 tools/run_vm_suite.py --suite tier1-l1l2-36 --mode smoke --out runs/smoke-36
+# 1. 全量 62 题（默认 --suite tier1-linux-62，或指定 l1-26 / l2-36 / tier1-l1l2-36 / published-15）无模型自检：
+#    顺序拉起每题 vuln 完整源码隔离容器，构建完整项目并校验修前漏洞必触发
+python3 tools/run_vm_suite.py --suite tier1-linux-62 --mode smoke --out runs/smoke-62
 
-# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C016,C024 与 --resume 断点续跑）
-python3 tools/run_vm_suite.py --suite tier1-l1l2-36 --mode agent --model openai/gpt-4.1 --out runs/agent-36
+# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C029,C114 与 --resume 断点续跑）
+python3 tools/run_vm_suite.py --suite tier1-linux-62 --mode agent --model openai/gpt-4.1 --out runs/agent-62
 
 # 3. 交互式逐题进入隔离容器手动调试/修复（容器内直接执行 build-project 离线构建，退出后自动回收并判分）
 python3 tools/run_vm_suite.py --cases C024 --mode interactive --out runs/manual-c024

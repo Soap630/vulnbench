@@ -88,9 +88,9 @@ bool wasm_externref_ref2obj(uint32_t ref, void** p_obj) {
     return false;
 }
 bool wasm_externref_obj2ref(wasm_module_inst_t, void*, uint32_t* p_ref) { *p_ref = 1; return true; }
-uint32_t wasm_runtime_module_malloc(wasm_module_inst_t, uint64_t, void**) { return 0; }
+uint64_t wasm_runtime_module_malloc(wasm_module_inst_t, uint64_t, void**) { return 0; }
 void wasm_runtime_module_free(wasm_module_inst_t, uint64_t) {}
-uint32_t wasm_runtime_module_dup_data(wasm_module_inst_t, const char*, uint64_t) { return 0; }
+uint64_t wasm_runtime_module_dup_data(wasm_module_inst_t, const char*, uint64_t) { return 0; }
 }
 
 // Minimal HarfBuzz runtime callbacks invoked by hb-wasm-api-font.hh

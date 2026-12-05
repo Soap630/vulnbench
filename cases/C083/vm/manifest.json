@@ -4,12 +4,19 @@
   "fixed_commit": "f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
   "base_commit": "c6ace0413206b9c413b9e851457464d52d227826",
   "source_url": "https://github.com/dail8859/NotepadNext/tree/f3ca1b10aca52f05fd7f4f5ebf9b566d6cd95ccc",
-  "dependencies_sha256": "52b267c6649a03175e64312065564289187e3ff1a3012ea3cf2ae239cdc55548",
-  "scope": "Offline C++20 compilation of NotepadNext LuaState against bundled Lua C library on Debian amd64",
-  "case_platform": "— —",
+  "dependencies_sha256": "a94c372726bbbdbc838dc1ffd7d8de56edf4338742a5f910021155f3f54796a6",
+  "scope": "Offline C++20 compilation of NotepadNext LuaState linked against real Debian 13 Qt6Core and bundled Lua 5.x on Debian amd64",
+  "case_platform": "\u2014 \u2014",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C083.tar",
+    "sha256": "4122a339451a58771b5fe04cb057328e2a8261d15f77501f87b56b8fe4feb970",
+    "bytes": 10240
   }
 }

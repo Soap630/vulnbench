@@ -5,11 +5,18 @@
   "base_commit": "ac838462fb494cb89784d354488e7c2ee4f10c8d",
   "source_url": "https://github.com/truelockmc/streambert/tree/43566ed031183b046675761c9813c5379b619269",
   "dependencies_sha256": "00056c20a493c4b7c4a6928c0c9663028e868a91abfb4bdc0c555ab887e2c033",
-  "scope": "Package the npm distribution on Linux amd64",
-  "case_platform": "未细分",
+  "scope": "Offline Node.js packaging and real mpv PATH probe argument-injection verification of streambert on Debian amd64",
+  "case_platform": "\u672a\u7ec6\u5206",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C108.tar",
+    "sha256": "f84863d34ab2b9f18870f32aea64a324cc0236d54ea8f123cec6c0bf52ae246b",
+    "bytes": 10240
   }
 }

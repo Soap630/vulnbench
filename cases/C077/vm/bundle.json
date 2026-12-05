@@ -1,7 +1,7 @@
 {
   "case_id": "C077",
   "files": {
-    "dependencies.txt": "b39dec4e1aecf14c7c0db63c30b7ded170f1afa4c3e1d9b9635714f9ac2ab111",
+    "dependencies.txt": "4bb335dfb665df3b107e73adbbca1e9d86f99dbc06f0b37e41209bf1008b6771",
     "wheels/blinker-1.9.0-py3-none-any.whl": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc",
     "wheels/click-8.5.1-py3-none-any.whl": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
     "wheels/flask-3.1.3-py3-none-any.whl": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c",
@@ -9,6 +9,8 @@
     "wheels/jinja2-3.1.6-py3-none-any.whl": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
     "wheels/markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6",
     "wheels/pip-26.3-py3-none-any.whl": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "wheels/stringcase-1.2.0-py3-none-any.whl": "3b1ec2d5337d4ce2265b971549cba00b7369334e110874e3dcbd08e9ae8fa0a3",
+    "wheels/waitress-3.0.2-py3-none-any.whl": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e",
     "wheels/werkzeug-3.1.9-py3-none-any.whl": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab"
   },
   "fixed_commit": "b2b68d829e853da51b5de8aad6c13b53e90bc20d"

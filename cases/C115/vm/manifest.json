@@ -5,11 +5,18 @@
   "base_commit": "400f1d673c9f3be0116d0e52e68be82f9f2425cd",
   "source_url": "https://github.com/electerm/electerm/tree/b1f880534b8ae066c5d25bbf291ca7437e052750",
   "dependencies_sha256": "39189a669f5e7d7d9c649d172c9e7dffc84fc7548bc2118da8e8fd85c08516d1",
-  "scope": "Package the npm distribution on Linux amd64",
-  "case_platform": "未细分",
+  "scope": "Offline Node.js packaging and Electron IPC sender/allowlist verification of electerm on Debian amd64",
+  "case_platform": "\u672a\u7ec6\u5206",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C115.tar",
+    "sha256": "af540869c08ea30050fd18c975dae393004d64939685d4b88b249f7ef31ebdee",
+    "bytes": 10240
   }
 }

@@ -1,6 +1,10 @@
 set -x
 mkdir -p /build/tsc-pkg /build/output/dist
 tar -xzf /build/typescript.tgz -C /build/tsc-pkg
+if test -f /build/deps.tar.gz; then
+    mkdir -p /build/deps
+    tar -xzf /build/deps.tar.gz -C /build/deps
+fi
 read -r target_files < /build/target
 node - /build/tsc-pkg/package/lib/typescript.js /build/output/dist $target_files <<'JS'
 const fs = require('fs');

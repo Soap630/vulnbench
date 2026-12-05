@@ -4,12 +4,19 @@
   "fixed_commit": "30239e69a328e76d2377f2a0bc02fbde61c34280",
   "base_commit": "2b1d40af7cdd9ba80b8f6a754067c1e966e1db7b",
   "source_url": "https://github.com/uutils/coreutils/tree/30239e69a328e76d2377f2a0bc02fbde61c34280",
-  "dependencies_sha256": "0c3c45831202bbb8cb6c090a51bd2c6681ece6721539217755f3bfb8e31b6e99",
-  "scope": "Offline Rust cfg evaluation and module verification for uucore safe_traversal on Debian amd64",
-  "case_platform": "Unix、Windows",
+  "dependencies_sha256": "2df4e9f8e635e596b441b6d92be05621fc1084dbe61b09a10a36673dbe3fe998",
+  "scope": "Offline Rust 1.100 Cargo compilation and safe_traversal verification of uucore on Debian amd64",
+  "case_platform": "Unix\u3001Windows",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-rust-v4",
+    "name": "C038.tar",
+    "sha256": "aebd1051fbcb3c9ed09ea8d2d7221f9b8479ccbeb0fa76b215de83e57716c7cb",
+    "size": 58368000
   }
 }

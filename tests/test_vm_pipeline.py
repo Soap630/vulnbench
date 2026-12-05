@@ -664,17 +664,33 @@ class DockerWorkspaceAndSuiteTests(unittest.TestCase):
         self.assertEqual(len(cases36), 36)
         self.assertEqual(set(cases24) | set(cases12), set(cases36))
 
+        cases_l1_26 = run_vm_suite.resolve_case_list("l1-26", None)
+        cases_l2_36 = run_vm_suite.resolve_case_list("l2-36", None)
+        cases_62 = run_vm_suite.resolve_case_list("tier1-linux-62", None)
+        self.assertEqual(len(cases_l1_26), 26)
+        self.assertEqual(len(cases_l2_36), 36)
+        self.assertEqual(len(cases_62), 62)
+        self.assertTrue(set(cases_l1_26).isdisjoint(set(cases_l2_36)))
+        self.assertEqual(set(cases_l1_26) | set(cases_l2_36), set(cases_62))
+        self.assertTrue(set(cases36).issubset(set(cases_62)))
+        self.assertIn("C064", fetch_base_source.SUBMODULE_REQUIRED_CASES)
+        self.assertTrue((ROOT / "vm" / "build" / "cargo_pkg.sh").is_file())
+
         assets = json.loads((ROOT / "vm" / "build" / "release.json").read_text(encoding="utf-8"))
-        for cid in cases36:
+        recipes = json.loads((ROOT / "vm" / "build" / "recipes.json").read_text(encoding="utf-8"))
+        for cid in cases_62:
             manifest = json.loads((ROOT / "cases" / cid / "vm" / "manifest.json").read_text(encoding="utf-8"))
             bundle_sha = hashlib.sha256((ROOT / "cases" / cid / "vm" / "bundle.json").read_bytes()).hexdigest()
             asset = manifest.get("dual_release_asset") or manifest.get("release_asset")
             self.assertTrue(asset, f"{cid} missing release_asset")
             rel = fetch_vm_build.resolve_release(assets, asset.get("tag"))
             self.assertTrue(rel.get("asset_commit"), f"{cid} unresolved release tag")
-            self.assertIn(manifest.get("vm_fidelity"), ("L1_full_project", "L2_subsystem_compile"))
+            expected_fid = "L1_full_project" if cid in cases_l1_26 else "L2_subsystem_compile"
+            self.assertEqual(manifest.get("vm_fidelity"), expected_fid, f"{cid} fidelity mismatch")
             if not manifest.get("dual_release_asset"):
                 self.assertEqual(manifest.get("dependencies_sha256"), bundle_sha, f"{cid} bundle sha mismatch")
+            self.assertIn(cid, recipes, f"{cid} missing from recipes.json")
+            self.assertTrue((ROOT / "vm" / "build" / f"{recipes[cid]['engine']}.sh").is_file())
             self.assertTrue((ROOT / "vm" / "verify" / f"{cid}.sh").is_file(), f"{cid} missing verify script")
 
 

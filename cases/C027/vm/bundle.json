@@ -1,5 +1,9 @@
 {
   "case_id": "C027",
-  "files": {},
+  "files": {
+    "cargo-config.toml": "93b98a0e83d10002c03d62c319c07183a1fa19e9810814625f366b1fcf65b866",
+    "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz": "406a453645473bd8f8b9a818342e57dc95627fcd1155ace9eb7a2aadd5985285",
+    "vendor.tar.gz": "963a42ca694b0b4d8cb6c9cf2283a65fc2efc793e75c19ca96598c9f650dd1ea"
+  },
   "fixed_commit": "2959e083912420988066a001c2b2d6732a1b562f"
 }

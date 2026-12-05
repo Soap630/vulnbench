@@ -4,12 +4,19 @@
   "fixed_commit": "066c09a6ea06f42f550d090715e06beb65cd5564",
   "base_commit": "28921cb8e89351ba04f8c19b7ae9c9abcd5a0d4c",
   "source_url": "https://github.com/tauri-apps/tauri/tree/066c09a6ea06f42f550d090715e06beb65cd5564",
-  "dependencies_sha256": "f3fd4d060e3d3a44425e4228603f8b1413a97b036b11f8c9d92a16746c8e8ddf",
-  "scope": "Offline native Rust compilation of Tauri Unix fs scope require_literal_leading_dot with glob crate on Debian amd64",
-  "case_platform": "Linux、macOS",
+  "dependencies_sha256": "3168ddd29b355d787703c5c4420942374e88a43eaa914d12a2b0af3786d1a328",
+  "scope": "Offline Rust 1.100 Cargo compilation and Unix fs scope dotfile verification of tauri on Debian amd64",
+  "case_platform": "Linux\u3001macOS",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-tauri-wasmtime-v5",
+    "name": "C029.tar",
+    "sha256": "244fa7976eeb7575c8c6edb69a1775bf58880fc0ecdf511e307f3bce0e9415d7",
+    "size": 187514880
   }
 }

@@ -111,6 +111,10 @@ SUBMODULE_REQUIRED_REPOS = {
     "luben/zstd-jni",
 }
 
+SUBMODULE_REQUIRED_CASES = {
+    "C064",
+}
+
 
 def normalize_tarball(raw_tar, out_tar_gz, case_id, root=ROOT, repo=None, base_commit=None, git_mirror=None):
     with tempfile.TemporaryDirectory(prefix="vb-base-") as tmp:
@@ -147,7 +151,11 @@ def normalize_tarball(raw_tar, out_tar_gz, case_id, root=ROOT, repo=None, base_c
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.symlink_to(member.linkname)
 
-        if (stage / ".gitmodules").is_file() and repo in SUBMODULE_REQUIRED_REPOS and base_commit:
+        if (
+            (stage / ".gitmodules").is_file()
+            and (repo in SUBMODULE_REQUIRED_REPOS or case_id in SUBMODULE_REQUIRED_CASES)
+            and base_commit
+        ):
             _populate_submodules_via_git(repo, base_commit, stage, git_mirror=git_mirror)
 
         prov_check = verify_base_provenance(case_id, stage, root=root)

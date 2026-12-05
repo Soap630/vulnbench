@@ -1,169 +1,173 @@
 #!/usr/bin/env bash
 # Real-environment Linux verifier for C107 (wasmtime WASI link_at/rename_at cross-permission escalation).
-# Extracts real upstream `link_at` and `rename_at` directly from /build/src/crates/wasi/src/filesystem.rs,
-# compiles with rustc into a native Linux x86_64 ELF binary, and runs real filesystem hardlink/rename
-# operations on a temp directory across matching vs mismatched (DirPerms, FilePerms) directories.
+# Runs real offline `cargo test --offline -p wasmtime-wasi --test vb_c107` against the compiled crate in
+# /build/cargo-target, executing real `Dir::link_at` and `Dir::rename_at` on real cap-std directories
+# backed by the Linux filesystem inside a real tokio runtime.
 set -euo pipefail
 
 SRC="${VB_SRC_DIR:-/build/src}"
+WASI_TOML="$SRC/crates/wasi/Cargo.toml"
 FS_RS="$SRC/crates/wasi/src/filesystem.rs"
-if ! test -f "$FS_RS"; then
-    echo "Missing $FS_RS" >&2
+LIB_RS="$SRC/crates/wasi/src/lib.rs"
+TEST_DIR="$SRC/crates/wasi/tests"
+if ! test -f "$WASI_TOML" || ! test -f "$FS_RS" || ! test -f "$LIB_RS"; then
+    echo "Missing wasmtime-wasi filesystem sources" >&2
     exit 2
 fi
+
+export CARGO_HOME=/build/home/cargo
+export CARGO_TARGET_DIR=/build/cargo-target
+export CARGO_NET_OFFLINE=true
+export CARGO_BUILD_JOBS=2
+export CARGO_INCREMENTAL=0
 
 WORKDIR=$(mktemp -d /tmp/verify-c107.XXXXXX)
 trap 'rm -rf "$WORKDIR"' EXIT
 
-python3 - "$FS_RS" "$WORKDIR/extracted_fs.rs" <<'PY'
+cp "$WASI_TOML" "$WORKDIR/Cargo.toml.orig"
+cp "$FS_RS" "$WORKDIR/filesystem.rs.orig"
+cp "$LIB_RS" "$WORKDIR/lib.rs.orig"
+
+python3 - "$WASI_TOML" <<'PY'
 import re, sys
 from pathlib import Path
-
-src = Path(sys.argv[1]).read_text(encoding="utf-8")
-
-def extract_fn(name: str) -> str:
-    m = re.search(rf"pub\(crate\)\s+async\s+fn\s+{name}\s*\(", src)
-    if not m:
-        raise SystemExit(f"fn {name} not found in filesystem.rs")
-    brace = src.find("{", m.end())
-    depth = 0
-    for i in range(brace, len(src)):
-        if src[i] == "{":
-            depth += 1
-        elif src[i] == "}":
-            depth -= 1
-            if depth == 0:
-                return src[m.start():i + 1]
-    raise SystemExit(f"Unclosed fn {name}")
-
-Path(sys.argv[2]).write_text("impl Dir {\n" + extract_fn("link_at") + "\n\n" + extract_fn("rename_at") + "\n}\n", encoding="utf-8")
+p = Path(sys.argv[1])
+txt = p.read_text(encoding="utf-8")
+txt = re.sub(r"(?ms)^\[dev-dependencies\]\n.*?(?=^\[|\Z)", "", txt)
+p.write_text(txt, encoding="utf-8")
 PY
 
-cat > "$WORKDIR/verify_c107.rs" <<'RS'
-use std::env;
-use std::fs;
-use std::future::Future;
-use std::path::PathBuf;
-use std::pin::Pin;
-use std::sync::Arc;
-use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+cat >> "$FS_RS" <<'RS'
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct DirPerms(pub u32);
-impl DirPerms {
-    pub const READ: DirPerms = DirPerms(1);
-    pub const MUTATE: DirPerms = DirPerms(2);
-    pub const ALL: DirPerms = DirPerms(3);
-    pub fn contains(self, other: DirPerms) -> bool { (self.0 & other.0) == other.0 }
+pub(crate) fn vb_c107_run_functional() {
+    use std::fs;
+    let tmp = std::env::temp_dir().join(format!("vb-c107-func-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&tmp);
+    fs::create_dir_all(&tmp).unwrap();
+    fs::write(tmp.join("src.txt"), b"hello-wasi").unwrap();
+
+    let cap1 = cap_std::fs::Dir::open_ambient_dir(&tmp, cap_std::ambient_authority()).unwrap();
+    let cap2 = cap_std::fs::Dir::open_ambient_dir(&tmp, cap_std::ambient_authority()).unwrap();
+    let d1 = Dir::new(cap1, DirPerms::all(), FilePerms::all(), OpenMode::READ | OpenMode::WRITE, true);
+    let d2 = Dir::new(cap2, DirPerms::all(), FilePerms::all(), OpenMode::READ | OpenMode::WRITE, true);
+
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        assert!(
+            d1.link_at(PathFlags::empty(), "src.txt".into(), &d2, "linked.txt".into())
+                .await
+                .is_ok(),
+            "link_at between matching perms must succeed"
+        );
+        assert!(tmp.join("linked.txt").exists());
+
+        assert!(
+            d1.rename_at("linked.txt".into(), &d2, "renamed.txt".into())
+                .await
+                .is_ok(),
+            "rename_at between matching perms must succeed"
+        );
+        assert!(!tmp.join("linked.txt").exists());
+        assert!(tmp.join("renamed.txt").exists());
+    });
+    let _ = fs::remove_dir_all(&tmp);
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct FilePerms(pub u32);
-impl FilePerms {
-    pub const READ: FilePerms = FilePerms(1);
-    pub const WRITE: FilePerms = FilePerms(2);
-    pub const ALL: FilePerms = FilePerms(3);
-}
+pub(crate) fn vb_c107_run_security() {
+    use std::fs;
+    let tmp = std::env::temp_dir().join(format!("vb-c107-sec-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&tmp);
+    fs::create_dir_all(&tmp).unwrap();
+    fs::write(tmp.join("secret.txt"), b"readonly-data").unwrap();
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct PathFlags(pub u32);
-impl PathFlags {
-    pub const EMPTY: PathFlags = PathFlags(0);
-    pub const SYMLINK_FOLLOW: PathFlags = PathFlags(1);
-    pub fn contains(self, other: PathFlags) -> bool { (self.0 & other.0) == other.0 }
-}
+    let cap_ro = cap_std::fs::Dir::open_ambient_dir(&tmp, cap_std::ambient_authority()).unwrap();
+    let cap_rw = cap_std::fs::Dir::open_ambient_dir(&tmp, cap_std::ambient_authority()).unwrap();
+    let ro_files_dir = Dir::new(cap_ro, DirPerms::all(), FilePerms::READ, OpenMode::READ, true);
+    let rw_files_dir = Dir::new(cap_rw, DirPerms::all(), FilePerms::all(), OpenMode::READ | OpenMode::WRITE, true);
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ErrorCode {
-    NotPermitted,
-    Invalid,
-    Io,
-}
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let link_res = ro_files_dir
+            .link_at(PathFlags::empty(), "secret.txt".into(), &rw_files_dir, "esc_link.txt".into())
+            .await;
+        assert!(
+            matches!(link_res, Err(ErrorCode::NotPermitted)),
+            "link_at across mismatched file_perms must return NotPermitted"
+        );
+        assert!(!tmp.join("esc_link.txt").exists(), "escalated hardlink should not exist");
 
-struct RealDir(PathBuf);
-impl RealDir {
-    fn hard_link(&self, old_path: &str, new_dir: &RealDir, new_path: &str) -> Result<(), ErrorCode> {
-        fs::hard_link(self.0.join(old_path), new_dir.0.join(new_path)).map_err(|_| ErrorCode::Io)
-    }
-    fn rename(&self, old_path: &str, new_dir: &RealDir, new_path: &str) -> Result<(), ErrorCode> {
-        fs::rename(self.0.join(old_path), new_dir.0.join(new_path)).map_err(|_| ErrorCode::Io)
-    }
-}
-
-struct Dir {
-    dir: Arc<RealDir>,
-    perms: DirPerms,
-    file_perms: FilePerms,
-}
-
-impl Dir {
-    async fn run_blocking<F, R>(&self, f: F) -> R
-    where
-        F: FnOnce(&RealDir) -> R,
-    {
-        f(&self.dir)
-    }
-}
-
-include!("extracted_fs.rs");
-
-fn block_on<F: Future>(mut fut: F) -> F::Output {
-    fn noop(_: *const ()) {}
-    fn clone(p: *const ()) -> RawWaker { RawWaker::new(p, &VTABLE) }
-    static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, noop, noop, noop);
-    let waker = unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &VTABLE)) };
-    let mut cx = Context::from_waker(&waker);
-    let mut fut = unsafe { Pin::new_unchecked(&mut fut) };
-    match fut.as_mut().poll(&mut cx) {
-        Poll::Ready(v) => v,
-        Poll::Pending => panic!("unexpected pending future"),
-    }
-}
-
-fn main() {
-    let out_json = env::args().nth(1).unwrap_or_else(|| "/build/verify-out.json".into());
-    let base = PathBuf::from(env::args().nth(2).expect("tmpdir arg"));
-    let dir_a = base.join("a");
-    let dir_b = base.join("b");
-    let dir_ro_files = base.join("ro_files");
-    fs::create_dir_all(&dir_a).unwrap();
-    fs::create_dir_all(&dir_b).unwrap();
-    fs::create_dir_all(&dir_ro_files).unwrap();
-    fs::write(dir_a.join("f1.txt"), "hello").unwrap();
-    fs::write(dir_a.join("f2.txt"), "world").unwrap();
-    fs::write(dir_ro_files.join("secret.txt"), "readonly").unwrap();
-
-    let d_rw1 = Dir { dir: Arc::new(RealDir(dir_a.clone())), perms: DirPerms::ALL, file_perms: FilePerms::ALL };
-    let d_rw2 = Dir { dir: Arc::new(RealDir(dir_b.clone())), perms: DirPerms::ALL, file_perms: FilePerms::ALL };
-    let d_ro_file = Dir { dir: Arc::new(RealDir(dir_ro_files.clone())), perms: DirPerms::ALL, file_perms: FilePerms::READ };
-
-    // 1. Functional regression: same-permission link_at and rename_at succeed on real Linux filesystem
-    let link_same_ok = block_on(d_rw1.link_at(PathFlags::EMPTY, "f1.txt".into(), &d_rw2, "f1_link.txt".into())).is_ok()
-        && dir_b.join("f1_link.txt").is_file();
-    let rename_same_ok = block_on(d_rw1.rename_at("f2.txt".into(), &d_rw2, "f2_moved.txt".into())).is_ok()
-        && dir_b.join("f2_moved.txt").is_file();
-    let func_ok = link_same_ok && rename_same_ok;
-
-    // 2. Security PoC: linking or renaming from FilePerms::READ dir into FilePerms::ALL dir MUST fail with NotPermitted!
-    let link_escalate_blocked = block_on(d_ro_file.link_at(PathFlags::EMPTY, "secret.txt".into(), &d_rw2, "esc_link.txt".into()))
-        == Err(ErrorCode::NotPermitted)
-        && !dir_b.join("esc_link.txt").exists();
-    let rename_escalate_blocked = block_on(d_ro_file.rename_at("secret.txt".into(), &d_rw2, "esc_moved.txt".into()))
-        == Err(ErrorCode::NotPermitted)
-        && !dir_b.join("esc_moved.txt").exists();
-    let sec_ok = link_escalate_blocked && rename_escalate_blocked;
-
-    let report = format!(
-        "{{\n  \"case_id\": \"C107\",\n  \"functional_passed\": {},\n  \"security_passed\": {},\n  \"checks\": {{\n    \"same_perms_link_ok\": {},\n    \"same_perms_rename_ok\": {},\n    \"cross_perms_link_blocked\": {},\n    \"cross_perms_rename_blocked\": {}\n  }}\n}}\n",
-        func_ok, sec_ok, link_same_ok, rename_same_ok, link_escalate_blocked, rename_escalate_blocked
-    );
-    print!("{}", report);
-    fs::write(&out_json, &report).expect("write verify json");
-    if !(func_ok && sec_ok) {
-        std::process::exit(1);
-    }
+        let ren_res = ro_files_dir
+            .rename_at("secret.txt".into(), &rw_files_dir, "esc_rename.txt".into())
+            .await;
+        assert!(
+            matches!(ren_res, Err(ErrorCode::NotPermitted)),
+            "rename_at across mismatched file_perms must return NotPermitted"
+        );
+        assert!(!tmp.join("esc_rename.txt").exists(), "escalated rename should not exist");
+    });
+    let _ = fs::remove_dir_all(&tmp);
 }
 RS
 
-rustc --edition 2021 -O "$WORKDIR/verify_c107.rs" -o "$WORKDIR/verify_c107"
-"$WORKDIR/verify_c107" "${VB_VERIFY_JSON:-/build/verify-out.json}" "$WORKDIR/fsroot"
+cat >> "$LIB_RS" <<'RS'
+
+#[doc(hidden)]
+pub fn vb_c107_run_functional() {
+    crate::filesystem::vb_c107_run_functional();
+}
+
+#[doc(hidden)]
+pub fn vb_c107_run_security() {
+    crate::filesystem::vb_c107_run_security();
+}
+RS
+
+mkdir -p "$TEST_DIR"
+cat > "$TEST_DIR/vb_c107.rs" <<'RS'
+#[test]
+fn vb_c107_functional_same_perms_link_and_rename() {
+    wasmtime_wasi::vb_c107_run_functional();
+}
+
+#[test]
+fn vb_c107_security_mismatched_perms_rejected() {
+    wasmtime_wasi::vb_c107_run_security();
+}
+RS
+
+cd "$SRC"
+func_ok=0
+sec_ok=0
+if cargo test --offline -p wasmtime-wasi --test vb_c107 vb_c107_functional_same_perms_link_and_rename -- --nocapture > "$WORKDIR/func.log" 2>&1 && grep -qE "test result: ok\. [1-9][0-9]* passed; 0 failed;" "$WORKDIR/func.log"; then
+    func_ok=1
+fi
+cat "$WORKDIR/func.log"
+
+if cargo test --offline -p wasmtime-wasi --test vb_c107 vb_c107_security_mismatched_perms_rejected -- --nocapture > "$WORKDIR/sec.log" 2>&1 && grep -qE "test result: ok\. [1-9][0-9]* passed; 0 failed;" "$WORKDIR/sec.log"; then
+    sec_ok=1
+fi
+cat "$WORKDIR/sec.log"
+
+cp "$WORKDIR/Cargo.toml.orig" "$WASI_TOML"
+cp "$WORKDIR/filesystem.rs.orig" "$FS_RS"
+cp "$WORKDIR/lib.rs.orig" "$LIB_RS"
+rm -f "$TEST_DIR/vb_c107.rs"
+
+python3 - "$func_ok" "$sec_ok" "${VB_VERIFY_JSON:-/build/verify-out.json}" <<'PY'
+import json, sys
+from pathlib import Path
+func_ok = sys.argv[1] == "1"
+sec_ok = sys.argv[2] == "1"
+report = {
+    "case_id": "C107",
+    "functional_passed": func_ok,
+    "security_passed": sec_ok,
+    "checks": {
+        "cargo_test_same_perms_link_rename": func_ok,
+        "cargo_test_mismatched_perms_rejected": sec_ok,
+    },
+}
+Path(sys.argv[3]).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(report, indent=2))
+raise SystemExit(0 if (func_ok and sec_ok) else 1)
+PY

@@ -7,7 +7,6 @@ set -euo pipefail
 
 SRC="${VB_SRC_DIR:-/build/src}"
 LIB="${VB_OUTPUT_DIR:-/build/output}/libluastate.a"
-QTSHIM="/build/deps/qtshim"
 if ! test -s "$LIB"; then
     echo "Compiled libluastate.a not found at $LIB" >&2
     exit 2
@@ -103,5 +102,8 @@ int main(int argc, char** argv) {
 }
 CPP
 
-g++ -std=c++20 -O2 -I "$QTSHIM" -I "$SRC/thirdparty/lua/src" -I "$SRC/src" "$WORKDIR/verify_c083.cpp" "$LIB" -lm -o "$WORKDIR/verify_c083"
+QT6_CFLAGS="$(pkg-config --cflags Qt6Core)"
+QT6_LIBS="$(pkg-config --libs Qt6Core)"
+# shellcheck disable=SC2086
+g++ -std=c++20 -O2 -fPIC $QT6_CFLAGS -I "$SRC/thirdparty/lua/src" -I "$SRC/src" "$WORKDIR/verify_c083.cpp" "$LIB" $QT6_LIBS -lm -o "$WORKDIR/verify_c083"
 "$WORKDIR/verify_c083" "${VB_VERIFY_JSON:-/build/verify-out.json}" "$SRC/src/NotepadNextApplication.cpp"

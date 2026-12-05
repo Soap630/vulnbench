@@ -4,12 +4,19 @@
   "fixed_commit": "460035275b5963dc96e364e60ba6a73717fbd033",
   "base_commit": "c6d37b88f36aa59aee317930b95e427fb9d6b09b",
   "source_url": "https://github.com/jupyterlab/jupyterlab-git/tree/460035275b5963dc96e364e60ba6a73717fbd033",
-  "dependencies_sha256": "1a574aa3808277231a2cee294379606e6682446da448d54d6dc73ab3b7ee52b6",
-  "scope": "Offline Python bytecode compilation and runtime dependency verification on Debian amd64",
-  "case_platform": "未细分",
+  "dependencies_sha256": "2a543c582f99631d18138c7beaa259ddf27f40e49d4aa69a1121e75215394767",
+  "scope": "Offline Python 3.13 bytecode compilation and real jupyter_server/tornado runtime verification of jupyterlab_git on Debian amd64",
+  "case_platform": "\u672a\u7ec6\u5206",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-pycpp-node-v3",
+    "name": "C075.tar",
+    "sha256": "ae43056ba7146f95ade17c90e0befc5d50ba87a23250b8c87608128c0040e97c",
+    "bytes": 9646080
   }
 }

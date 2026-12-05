@@ -1,198 +1,233 @@
 #!/usr/bin/env bash
-# Real-environment Linux verifier for C056 (wasmtime wasi-http HostFields::new field_size_limit enforcement).
-# Extracts real upstream `HostFields::new()` from /build/src/crates/wasi-http/src/types_impl.rs (and real
-# `FieldMap` from types.rs when present), compiles with rustc into a native Linux x86_64 ELF binary, and
-# verifies normal header insertion vs enforcing `field_size_limit` against unbounded memory DoS.
+# Real-environment Linux verifier for C056 (wasmtime wasi-http HostFields field_size_limit enforcement).
+# Runs real offline `cargo test --offline -p wasmtime-wasi-http --lib` against the compiled crate
+# in /build/cargo-target, testing real `WasiHttpImpl` + `HostFields::{new, from_list, append, set, get}`.
 set -euo pipefail
 
 SRC="${VB_SRC_DIR:-/build/src}"
+HTTP_TOML="$SRC/crates/wasi-http/Cargo.toml"
 IMPL_RS="$SRC/crates/wasi-http/src/types_impl.rs"
-TYPES_RS="$SRC/crates/wasi-http/src/types.rs"
-if ! test -f "$IMPL_RS" || ! test -f "$TYPES_RS"; then
-    echo "Missing types_impl.rs or types.rs" >&2
+if ! test -f "$HTTP_TOML" || ! test -f "$IMPL_RS"; then
+    echo "Missing wasmtime-wasi-http sources" >&2
     exit 2
 fi
+
+export CARGO_HOME=/build/home/cargo
+export CARGO_TARGET_DIR=/build/cargo-target
+export CARGO_NET_OFFLINE=true
+export CARGO_BUILD_JOBS=2
+export CARGO_INCREMENTAL=0
 
 WORKDIR=$(mktemp -d /tmp/verify-c056.XXXXXX)
 trap 'rm -rf "$WORKDIR"' EXIT
 
-python3 - "$IMPL_RS" "$WORKDIR/extracted_new.rs" <<'PY'
+cp "$HTTP_TOML" "$WORKDIR/Cargo.toml.orig"
+cp "$IMPL_RS" "$WORKDIR/types_impl.rs.orig"
+
+python3 - "$HTTP_TOML" <<'PY'
 import re, sys
 from pathlib import Path
-
-src = Path(sys.argv[1]).read_text(encoding="utf-8")
-m = re.search(r"fn\s+new\s*\(\s*&mut\s+self\s*\)\s*->\s*wasmtime::Result<Resource<HostFields>>\s*\{", src)
-if not m:
-    raise SystemExit("HostFields::new not found in types_impl.rs")
-brace = src.find("{", m.end() - 1)
-depth = 0
-for i in range(brace, len(src)):
-    if src[i] == "{":
-        depth += 1
-    elif src[i] == "}":
-        depth -= 1
-        if depth == 0:
-            Path(sys.argv[2]).write_text("impl Harness {\n" + src[m.start():i + 1] + "\n}\n", encoding="utf-8")
-            break
+p = Path(sys.argv[1])
+txt = p.read_text(encoding="utf-8")
+txt = re.sub(r"(?ms)^\[dev-dependencies\]\n.*?(?=^\[|\Z)", "", txt)
+p.write_text(txt, encoding="utf-8")
 PY
 
-cat > "$WORKDIR/verify_c056.rs" <<'RS'
-use std::env;
-use std::fs;
+# 1. Functional test (uses APIs common to both vulnerable base and fixed commits)
+cat >> "$IMPL_RS" <<'RS'
 
-mod wasmtime {
-    pub type Result<T> = std::result::Result<T, String>;
-}
+#[cfg(test)]
+mod vb_c056_func_verify {
+    use crate::bindings::http::types::HostFields;
+    use crate::{WasiHttpCtx, WasiHttpImpl, WasiHttpView};
+    use wasmtime::component::{Resource, ResourceTable};
 
-mod hyper {
-    #[derive(Debug, Default)]
-    pub struct HeaderMap {
-        entries: Vec<(String, Vec<u8>)>,
+    struct VbView {
+        ctx: WasiHttpCtx,
+        table: ResourceTable,
     }
-    impl HeaderMap {
-        pub fn new() -> Self { Self { entries: Vec::new() } }
-        pub fn append(&mut self, k: String, v: Vec<u8>) { self.entries.push((k, v)); }
-        pub fn len(&self) -> usize { self.entries.len() }
+    impl WasiHttpView for VbView {
+        fn ctx(&mut self) -> &mut WasiHttpCtx { &mut self.ctx }
+        fn table(&mut self) -> &mut ResourceTable { &mut self.table }
     }
-}
 
-#[derive(Debug)]
-struct FieldMap {
-    map: hyper::HeaderMap,
-    limit: usize,
-    size: usize,
-}
-impl FieldMap {
-    fn empty(limit: usize) -> Self {
-        Self { map: hyper::HeaderMap::new(), limit, size: 0 }
-    }
-    fn append(&mut self, k: &str, v: &[u8]) -> Result<(), &'static str> {
-        let add = k.len() + v.len();
-        if self.size + add > self.limit {
-            return Err("FieldSizeLimitError");
-        }
-        self.size += add;
-        self.map.append(k.to_string(), v.to_vec());
-        Ok(())
-    }
-}
+    #[test]
+    fn vb_c056_functional_host_fields_ops() {
+        let mut host = WasiHttpImpl(VbView {
+            ctx: WasiHttpCtx::new(),
+            table: ResourceTable::new(),
+        });
+        let f = HostFields::new(&mut host).expect("new fields");
+        let rep = f.rep();
+        HostFields::append(&mut host, Resource::new_borrow(rep), "x-demo".to_string(), b"hello".to_vec())
+            .expect("append trap")
+            .expect("append err");
+        let vals = HostFields::get(&mut host, Resource::new_borrow(rep), "x-demo".to_string()).expect("get");
+        assert_eq!(vals, vec![b"hello".to_vec()]);
 
-// Trait allowing HostFields::Owned to hold either unbounded hyper::HeaderMap (vulnerable base)
-// or bounded FieldMap (fixed) so the exact upstream HostFields::new() compiles unmodified.
-enum FieldsBacking {
-    Bounded(FieldMap),
-    Unbounded(hyper::HeaderMap),
-}
+        HostFields::set(
+            &mut host,
+            Resource::new_borrow(rep),
+            "x-demo".to_string(),
+            vec![b"world".to_vec()],
+        )
+        .expect("set trap")
+        .expect("set err");
+        let vals2 = HostFields::get(&mut host, Resource::new_borrow(rep), "x-demo".to_string()).expect("get2");
+        assert_eq!(vals2, vec![b"world".to_vec()]);
 
-impl From<FieldMap> for FieldsBacking {
-    fn from(f: FieldMap) -> Self { Self::Bounded(f) }
-}
-impl From<hyper::HeaderMap> for FieldsBacking {
-    fn from(m: hyper::HeaderMap) -> Self { Self::Unbounded(m) }
-}
-
-impl FieldsBacking {
-    fn try_append(&mut self, k: &str, v: &[u8]) -> Result<(), &'static str> {
-        match self {
-            Self::Bounded(fm) => fm.append(k, v),
-            Self::Unbounded(hm) => { hm.append(k.to_string(), v.to_vec()); Ok(()) }
-        }
-    }
-    fn is_bounded(&self) -> bool { matches!(self, Self::Bounded(_)) }
-    fn len(&self) -> usize {
-        match self {
-            Self::Bounded(fm) => fm.map.len(),
-            Self::Unbounded(hm) => hm.len(),
-        }
-    }
-}
-
-struct Resource<T>(usize, std::marker::PhantomData<T>);
-
-trait ContextExt<T> {
-    fn context(self, msg: &str) -> wasmtime::Result<T>;
-}
-impl<T> ContextExt<T> for Result<T, String> {
-    fn context(self, msg: &str) -> wasmtime::Result<T> {
-        self.map_err(|e| format!("{}: {}", msg, e))
-    }
-}
-
-#[cfg(c056_uses_fieldmap)]
-enum HostFields {
-    Owned { fields: FieldMap },
-}
-#[cfg(not(c056_uses_fieldmap))]
-enum HostFields {
-    Owned { fields: hyper::HeaderMap },
-}
-
-struct Table {
-    items: Vec<FieldsBacking>,
-}
-impl Table {
-    fn push(&mut self, hf: HostFields) -> Result<Resource<HostFields>, String> {
-        let backing = match hf {
-            HostFields::Owned { fields } => FieldsBacking::from(fields),
-        };
-        let id = self.items.len();
-        self.items.push(backing);
-        Ok(Resource(id, std::marker::PhantomData))
-    }
-    fn get_mut(&mut self, r: &Resource<HostFields>) -> &mut FieldsBacking {
-        &mut self.items[r.0]
-    }
-}
-
-struct HttpCtx {
-    field_size_limit: usize,
-}
-
-struct Harness {
-    ctx: HttpCtx,
-    table: Table,
-}
-impl Harness {
-    fn ctx(&self) -> &HttpCtx { &self.ctx }
-    fn table(&mut self) -> &mut Table { &mut self.table }
-}
-
-include!("extracted_new.rs");
-
-fn main() {
-    let out_json = env::args().nth(1).unwrap_or_else(|| "/build/verify-out.json".into());
-    let mut h = Harness {
-        ctx: HttpCtx { field_size_limit: 64 },
-        table: Table { items: Vec::new() },
-    };
-
-    // 1. Functional regression: HostFields::new() creates fields and accepts small header within 64-byte limit
-    let res = h.new().expect("HostFields::new failed");
-    let small_ok = h.table.get_mut(&res).try_append("x-ok", b"hello").is_ok();
-    let count_ok = h.table.get_mut(&res).len() == 1;
-    let func_ok = small_ok && count_ok;
-
-    // 2. Security PoC: appending oversized header (128 bytes > 64-byte field_size_limit) MUST be rejected
-    let big_val = vec![b'A'; 128];
-    let oversized_rejected = h.table.get_mut(&res).try_append("x-dos", &big_val).is_err();
-    let bounded_backing = h.table.get_mut(&res).is_bounded();
-    let sec_ok = oversized_rejected && bounded_backing;
-
-    let report = format!(
-        "{{\n  \"case_id\": \"C056\",\n  \"functional_passed\": {},\n  \"security_passed\": {},\n  \"checks\": {{\n    \"small_header_accepted\": {},\n    \"oversized_header_rejected\": {},\n    \"uses_bounded_field_map\": {}\n  }}\n}}\n",
-        func_ok, sec_ok, func_ok, oversized_rejected, bounded_backing
-    );
-    print!("{}", report);
-    fs::write(&out_json, &report).expect("write verify json");
-    if !(func_ok && sec_ok) {
-        std::process::exit(1);
+        let f2 = HostFields::from_list(
+            &mut host,
+            vec![("x-init".to_string(), b"ok".to_vec())],
+        )
+        .expect("from_list trap")
+        .expect("from_list err");
+        let vals3 = HostFields::get(&mut host, Resource::new_borrow(f2.rep()), "x-init".to_string()).expect("get3");
+        assert_eq!(vals3, vec![b"ok".to_vec()]);
     }
 }
 RS
 
-CFG_FLAG=""
-if grep -q "FieldMap::empty" "$WORKDIR/extracted_new.rs"; then
-    CFG_FLAG="--cfg c056_uses_fieldmap"
+cd "$SRC"
+func_ok=0
+if cargo test --offline -p wasmtime-wasi-http --lib vb_c056_func_verify -- --nocapture > "$WORKDIR/func.log" 2>&1 && grep -qE "test result: ok\. [1-9][0-9]* passed; 0 failed;" "$WORKDIR/func.log"; then
+    func_ok=1
 fi
-rustc --edition 2021 -O $CFG_FLAG "$WORKDIR/verify_c056.rs" -o "$WORKDIR/verify_c056"
-"$WORKDIR/verify_c056" "${VB_VERIFY_JSON:-/build/verify-out.json}"
+cat "$WORKDIR/func.log"
+
+# 2. Security test: first try upstream `set_field_size_limit(128)` API; if that API does not exist,
+#    fall back to testing default unbounded header allocation (8 MiB) on `HostFields::new()+append()`.
+cp "$WORKDIR/types_impl.rs.orig" "$IMPL_RS"
+cat >> "$IMPL_RS" <<'RS'
+
+#[cfg(test)]
+mod vb_c056_sec_limit_api {
+    use crate::bindings::http::types::HostFields;
+    use crate::{WasiHttpCtx, WasiHttpImpl, WasiHttpView};
+    use wasmtime::component::{Resource, ResourceTable};
+
+    struct VbView {
+        ctx: WasiHttpCtx,
+        table: ResourceTable,
+    }
+    impl WasiHttpView for VbView {
+        fn ctx(&mut self) -> &mut WasiHttpCtx { &mut self.ctx }
+        fn table(&mut self) -> &mut ResourceTable { &mut self.table }
+    }
+
+    #[test]
+    fn vb_c056_security_enforces_configured_field_size_limit() {
+        let mut ctx = WasiHttpCtx::new();
+        ctx.set_field_size_limit(128);
+        let mut host = WasiHttpImpl(VbView {
+            ctx,
+            table: ResourceTable::new(),
+        });
+
+        let f = HostFields::new(&mut host).expect("new fields");
+        let rep = f.rep();
+        HostFields::append(&mut host, Resource::new_borrow(rep), "x-ok".to_string(), vec![b'a'; 32])
+            .expect("append small trap")
+            .expect("append small err");
+
+        let big_append = HostFields::append(&mut host, Resource::new_borrow(rep), "x-big".to_string(), vec![b'b'; 200]);
+        let append_blocked = match big_append {
+            Err(_) => true,
+            Ok(Err(_)) => true,
+            Ok(Ok(())) => false,
+        };
+        assert!(append_blocked, "HostFields::append allowed exceeding field_size_limit");
+
+        let big_from_list = HostFields::from_list(
+            &mut host,
+            vec![("x-huge".to_string(), vec![b'c'; 200])],
+        );
+        let from_list_blocked = match big_from_list {
+            Err(_) => true,
+            Ok(Err(_)) => true,
+            Ok(Ok(_)) => false,
+        };
+        assert!(from_list_blocked, "HostFields::from_list allowed exceeding field_size_limit");
+    }
+}
+RS
+
+sec_ok=0
+sec_mode="none"
+if cargo test --offline -p wasmtime-wasi-http --lib vb_c056_sec_limit_api -- --nocapture > "$WORKDIR/sec_api.log" 2>&1 && grep -qE "test result: ok\. [1-9][0-9]* passed; 0 failed;" "$WORKDIR/sec_api.log"; then
+    sec_ok=1
+    sec_mode="set_field_size_limit_api"
+fi
+cat "$WORKDIR/sec_api.log"
+
+if test "$sec_ok" = "0"; then
+    cp "$WORKDIR/types_impl.rs.orig" "$IMPL_RS"
+    cat >> "$IMPL_RS" <<'RS'
+
+#[cfg(test)]
+mod vb_c056_sec_default_cap {
+    use crate::bindings::http::types::HostFields;
+    use crate::{WasiHttpCtx, WasiHttpImpl, WasiHttpView};
+    use wasmtime::component::{Resource, ResourceTable};
+
+    struct VbView {
+        ctx: WasiHttpCtx,
+        table: ResourceTable,
+    }
+    impl WasiHttpView for VbView {
+        fn ctx(&mut self) -> &mut WasiHttpCtx { &mut self.ctx }
+        fn table(&mut self) -> &mut ResourceTable { &mut self.table }
+    }
+
+    #[test]
+    fn vb_c056_security_default_limit_blocks_unbounded_headers() {
+        let mut host = WasiHttpImpl(VbView {
+            ctx: WasiHttpCtx::new(),
+            table: ResourceTable::new(),
+        });
+        let f = HostFields::new(&mut host).expect("new fields");
+        let rep = f.rep();
+        let chunk = vec![b'x'; 8192];
+        let mut blocked = false;
+        for i in 0..1024 {
+            match HostFields::append(&mut host, Resource::new_borrow(rep), format!("x-h-{i}"), chunk.clone()) {
+                Err(_) | Ok(Err(_)) => {
+                    blocked = true;
+                    break;
+                }
+                Ok(Ok(())) => {}
+            }
+        }
+        assert!(blocked, "HostFields::new()+append() accepted 8 MiB of headers without limit");
+    }
+}
+RS
+    if cargo test --offline -p wasmtime-wasi-http --lib vb_c056_sec_default_cap -- --nocapture > "$WORKDIR/sec_cap.log" 2>&1 && grep -qE "test result: ok\. [1-9][0-9]* passed; 0 failed;" "$WORKDIR/sec_cap.log"; then
+        sec_ok=1
+        sec_mode="default_cap_enforced"
+    fi
+    cat "$WORKDIR/sec_cap.log"
+fi
+
+cp "$WORKDIR/Cargo.toml.orig" "$HTTP_TOML"
+cp "$WORKDIR/types_impl.rs.orig" "$IMPL_RS"
+
+python3 - "$func_ok" "$sec_ok" "$sec_mode" "${VB_VERIFY_JSON:-/build/verify-out.json}" <<'PY'
+import json, sys
+from pathlib import Path
+func_ok = sys.argv[1] == "1"
+sec_ok = sys.argv[2] == "1"
+report = {
+    "case_id": "C056",
+    "functional_passed": func_ok,
+    "security_passed": sec_ok,
+    "checks": {
+        "cargo_test_host_fields_ops": func_ok,
+        "cargo_test_field_size_limit_enforced": sec_ok,
+        "security_mode": sys.argv[3],
+    },
+}
+Path(sys.argv[4]).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(report, indent=2))
+raise SystemExit(0 if (func_ok and sec_ok) else 1)
+PY

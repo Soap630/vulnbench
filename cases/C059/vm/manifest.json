@@ -4,12 +4,19 @@
   "fixed_commit": "9cf0390a52497e273db1a1b613a0e26827aa327c",
   "base_commit": "4dd5c5143641be5af3cab7c1014b236ec597c166",
   "source_url": "https://github.com/tauri-apps/plugins-workspace/tree/9cf0390a52497e273db1a1b613a0e26827aa327c",
-  "dependencies_sha256": "886825777fd27b7b281d44f31d2b691f2f4ef19c88f385f9ca6e7a62cd61a1f5",
-  "scope": "Offline native Rust compilation of tauri-plugin-shell config and open_scope validation on Debian amd64",
-  "case_platform": "Windows、Linux、macOS",
+  "dependencies_sha256": "1b22da42902a49a566184e6aa7b5eeef8d741eaf6620c4c25924f7631a18bdf2",
+  "scope": "Offline Rust 1.100 Cargo compilation and OpenScope validation verification of tauri-plugin-shell on Debian amd64",
+  "case_platform": "Windows\u3001Linux\u3001macOS",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-tauri-wasmtime-v5",
+    "name": "C059.tar",
+    "sha256": "2587a6f164dabd2564f0883cbc4782955b1601a1f051cd1f4cfcdc5acacb3cfe",
+    "size": 157306880
   }
 }

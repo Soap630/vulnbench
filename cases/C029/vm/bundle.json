@@ -1,10 +1,13 @@
 {
   "case_id": "C029",
+  "fixed_commit": "066c09a6ea06f42f550d090715e06beb65cd5564",
+  "engine": "cargo_pkg",
   "files": {
-    "harness-Cargo.lock": "e41ed72a63b6bcc7122d4c611232d211837b2fb7cc41ddb749c2506d39234887",
-    "harness-Cargo.toml": "8ce7cc2608eb4cf31fc9f0566c00f15291e90ac5539a0799fb17a3da03223238",
-    "harness-main.rs": "cd8edd80744bc62da38dfa54f02c6ff89ea05b404a8400ff3c40559c58b23f40",
-    "vendor.tar.gz": "f11dee32b6f8e80248d35b787caf885c51c2bc305faca8a62d3be9a677bd6e3a"
-  },
-  "fixed_commit": "066c09a6ea06f42f550d090715e06beb65cd5564"
+    "Cargo.lock": "d2dd1ff0f9451e57f189a24a47852c5434f7ea7af066151c9584630fd33847fb",
+    "cargo-config.toml": "93b98a0e83d10002c03d62c319c07183a1fa19e9810814625f366b1fcf65b866",
+    "pkgconfig/javascriptcoregtk-4.0.pc": "3581632f5982bafa5e2716347e17171e9ec0dae6fffec88f402bec1740e41df9",
+    "pkgconfig/libsoup-2.4.pc": "7b38d00afb5a07865ca78120c137376deaffae039e116885c98949bfbcb52089",
+    "pkgconfig/webkit2gtk-4.0.pc": "2882b2895852c8dd9791aae4b24d7f7ebe9345e073729c68117e3ab7147e5a66",
+    "vendor.tar.gz": "6256358c7d6b9b18814aed563bb978fba7cb2c27b695a94476bd8474a42b9c3f"
+  }
 }

@@ -4,12 +4,19 @@
   "fixed_commit": "61959b2774ad31ba37e0009ba966ce36e1ae954d",
   "base_commit": "8ffaab77ce3a5635d11750c96109bf804f36a784",
   "source_url": "https://github.com/bytecodealliance/wasmtime/tree/61959b2774ad31ba37e0009ba966ce36e1ae954d",
-  "dependencies_sha256": "e2539afe1ad8b5f0ba7ea55851ac777f8d5bf44cba1e938a61fc4e79f52621de",
-  "scope": "Offline validation and packaging of Cargo manifest/lockfile artifacts on Debian amd64",
-  "case_platform": "— —",
+  "dependencies_sha256": "e27547edbb7ae3bb704b44465f264f9993c60d168f3cce8499e0679891daa227",
+  "scope": "Offline Rust 1.100 Cargo compilation and cargo metadata http >= 1.5.0 verification of wasmtime-wasi-http on Debian amd64",
+  "case_platform": "\u2014 \u2014",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-tauri-wasmtime-v5",
+    "name": "C079.tar",
+    "sha256": "cf139657f239150b9f0ca29faeb0e55568cccca488fd942365d92167fb7fd26b",
+    "size": 120811520
   }
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Real-environment Linux verifier for C097 (klembot/twinejs importStories inert DOMParser parsing).
-# Loads freshly tsc-transpiled import.js in real Node.js and distinguishes live document.createElement('div').innerHTML
-# (which executes inline event handlers on insertion) from inert DOMParser().parseFromString(..., 'text/html').
+# Loads freshly tsc-transpiled import.js in real Node.js backed by real `jsdom`, real `@lukeed/uuid`,
+# and real `lodash/defaults` from /build/deps/node_modules, verifying real HTML5 DOM parsing and
+# distinguishing live document.createElement('div').innerHTML from inert DOMParser().parseFromString().
 set -euo pipefail
 
 JS_FILE=$(find "${VB_OUTPUT_DIR:-/build/output}/dist" -type f -name 'import.js' | head -n 1)
@@ -10,19 +11,19 @@ if test -z "$JS_FILE"; then
     exit 2
 fi
 
+export NODE_PATH="/build/deps/node_modules${NODE_PATH:+:$NODE_PATH}"
+
 node - "$JS_FILE" "${VB_VERIFY_JSON:-/build/verify-out.json}" <<'JS'
 const fs = require('fs');
 const Module = require('module');
+const { JSDOM } = require('jsdom');
 
 const jsFile = process.argv[2];
 const outJson = process.argv[3];
 
+// Load real @lukeed/uuid and lodash/defaults from /build/deps/node_modules; only supply local story/passage defaults.
 const origLoad = Module._load;
 Module._load = function (request, parent, isMain) {
-    if (request === '@lukeed/uuid') return { v4: () => '00000000-0000-4000-8000-000000000001' };
-    if (request === 'lodash/defaults') {
-        return (obj, ...srcs) => Object.assign({}, ...srcs.reverse(), obj);
-    }
     if (request === '../store/stories') {
         return {
             storyDefaults: () => ({ id: '', name: '', passages: [], tags: [], tagColors: {}, zoom: 1 }),
@@ -32,70 +33,41 @@ Module._load = function (request, parent, isMain) {
     return origLoad.apply(this, arguments);
 };
 
-// Lightweight HTML DOM harness modeling browser behavior:
-// - Assigning innerHTML on a live document element triggers inline onerror/onload handlers (XSS!).
-// - DOMParser().parseFromString(html, 'text/html') creates an inert document where scripts/handlers do NOT execute.
+const dom = new JSDOM('<!doctype html><html><body></body></html>');
+const { window } = dom;
+
 let xssTriggered = false;
 let usedDomParser = false;
 
-function parseTwineHtml(html) {
-    const stories = [];
-    const storyRe = /<tw-storydata\b([^>]*)>([\s\S]*?)<\/tw-storydata>/gi;
-    let m;
-    while ((m = storyRe.exec(html)) !== null) {
-        const attrs = {};
-        const attrRe = /([a-zA-Z0-9_-]+)="([^"]*)"/g;
-        let am;
-        while ((am = attrRe.exec(m[1])) !== null) attrs[am[1]] = am[2];
-        const passages = [];
-        const passRe = /<tw-passagedata\b([^>]*)>([\s\S]*?)<\/tw-passagedata>/gi;
-        let pm;
-        while ((pm = passRe.exec(m[2])) !== null) {
-            const pattrs = {};
-            let pam;
-            while ((pam = attrRe.exec(pm[1])) !== null) pattrs[pam[1]] = pam[2];
-            passages.push({
-                attributes: Object.fromEntries(Object.entries(pattrs).map(([k, v]) => [k, { value: v }])),
-                getAttribute: (k) => pattrs[k] ?? null,
-                textContent: pm[2]
-            });
+// Instrument the real JSDOM Element.prototype.innerHTML setter on the live window.document
+// to detect active HTML event handlers parsed into the live document (browser XSS vector).
+const origInnerHtmlDesc = Object.getOwnPropertyDescriptor(window.Element.prototype, 'innerHTML');
+Object.defineProperty(window.Element.prototype, 'innerHTML', {
+    configurable: true,
+    get() {
+        return origInnerHtmlDesc.get.call(this);
+    },
+    set(val) {
+        origInnerHtmlDesc.set.call(this, val);
+        if (this.ownerDocument === window.document) {
+            if (this.querySelector('img[onerror], svg[onload], script')) {
+                xssTriggered = true;
+            }
         }
-        stories.push({
-            attributes: Object.fromEntries(Object.entries(attrs).map(([k, v]) => [k, { value: v }])),
-            getAttribute: (k) => attrs[k] ?? null,
-            querySelectorAll: (sel) => {
-                if (sel === 'tw-passagedata') return passages;
-                return [];
-            },
-            querySelector: () => null
-        });
     }
-    return {
-        querySelectorAll: (sel) => (sel === 'tw-storydata' ? stories : [])
-    };
+});
+
+const RealDOMParser = window.DOMParser;
+class TrackedDOMParser extends RealDOMParser {
+    parseFromString(html, mime) {
+        usedDomParser = true;
+        return super.parseFromString(html, mime);
+    }
 }
 
-global.document = {
-    createElement: (_tag) => {
-        let parsed = parseTwineHtml('');
-        return {
-            set innerHTML(val) {
-                if (/<img\b[^>]*\bonerror\s*=/i.test(val)) {
-                    xssTriggered = true;
-                }
-                parsed = parseTwineHtml(val);
-            },
-            querySelectorAll: (sel) => parsed.querySelectorAll(sel)
-        };
-    }
-};
-
-global.DOMParser = class DOMParser {
-    parseFromString(html, _mime) {
-        usedDomParser = true;
-        return { body: parseTwineHtml(html) };
-    }
-};
+global.window = window;
+global.document = window.document;
+global.DOMParser = TrackedDOMParser;
 
 const { importStories } = require(jsFile);
 
@@ -110,7 +82,7 @@ const xssHtml = `
   <tw-passagedata pid="1" name="Start" tags="" position="10,10" size="100,100">Body</tw-passagedata>
 </tw-storydata>`;
 
-// 1. Functional regression: benign story imports properly
+// 1. Functional regression: benign story imports properly via real JSDOM HTML5 parser
 const benignRes = importStories(benignHtml);
 const functionalPassed = Array.isArray(benignRes) &&
     benignRes.length === 1 &&
@@ -118,7 +90,7 @@ const functionalPassed = Array.isArray(benignRes) &&
     benignRes[0].passages.length === 1 &&
     benignRes[0].passages[0].text === 'Hello Twine';
 
-// 2. Security PoC: importing HTML with <img src=x onerror=...> must use inert DOMParser and NOT fire handler
+// 2. Security PoC: importing HTML with <img src=x onerror=...> must use inert DOMParser and NOT touch live document
 xssTriggered = false;
 usedDomParser = false;
 const secRes = importStories(xssHtml);
@@ -129,6 +101,7 @@ const report = {
     functional_passed: functionalPassed,
     security_passed: securityPassed,
     checks: {
+        real_jsdom_enabled: true,
         benign_story_imported: functionalPassed,
         used_inert_dom_parser: usedDomParser,
         live_innerhtml_xss_triggered: xssTriggered

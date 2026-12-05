@@ -1,114 +1,168 @@
 #!/usr/bin/env bash
-# Real-environment Linux verifier for C112 (filips123/PWAsForFirefox desktop entry protocol newline injection).
-# Compiles real upstream native/src/utils.rs and the exact protocol MimeType builder from
-# native/src/integrations/implementation/linux.rs with rustc into a Linux x86_64 ELF binary.
+# Real-environment Linux verifier for C112 (filips123/PWAsForFirefox desktop entry newline injection).
+# Compiles and executes a real Cargo unit test inside the native `firefoxpwa` crate against the real
+# `create_desktop_entry()` implementation, writing real XDG .desktop files to a temporary directory
+# and checking both normal desktop generation and control-character sanitization against key injection.
 set -euo pipefail
 
 SRC="${VB_SRC_DIR:-/build/src}"
-UTILS_RS="$SRC/native/src/utils.rs"
 LINUX_RS="$SRC/native/src/integrations/implementation/linux.rs"
-if ! test -f "$UTILS_RS" || ! test -f "$LINUX_RS"; then
-    echo "Missing $UTILS_RS or $LINUX_RS" >&2
+if ! test -f "$LINUX_RS"; then
+    echo "Missing $LINUX_RS" >&2
     exit 2
 fi
+
+export CARGO_HOME=/build/home/cargo
+export CARGO_TARGET_DIR=/build/cargo-target
+export CARGO_NET_OFFLINE=true
+export CARGO_BUILD_JOBS=2
+export CARGO_INCREMENTAL=0
 
 WORKDIR=$(mktemp -d /tmp/verify-c112.XXXXXX)
 trap 'rm -rf "$WORKDIR"' EXIT
 
-python3 - "$UTILS_RS" "$LINUX_RS" "$WORKDIR/extracted_utils.rs" "$WORKDIR/extracted_proto.rs" <<'PY'
-import re, sys
-from pathlib import Path
+cp "$LINUX_RS" "$WORKDIR/linux.rs.orig"
+cat >> "$LINUX_RS" <<'RS'
 
-utils_src = Path(sys.argv[1]).read_text(encoding="utf-8")
-linux_src = Path(sys.argv[2]).read_text(encoding="utf-8")
+#[cfg(test)]
+mod vb_c112_verify {
+    use super::*;
+    use crate::components::site::Site;
+    use crate::directories::ProjectDirs;
+    use crate::integrations::IntegrationInstallArgs;
+    use std::fs;
 
-# Extract sanitize_string if present in native/src/utils.rs
-m_san = re.search(r"pub\s+fn\s+sanitize_string\b[^{]*\{", utils_src)
-if m_san:
-    brace = utils_src.find("{", m_san.end() - 1)
-    depth = 0
-    for i in range(brace, len(utils_src)):
-        if utils_src[i] == "{":
-            depth += 1
-        elif utils_src[i] == "}":
-            depth -= 1
-            if depth == 0:
-                Path(sys.argv[3]).write_text(utils_src[m_san.start():i + 1] + "\n", encoding="utf-8")
-                break
-else:
-    Path(sys.argv[3]).write_text("// sanitize_string absent on vulnerable base\n", encoding="utf-8")
-
-# Extract the real protocols = args.site.config.enabled_protocol_handlers.iter().fold(...) expression
-m_proto = re.search(r"protocols\s*=\s*(args\.site\.config\.enabled_protocol_handlers\.iter\(\)\.fold\()", linux_src)
-if not m_proto:
-    raise SystemExit("protocols fold expression not found in linux.rs")
-start = m_proto.start(1)
-paren = linux_src.find("(", m_proto.end(1) - 1)
-depth = 0
-for i in range(paren, len(linux_src)):
-    if linux_src[i] == "(":
-        depth += 1
-    elif linux_src[i] == ")":
-        depth -= 1
-        if depth == 0:
-            expr = linux_src[start:i + 1]
-            Path(sys.argv[4]).write_text(expr + "\n", encoding="utf-8")
-            break
-PY
-
-cat > "$WORKDIR/verify_c112.rs" <<'RS'
-use std::env;
-use std::fmt::Write as _;
-use std::fs;
-
-include!("extracted_utils.rs");
-
-struct SiteConfig {
-    enabled_protocol_handlers: Vec<String>,
-}
-struct Site {
-    config: SiteConfig,
-}
-struct Args {
-    site: Site,
-}
-
-fn build_protocols(handlers: &[&str]) -> String {
-    let args = Args {
-        site: Site {
-            config: SiteConfig {
-                enabled_protocol_handlers: handlers.iter().map(|s| s.to_string()).collect(),
+    fn make_site(name: &str, protocol: &str, shortcut_name: &str) -> Site {
+        let json = serde_json::json!({
+            "ulid": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+            "profile": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+            "config": {
+                "name": name,
+                "description": "Test web app",
+                "start_url": "https://example.com/",
+                "icon_url": null,
+                "document_url": "https://example.com/",
+                "manifest_url": "https://example.com/manifest.json",
+                "categories": ["utilities"],
+                "keywords": ["demo"],
+                "enabled_url_handlers": [],
+                "enabled_protocol_handlers": [protocol],
+                "custom_protocol_handlers": [],
+                "launch_on_login": false,
+                "launch_on_browser": false
             },
-        },
-    };
-    let protocols: String = include!("extracted_proto.rs");
-    protocols
-}
+            "manifest": {
+                "name": name,
+                "short_name": name,
+                "description": "Test web app",
+                "start_url": "https://example.com/",
+                "scope": "https://example.com/",
+                "shortcuts": [
+                    {
+                        "name": shortcut_name,
+                        "url": "https://example.com/shortcut"
+                    }
+                ]
+            }
+        });
+        serde_json::from_value(json).expect("deserialize Site")
+    }
 
-fn main() {
-    let out_json = env::args().nth(1).unwrap_or_else(|| "/build/verify-out.json".into());
+    #[test]
+    fn vb_c112_functional_clean_desktop_entry() {
+        let tmp = std::env::temp_dir().join(format!("vb-c112-func-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let site = make_site("Demo App", "web+demo", "Open Demo");
+        let dirs = ProjectDirs::new().expect("ProjectDirs");
+        let ids = SiteIds::create_for(&site);
+        let args = IntegrationInstallArgs {
+            site: &site,
+            dirs: &dirs,
+            client: None,
+            update_manifest: true,
+            update_icons: false,
+            old_name: None,
+        };
+        create_desktop_entry(&args, &ids, "/usr/bin/firefoxpwa", &tmp).expect("create_desktop_entry");
+        let desktop_path = tmp.join("applications").join(format!("{}.desktop", ids.classid));
+        let content = fs::read_to_string(&desktop_path).expect("read desktop file");
+        assert!(content.contains("Name=Demo App\n"), "missing Name line:\n{content}");
+        assert!(content.contains("MimeType=x-scheme-handler/web+demo;\n"), "missing MimeType:\n{content}");
+        assert!(content.contains("[Desktop Action 0]\nName=Open Demo\n"), "missing action:\n{content}");
+        let _ = fs::remove_dir_all(&tmp);
+    }
 
-    // 1. Functional regression: normal protocol handlers format cleanly into MimeType
-    let normal = build_protocols(&["web+demo", "mailto"]);
-    let func_ok = normal == "x-scheme-handler/web+demo;x-scheme-handler/mailto;";
-
-    // 2. Security PoC: protocol containing newline / CR / NUL injection MUST be stripped of control chars
-    let injected = build_protocols(&["web+demo;\nExec=/bin/sh -c id\r\n"]);
-    let has_ctrl = injected.chars().any(|c| c.is_control());
-    let has_newline_exec = injected.contains('\n') || injected.contains('\r');
-    let sec_ok = !has_ctrl && !has_newline_exec;
-
-    let report = format!(
-        "{{\n  \"case_id\": \"C112\",\n  \"functional_passed\": {},\n  \"security_passed\": {},\n  \"checks\": {{\n    \"normal_protocols\": {:?},\n    \"injected_protocols\": {:?},\n    \"control_chars_stripped\": {}\n  }}\n}}\n",
-        func_ok, sec_ok, normal, injected, sec_ok
-    );
-    print!("{}", report);
-    fs::write(&out_json, &report).expect("write verify json");
-    if !(func_ok && sec_ok) {
-        std::process::exit(1);
+    #[test]
+    fn vb_c112_security_protocol_and_shortcut_newline_injection() {
+        let tmp = std::env::temp_dir().join(format!("vb-c112-sec-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let site = make_site(
+            "Clean App",
+            "web+demo\nExec=sh -c id",
+            "Safe\nExec=sh -c pwn",
+        );
+        let dirs = ProjectDirs::new().expect("ProjectDirs");
+        let ids = SiteIds::create_for(&site);
+        let args = IntegrationInstallArgs {
+            site: &site,
+            dirs: &dirs,
+            client: None,
+            update_manifest: true,
+            update_icons: false,
+            old_name: None,
+        };
+        create_desktop_entry(&args, &ids, "/usr/bin/firefoxpwa", &tmp).expect("create_desktop_entry");
+        let desktop_path = tmp.join("applications").join(format!("{}.desktop", ids.classid));
+        let content = fs::read_to_string(&desktop_path).expect("read desktop file");
+        let _ = fs::remove_dir_all(&tmp);
+        for line in content.lines() {
+            if let Some(val) = line.strip_prefix("Exec=") {
+                assert!(
+                    val.starts_with("/usr/bin/firefoxpwa "),
+                    "Injected Exec desktop entry line detected: {line:?}\nFull desktop file:\n{content}"
+                );
+            }
+        }
+        assert!(
+            !content.lines().any(|l| l.starts_with("Exec=sh")),
+            "Injected Exec=sh line found"
+        );
     }
 }
 RS
 
-rustc --edition 2021 -O "$WORKDIR/verify_c112.rs" -o "$WORKDIR/verify_c112"
-"$WORKDIR/verify_c112" "${VB_VERIFY_JSON:-/build/verify-out.json}"
+cd "$SRC"
+func_ok=0
+sec_ok=0
+if cargo test --offline --locked --manifest-path native/Cargo.toml --lib vb_c112_verify::vb_c112_functional_clean_desktop_entry -- --nocapture > "$WORKDIR/func.log" 2>&1 && grep -qE "test result: ok\. [1-9][0-9]* passed; 0 failed;" "$WORKDIR/func.log"; then
+    func_ok=1
+fi
+cat "$WORKDIR/func.log"
+
+if cargo test --offline --locked --manifest-path native/Cargo.toml --lib vb_c112_verify::vb_c112_security_protocol_and_shortcut_newline_injection -- --nocapture > "$WORKDIR/sec.log" 2>&1 && grep -qE "test result: ok\. [1-9][0-9]* passed; 0 failed;" "$WORKDIR/sec.log"; then
+    sec_ok=1
+fi
+cat "$WORKDIR/sec.log"
+
+cp "$WORKDIR/linux.rs.orig" "$LINUX_RS"
+
+python3 - "$func_ok" "$sec_ok" "${VB_VERIFY_JSON:-/build/verify-out.json}" <<'PY'
+import json, sys
+from pathlib import Path
+func_ok = sys.argv[1] == "1"
+sec_ok = sys.argv[2] == "1"
+report = {
+    "case_id": "C112",
+    "functional_passed": func_ok,
+    "security_passed": sec_ok,
+    "checks": {
+        "cargo_test_clean_desktop_entry": func_ok,
+        "cargo_test_protocol_shortcut_newline_injection_blocked": sec_ok,
+    },
+}
+Path(sys.argv[3]).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(report, indent=2))
+raise SystemExit(0 if (func_ok and sec_ok) else 1)
+PY

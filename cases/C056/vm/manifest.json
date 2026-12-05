@@ -4,12 +4,19 @@
   "fixed_commit": "d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
   "base_commit": "db1c043b526578fb55633debe17d558b2c07c47d",
   "source_url": "https://github.com/bytecodealliance/wasmtime/tree/d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
-  "dependencies_sha256": "8a85f96cfb7ce74b89a4cb49db538aada4dc66c5a66f95de6eb73eec53aa3661",
-  "scope": "Offline native Rust compilation and verification of Wasmtime wasi-http HostFields::new field_size_limit on Debian amd64",
-  "case_platform": "— —",
+  "dependencies_sha256": "a447dc35efc4c24368e627ee0c7ee37948f61fda922c40995b47dc0ed4e9b6ea",
+  "scope": "Offline Rust 1.100 Cargo compilation and HostFields field_size_limit verification of wasmtime-wasi-http on Debian amd64",
+  "case_platform": "\u2014 \u2014",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-rust-v4",
+    "name": "C056.tar",
+    "sha256": "5931ae5635d58d96ff854cfb51f3fc06c47b6153f75a29e212e8bf58e2cdeef6",
+    "size": 124897280
   }
 }

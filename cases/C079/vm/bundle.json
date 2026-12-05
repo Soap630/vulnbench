@@ -1,5 +1,8 @@
 {
   "case_id": "C079",
-  "files": {},
+  "files": {
+    "cargo-config.toml": "93b98a0e83d10002c03d62c319c07183a1fa19e9810814625f366b1fcf65b866",
+    "vendor.tar.gz": "1f2eb2461f12cac728f9278f6c7c83575c80dd8f0465ef2807dfcd9a39e97581"
+  },
   "fixed_commit": "61959b2774ad31ba37e0009ba966ce36e1ae954d"
 }

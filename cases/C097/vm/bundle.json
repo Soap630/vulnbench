@@ -1,6 +1,7 @@
 {
   "case_id": "C097",
   "files": {
+    "deps.tar.gz": "4d9f6967bad73f8233d08ed291034f6ee0d219157ff1c4142bae017286fdf490",
     "typescript.tgz": "72e75dbeb92c2e6eb9a34cb59d74fab5c2ee6f32a0324a89405f6165d5a08374"
   },
   "fixed_commit": "8e8a2bef5b1e20c58b99d22a2a4d8d867fb421cb"

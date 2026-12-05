@@ -4,12 +4,19 @@
   "fixed_commit": "74657a7e1f91392e2c1667620e6a07fd12b7d650",
   "base_commit": "17830bd3c0331d920a8aa38846eebc4d46d98c23",
   "source_url": "https://github.com/bytecodealliance/wasmtime/tree/74657a7e1f91392e2c1667620e6a07fd12b7d650",
-  "dependencies_sha256": "7262057bea8d1ae497c313e8e98ce6d3de07aced3dbdd5c16e7e02b22682cc1a",
-  "scope": "Offline native Rust compilation and verification of Wasmtime WASI p2/p3 systemtime_from overflow check on Debian amd64",
-  "case_platform": "— —",
+  "dependencies_sha256": "0ab24970c55c6b7a6de067ba8506fb417b563b6ecfc268ff036c91119269be72",
+  "scope": "Offline Rust 1.100 Cargo compilation and p2/p3 systemtime_from overflow verification of wasmtime-wasi on Debian amd64",
+  "case_platform": "\u2014 \u2014",
   "image": {
     "backend": "docker",
     "rootfs": "debian-build.ext4",
     "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-rust-v4",
+    "name": "C095.tar",
+    "sha256": "14dca34dd4933aad32541e1fbac55de999ede618d1a49f61b0108a117134ec72",
+    "size": 120647680
   }
 }

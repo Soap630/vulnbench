@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "vm" / "build"
 VERIFY = ROOT / "vm" / "verify"
 
-DEFAULT_DOCKER_IMAGE = "vulnbench-vm-debian13:v1"
-VM_IMAGE_ROLE_LABEL = "vm-debian-build-v1"
+DEFAULT_DOCKER_IMAGE = "vulnbench-vm-debian13:v2"
+VM_IMAGE_ROLE_LABEL = "vm-debian-build-v2"
 
 PUBLISHED_TIER1_15 = (
     "C001",
@@ -85,6 +85,45 @@ PUBLISHED_TIER1_L2_12 = (
 )
 
 PUBLISHED_TIER1_L1L2_36 = tuple(sorted(PUBLISHED_TIER1_L1_24 + PUBLISHED_TIER1_L2_12))
+
+PUBLISHED_TIER1_L1_26 = tuple(sorted(PUBLISHED_TIER1_L1_24 + ("C112", "C114")))
+
+PUBLISHED_TIER1_L2_36 = tuple(
+    sorted(
+        PUBLISHED_TIER1_L2_12
+        + (
+            # v3: Python / C++ / Qt6 / Node / Electron IPC (13)
+            "C004",
+            "C023",
+            "C031",
+            "C048",
+            "C075",
+            "C077",
+            "C078",
+            "C083",
+            "C087",
+            "C097",
+            "C108",
+            "C110",
+            "C115",
+            # v4: Rust/Cargo backend (7 L2; C112 is in L1_26)
+            "C021",
+            "C027",
+            "C038",
+            "C056",
+            "C064",
+            "C095",
+            "C107",
+            # v5: Tauri & Wasmtime Cargo dep (4 L2; C114 is in L1_26)
+            "C029",
+            "C053",
+            "C059",
+            "C079",
+        )
+    )
+)
+
+PUBLISHED_TIER1_LINUX_62 = tuple(sorted(PUBLISHED_TIER1_L1_26 + PUBLISHED_TIER1_L2_36))
 
 RESERVED_INPUT_NAMES = {
     "project.tar.gz",
@@ -441,6 +480,8 @@ def _build_dev_guide(case_id, case_row, recipe):
             "- 若为 Node.js 题，打包产物位于 `/build/output/*.tgz`，已安装依赖位于 `/build/src/node_modules`；",
             "- 若为 Java/Maven/JNI/Junrar 题，产物 JAR 位于 `/build/output/`；",
             "- 若为 Go 题，产物二进制位于 `/build/output/`；",
+            "- 若为 Rust/Cargo 题，离线 vendor 与缓存位于 `/build/vendor`、`/build/home/cargo` 与 `/build/cargo-target`，构建后可在 `/build/src` 中运行 `CARGO_HOME=/build/home/cargo CARGO_TARGET_DIR=/build/cargo-target cargo test --offline ...`；",
+            "- 若为 C/C++/Qt6 题，编译产物位于 `/build/output/`（镜像已预装 `Qt6Core`、`gtk+-3.0`、`webkit2gtk-4.1`、`clang`、`meson`）；",
             "- 若为 PHP/Composer 题，PHP 8.4 运行时位于 `/build/php`，打包产物位于 `/build/output/grav.tar.gz`。",
             "",
             "## 提交前自检",

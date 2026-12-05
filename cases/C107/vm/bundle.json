@@ -1,5 +1,8 @@
 {
   "case_id": "C107",
-  "files": {},
+  "files": {
+    "cargo-config.toml": "93b98a0e83d10002c03d62c319c07183a1fa19e9810814625f366b1fcf65b866",
+    "vendor.tar.gz": "77bf5e3d722daa5dddcfef74d1dc8b36d37761e971b0c66d7b1b7f4ff0fa3bcf"
+  },
   "fixed_commit": "5ddfd5f1ef28f2041fa07d237ad0336e167b0e0c"
 }

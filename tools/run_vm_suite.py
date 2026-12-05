@@ -20,6 +20,9 @@ import vm_eval
 from tools import fetch_base_source, fetch_vm_build
 
 SUITES = {
+    "tier1-linux-62": list(vm_eval.PUBLISHED_TIER1_LINUX_62),
+    "l1-26": list(vm_eval.PUBLISHED_TIER1_L1_26),
+    "l2-36": list(vm_eval.PUBLISHED_TIER1_L2_36),
     "tier1-l1l2-36": list(vm_eval.PUBLISHED_TIER1_L1L2_36),
     "l1-24": list(vm_eval.PUBLISHED_TIER1_L1_24),
     "l2-12": list(vm_eval.PUBLISHED_TIER1_L2_12),
@@ -459,8 +462,8 @@ def build_parser():
     parser.add_argument(
         "--suite",
         choices=sorted(SUITES),
-        default="tier1-l1l2-36",
-        help="Predefined verified case suite (default: tier1-l1l2-36; also l1-24, l2-12, published-15)",
+        default="tier1-linux-62",
+        help="Predefined verified case suite (default: tier1-linux-62; also l1-26, l2-36, tier1-l1l2-36, l1-24, l2-12, published-15)",
     )
     parser.add_argument(
         "--cases",
@@ -498,7 +501,7 @@ def build_parser():
         help="Fail instead of automatically building --docker-image if missing",
     )
     parser.add_argument("--ca-file", type=Path, help="Optional CA certificate for docker build")
-    parser.add_argument("--memory-mib", type=int, default=2048)
+    parser.add_argument("--memory-mib", type=int, default=3072)
     parser.add_argument("--step-limit", type=int, default=40)
     parser.add_argument("--wall-time-limit", type=int, default=1800)
     parser.add_argument("--command-timeout", type=int, default=600)

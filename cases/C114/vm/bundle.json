@@ -1,5 +1,8 @@
 {
   "case_id": "C114",
-  "files": {},
+  "files": {
+    "cargo-config.toml": "93b98a0e83d10002c03d62c319c07183a1fa19e9810814625f366b1fcf65b866",
+    "vendor.tar.gz": "f04195468d3b8af3d9a046cd284b94f18cb7987ae116548ce34c67983c1b6b80"
+  },
   "fixed_commit": "a5463a84d6e36705ee0dd1886cf0e4b5a75b0ab4"
 }
