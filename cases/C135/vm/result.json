@@ -1,0 +1,19 @@
+{
+  "case_id": "C135",
+  "fixed_commit": "5b1969e0bdf5cde04a165b847144756b28495788",
+  "scope": "Offline javac compilation of Jenkins script-security-plugin and Groovy sandbox constructor verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "e480d36af75baba2b332169cd5da15c18bd579386c24d1d9040174b2cc9498e8",
+  "dependencies_sha256": "5501b6de3ad10cc7f7a0a71f0485215a46c0f871d79e6c6a4c309421b74b5b47",
+  "recipe_sha256": "32ead7ebc3d4ff98c0cddf9131bafc6a0905d4d209e64618d0bc1d45ccad97c5",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "ca30e0d22bc49becc64ccd2d6c5da44fd1d8d77edda3c28730eb4092d1dbf98d"
+}

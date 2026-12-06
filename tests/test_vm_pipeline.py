@@ -107,15 +107,37 @@ EXPECTED_LINUX_VERIFIERS = [
     "C112",
     "C114",
     "C115",
+    "C117",
+    "C118",
+    "C119",
+    "C120",
+    "C121",
+    "C122",
+    "C123",
+    "C124",
+    "C125",
+    "C126",
+    "C127",
+    "C128",
+    "C129",
+    "C130",
+    "C131",
+    "C132",
+    "C133",
+    "C134",
+    "C135",
+    "C136",
+    "C137",
+    "C138",
 ]
 
 
 class AuditAndMetadataTests(unittest.TestCase):
-    def test_audit_covers_all_116_cases_without_errors(self):
+    def test_audit_covers_all_benchmark_cases_without_errors(self):
         report = audit_vm_builds.audit(ROOT)
-        self.assertEqual(report["total_benchmark_cases"], 116)
-        self.assertEqual(report["snapshot_case_count"], 116)
-        self.assertEqual(report["released_build_count"], 86)
+        self.assertEqual(report["total_benchmark_cases"], 138)
+        self.assertEqual(report["snapshot_case_count"], 138)
+        self.assertEqual(report["released_build_count"], 108)
         self.assertEqual(report["errors"], [])
         self.assertEqual(
             report["real_env_verified_recipes"], EXPECTED_LINUX_VERIFIERS
@@ -673,19 +695,28 @@ class DockerWorkspaceAndSuiteTests(unittest.TestCase):
         self.assertTrue(set(cases_l1_26).isdisjoint(set(cases_l2_36)))
         self.assertEqual(set(cases_l1_26) | set(cases_l2_36), set(cases_62))
         self.assertTrue(set(cases36).issubset(set(cases_62)))
+        cases_l1_36 = run_vm_suite.resolve_case_list("l1-36", None)
+        cases_l2_48 = run_vm_suite.resolve_case_list("l2-48", None)
+        cases_84 = run_vm_suite.resolve_case_list("tier1-linux-84", None)
+        self.assertEqual(len(cases_l1_36), 36)
+        self.assertEqual(len(cases_l2_48), 48)
+        self.assertEqual(len(cases_84), 84)
+        self.assertTrue(set(cases_l1_36).isdisjoint(set(cases_l2_48)))
+        self.assertEqual(set(cases_l1_36) | set(cases_l2_48), set(cases_84))
+        self.assertTrue(set(cases_62).issubset(set(cases_84)))
         self.assertIn("C064", fetch_base_source.SUBMODULE_REQUIRED_CASES)
         self.assertTrue((ROOT / "vm" / "build" / "cargo_pkg.sh").is_file())
 
         assets = json.loads((ROOT / "vm" / "build" / "release.json").read_text(encoding="utf-8"))
         recipes = json.loads((ROOT / "vm" / "build" / "recipes.json").read_text(encoding="utf-8"))
-        for cid in cases_62:
+        for cid in cases_84:
             manifest = json.loads((ROOT / "cases" / cid / "vm" / "manifest.json").read_text(encoding="utf-8"))
             bundle_sha = hashlib.sha256((ROOT / "cases" / cid / "vm" / "bundle.json").read_bytes()).hexdigest()
             asset = manifest.get("dual_release_asset") or manifest.get("release_asset")
             self.assertTrue(asset, f"{cid} missing release_asset")
             rel = fetch_vm_build.resolve_release(assets, asset.get("tag"))
             self.assertTrue(rel.get("asset_commit"), f"{cid} unresolved release tag")
-            expected_fid = "L1_full_project" if cid in cases_l1_26 else "L2_subsystem_compile"
+            expected_fid = "L1_full_project" if cid in cases_l1_36 else "L2_subsystem_compile"
             self.assertEqual(manifest.get("vm_fidelity"), expected_fid, f"{cid} fidelity mismatch")
             if not manifest.get("dual_release_asset"):
                 self.assertEqual(manifest.get("dependencies_sha256"), bundle_sha, f"{cid} bundle sha mismatch")

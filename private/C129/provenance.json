@@ -1,0 +1,58 @@
+{
+  "case_id": "C129",
+  "group": 313,
+  "title": "在 POSIX Shell 引号转义中覆盖花括号与非 ASCII 字节",
+  "description": "在 `shlex::quote` / `shlex::bytes::quote` 中将 `{`、`}` 与高字节非 ASCII 字符纳入需要加引号的字符集，防止经 POSIX Shell 解释时触发花括号展开或命令参数分裂。",
+  "repo": "comex/rust-shlex",
+  "upstream_repo": "comex/rust-shlex",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "Rust 库与 POSIX Shell 命令行解释边界",
+  "verification_scope": "离线编译完整 `shlex` Crate 并调用真实 Linux `bash` 执行拼接命令，验证含 `{a,b}` 与非 ASCII 字节的参数不再被展开分裂且普通参数保持原样。",
+  "identifiers": [
+    "CVE-2024-58266",
+    "GHSA-r7qv-8r2h-pg27"
+  ],
+  "sources": [
+    "https://github.com/comex/rust-shlex/security/advisories/GHSA-r7qv-8r2h-pg27",
+    "https://github.com/comex/rust-shlex/blob/4a0724b0b62ef715467875b040a890ce75a8a829/src/bytes.rs#L186",
+    "https://github.com/comex/rust-shlex/commit/4c53044f62ba3e0921b6283e8ae37f7039c23643"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "fde8a71f70e6464f18f56fba5b276101c50c87fe",
+  "fixed_commit": "4c53044f62ba3e0921b6283e8ae37f7039c23643",
+  "upstream_commit_subject": "Minimal fix for the high-severity issue without bumping MSRV",
+  "files": {
+    "base": {
+      "src/bytes.rs": {
+        "git_blob": "e3306f51bbbd4c4af952b63223ea8aa8aef4e4d4",
+        "sha256": "c58dc1503b99fa647dc38ede3c0582917dc6980256d2ea2bc771b13cb702588c"
+      }
+    },
+    "fixed": {
+      "src/bytes.rs": {
+        "git_blob": "8d86ac2586200e9cba55e2ca517cbc977a769ad8",
+        "sha256": "1e8d8fdcff32245145d95c79f69d6565bed9d0156027b09e03999031d2f54097"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE-APACHE",
+    "LICENSE-MIT"
+  ],
+  "license_sources": {
+    "LICENSE-APACHE": {
+      "path": "LICENSE-APACHE",
+      "base_git_blob": "37465048a6f63d82585781a48df0c80e32aa333a",
+      "sha256": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583"
+    },
+    "LICENSE-MIT": {
+      "path": "LICENSE-MIT",
+      "base_git_blob": "5ec1fe1cd795faf5efa2a215813a514170a6ccfc",
+      "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

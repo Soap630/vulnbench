@@ -1,0 +1,51 @@
+{
+  "case_id": "C131",
+  "group": 147,
+  "title": "对自动更新 IPC 处理器的安装格式与重定向目标域名实施白名单校验",
+  "description": "在 `streambert` 的 `download-and-install-update` IPC 处理器中强制校验更新包格式白名单、严格校对可信来源 Origin/Path，并限制 HTTP 重定向目标主机与最大重定向深度，防止借由未校验格式或开放重定向下载执行恶意安装包。",
+  "repo": "truelockmc/streambert",
+  "upstream_repo": "truelockmc/streambert",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 主进程自动更新 IPC 与 HTTP 重定向下载边界",
+  "verification_scope": "离线打包 Streambert 并在真实 Linux Node.js 环境调用 `download-and-install-update` IPC 处理器，验证非法格式与重定向至不可信域名的更新请求被拦截，同时合法 GitHub Release 链接与白名单格式通过校验。",
+  "identifiers": [
+    "CVE-2026-48046",
+    "GHSA-vj74-r9xm-37mj"
+  ],
+  "sources": [
+    "https://github.com/truelockmc/streambert/security/advisories/GHSA-vj74-r9xm-37mj",
+    "https://github.com/truelockmc/streambert/commit/ef659d77ffb6f8f69df9b1833879cdbe79b10cb8"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "d13f58512bb405e78035b1f584576fde5e5490f7",
+  "fixed_commit": "ef659d77ffb6f8f69df9b1833879cdbe79b10cb8",
+  "upstream_commit_subject": "security: added format whitelist to updater, better trusted origin check and redirect protection",
+  "files": {
+    "base": {
+      "src/ipc/player.js": {
+        "git_blob": "035ac6dbe3403b1a07ac120ae68055f7496d2075",
+        "sha256": "c735230134e8fa16fe7890a8b824df4ee48fd04211eeaceb4905ad05f2cdbc7b"
+      }
+    },
+    "fixed": {
+      "src/ipc/player.js": {
+        "git_blob": "88c9616ca05226adb0c8d44b0dc7ad931fe2a10b",
+        "sha256": "cdaf9c8445f4f1cf5f4e2dea503e781be97e90941b9005047c921112bca3c499"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

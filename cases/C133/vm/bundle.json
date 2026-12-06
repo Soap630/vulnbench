@@ -1,0 +1,25 @@
+{
+  "case_id": "C133",
+  "fixed_commit": "2519941bed33ee0d3ac99277f67913e439e476a9",
+  "files": {
+    "dependencies.txt": "a74c47b0373dcb6e61aad78387f124937de0da9365275ebd81a56f653b61faad",
+    "wheels/build-1.6.1-py3-none-any.whl": "ecd351a4be9d35a9eaaba244a7687143c9c7d4aea6ac964e7e7ddab20cbcf4e7",
+    "wheels/distlib-0.4.4-py2.py3-none-any.whl": "cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638",
+    "wheels/filelock-4.3.3-py3-none-any.whl": "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3",
+    "wheels/hatch_vcs-0.5.0-py3-none-any.whl": "b49677dbdc597460cc22d01b27ab3696f5e16a21ecf2700fb01bc28e1f2a04a7",
+    "wheels/hatchling-1.33.0-py3-none-any.whl": "415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d",
+    "wheels/packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "wheels/pathspec-1.1.1-py3-none-any.whl": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+    "wheels/pip-26.3-py3-none-any.whl": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "wheels/platformdirs-4.14.9-py3-none-any.whl": "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea",
+    "wheels/pluggy-1.7.0-py3-none-any.whl": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "wheels/pyproject_hooks-1.3.3-py3-none-any.whl": "5fc53fdac9f7bd63fbcdc868fb5f90b4784d78a53a3d3388cd738b807441a20b",
+    "wheels/python_discovery-1.9.10-py3-none-any.whl": "c58a4bdba347a890db32a2d715025aa7445436dddd117614f1199de00a3d04b9",
+    "wheels/setuptools-84.2.1-py3-none-any.whl": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "wheels/setuptools_scm-10.3.4-py3-none-any.whl": "82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e",
+    "wheels/tomlkit-0.15.3-py3-none-any.whl": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1",
+    "wheels/trove_classifiers-2026.9.21.13-py3-none-any.whl": "8b1ff4f9c191b1040b71c37f1e445ab99732911e3cd91de52838453a854d7a17",
+    "wheels/vcs_versioning-2.6.0-py3-none-any.whl": "f8bebd1302ebc12e67ceb30fc7dd698ec969414b6fa43b30c3f14ac9b1e72c41",
+    "wheels/wheel-0.48.0-py3-none-any.whl": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab"
+  }
+}

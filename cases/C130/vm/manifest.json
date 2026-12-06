@@ -1,0 +1,22 @@
+{
+  "case_id": "C130",
+  "project": "xyproto/algernon",
+  "fixed_commit": "a94f4e37831073fe9872e6f4510d5ac16f4aa7da",
+  "base_commit": "9fc3f99421e82e6dc1a293312876a98b7bfb4cef",
+  "source_url": "https://github.com/xyproto/algernon/tree/a94f4e37831073fe9872e6f4510d5ac16f4aa7da",
+  "dependencies_sha256": "e9c912b6e7efab8ccb4ca5f155dd97ae704a52b0bd1fe1725fdb87457116232d",
+  "scope": "Offline Go 1.26 vendored compilation and embedded BoltDB case-insensitive authorization verification of algernon on Debian amd64",
+  "case_platform": "跨平台（大小写不敏感路径校验）",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave2-v7",
+    "name": "C130.tar",
+    "sha256": "49a6c1ef28206a41682718a30afe3289938497549c333ffcbfecd66e4f457ca2",
+    "size": 66805760
+  }
+}

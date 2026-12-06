@@ -1,0 +1,19 @@
+{
+  "case_id": "C122",
+  "fixed_commit": "a8c93210536815fac607ed236a085f19219978bb",
+  "scope": "Offline Rust 1.100 Cargo compilation and real Linux O_NOFOLLOW trailing-slash symlink verification of cap-primitives on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "53b976afa2f75dfc476261d14e3fbae518337d0619b71155e16d2666aad91e00",
+  "dependencies_sha256": "4bf37763d7ebf9e530a31124cbd350565ec6ff7af2d9cd27720218deb9fa84bd",
+  "recipe_sha256": "18e3be04811713594e18195db0b2a4bca3e08bc4b63a41d6244e25e34f4dd266",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "c2ea943aa647203c721c7f4ebd03d91caefca6670ec07df43215e38fc2aa8e19"
+}

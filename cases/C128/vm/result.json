@@ -1,0 +1,19 @@
+{
+  "case_id": "C128",
+  "fixed_commit": "847d08bdd135e5c3659f2e6dea2f0cd36617af9b",
+  "scope": "Offline Go 1.26 compilation and real Linux BasePathFs escaping-symlink verification of filebrowser on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "17b0946b2b4281a88893cae3c2f88d611bd75aad74f5b934717804e1bfb49b73",
+  "dependencies_sha256": "f3f849d095f60e194c61792999a834645e77e50693f31be820105a397c4f1fc1",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "bbeee245ba46bc2bc51f2007046017078fc8a4f0510dd5024cf6478370e900d6"
+}

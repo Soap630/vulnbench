@@ -1,0 +1,62 @@
+{
+  "case_id": "C122",
+  "group": 40,
+  "title": "修复 cap-primitives 手动路径解析中尾部斜杠绕过 O_NOFOLLOW 的问题",
+  "description": "在 `cap-primitives` 的手动安全打开路径实现中，避免向底层 `open_unchecked(..., O_NOFOLLOW)` 传入带尾部 `/` 的末段路径，防止操作系统忽略 `O_NOFOLLOW` 跟随符号链接逃逸目录沙箱。",
+  "repo": "bytecodealliance/cap-std",
+  "upstream_repo": "bytecodealliance/cap-std",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Rust 文件系统沙箱与 POSIX `openat`/`O_NOFOLLOW` 系统调用",
+  "verification_scope": "离线编译 `cap-primitives` Crate 并在真实 Linux 文件系统创建指向沙箱外的符号链接，验证带尾部斜杠的打开请求在修前逃逸、修后被拒绝。",
+  "identifiers": [
+    "GHSA-hp8f-xmx4-4qrg"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/cap-std/pull/419",
+    "https://github.com/bytecodealliance/cap-std/commit/a8c93210536815fac607ed236a085f19219978bb"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "b06b76fc5fb287ef9dc86a48b40018032684725f",
+  "fixed_commit": "a8c93210536815fac607ed236a085f19219978bb",
+  "upstream_commit_subject": "Fix trailing-slash behavior with `O_NOFOLLOW`. (#419)",
+  "files": {
+    "base": {
+      "cap-primitives/src/fs/manually/open.rs": {
+        "git_blob": "0bda7514b54ce1e6f5533cc5eceebb640936e76d",
+        "sha256": "55d02a7d7a003bbb49f181d587de8f76955df18a721e07b30582f3d1ab34030a"
+      }
+    },
+    "fixed": {
+      "cap-primitives/src/fs/manually/open.rs": {
+        "git_blob": "20a4b546d1047cc990a04f3785f551a564792f2b",
+        "sha256": "6758dd4360bf6f7bba955e4787b374bde4e4f5b5264342322961b05a20c863fc"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE-APACHE",
+    "LICENSE-Apache-2.0_WITH_LLVM-exception",
+    "LICENSE-MIT"
+  ],
+  "license_sources": {
+    "LICENSE-APACHE": {
+      "path": "LICENSE-APACHE",
+      "base_git_blob": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "LICENSE-Apache-2.0_WITH_LLVM-exception": {
+      "path": "LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "LICENSE-MIT": {
+      "path": "LICENSE-MIT",
+      "base_git_blob": "31aa79387f27e730e33d871925e152e35e428031",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

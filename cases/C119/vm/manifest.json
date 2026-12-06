@@ -1,0 +1,22 @@
+{
+  "case_id": "C119",
+  "project": "patriksimek/vm2",
+  "fixed_commit": "aa146a77f859325e079f3bfbfe6d8309af483daa",
+  "base_commit": "315786904c416be68ff2517b86fb9d71fa6761db",
+  "source_url": "https://github.com/patriksimek/vm2/tree/aa146a77f859325e079f3bfbfe6d8309af483daa",
+  "dependencies_sha256": "db913d28df626151f4a58157d06bcefcdaf9f9668ade4bbaef19796cfab7404d",
+  "scope": "Offline Node.js packaging and NodeVM builtin/node-prefix isolation verification of vm2 on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C119.tar",
+    "sha256": "16a6f09a430e534dafb0d1814b62274e6a99fa70d5b4ccb9d15eb868b06b6038",
+    "size": 4515840
+  }
+}

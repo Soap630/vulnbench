@@ -1,0 +1,22 @@
+{
+  "case_id": "C124",
+  "project": "rust-openssl/rust-openssl",
+  "fixed_commit": "1d109020d98fff2fb2e45c39a373af3dff99b24c",
+  "base_commit": "5af6895c907773699f37f583f409b862284062b1",
+  "source_url": "https://github.com/rust-openssl/rust-openssl/tree/1d109020d98fff2fb2e45c39a373af3dff99b24c",
+  "dependencies_sha256": "f4d116108a3cf8762004216edb2c0e8beb10f12305f015ba04cf734cf081ed24",
+  "scope": "Offline Rust 1.100 Cargo compilation against Debian libssl and PSK/cookie callback bounds verification of rust-openssl on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C124.tar",
+    "sha256": "2ce4133fb7774f3874e1f0c39d904d73fc6f15ba200f1291bb40d87463b27d97",
+    "size": 38164480
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "C127",
+  "group": 341,
+  "title": "收紧 Wails 来源校验器通配符正则以防止域名后缀与边界绕过",
+  "description": "在 Wails v2 的 `OriginValidator` 中，使用全串锚定（`\\A...\\z`）并仅在完整主机/端口组件边界展开 `*` 通配符（禁止跨 `.`、`:`、`/`、`@`），阻止 `https://myapp.com*.evil.com` 等来源绕过。",
+  "repo": "wailsapp/wails",
+  "upstream_repo": "wailsapp/wails",
+  "category": "两者兼具",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "通信与网页原生桥",
+  "platform": "Linux",
+  "interaction": "WebView 来源策略与 Go 后端边界",
+  "verification_scope": "离线编译 `v2/internal/frontend/originvalidator` 包并运行真实 Go 测试，验证合法通配子域/端口放行、后缀拼接与跨组件/userinfo 伪造来源被拦截。",
+  "identifiers": [
+    "CVE-2026-34157",
+    "GHSA-47hv-j4px-h3c9"
+  ],
+  "sources": [
+    "https://github.com/wailsapp/wails/security/advisories/GHSA-47hv-j4px-h3c9",
+    "https://github.com/wailsapp/wails/commit/bcc5941b72fdab6a13942b58871a2696faa85b81"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "279c2e3f28086af7f5f188cb43c4fedf664afc25",
+  "fixed_commit": "bcc5941b72fdab6a13942b58871a2696faa85b81",
+  "upstream_commit_subject": "fix(v2): prevent origin bypass via suffix match in wildcardPatternToRegex (#5074)",
+  "files": {
+    "base": {
+      "v2/internal/frontend/originvalidator/originValidator.go": {
+        "git_blob": "fd416f94571ba9d89fd4ce7d60473ad3cceadaee",
+        "sha256": "bf06876d916f0583ba207a1ea49737f9518853c687c56ea57ca7076ebf718e0e"
+      }
+    },
+    "fixed": {
+      "v2/internal/frontend/originvalidator/originValidator.go": {
+        "git_blob": "7b9e3af385440aa65df70fa82f00acb85fa5e7c3",
+        "sha256": "9934140bbebbb998350379874f6b12f86c037e6a7ab43c77dce4c31bf42c5ed1"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "28f2a3683c3a98f8a157a2151af3ebab2e1ff6a8",
+      "sha256": "cede95c28e6e9d67d1c1e49e8ba3c20250c7d4080c3faca1579b6732327ae40d"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

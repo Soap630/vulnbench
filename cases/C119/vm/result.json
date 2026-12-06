@@ -1,0 +1,19 @@
+{
+  "case_id": "C119",
+  "fixed_commit": "aa146a77f859325e079f3bfbfe6d8309af483daa",
+  "scope": "Offline Node.js packaging and NodeVM builtin/node-prefix isolation verification of vm2 on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "ccc71efab8187dcc189d6ad1c1fbcfb775014bcf875f237dcba1e892acc96aaa",
+  "dependencies_sha256": "db913d28df626151f4a58157d06bcefcdaf9f9668ade4bbaef19796cfab7404d",
+  "recipe_sha256": "b39de470478936bc0b8dde49254d4bf8f15d846b349b2ab59edb81da6e69ba59",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "696d7aec082bdd497ef574365b28a1519656f0a4e13c0ba922eae72db7fa106d"
+}

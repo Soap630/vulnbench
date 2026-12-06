@@ -1,0 +1,67 @@
+{
+  "case_id": "C135",
+  "group": 329,
+  "title": "阻断 Groovy 沙箱中绕过白名单检查的构造器调用",
+  "description": "在 Jenkins Script Security Plugin 的 `GroovyCallSiteSelector` 与白名单/黑名单配置中修复构造器解析与 `GroovyInterceptable` 处理，防止未授权构造器调用绕过 Groovy 沙箱。",
+  "repo": "jenkinsci/script-security-plugin",
+  "upstream_repo": "jenkinsci/script-security-plugin",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "JVM 与 Groovy 动态脚本沙箱边界",
+  "verification_scope": "离线编译 Script Security Plugin 并在真实 JVM + Groovy 沙箱中执行正常脚本与构造器绕过 PoC，验证绕过被拦截且合法脚本正常执行。",
+  "identifiers": [
+    "GHSA-qvhf-3567-pc4v",
+    "CVE-2020-2135"
+  ],
+  "sources": [
+    "https://github.com/jenkinsci/script-security-plugin/commit/5b1969e0bdf5cde04a165b847144756b28495788",
+    "https://github.com/jenkinsci/script-security-plugin/blob/5b1969e0bdf5cde04a165b847144756b28495788/src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovyCallSiteSelector.java#L151"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "5b743b0af16b1d091896c47291795439c8472fbb",
+  "fixed_commit": "5b1969e0bdf5cde04a165b847144756b28495788",
+  "upstream_commit_subject": "[SECURITY-1754] Prevent unsandboxed constructor invocation and handle GroovyInterceptable correctly",
+  "files": {
+    "base": {
+      "src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovyCallSiteSelector.java": {
+        "git_blob": "70c97519a7f4f869bef979bd3501caaef2575141",
+        "sha256": "018903cacecf7413e33182abc85383acab11c243963942cd995bb34aaa812b90"
+      },
+      "src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/whitelists/StaticWhitelist.java": {
+        "git_blob": "78d633e45aa840f6ea960f09dc35971cf825493e",
+        "sha256": "a34e97ed535ac8bb92bdd123553393a670d20b5ccddc3725e0236de5c298b380"
+      },
+      "src/main/resources/org/jenkinsci/plugins/scriptsecurity/sandbox/whitelists/blacklist": {
+        "git_blob": "2fd03799d84e9d3f2ebdada0c49f0d0b357a284a",
+        "sha256": "a2e26c72494fce1009efba99a24a93a9cea32a453f10dd43f17489cd1396770d"
+      }
+    },
+    "fixed": {
+      "src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/groovy/GroovyCallSiteSelector.java": {
+        "git_blob": "271afcb2769bbd058e4314740c09184757d27ca1",
+        "sha256": "6ca14a0ff2708b8bc3d157dcf8cb9e24c3aae6576653e12d4bdd24c0e7ce1b77"
+      },
+      "src/main/java/org/jenkinsci/plugins/scriptsecurity/sandbox/whitelists/StaticWhitelist.java": {
+        "git_blob": "970c9842b8eab8532a19f0a7a490553261125a20",
+        "sha256": "5d94e2b3c13ca7075c3f59f700a5817543d086c9928dca4c6093bd0943e9d12e"
+      },
+      "src/main/resources/org/jenkinsci/plugins/scriptsecurity/sandbox/whitelists/blacklist": {
+        "git_blob": "f792394adfe5a826655abe8187830124b57e1a2e",
+        "sha256": "b5c4c497c8e5436f0d4db785b896d4d1a7aba1471a797c2a0419171d5b2fc661"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE-pom.xml"
+  ],
+  "license_sources": {
+    "LICENSE-pom.xml": {
+      "path": "pom.xml",
+      "base_git_blob": "574ef49950a4aefcf0c125a70c31353a605abc91",
+      "sha256": "aa928c8216c6224d1ff1a9841630e1834a6242cb89aa3d33f5c150ca05585bcb"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

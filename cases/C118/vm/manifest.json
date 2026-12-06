@@ -1,0 +1,22 @@
+{
+  "case_id": "C118",
+  "project": "isaacs/node-tar",
+  "fixed_commit": "f48b5fa3b7985ddab96dc0f2125a4ffc9911b6ad",
+  "base_commit": "97cff15d3539a37a4095eb3d287147d9d77c2dc3",
+  "source_url": "https://github.com/isaacs/node-tar/tree/f48b5fa3b7985ddab96dc0f2125a4ffc9911b6ad",
+  "dependencies_sha256": "672dc74b5459bc11c8aafdf6b20e22b2e731dd15744d837a3281f4e6d2170bb7",
+  "scope": "Offline TypeScript/Node.js full build and drive-relative symlink escape verification of node-tar on Debian amd64",
+  "case_platform": "跨平台（Linux/Windows 路径解析）",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C118.tar",
+    "sha256": "156e9abe05ca60b3339b6a527b3c80c474b8e328e81109d008ea857f5c820e28",
+    "size": 34160640
+  }
+}

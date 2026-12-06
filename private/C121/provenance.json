@@ -1,0 +1,51 @@
+{
+  "case_id": "C121",
+  "group": 20,
+  "title": "校验应用数据接口的 appid 与最终文件路径边界",
+  "description": "在 Signal K Server 的 `applicationData` 接口中，拒绝包含反斜杠的 `appid`，并在拼接配置文件路径后校验其规范化绝对路径位于 `configPath` 目录之内。",
+  "repo": "SignalK/signalk-server",
+  "upstream_repo": "SignalK/signalk-server",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "跨平台（Linux/Windows 路径分隔符）",
+  "interaction": "—",
+  "verification_scope": "离线转译生产模块并在真实 Node.js + 临时配置目录中注册路由，验证正常应用数据读写正常且包含反斜杠或路径穿越的请求被拒绝。",
+  "identifiers": [
+    "CVE-2026-25228",
+    "GHSA-vrhw-v2hw-jffx"
+  ],
+  "sources": [
+    "https://github.com/SignalK/signalk-server/security/advisories/GHSA-vrhw-v2hw-jffx",
+    "https://github.com/SignalK/signalk-server/commit/9bcf61c8fe2cb8a40998b913a02fb64dff9e86c7"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "1069a9ae8abdd92c9bf3f5abe352e496018114e5",
+  "fixed_commit": "9bcf61c8fe2cb8a40998b913a02fb64dff9e86c7",
+  "upstream_commit_subject": "fix(applicationData): sanitize applicationData paths",
+  "files": {
+    "base": {
+      "src/interfaces/applicationData.js": {
+        "git_blob": "ea59db81df30cc518205130e42cec7f98a990e4f",
+        "sha256": "bbbb13a29fb07cc5b87ed94a8b24bdf94c90b8978394b01a7ef9583d7fb5cc46"
+      }
+    },
+    "fixed": {
+      "src/interfaces/applicationData.js": {
+        "git_blob": "69b71d0708ca74fe6e21c4a46656d074998dba4e",
+        "sha256": "d6abc0385f2a08157f8c13e1ed3a1f43b0545ceb2050fa95cd80fbcb487344a2"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "2bb9ad240fa04c8cf706a4901c4807878e90c2dc",
+      "sha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

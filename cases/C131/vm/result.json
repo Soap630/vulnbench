@@ -1,0 +1,19 @@
+{
+  "case_id": "C131",
+  "fixed_commit": "ef659d77ffb6f8f69df9b1833879cdbe79b10cb8",
+  "scope": "Offline Node.js packaging and auto-updater IPC format/redirect allowlist verification of streambert on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "74934e267dcf6134073906518c8694587b0b3ba501b3d0e3aff84c02edc74368",
+  "dependencies_sha256": "bbbcdf319ee5ea995c51cdad7a6c48fe685b09f99fb67ae6404a8781375369e7",
+  "recipe_sha256": "b39de470478936bc0b8dde49254d4bf8f15d846b349b2ab59edb81da6e69ba59",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "142a037860f76fea3d791cbffe3753d1ecc988a2eecd798b7a51e46a4e8336cb"
+}

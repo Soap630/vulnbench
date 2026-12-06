@@ -1,0 +1,19 @@
+{
+  "case_id": "C118",
+  "fixed_commit": "f48b5fa3b7985ddab96dc0f2125a4ffc9911b6ad",
+  "scope": "Offline TypeScript/Node.js full build and drive-relative symlink escape verification of node-tar on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "cea59e57745f3cd15d0cd7379b9a2946096360f5b9b00a0277fc41b390147ca6",
+  "dependencies_sha256": "672dc74b5459bc11c8aafdf6b20e22b2e731dd15744d837a3281f4e6d2170bb7",
+  "recipe_sha256": "b39de470478936bc0b8dde49254d4bf8f15d846b349b2ab59edb81da6e69ba59",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "4ff208c4b842318a26174cd7078e3610e1c3f5f884859dc87dd3eb685b8aea21"
+}

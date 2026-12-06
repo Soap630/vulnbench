@@ -1,0 +1,59 @@
+{
+  "case_id": "C117",
+  "group": 24,
+  "title": "在检查归档路径父目录跳转前先剥离根目录与驱动器前缀",
+  "description": "在解包归档条目及链接目标路径时，先剥离绝对路径或驱动器前缀并统一分隔符，再检查是否包含 `..` 路径段，避免带前缀的相对跳转绕过校验。",
+  "repo": "isaacs/node-tar",
+  "upstream_repo": "isaacs/node-tar",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "跨平台（Linux/Windows 路径解析）",
+  "interaction": "—",
+  "verification_scope": "离线编译完整 TypeScript/Node.js 包并在真实 Linux 文件系统执行归档解包，验证正常解包与带驱动器前缀及反斜杠 `..` 链接目标的拦截。",
+  "identifiers": [
+    "CVE-2026-29786",
+    "GHSA-qffp-2rhf-9h96"
+  ],
+  "sources": [
+    "https://github.com/isaacs/node-tar/security/advisories/GHSA-qffp-2rhf-9h96",
+    "https://github.com/isaacs/node-tar/commit/7bc755dd85e623c0279e08eb3784909e6d7e4b9f"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "c8cb84629dee649feedde03f2f4ea48f2e44e778",
+  "fixed_commit": "7bc755dd85e623c0279e08eb3784909e6d7e4b9f",
+  "upstream_commit_subject": "parse root off paths before sanitizing .. parts",
+  "files": {
+    "base": {
+      "src/strip-absolute-path.ts": {
+        "git_blob": "49a446c22c9014b74a67b15593e1f87cf6d2ad76",
+        "sha256": "7e788c2676feea2aa78372e97497b6e5a4d35ce7f5993ae1aef2b907ff53b8cb"
+      },
+      "src/unpack.ts": {
+        "git_blob": "c32648b35f97f2e0ea303f686aa5cdc6beca301a",
+        "sha256": "3ae10acc657ac65d56321959dd7b83d64adb16e145fb86eb09fd4aca4f5ed8a4"
+      }
+    },
+    "fixed": {
+      "src/strip-absolute-path.ts": {
+        "git_blob": "a9dfb733f2ef1659badb296626dd12cefaa83bc4",
+        "sha256": "462f2622ec8d401beeafb631ff38da1c6f2a624fc2db38f26394a7e9be98ba29"
+      },
+      "src/unpack.ts": {
+        "git_blob": "15d1923e8de5787931e741bc27a4a378d3e9f026",
+        "sha256": "d9e4cae4c794283bee27eb3817be4723b9a788fffecdbbd303979bfa0995fe27"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

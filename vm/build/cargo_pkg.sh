@@ -4,6 +4,7 @@ export CARGO_TARGET_DIR=/build/cargo-target
 export CARGO_NET_OFFLINE=true
 export CARGO_BUILD_JOBS=2
 export CARGO_INCREMENTAL=0
+export RUSTFLAGS="${RUSTFLAGS:-} -A dangerous_implicit_autorefs"
 mkdir -p "$CARGO_HOME" "$CARGO_TARGET_DIR" /build/output
 
 if test -f /build/vendor.tar.gz; then

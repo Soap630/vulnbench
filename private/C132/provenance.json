@@ -1,0 +1,51 @@
+{
+  "case_id": "C132",
+  "group": 148,
+  "title": "加固字幕 ZIP 解压大小上限与 IPC 字幕路径校验",
+  "description": "在 Streambert 字幕 IPC 模块中限制 ZIP 解压输出大小防止 ZIP 炸弹，并在解压与读取/删除路径处理中强化文件名清理与目录边界校验。",
+  "repo": "truelockmc/streambert",
+  "upstream_repo": "truelockmc/streambert",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 主进程 IPC 与本地文件系统",
+  "verification_scope": "离线打包 Streambert 并在真实 Linux Node.js 环境测试超大压缩/存储字幕 ZIP 及非法路径，验证超限 ZIP 与越界路径被拒绝且正常字幕解压通过。",
+  "identifiers": [
+    "CVE-2026-52872",
+    "GHSA-v74h-2468-rxhh"
+  ],
+  "sources": [
+    "https://github.com/truelockmc/streambert/security/advisories/GHSA-v74h-2468-rxhh",
+    "https://github.com/truelockmc/streambert/commit/9ef8832da4e06334c26e276efc16c582312c243a"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "b17a7c0e9305954a8787efb5917a5d36a386b38b",
+  "fixed_commit": "9ef8832da4e06334c26e276efc16c582312c243a",
+  "upstream_commit_subject": "fix(subtitles): harden ZIP extraction and IPC path handling",
+  "files": {
+    "base": {
+      "src/ipc/subtitles.js": {
+        "git_blob": "430bad06d2de59b1383fd3294842016afc0b3fa8",
+        "sha256": "1e912bc99a445acc721728abb5aaa80d5776baa4a6d3a2cb7208784a131a189a"
+      }
+    },
+    "fixed": {
+      "src/ipc/subtitles.js": {
+        "git_blob": "f489dd32c5368cf838c930e2f659f48e74d538bf",
+        "sha256": "ac0106184412ad39bf90be86e8d2e04d6be77a407fa2dcbd93430a036fe53fb6"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C126",
+  "fixed_commit": "5352d7e16cf92f4350a2f8d806c4b80b626b5c5a",
+  "scope": "Offline Go 1.26 compilation and real Linux shell runtime command-injection verification of nuclio on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "9b85dba47c36ba52b3a716c3964425a3fdb45da9ea4a1ebb77629f17a240df8e",
+  "dependencies_sha256": "5083a03750d2606daef7f7af22bf3c355a2b178914314d81d20252d0f5a70519",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "f1ac824ea850ccafc036aafeeb2465192ba77e64e246d9850c0e348ef4e50793"
+}

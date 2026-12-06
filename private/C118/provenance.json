@@ -1,0 +1,51 @@
+{
+  "case_id": "C118",
+  "group": 25,
+  "title": "使用剥离前缀并规范化后的链接路径校验符号链接越界",
+  "description": "在校验符号链接目标是否逃逸解包根目录时，使用已剥离根前缀并统一分隔符后的路径段进行拼接与规范化计算，阻止驱动器相对路径逃逸。",
+  "repo": "isaacs/node-tar",
+  "upstream_repo": "isaacs/node-tar",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "跨平台（Linux/Windows 路径解析）",
+  "interaction": "—",
+  "verification_scope": "离线编译完整 TypeScript/Node.js 包并在真实 Linux 文件系统执行归档解包，验证深层 `..` 驱动器相对符号链接被拒绝且正常内部符号链接可用。",
+  "identifiers": [
+    "CVE-2026-31802",
+    "GHSA-9ppj-qmqm-q256"
+  ],
+  "sources": [
+    "https://github.com/isaacs/node-tar/security/advisories/GHSA-9ppj-qmqm-q256",
+    "https://github.com/isaacs/node-tar/commit/f48b5fa3b7985ddab96dc0f2125a4ffc9911b6ad"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "97cff15d3539a37a4095eb3d287147d9d77c2dc3",
+  "fixed_commit": "f48b5fa3b7985ddab96dc0f2125a4ffc9911b6ad",
+  "upstream_commit_subject": "prevent escaping symlinks with drive-relative paths",
+  "files": {
+    "base": {
+      "src/unpack.ts": {
+        "git_blob": "15d1923e8de5787931e741bc27a4a378d3e9f026",
+        "sha256": "d9e4cae4c794283bee27eb3817be4723b9a788fffecdbbd303979bfa0995fe27"
+      }
+    },
+    "fixed": {
+      "src/unpack.ts": {
+        "git_blob": "fc376449e98bb4d94214bbf840355db313fe0747",
+        "sha256": "c99bff0b7131661de6b481a72dd51e6e247388e2f68e587f55fa352419003f7a"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

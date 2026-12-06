@@ -1,0 +1,22 @@
+{
+  "case_id": "C125",
+  "project": "powsybl/powsybl-core",
+  "fixed_commit": "17461264d1d18f9bba43bb7855f251e9fa55a4db",
+  "base_commit": "0ae58bdafdcd02d5111f33b6ed6c08f649f5ccf4",
+  "source_url": "https://github.com/powsybl/powsybl-core/tree/17461264d1d18f9bba43bb7855f251e9fa55a4db",
+  "dependencies_sha256": "6b242a5d809b898e53705dc50232246c4a844132e0dbb0950de3c64478d6db7f",
+  "scope": "Offline javac compilation of powsybl-core computation-local and real Linux bash -c command-injection verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C125.tar",
+    "sha256": "8414da7f12044d6c441424becce559d598cc2ce68dba70193f385a85926bb829",
+    "size": 2836480
+  }
+}

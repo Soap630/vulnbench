@@ -1,0 +1,19 @@
+{
+  "case_id": "C137",
+  "fixed_commit": "89e08c40fe6b2ea13502627625522e215a7645ed",
+  "scope": "Offline Rust 1.100 Cargo compilation and Component Model push_flags bit-bounds verification of wasmtime on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "6bc4b3412166d4a9e5f00f3532c082613dbf15b39efd0f7b1f6d1c014cab045a",
+  "dependencies_sha256": "e52cfd7db693d8f429c87a4a15286defc7f22fb2690dde911b8ec11bb1c47491",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "717d17859f22e16bf262ae947ac7b76958da2269ae84561845fd5a85ec0d9056"
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C125",
+  "fixed_commit": "17461264d1d18f9bba43bb7855f251e9fa55a4db",
+  "scope": "Offline javac compilation of powsybl-core computation-local and real Linux bash -c command-injection verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "c3889bdf19408b6e2c5f7b77d99e2fd6d3c30cb4b85127b770f824fa2ae7fbca",
+  "dependencies_sha256": "6b242a5d809b898e53705dc50232246c4a844132e0dbb0950de3c64478d6db7f",
+  "recipe_sha256": "32ead7ebc3d4ff98c0cddf9131bafc6a0905d4d209e64618d0bc1d45ccad97c5",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "89053f72ec0a974eb3d339985352b850db200f76a7fe3b1f37dff17eb8440770"
+}

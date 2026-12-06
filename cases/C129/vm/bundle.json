@@ -1,0 +1,8 @@
+{
+  "case_id": "C129",
+  "fixed_commit": "4c53044f62ba3e0921b6283e8ae37f7039c23643",
+  "files": {
+    "Cargo.lock": "495ebba1c9fb71edc81303dcd3ce431cb8d0409fa4d09e4205faf8d675606119",
+    "cargo-config.toml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

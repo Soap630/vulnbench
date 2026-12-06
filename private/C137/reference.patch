@@ -1,0 +1,13 @@
+diff --git a/crates/wasmtime/src/runtime/component/values.rs b/crates/wasmtime/src/runtime/component/values.rs
+index ec008f9a55d4..4fb61344bf3d 100644
+--- a/crates/wasmtime/src/runtime/component/values.rs
++++ b/crates/wasmtime/src/runtime/component/values.rs
+@@ -917,7 +917,7 @@ fn lower_list<T>(
+ }
+ 
+ fn push_flags(ty: &TypeFlags, flags: &mut Vec<String>, mut offset: u32, mut bits: u32) {
+-    while bits > 0 {
++    while bits > 0 && usize::try_from(offset).unwrap() < ty.names.len() {
+         if bits & 1 != 0 {
+             flags.push(ty.names[offset as usize].clone());
+         }

@@ -1,0 +1,22 @@
+{
+  "case_id": "C131",
+  "project": "truelockmc/streambert",
+  "fixed_commit": "ef659d77ffb6f8f69df9b1833879cdbe79b10cb8",
+  "base_commit": "d13f58512bb405e78035b1f584576fde5e5490f7",
+  "source_url": "https://github.com/truelockmc/streambert/tree/ef659d77ffb6f8f69df9b1833879cdbe79b10cb8",
+  "dependencies_sha256": "bbbcdf319ee5ea995c51cdad7a6c48fe685b09f99fb67ae6404a8781375369e7",
+  "scope": "Offline Node.js packaging and auto-updater IPC format/redirect allowlist verification of streambert on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave2-v7",
+    "name": "C131.tar",
+    "sha256": "03f6f77ff5418fe554e526707813cabe54c994b61ae3476bacdd521a07e65e2f",
+    "size": 10240
+  }
+}

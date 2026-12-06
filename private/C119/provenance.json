@@ -1,0 +1,59 @@
+{
+  "case_id": "C119",
+  "group": 39,
+  "title": "限制 NodeVM 沙箱中危险内置模块成员与重复 node: 前缀解析",
+  "description": "在 vm2 NodeVM 沙箱加载内置模块时，禁止重复 `node:` 前缀绕过模块策略，并对暴露给沙箱的内置模块中具有宿主进程权限的危险成员进行隔离或禁用。",
+  "repo": "patriksimek/vm2",
+  "upstream_repo": "patriksimek/vm2",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "JavaScript 沙箱与 Node.js 宿主内置模块边界",
+  "verification_scope": "离线打包完整 vm2 包并在真实 Node.js 运行时创建 NodeVM，验证重复 `node:node:` 前缀与危险内置成员被拦截，同时普通内置模块功能正常。",
+  "identifiers": [
+    "CVE-2026-92939",
+    "GHSA-46pr-c5wc-xffx"
+  ],
+  "sources": [
+    "https://github.com/patriksimek/vm2/security/advisories/GHSA-46pr-c5wc-xffx",
+    "https://github.com/patriksimek/vm2/commit/aa146a77f859325e079f3bfbfe6d8309af483daa"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "315786904c416be68ff2517b86fb9d71fa6761db",
+  "fixed_commit": "aa146a77f859325e079f3bfbfe6d8309af483daa",
+  "upstream_commit_subject": "fix(GHSA-46pr-c5wc-xffx, GHSA-6w8r-xxw2-g3hx, GHSA-98xx-8mx4-x7cm, GHSA-h85j-hv3c-qfgq): neutralize dangerous builtin members surviving the read-only wrap",
+  "files": {
+    "base": {
+      "lib/builtin.js": {
+        "git_blob": "1fb7b9e0a2d4a561be72b1b28d67d39bd1eb9fff",
+        "sha256": "e7e95cc00da82b17b35791b1133bdfa7c53dabe67a7bbb77a3e90bc027c72dda"
+      },
+      "lib/setup-node-sandbox.js": {
+        "git_blob": "490267f141e8ecda4a8e73ad80acf7d7bda6c7c7",
+        "sha256": "645e787a1db4b519f4b6d68f498785262b851ed11b4516909844cf4db940420c"
+      }
+    },
+    "fixed": {
+      "lib/builtin.js": {
+        "git_blob": "042de34f6cd4774acee60535b3fcd99016a16024",
+        "sha256": "5464ecd848f6006b9847a13d0f115c4cd87e14837cad34ca5c4dbc72a71482e1"
+      },
+      "lib/setup-node-sandbox.js": {
+        "git_blob": "0c7f77694fa6d65fe41fefa66c3b8996b8deef58",
+        "sha256": "d3b451ad67ec33d214be22cc9606e6ce65b2d38ea141639e4daf0ff449028e52"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "b6bae950f8e00e30c8ebc158c9963e955c52a217",
+      "sha256": "e325ac4bbebba34d3461267f44d85852cade58d3a53a4c21fd5880452a98f925"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

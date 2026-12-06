@@ -59,6 +59,16 @@
       "tag": "vm-deps-tier1-tauri-wasmtime-v5",
       "repository": "https://github.com/Soap630/vulnbench.git",
       "asset_commit": "da47a1e324d1eac4188988f1e6ed11b52b650469"
+    },
+    "vm-deps-tier1-wave1-v6": {
+      "tag": "vm-deps-tier1-wave1-v6",
+      "repository": "https://github.com/Soap630/vulnbench.git",
+      "asset_commit": "36b2c6bc8294f44b1e8653f2ba86386a9a2443e3"
+    },
+    "vm-deps-tier1-wave2-v7": {
+      "tag": "vm-deps-tier1-wave2-v7",
+      "repository": "https://github.com/Soap630/vulnbench.git",
+      "asset_commit": "bdc33a565d0a528af12c1395bca42a280b0dfb46"
     }
   }
 }

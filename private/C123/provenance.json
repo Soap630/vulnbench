@@ -1,0 +1,57 @@
+{
+  "case_id": "C123",
+  "group": 160,
+  "title": "在执行器压入调用参数前预留值栈容量以防止溢出崩溃",
+  "description": "在 `wasmi` 执行器向值栈压入函数调用参数或宿主函数返回值前，先调用 `self.stack.values.reserve(...)` 检查并预留值栈空间，避免超出栈上限时触发进程 panic。",
+  "repo": "wasmi-labs/wasmi",
+  "upstream_repo": "wasmi-labs/wasmi",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Rust 宿主与 WebAssembly 执行引擎值栈边界",
+  "verification_scope": "离线编译 `wasmi` Crate 并真实运行 Wasm 模块与带小值栈限制的 `Config`，验证大参数调用在修前触发 panic、修后返回可捕获的栈溢出错误且正常调用通过。",
+  "identifiers": [
+    "CVE-2024-28123",
+    "GHSA-75jp-vq8x-h4cq"
+  ],
+  "sources": [
+    "https://github.com/wasmi-labs/wasmi/security/advisories/GHSA-75jp-vq8x-h4cq",
+    "https://github.com/wasmi-labs/wasmi/commit/f7b3200e9f3dc9e2cbca966cb255c228453c792f"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "983ef37b3e2acf38a898e191c9bbbd2bc2c05da7",
+  "fixed_commit": "f7b3200e9f3dc9e2cbca966cb255c228453c792f",
+  "upstream_commit_subject": "fix bug in wasmi executor",
+  "files": {
+    "base": {
+      "crates/wasmi/src/engine/mod.rs": {
+        "git_blob": "ec0adecacd50ffc855ac5b97b7936d61afa3a3de",
+        "sha256": "914629c59ad0281b3402316a5c0d5cbba93c70ecc25086f9f4ca6833e5fd7230"
+      }
+    },
+    "fixed": {
+      "crates/wasmi/src/engine/mod.rs": {
+        "git_blob": "e870f0129d7624c336653783771b7a0a87872b42",
+        "sha256": "b7d19a91c1541de752de1c928a98f2ba45415762463026ba55d7ae36520842ff"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE-APACHE",
+    "LICENSE-MIT"
+  ],
+  "license_sources": {
+    "LICENSE-APACHE": {
+      "path": "LICENSE-APACHE",
+      "base_git_blob": "feac95f92397c7b5698e7258907d29fe400eb98b",
+      "sha256": "3d118918fc831c13ea55d6a92f80a4c5ee06cd45fb8ca64ba6e87212f8641cef"
+    },
+    "LICENSE-MIT": {
+      "path": "LICENSE-MIT",
+      "base_git_blob": "3c94bf856010dbf1c82a8a37cf35cb48dc338a63",
+      "sha256": "aad39b911044a685b258fe50edb168596ad7172c225fdb8229f9f853eeed45ca"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

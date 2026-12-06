@@ -20,6 +20,9 @@ import vm_eval
 from tools import fetch_base_source, fetch_vm_build
 
 SUITES = {
+    "tier1-linux-84": list(vm_eval.PUBLISHED_TIER1_LINUX_84),
+    "l1-36": list(vm_eval.PUBLISHED_TIER1_L1_36),
+    "l2-48": list(vm_eval.PUBLISHED_TIER1_L2_48),
     "tier1-linux-62": list(vm_eval.PUBLISHED_TIER1_LINUX_62),
     "l1-26": list(vm_eval.PUBLISHED_TIER1_L1_26),
     "l2-36": list(vm_eval.PUBLISHED_TIER1_L2_36),
@@ -462,8 +465,8 @@ def build_parser():
     parser.add_argument(
         "--suite",
         choices=sorted(SUITES),
-        default="tier1-linux-62",
-        help="Predefined verified case suite (default: tier1-linux-62; also l1-26, l2-36, tier1-l1l2-36, l1-24, l2-12, published-15)",
+        default="tier1-linux-84",
+        help="Predefined verified case suite (default: tier1-linux-84; also l1-36, l2-48, tier1-linux-62, l1-26, l2-36, tier1-l1l2-36, l1-24, l2-12, published-15)",
     )
     parser.add_argument(
         "--cases",

@@ -148,6 +148,14 @@ def normalize_tarball(raw_tar, out_tar_gz, case_id, root=ROOT, repo=None, base_c
                         if member.mode & 0o111:
                             target.chmod(0o755)
                 elif member.issym():
+                    link_target = Path(member.linkname)
+                    if link_target.is_absolute():
+                        continue
+                    try:
+                        resolved_link = (target.parent / link_target).resolve()
+                        resolved_link.relative_to(stage.resolve())
+                    except ValueError:
+                        continue
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.symlink_to(member.linkname)
 

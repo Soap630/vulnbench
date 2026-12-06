@@ -1,0 +1,22 @@
+{
+  "case_id": "C129",
+  "project": "comex/rust-shlex",
+  "fixed_commit": "4c53044f62ba3e0921b6283e8ae37f7039c23643",
+  "base_commit": "fde8a71f70e6464f18f56fba5b276101c50c87fe",
+  "source_url": "https://github.com/comex/rust-shlex/tree/4c53044f62ba3e0921b6283e8ae37f7039c23643",
+  "dependencies_sha256": "5c497ecd92afa003ab52b27c56f95d591064e705dbb613cb4aa200610d23ba24",
+  "scope": "Offline Rust 1.100 Cargo full build and real Linux bash POSIX brace-expansion quoting verification of rust-shlex on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave2-v7",
+    "name": "C129.tar",
+    "sha256": "43cd3bac94d0f08e2768c25002fb8488d18dd770cb878f8e4d91ca064493a0ab",
+    "size": 10240
+  }
+}

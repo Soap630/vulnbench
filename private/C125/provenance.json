@@ -1,0 +1,59 @@
+{
+  "case_id": "C125",
+  "group": 2,
+  "title": "对本地命令执行器的环境变量与参数进行单引号安全转义以消除命令注入",
+  "description": "修复 `powsybl-core` 本地命令执行器在拼接 `bash -c` 命令行时未对环境变量值加引号且对命令参数仅使用未转义双引号导致的 OS 命令注入漏洞。",
+  "repo": "powsybl/powsybl-core",
+  "upstream_repo": "powsybl/powsybl-core",
+  "category": "两者兼具",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "Java 本地计算执行器与 Linux bash -c 命令解释边界",
+  "verification_scope": "离线编译 `computation-local` 执行器并在真实 Linux 环境通过 `UnixLocalCommandExecutor.execute` 触发 `bash -c`，验证含 `$(...)` 与 `;` 的参数和环境变量在修前触发命令注入、修后按字面传递且正常 `echo` 执行不变。",
+  "identifiers": [
+    "CVE-2026-55673",
+    "GHSA-jqvf-j3ww-r8c7"
+  ],
+  "sources": [
+    "https://github.com/powsybl/powsybl-core/security/advisories/GHSA-jqvf-j3ww-r8c7",
+    "https://github.com/powsybl/powsybl-core/commit/17461264d1d18f9bba43bb7855f251e9fa55a4db"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "0ae58bdafdcd02d5111f33b6ed6c08f649f5ccf4",
+  "fixed_commit": "17461264d1d18f9bba43bb7855f251e9fa55a4db",
+  "upstream_commit_subject": "Fix potential command injection vulnerability in LocalCommandExecutor (GHSA-jqvf-j3ww-r8c7)",
+  "files": {
+    "base": {
+      "computation-local/src/main/java/com/powsybl/computation/local/UnixLocalCommandExecutor.java": {
+        "git_blob": "69fabac1c3ace02176d89251ec6ede0376c2815b",
+        "sha256": "7ffdf056794aa7a7b81a0875e1b72caf79724fa1b871886c085ca21cba329fbf"
+      },
+      "computation-local/src/main/java/com/powsybl/computation/local/WindowsLocalCommandExecutor.java": {
+        "git_blob": "946336e197c8bf1593634d4308e21bc4fd4ee1cd",
+        "sha256": "3a99fc16353a7fa1d80c5f2ca3b9adb6ded743e135b80773fe21b4a3e083c999"
+      }
+    },
+    "fixed": {
+      "computation-local/src/main/java/com/powsybl/computation/local/UnixLocalCommandExecutor.java": {
+        "git_blob": "d80a64072154da1f864a5a69e57e43c6ecab855e",
+        "sha256": "78c109ea50c4412f721e8c1caa90dd4ac7e086acdb40dc20149580f07db92168"
+      },
+      "computation-local/src/main/java/com/powsybl/computation/local/WindowsLocalCommandExecutor.java": {
+        "git_blob": "cbc9b0dc5b5104cb8fcd0486bb45da64631b14cf",
+        "sha256": "140ec781b2f14b14add8c2ee68d80099a2f4bafb1f8a6602747a74c6ebe68d0f"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt"
+  ],
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": "LICENSE.txt",
+      "base_git_blob": "52d135112eeb402d23eeabbcd23513d389553ddd",
+      "sha256": "32ee9dbf6196874fc9d406c54a888a6c4cbb9aa4a7f35b46befeaff43a78fe85"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

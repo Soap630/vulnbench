@@ -1,0 +1,57 @@
+{
+  "case_id": "C124",
+  "group": 190,
+  "title": "校验 OpenSSL PSK 与 Cookie FFI 回调返回的长度上限",
+  "description": "在 `rust-openssl` 的 PSK 客户端/服务端及无状态/DTLS Cookie 回调 FFI 跳板函数中，校验 Rust 回调返回的写入长度不超过 OpenSSL 提供的输出缓冲区容量，避免向 C 层返回越界长度导致内存越界读。",
+  "repo": "rust-openssl/rust-openssl",
+  "upstream_repo": "rust-openssl/rust-openssl",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Rust 与 OpenSSL C FFI 回调边界",
+  "verification_scope": "离线编译 `openssl` Crate 并链接 Debian 真实 `libssl`，执行真实 TLS/PSK 回调与越界长度回调测试，验证修前返回越界长度、修后返回 0 失败并保留正常 PSK 握手。",
+  "identifiers": [
+    "CVE-2026-41898",
+    "GHSA-hppc-g8h3-xhp3"
+  ],
+  "sources": [
+    "https://github.com/rust-openssl/rust-openssl/security/advisories/GHSA-hppc-g8h3-xhp3",
+    "https://github.com/rust-openssl/rust-openssl/commit/1d109020d98fff2fb2e45c39a373af3dff99b24c"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "5af6895c907773699f37f583f409b862284062b1",
+  "fixed_commit": "1d109020d98fff2fb2e45c39a373af3dff99b24c",
+  "upstream_commit_subject": "Validate callback-returned lengths in PSK and cookie trampolines (#2607)",
+  "files": {
+    "base": {
+      "openssl/src/ssl/callbacks.rs": {
+        "git_blob": "403ade0d4b11d48820346a401b766953565ef0bd",
+        "sha256": "90d7648cb8438331ecf53d68e0795448054ab922f7203ad191d89f56a4a7fda4"
+      }
+    },
+    "fixed": {
+      "openssl/src/ssl/callbacks.rs": {
+        "git_blob": "6d14d0f765bc5edb47bd6182ff8bb417754bf0f4",
+        "sha256": "38b187c0c354d87ce47c93f3845dcdd15b2d02f593a0f763c33bbdb53e58d80f"
+      }
+    }
+  },
+  "licenses": [
+    "openssl-errors-LICENSE-APACHE",
+    "openssl-errors-LICENSE-MIT"
+  ],
+  "license_sources": {
+    "openssl-errors-LICENSE-APACHE": {
+      "path": "openssl-errors/LICENSE-APACHE",
+      "base_git_blob": "8f71f43fee3f78649d238238cbde51e6d7055c82",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "openssl-errors-LICENSE-MIT": {
+      "path": "openssl-errors/LICENSE-MIT",
+      "base_git_blob": "7c3deb5b07083c4a14bf35b83edda4096d5fb757",
+      "sha256": "6b58c74f2a44423ff23050f886133a74238ec161398a3539394746e6c303adab"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

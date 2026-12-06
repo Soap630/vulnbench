@@ -1,0 +1,75 @@
+{
+  "case_id": "C128",
+  "group": 121,
+  "title": "阻止 FileBrowser 通过越界符号链接读取或覆盖用户作用域外文件",
+  "description": "在 FileBrowser 的文件元信息查询与写入逻辑中校验符号链接解析后的真实路径位于用户作用域内，同时限制登录请求体大小并在归档中规范化反斜杠路径。",
+  "repo": "filebrowser/filebrowser",
+  "upstream_repo": "filebrowser/filebrowser",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "—",
+  "verification_scope": "离线编译 `./files` 与 `./http` 包并在真实 Linux 临时目录创建指向作用域外敏感文件的符号链接，验证越界符号链接的读取/写入在修前成功、修后被拒绝，同时合法域内文件与域内符号链接正常。",
+  "identifiers": [
+    "CVE-2026-54093",
+    "GHSA-gxjx-7m74-hcq8"
+  ],
+  "sources": [
+    "https://github.com/filebrowser/filebrowser/security/advisories/GHSA-gxjx-7m74-hcq8",
+    "https://github.com/filebrowser/filebrowser/commit/847d08bdd135e5c3659f2e6dea2f0cd36617af9b"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "0231b7ebdfbe77a6c54027d30c4856c3fd81ee4d",
+  "fixed_commit": "847d08bdd135e5c3659f2e6dea2f0cd36617af9b",
+  "upstream_commit_subject": "fix: address three security disclosures (archive traversal, login DoS, symlink escape)",
+  "files": {
+    "base": {
+      "files/file.go": {
+        "git_blob": "2ba432dc5ed23f5e31ea40995f565b2dcf7c9224",
+        "sha256": "397a22d3c3c5a4837874d345e9e50c3ab273bc8bf1d7313ce9a8835547ad1869"
+      },
+      "http/auth.go": {
+        "git_blob": "59f15a36a0fa32bddaba47b8c7b8aef9854c60bc",
+        "sha256": "35dbd55ceff17f203f247708de66f3bad00a05d1c2ab92c8185d4181cb8f9d78"
+      },
+      "http/raw.go": {
+        "git_blob": "b5c86643e533fd0fabf0756bb17e8122aedfc9fc",
+        "sha256": "f978b7f978e3ecbfa21e95c23b5cbdecbc90e3087e9e2fdfb9a79df2fb3923c7"
+      },
+      "http/resource.go": {
+        "git_blob": "e5c519ead4339907259e91b3e875f12a920efc23",
+        "sha256": "b39512b0cd0b19d0adab78ec1d09a8045147cefe5f947bdedd35a81757b0b449"
+      }
+    },
+    "fixed": {
+      "files/file.go": {
+        "git_blob": "3b38f3145974ccd843688adf37597ef703eeeb93",
+        "sha256": "adc69312530db53a16980578cc162c549972f660e1d0fb99dcb1be709baa0d35"
+      },
+      "http/auth.go": {
+        "git_blob": "4381e86c97d66f62cc849c4d07dea7f134ff5dc7",
+        "sha256": "0842d74cba3f5be88c520b745d0221b5413ba791267f2ef08d6f852e73e6d2b7"
+      },
+      "http/raw.go": {
+        "git_blob": "35e474ae2154fa7735ce64426e0f894c32123ec9",
+        "sha256": "1b0bea4c02e977cb555aaf5caa9b034a8bae808fa0279a219c5345b97231ef76"
+      },
+      "http/resource.go": {
+        "git_blob": "9f7bfb0176828e53a13b02316db117abd85a7f13",
+        "sha256": "ac88f0cfd7f4dc42575efc64e695afa76c8dbaa909d9f6ea05242b4ac32862d7"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "c8db89a2f32e02982f9756d0c55ee4e21e10e9e8",
+      "sha256": "4a1946819f24b20b3144360151a4dc1ed1b8e407bfb11045a74884abd6816100"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

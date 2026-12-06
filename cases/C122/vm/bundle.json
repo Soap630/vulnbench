@@ -1,0 +1,9 @@
+{
+  "case_id": "C122",
+  "fixed_commit": "a8c93210536815fac607ed236a085f19219978bb",
+  "files": {
+    "Cargo.lock": "c929dc0e3b75bfd9c81158963e9d0885f02942aecbe823f94a2c2f9ba1e7954c",
+    "cargo-config.toml": "93b98a0e83d10002c03d62c319c07183a1fa19e9810814625f366b1fcf65b866",
+    "vendor.tar.gz": "f02e77d94cc79dfbba25d95042972366af14b01f952a6d5e4f9d04978e243f35"
+  }
+}

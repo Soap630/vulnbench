@@ -1,0 +1,148 @@
+diff --git a/vendor/github.com/xyproto/permissionbolt/v2/permissionbolt.go b/vendor/github.com/xyproto/permissionbolt/v2/permissionbolt.go
+index 020fe8864..e314c639b 100644
+--- a/vendor/github.com/xyproto/permissionbolt/v2/permissionbolt.go
++++ b/vendor/github.com/xyproto/permissionbolt/v2/permissionbolt.go
+@@ -117,9 +117,13 @@ func (perm *Permissions) Rejected(w http.ResponseWriter, req *http.Request) bool
+ 	// If it's not "/" and set to be public regardless of permissions
+ 	if !(perm.rootIsPublic && path == "/") {
+ 
++		// Make sure to compare paths in a case-insensitive way,
++		// because some operating systems uses case-insensitive filesystems.
++		lowerPath := strings.ToLower(path)
++
+ 		// Reject if it is an admin page and user does not have admin permissions
+ 		for _, prefix := range perm.adminPathPrefixes {
+-			if strings.HasPrefix(path, prefix) {
++			if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 				if !perm.state.AdminRights(req) {
+ 					// Reject
+ 					return true
+@@ -129,7 +133,7 @@ func (perm *Permissions) Rejected(w http.ResponseWriter, req *http.Request) bool
+ 
+ 		// Reject if it's a user page and the user does not have user rights
+ 		for _, prefix := range perm.userPathPrefixes {
+-			if strings.HasPrefix(path, prefix) {
++			if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 				if !perm.state.UserRights(req) {
+ 					// Reject
+ 					return true
+@@ -140,7 +144,7 @@ func (perm *Permissions) Rejected(w http.ResponseWriter, req *http.Request) bool
+ 		// Reject if it's not a public page
+ 		found := false
+ 		for _, prefix := range perm.publicPathPrefixes {
+-			if strings.HasPrefix(path, prefix) {
++			if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 				found = true
+ 				break
+ 			}
+diff --git a/vendor/github.com/xyproto/permissions/permissions.go b/vendor/github.com/xyproto/permissions/permissions.go
+index 86a8ed3de..d560519a4 100644
+--- a/vendor/github.com/xyproto/permissions/permissions.go
++++ b/vendor/github.com/xyproto/permissions/permissions.go
+@@ -141,9 +141,13 @@ func (perm *Permissions) Rejected(_ http.ResponseWriter, req *http.Request) bool
+ 		return false // accept
+ 	}
+ 
++	// Make sure to compare paths in a case-insensitive way,
++	// because some operating systems uses case-insensitive filesystems.
++	lowerPath := strings.ToLower(path)
++
+ 	// Reject if it is an admin page and user does not have admin permissions
+ 	for _, prefix := range perm.adminPathPrefixes {
+-		if strings.HasPrefix(path, prefix) {
++		if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 			if !perm.state.AdminRights(req) {
+ 				return true // reject
+ 			}
+@@ -152,7 +156,7 @@ func (perm *Permissions) Rejected(_ http.ResponseWriter, req *http.Request) bool
+ 
+ 	// Reject if it's a user page and the user does not have user rights
+ 	for _, prefix := range perm.userPathPrefixes {
+-		if strings.HasPrefix(path, prefix) {
++		if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 			if !perm.state.UserRights(req) {
+ 				return true // reject
+ 			}
+@@ -161,7 +165,7 @@ func (perm *Permissions) Rejected(_ http.ResponseWriter, req *http.Request) bool
+ 
+ 	// Don't reject if it's a public page
+ 	for _, prefix := range perm.publicPathPrefixes {
+-		if strings.HasPrefix(path, prefix) {
++		if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 			return false // accept
+ 		}
+ 	}
+diff --git a/vendor/github.com/xyproto/permissionsql/v2/permissionsql.go b/vendor/github.com/xyproto/permissionsql/v2/permissionsql.go
+index 66ed2f867..d9c2815a0 100644
+--- a/vendor/github.com/xyproto/permissionsql/v2/permissionsql.go
++++ b/vendor/github.com/xyproto/permissionsql/v2/permissionsql.go
+@@ -139,9 +139,13 @@ func (perm *Permissions) Rejected(_ http.ResponseWriter, req *http.Request) bool
+ 	// If it's not "/" and set to be public regardless of permissions
+ 	if !(perm.rootIsPublic && path == "/") {
+ 
++		// Make sure to compare paths in a case-insensitive way,
++		// because some operating systems uses case-insensitive filesystems.
++		lowerPath := strings.ToLower(path)
++
+ 		// Reject if it is an admin page and user does not have admin permissions
+ 		for _, prefix := range perm.adminPathPrefixes {
+-			if strings.HasPrefix(path, prefix) {
++			if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 				if !perm.state.AdminRights(req) {
+ 					reject = true
+ 					break
+@@ -152,7 +156,7 @@ func (perm *Permissions) Rejected(_ http.ResponseWriter, req *http.Request) bool
+ 		if !reject {
+ 			// Reject if it's a user page and the user does not have user rights
+ 			for _, prefix := range perm.userPathPrefixes {
+-				if strings.HasPrefix(path, prefix) {
++				if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 					if !perm.state.UserRights(req) {
+ 						reject = true
+ 						break
+@@ -165,7 +169,7 @@ func (perm *Permissions) Rejected(_ http.ResponseWriter, req *http.Request) bool
+ 			// Reject if it's not a public page
+ 			found := false
+ 			for _, prefix := range perm.publicPathPrefixes {
+-				if strings.HasPrefix(path, prefix) {
++				if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 					found = true
+ 					break
+ 				}
+diff --git a/vendor/github.com/xyproto/permissionsqlite_noc/permissionsqlite.go b/vendor/github.com/xyproto/permissionsqlite_noc/permissionsqlite.go
+index 075f2c714..1554c7dc8 100644
+--- a/vendor/github.com/xyproto/permissionsqlite_noc/permissionsqlite.go
++++ b/vendor/github.com/xyproto/permissionsqlite_noc/permissionsqlite.go
+@@ -119,9 +119,13 @@ func (perm *Permissions) Rejected(w http.ResponseWriter, req *http.Request) bool
+ 	// If it's not "/" and set to be public regardless of permissions
+ 	if !(perm.rootIsPublic && path == "/") {
+ 
++		// Make sure to compare paths in a case-insensitive way,
++		// because some operating systems uses case-insensitive filesystems.
++		lowerPath := strings.ToLower(path)
++
+ 		// Reject if it is an admin page and user does not have admin permissions
+ 		for _, prefix := range perm.adminPathPrefixes {
+-			if strings.HasPrefix(path, prefix) {
++			if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 				if !perm.state.AdminRights(req) {
+ 					reject = true
+ 					break
+@@ -132,7 +136,7 @@ func (perm *Permissions) Rejected(w http.ResponseWriter, req *http.Request) bool
+ 		if !reject {
+ 			// Reject if it's a user page and the user does not have user rights
+ 			for _, prefix := range perm.userPathPrefixes {
+-				if strings.HasPrefix(path, prefix) {
++				if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 					if !perm.state.UserRights(req) {
+ 						reject = true
+ 						break
+@@ -145,7 +149,7 @@ func (perm *Permissions) Rejected(w http.ResponseWriter, req *http.Request) bool
+ 			// Reject if it's not a public page
+ 			found := false
+ 			for _, prefix := range perm.publicPathPrefixes {
+-				if strings.HasPrefix(path, prefix) {
++				if strings.HasPrefix(lowerPath, strings.ToLower(prefix)) {
+ 					found = true
+ 					break
+ 				}

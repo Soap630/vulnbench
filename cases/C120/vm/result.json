@@ -1,0 +1,19 @@
+{
+  "case_id": "C120",
+  "fixed_commit": "b70eca15f7ca7f1b82a15f8a5d4bb48737f5a89d",
+  "scope": "Offline Node.js packaging and real Linux /proc PID traversal verification of pidusage on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "afee2acab8301faae581d4a79a670fd335b291d43205de5c9066db31a566655c",
+  "dependencies_sha256": "799c186cd21f31a7953082c5a04d8cca188dc8a1b603c1228bd95260d47fa58a",
+  "recipe_sha256": "b39de470478936bc0b8dde49254d4bf8f15d846b349b2ab59edb81da6e69ba59",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "6d5176795317c67f44a9fd4a487f90ec57b7dd6c4d9e894717109f1949cd09b0"
+}

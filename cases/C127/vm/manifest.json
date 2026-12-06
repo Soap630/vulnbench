@@ -1,0 +1,22 @@
+{
+  "case_id": "C127",
+  "project": "wailsapp/wails",
+  "fixed_commit": "bcc5941b72fdab6a13942b58871a2696faa85b81",
+  "base_commit": "279c2e3f28086af7f5f188cb43c4fedf664afc25",
+  "source_url": "https://github.com/wailsapp/wails/tree/bcc5941b72fdab6a13942b58871a2696faa85b81",
+  "dependencies_sha256": "ec73cf630f6e3a029845b8122fa5aab7ed86b78f17874b805c34a788b4bcde9a",
+  "scope": "Offline Go 1.26 compilation and wildcard OriginValidator boundary verification of wails v2 on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C127.tar",
+    "sha256": "e3f4065d84eaefbd319c2006209d979fd7c670a2470bd134cd82d0aa94edfb92",
+    "size": 66805760
+  }
+}

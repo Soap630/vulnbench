@@ -7,10 +7,13 @@ fi
 export GOPATH=/build/gopath
 export GOMODCACHE=/build/gomodcache
 export GOCACHE=/build/gocache
-export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOMAXPROCS=2
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOWORK=off GOMAXPROCS=2
 mkdir -p "$GOPATH" "$GOMODCACHE" "$GOCACHE" /build/output
 if test -f /build/gomodcache.tar.gz; then
     tar -xzf /build/gomodcache.tar.gz -C "$GOMODCACHE"
+fi
+if test -f /build/module; then
+    cd "$(cat /build/module)"
 fi
 if test -f vendor/modules.txt; then
     export GOFLAGS=-mod=vendor

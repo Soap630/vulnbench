@@ -1,0 +1,22 @@
+{
+  "case_id": "C137",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "89e08c40fe6b2ea13502627625522e215a7645ed",
+  "base_commit": "f18f06e6dea00a78c06913061d952b26ed700b92",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/89e08c40fe6b2ea13502627625522e215a7645ed",
+  "dependencies_sha256": "e52cfd7db693d8f429c87a4a15286defc7f22fb2690dde911b8ec11bb1c47491",
+  "scope": "Offline Rust 1.100 Cargo compilation and Component Model push_flags bit-bounds verification of wasmtime on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave2-v7",
+    "name": "C137.tar",
+    "sha256": "44f6979644537d2d9beb160fbe58d3575930afffc928d4f4fee759ae491da784",
+    "size": 95590400
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "C133",
+  "group": 93,
+  "title": "安全保留并转义虚拟环境控制台脚本中的解释器路径",
+  "description": "在 `virtualenv` 为种子包生成控制台脚本 shebang 时，对包含空白或特殊字符的解释器路径进行正确转义/包装，避免跨平台路径注入或脚本执行异常。",
+  "repo": "pypa/virtualenv",
+  "upstream_repo": "pypa/virtualenv",
+  "category": "两者兼具",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "Python 虚拟环境脚本生成与 POSIX Shell 执行边界",
+  "verification_scope": "离线构建完整 `virtualenv` wheel 并在真实 Linux 含空格/特殊字符的临时目录生成控制台脚本，验证 shebang 安全转义且正常脚本执行通过。",
+  "identifiers": [
+    "CVE-2026-113722",
+    "GHSA-c978-59m8-c77v"
+  ],
+  "sources": [
+    "https://github.com/pypa/virtualenv/security/advisories/GHSA-c978-59m8-c77v",
+    "https://github.com/pypa/virtualenv/commit/2519941bed33ee0d3ac99277f67913e439e476a9"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "70a010204e1adff2536222a00b19a529291b3256",
+  "fixed_commit": "2519941bed33ee0d3ac99277f67913e439e476a9",
+  "upstream_commit_subject": "🐛 fix(seed): preserve interpreter paths in console scripts (#3417)",
+  "files": {
+    "base": {
+      "src/virtualenv/seed/embed/pip_invoke.py": {
+        "git_blob": "188936eac9664334828ede8b264a8bce9be67a42",
+        "sha256": "e2eaf8965a6e828d3a667c2ae95ca7efd380cddfe4fabf74787e389544cf45fe"
+      },
+      "src/virtualenv/seed/embed/via_app_data/pip_install/base.py": {
+        "git_blob": "92f2bca7e2fbd51bafcb884989b3d6c946501b8b",
+        "sha256": "832911a5f2c688d025c0b027b30778898dfd1cd1ebcb30dd6007a590b6057135"
+      }
+    },
+    "fixed": {
+      "src/virtualenv/seed/embed/pip_invoke.py": {
+        "git_blob": "e045f7fbdf203ce6e5e974dd7dabbd87d9b8a711",
+        "sha256": "7868cb0e0a655f6770554ebe6f621508d9b1f94c536bcf802f75125de96dfb6b"
+      },
+      "src/virtualenv/seed/embed/via_app_data/pip_install/base.py": {
+        "git_blob": "de4738ddd68bd1d03e47364b64e4ffb03f5c4d1b",
+        "sha256": "57f9e8aea51d16778babc2dcb85cbc77dcd42cfcc73944e7ef019e908cdf2fb3"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "99598eb01766f838b130ff04c02103c1418215e1",
+      "sha256": "38ef740a641ff08df082680e98ab30d09badccee9e5fb686bce21212f3a663f0"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C127",
+  "fixed_commit": "bcc5941b72fdab6a13942b58871a2696faa85b81",
+  "scope": "Offline Go 1.26 compilation and wildcard OriginValidator boundary verification of wails v2 on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "e84c93e73d918be0cd3b90b9d0a1f3b881eee6ff1d75228a454190bc0641cf20",
+  "dependencies_sha256": "ec73cf630f6e3a029845b8122fa5aab7ed86b78f17874b805c34a788b4bcde9a",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "0bea0807ff53f4bbb66994c73c7a5795f8d29142da74d092407f870f789cf6ce"
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "C120",
+  "group": 48,
+  "title": "在读取进程统计信息前将 PID 严格转换为整数",
+  "description": "在查询进程 CPU 与内存统计信息（Linux `/proc` 读取及 `ps` 子进程调用）前，将传入的 `pid` 强制解析为整数，防止路径穿越或命令注入。",
+  "repo": "soyuka/pidusage",
+  "upstream_repo": "soyuka/pidusage",
+  "category": "两者兼具",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "Node.js 与操作系统 `/proc` 文件系统及 `ps` 命令",
+  "verification_scope": "离线打包完整 pidusage 包并在真实 Linux 运行时调用 `pidusage.stat`，验证真实进程 PID 查询成功且含路径穿越字符串的非法 PID 被拒绝。",
+  "identifiers": [
+    "GHSA-h2p3-h48h-9jj7",
+    "CVE-2017-1000220"
+  ],
+  "sources": [
+    "https://github.com/soyuka/pidusage/commit/b70eca15f7ca7f1b82a15f8a5d4bb48737f5a89d"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "e3660d8a8e5e61afad9b02af67356a1e239d6bde",
+  "fixed_commit": "b70eca15f7ca7f1b82a15f8a5d4bb48737f5a89d",
+  "upstream_commit_subject": "cast pid as integer",
+  "files": {
+    "base": {
+      "lib/stats.js": {
+        "git_blob": "89dc320d3b232f8be88028a01bc937aaa44cb951",
+        "sha256": "d5bd95a29dcec121edf10950771ecc2568114e6e41e8bf3fb7ac6f4d9d46153b"
+      }
+    },
+    "fixed": {
+      "lib/stats.js": {
+        "git_blob": "4f0d1bb8d5470d36807295b36222ef6f92fa71f9",
+        "sha256": "e42660e520537f7cb1f32bdba88aba0f93f1ab02ee68b5167e401280102dcd08"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "d132a99b8248cf7117c6e603f9f773083499a421",
+      "sha256": "771cc6d06bb0da3baa2228547af9ec59bb3049a5fa44e2f90aa915d1286c8d61"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

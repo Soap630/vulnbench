@@ -1,0 +1,19 @@
+{
+  "case_id": "C129",
+  "fixed_commit": "4c53044f62ba3e0921b6283e8ae37f7039c23643",
+  "scope": "Offline Rust 1.100 Cargo full build and real Linux bash POSIX brace-expansion quoting verification of rust-shlex on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "4473954b3ed81bfd8f8915670e4881c3e1d6d20f298fba743f5eb14307d79fbb",
+  "dependencies_sha256": "5c497ecd92afa003ab52b27c56f95d591064e705dbb613cb4aa200610d23ba24",
+  "recipe_sha256": "18e3be04811713594e18195db0b2a4bca3e08bc4b63a41d6244e25e34f4dd266",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "31225966b5e544f02bffcfdaf01627603e29222508c8e6ada0332617d53f9671"
+}

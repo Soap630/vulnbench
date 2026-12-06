@@ -1,0 +1,19 @@
+{
+  "case_id": "C121",
+  "fixed_commit": "9bcf61c8fe2cb8a40998b913a02fb64dff9e86c7",
+  "scope": "Offline TypeScript transpilation and real Express applicationData path traversal verification of signalk-server on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "bb9eb84b2d0d4f1b56d5b7aaca52561fbc8238a3c60e782ec2f54b56a473c869",
+  "dependencies_sha256": "acf94eb5c948fc15178fc34801cf0451d3977f99a19ee1734ce15ce0c336d6b5",
+  "recipe_sha256": "abcecd8d7de7a523e656dd506a355aba17b74ad11b0cf4ae1cceb56e8cff2a78",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "fb87e9c577e45f7327b7548ed2f4af7d7ab8f3f8444afd21f3ef59bf54abe064"
+}

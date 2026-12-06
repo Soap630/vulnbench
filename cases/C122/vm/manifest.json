@@ -1,0 +1,22 @@
+{
+  "case_id": "C122",
+  "project": "bytecodealliance/cap-std",
+  "fixed_commit": "a8c93210536815fac607ed236a085f19219978bb",
+  "base_commit": "b06b76fc5fb287ef9dc86a48b40018032684725f",
+  "source_url": "https://github.com/bytecodealliance/cap-std/tree/a8c93210536815fac607ed236a085f19219978bb",
+  "dependencies_sha256": "4bf37763d7ebf9e530a31124cbd350565ec6ff7af2d9cd27720218deb9fa84bd",
+  "scope": "Offline Rust 1.100 Cargo compilation and real Linux O_NOFOLLOW trailing-slash symlink verification of cap-primitives on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C122.tar",
+    "sha256": "6e5728ab17b3b55a769817a217897f0d6a8c389741fcbd14e681da912d6c3d9b",
+    "size": 14080000
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C132",
+  "fixed_commit": "9ef8832da4e06334c26e276efc16c582312c243a",
+  "scope": "Offline Node.js packaging and real Linux 12 MiB DEFLATE ZIP bomb verification of streambert on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "3f155d464b7f49973c59cf73c593bc9281fa7f50c39e96825aaf442e40a76a57",
+  "dependencies_sha256": "7fec46a82c425312cecff0826f078df929a6c67fe375643ac3c4ac2b506f6ac6",
+  "recipe_sha256": "b39de470478936bc0b8dde49254d4bf8f15d846b349b2ab59edb81da6e69ba59",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "1898677f32c79d79eecfb7ec8ee2431f0de337827114d237e2536ab6866bd6bc"
+}

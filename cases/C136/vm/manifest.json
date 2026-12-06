@@ -1,0 +1,22 @@
+{
+  "case_id": "C136",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "e25555df551949374e596c3df60705b9d5460839",
+  "base_commit": "0d6b8ead4e94b0ce76f925611b831b56570aef94",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/e25555df551949374e596c3df60705b9d5460839",
+  "dependencies_sha256": "e768d1219b684f2e7d71b7476adda7b80ecb2c6c311664392ba8733196371679",
+  "scope": "Offline Rust 1.100 Cargo compilation and Component Model resource_lift_borrow HandleCounter verification of wasmtime on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave2-v7",
+    "name": "C136.tar",
+    "sha256": "5b5bef7799295b2bfc1b78c6dc9275d3d81d4e0efe975398d90273348170ce70",
+    "size": 124098560
+  }
+}

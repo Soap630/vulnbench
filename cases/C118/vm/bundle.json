@@ -1,0 +1,7 @@
+{
+  "case_id": "C118",
+  "fixed_commit": "f48b5fa3b7985ddab96dc0f2125a4ffc9911b6ad",
+  "files": {
+    "npm-cache.tar.gz": "cafdbe128ebd00c30dd549f296eadbf80ee87f5dd049fe0438c513b747ab71e5"
+  }
+}

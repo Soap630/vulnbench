@@ -1,0 +1,22 @@
+{
+  "case_id": "C133",
+  "project": "pypa/virtualenv",
+  "fixed_commit": "2519941bed33ee0d3ac99277f67913e439e476a9",
+  "base_commit": "70a010204e1adff2536222a00b19a529291b3256",
+  "source_url": "https://github.com/pypa/virtualenv/tree/2519941bed33ee0d3ac99277f67913e439e476a9",
+  "dependencies_sha256": "df4b2a2c3550bdaa8d0a375b25c1bd92164b806fc36e7b51ad782c2d4d0ea10a",
+  "scope": "Python distribution wheel, installed dependencies and real Linux shebang command-substitution verification of virtualenv on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave2-v7",
+    "name": "C133.tar",
+    "sha256": "bdf48fada4e0c62851864a8115fe28d3d42f832fd60121d4b0d247a1fbebe026",
+    "size": 4403200
+  }
+}

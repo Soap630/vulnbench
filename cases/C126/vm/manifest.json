@@ -1,0 +1,22 @@
+{
+  "case_id": "C126",
+  "project": "nuclio/nuclio",
+  "fixed_commit": "5352d7e16cf92f4350a2f8d806c4b80b626b5c5a",
+  "base_commit": "ef2f7a7f51e97bf9133dd199a047861e2de807f5",
+  "source_url": "https://github.com/nuclio/nuclio/tree/5352d7e16cf92f4350a2f8d806c4b80b626b5c5a",
+  "dependencies_sha256": "5083a03750d2606daef7f7af22bf3c355a2b178914314d81d20252d0f5a70519",
+  "scope": "Offline Go 1.26 compilation and real Linux shell runtime command-injection verification of nuclio on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C126.tar",
+    "sha256": "d7e8a2d5abefcc48420099ad97a5599d2a2d007a55ba28e10d812017bf20fe32",
+    "size": 210237440
+  }
+}

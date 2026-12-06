@@ -60,6 +60,14 @@ CPP
         ar rcs /build/output/libluastate.a /build/cpp-work/LuaState.o /build/cpp-work/lua-obj/*.o
         test -s /build/output/libluastate.a
         ;;
+    wamr_iwasm)
+        cmake -S product-mini/platforms/linux -B /build/cpp-work/build -G Ninja \
+            -DWAMR_BUILD_INTERP=1 -DWAMR_BUILD_FAST_INTERP=0 -DWAMR_BUILD_AOT=0 -DWAMR_BUILD_JIT=0 \
+            -DWAMR_BUILD_LIBC_WASI=1 -DWAMR_BUILD_SIMD=0 -DWAMR_DISABLE_HW_BOUND_CHECK=1
+        cmake --build /build/cpp-work/build -j2
+        cp /build/cpp-work/build/iwasm /build/output/iwasm
+        test -x /build/output/iwasm
+        ;;
     *)
         tar -czf /build/output/cpp-sources.tar.gz -C /build/output/src .
         test -s /build/output/cpp-sources.tar.gz

@@ -1,0 +1,22 @@
+{
+  "case_id": "C121",
+  "project": "SignalK/signalk-server",
+  "fixed_commit": "9bcf61c8fe2cb8a40998b913a02fb64dff9e86c7",
+  "base_commit": "1069a9ae8abdd92c9bf3f5abe352e496018114e5",
+  "source_url": "https://github.com/SignalK/signalk-server/tree/9bcf61c8fe2cb8a40998b913a02fb64dff9e86c7",
+  "dependencies_sha256": "acf94eb5c948fc15178fc34801cf0451d3977f99a19ee1734ce15ce0c336d6b5",
+  "scope": "Offline TypeScript transpilation and real Express applicationData path traversal verification of signalk-server on Debian amd64",
+  "case_platform": "跨平台（Linux/Windows 路径分隔符）",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C121.tar",
+    "sha256": "56368808b6b2bf9ac547330a52ed6ff3877991a2fe51f3c204d42a6f1cd9be6a",
+    "size": 4659200
+  }
+}

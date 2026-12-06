@@ -1,0 +1,19 @@
+{
+  "case_id": "C117",
+  "fixed_commit": "7bc755dd85e623c0279e08eb3784909e6d7e4b9f",
+  "scope": "Offline TypeScript/Node.js full build and drive-prefixed dotdot tar extraction verification of node-tar on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "83616abfc46a36e31b72dd51ffdeea177f0128afb11252e2b41e295a077df5de",
+  "dependencies_sha256": "ba2e75e5daa87b5a365013abb3fb74750d17a2ba322eb91284b88ba24cf676eb",
+  "recipe_sha256": "b39de470478936bc0b8dde49254d4bf8f15d846b349b2ab59edb81da6e69ba59",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "9d0c6d412b5f1a46708b2692d18159847379e7b407dd6c3e937c26cf10a80671"
+}

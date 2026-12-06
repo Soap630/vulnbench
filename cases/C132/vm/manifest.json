@@ -1,0 +1,22 @@
+{
+  "case_id": "C132",
+  "project": "truelockmc/streambert",
+  "fixed_commit": "9ef8832da4e06334c26e276efc16c582312c243a",
+  "base_commit": "b17a7c0e9305954a8787efb5917a5d36a386b38b",
+  "source_url": "https://github.com/truelockmc/streambert/tree/9ef8832da4e06334c26e276efc16c582312c243a",
+  "dependencies_sha256": "7fec46a82c425312cecff0826f078df929a6c67fe375643ac3c4ac2b506f6ac6",
+  "scope": "Offline Node.js packaging and real Linux 12 MiB DEFLATE ZIP bomb verification of streambert on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave2-v7",
+    "name": "C132.tar",
+    "sha256": "e8cb971979d7749891e1bb307aac8e805859b0446afbde7c334b488b946a7a81",
+    "size": 10240
+  }
+}

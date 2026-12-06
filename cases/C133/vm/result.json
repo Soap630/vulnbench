@@ -1,0 +1,19 @@
+{
+  "case_id": "C133",
+  "fixed_commit": "2519941bed33ee0d3ac99277f67913e439e476a9",
+  "scope": "Python distribution wheel, installed dependencies and real Linux shebang command-substitution verification of virtualenv on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "a8bfd72fbc815e84c7e6f55143c6fc3173cc436122b99a606b2bc7085721c144",
+  "dependencies_sha256": "df4b2a2c3550bdaa8d0a375b25c1bd92164b806fc36e7b51ad782c2d4d0ea10a",
+  "recipe_sha256": "85be4f4ad0f65b014d2c684af08eb992c9da820ef3e67b3979ef5236d5161c1c",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "831189c7535334ed4eb7b243764a84f30a1698266e92eb4cf6a60e625340eb05"
+}

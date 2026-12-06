@@ -1,0 +1,37 @@
+diff --git a/src/strip-absolute-path.ts b/src/strip-absolute-path.ts
+index 49a446c2..a9dfb733 100644
+--- a/src/strip-absolute-path.ts
++++ b/src/strip-absolute-path.ts
+@@ -8,7 +8,7 @@ const { isAbsolute, parse } = win32
+ // explicitly if it's the first character.
+ // drive-specific relative paths on Windows get their root stripped off even
+ // though they are not absolute, so `c:../foo` becomes ['c:', '../foo']
+-export const stripAbsolutePath = (path: string) => {
++export const stripAbsolutePath = (path: string): [string, string] => {
+   let r = ''
+ 
+   let parsed = parse(path)
+diff --git a/src/unpack.ts b/src/unpack.ts
+index c32648b3..15d1923e 100644
+--- a/src/unpack.ts
++++ b/src/unpack.ts
+@@ -277,7 +277,9 @@ export class Unpack extends Parser {
+     const { type } = entry
+     if (!p || this.preservePaths) return true
+ 
+-    const parts = p.split('/')
++    // strip off the root
++    const [root, stripped] = stripAbsolutePath(p)
++    const parts = stripped.replace(/\\/g, '/').split('/')
+ 
+     if (
+       parts.includes('..') ||
+@@ -318,8 +320,6 @@ export class Unpack extends Parser {
+       }
+     }
+ 
+-    // strip off the root
+-    const [root, stripped] = stripAbsolutePath(p)
+     if (root) {
+       // ok, but triggers warning about stripping root
+       entry[field] = String(stripped)

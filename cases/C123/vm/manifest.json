@@ -1,0 +1,22 @@
+{
+  "case_id": "C123",
+  "project": "wasmi-labs/wasmi",
+  "fixed_commit": "f7b3200e9f3dc9e2cbca966cb255c228453c792f",
+  "base_commit": "983ef37b3e2acf38a898e191c9bbbd2bc2c05da7",
+  "source_url": "https://github.com/wasmi-labs/wasmi/tree/f7b3200e9f3dc9e2cbca966cb255c228453c792f",
+  "dependencies_sha256": "a37e96992eb415f7c36bbb3148788bddfe13e2d9ba55ad4c8fa8c830727059c8",
+  "scope": "Offline Rust 1.100 Cargo compilation and value-stack reserve overflow verification of wasmi on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave1-v6",
+    "name": "C123.tar",
+    "sha256": "6a2e72051701cda598726a964cdf125cf069999ff6a348999559fdef4799165d",
+    "size": 39639040
+  }
+}

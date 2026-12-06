@@ -1,0 +1,51 @@
+{
+  "case_id": "C138",
+  "group": 9,
+  "title": "当路径不再是目录时从 dirCache 清除缓存以防止符号链接覆盖越界",
+  "description": "修复 `node-tar` 在解包非目录条目（如符号链接）替换先前创建的同名目录后未从 `dirCache` 移除该路径及其子路径，导致后续归档条目沿符号链接写入目录外的任意文件覆盖漏洞（CVE-2021-37701 / GHSA-9r2w-394v-53qc）。",
+  "repo": "isaacs/node-tar",
+  "upstream_repo": "isaacs/node-tar",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "—",
+  "verification_scope": "离线构建完整 `node-tar` 包并在真实 Linux 临时目录解包构造的同名目录→符号链接→子文件三段式 tar，验证修前穿越符号链接写出目标目录、修后从 `dirCache` 驱逐并拒绝通过符号链接解包。",
+  "identifiers": [
+    "CVE-2021-37701",
+    "GHSA-9r2w-394v-53qc"
+  ],
+  "sources": [
+    "https://github.com/npm/node-tar/security/advisories/GHSA-9r2w-394v-53qc",
+    "https://github.com/isaacs/node-tar/commit/5987d9a41f6bfbf1ddab1098e1fdcf1a5618f571"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "fea868401c2860f4c84e17ff070d2317a6f8d349",
+  "fixed_commit": "5987d9a41f6bfbf1ddab1098e1fdcf1a5618f571",
+  "upstream_commit_subject": "Remove paths from dirCache when no longer dirs",
+  "files": {
+    "base": {
+      "lib/unpack.js": {
+        "git_blob": "91127e2643f17f4582df3ae762f580e49bb059c1",
+        "sha256": "84eae00f59a30762fab7743732967c8ab924b42471069d201ed80664580a7085"
+      }
+    },
+    "fixed": {
+      "lib/unpack.js": {
+        "git_blob": "a1a1b794bc21df5c3cd8365ad8aa03f15835b396",
+        "sha256": "f7f4252e0cdf078fc57f4acdb8f63d9843aff2078e196661b6436ba5c6c0c289"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "19129e315fe593965a2fdd50ec0d1253bcbd2ece",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

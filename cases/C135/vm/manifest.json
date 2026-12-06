@@ -1,0 +1,22 @@
+{
+  "case_id": "C135",
+  "project": "jenkinsci/script-security-plugin",
+  "fixed_commit": "5b1969e0bdf5cde04a165b847144756b28495788",
+  "base_commit": "5b743b0af16b1d091896c47291795439c8472fbb",
+  "source_url": "https://github.com/jenkinsci/script-security-plugin/tree/5b1969e0bdf5cde04a165b847144756b28495788",
+  "dependencies_sha256": "5501b6de3ad10cc7f7a0a71f0485215a46c0f871d79e6c6a4c309421b74b5b47",
+  "scope": "Offline javac compilation of Jenkins script-security-plugin and Groovy sandbox constructor verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave2-v7",
+    "name": "C135.tar",
+    "sha256": "cecfe62e1ae180715a496e2948bd4698d19e087cab5e39808b3f887d64c79039",
+    "size": 37468160
+  }
+}

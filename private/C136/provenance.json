@@ -1,0 +1,51 @@
+{
+  "case_id": "C136",
+  "group": 183,
+  "title": "在 Wasmtime 组件借用资源提升时强制执行句柄数量上限",
+  "description": "在 Wasmtime 组件模型 `ResourceTables::resource_lift_borrow` 中将活跃借用计入 `HandleCounter` 上限并安全处理 `lend_count` 溢出，防止恶意组件无限借用导致宿主内存耗尽或 panic。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Rust 宿主与 WebAssembly Component Model 资源表边界",
+  "verification_scope": "离线编译 `wasmtime` Crate 并在真实 Rust 测试中构造受限 `HandleCounter` 与反复 `resource_lift_borrow`，验证超限时返回可控错误而非无限增长或 panic。",
+  "identifiers": [
+    "CVE-2026-126407",
+    "GHSA-6fr9-xmw9-5352"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-6fr9-xmw9-5352",
+    "https://github.com/bytecodealliance/wasmtime/commit/e25555df551949374e596c3df60705b9d5460839"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "0d6b8ead4e94b0ce76f925611b831b56570aef94",
+  "fixed_commit": "e25555df551949374e596c3df60705b9d5460839",
+  "upstream_commit_subject": "[36.0.0] omnibus patch PR for today's security release (#15065)",
+  "files": {
+    "base": {
+      "crates/wasmtime/src/runtime/vm/component/resources.rs": {
+        "git_blob": "52fd22feded8b33d17ce83013eaf234ec6ec4315",
+        "sha256": "23d2c0241e2acbeaa34ac430285a920eccd527a2ec4fea3d82fdb52146734189"
+      }
+    },
+    "fixed": {
+      "crates/wasmtime/src/runtime/vm/component/resources.rs": {
+        "git_blob": "e1a24a7e8440e444fe1ccdd1a235f2c6f3772fbf",
+        "sha256": "7145aecdf515ed80c4899a0abf305cd12e4a5fa4ff5926e09762373e9abff870"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

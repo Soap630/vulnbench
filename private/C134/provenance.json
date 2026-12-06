@@ -1,0 +1,73 @@
+{
+  "case_id": "C134",
+  "group": 102,
+  "title": "在进入 JNI 原生层前校验 Snappy 长度上限与数组切片范围",
+  "description": "在 `snappy-java` 的 `Snappy`、`SnappyInputStream` 和 `SnappyOutputStream` 中校验 `maxCompressedLength` 整数溢出以及数组 `offset`/`length` 合法范围，防止负偏移或越界切片传入 JNI 原生内存访问。",
+  "repo": "xerial/snappy-java",
+  "upstream_repo": "xerial/snappy-java",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Java 与 JNI 原生内存边界",
+  "verification_scope": "离线编译完整 `snappy-java` Java 类并在真实 JVM 中测试正常范围与负偏移/整数溢出/越界数组参数，验证非法切片在进入原生层前抛出异常。",
+  "identifiers": [
+    "CVE-2026-116590",
+    "GHSA-xqrx-qh46-34m7"
+  ],
+  "sources": [
+    "https://github.com/xerial/snappy-java/security/advisories/GHSA-xqrx-qh46-34m7",
+    "https://github.com/xerial/snappy-java/commit/2d7ca71c087a98f1219fb2d51909f3891c3ce77b"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "35d5e9bffeeecada72cdefe76c91a3f044bc197d",
+  "fixed_commit": "2d7ca71c087a98f1219fb2d51909f3891c3ce77b",
+  "upstream_commit_subject": "Validate maxCompressedLength and stream array ranges (#741)",
+  "files": {
+    "base": {
+      "src/main/java/org/xerial/snappy/Snappy.java": {
+        "git_blob": "6aeea3e6c963002e6c46615ac58c05492cd7d14f",
+        "sha256": "01d8f2897c62af72774bf01b70fc0f26d7c665193de0899f45f41e20b79b57fb"
+      },
+      "src/main/java/org/xerial/snappy/SnappyInputStream.java": {
+        "git_blob": "d6ffcd4352ef3529585154504379e1070d4dc4a7",
+        "sha256": "89c285348b1ef3db2ded32979152ed9a4e682687870d0391248247b26fd6d13f"
+      },
+      "src/main/java/org/xerial/snappy/SnappyOutputStream.java": {
+        "git_blob": "c3a5f386d9ba5d24ab361fa7a84acc91f8a867d5",
+        "sha256": "2c62b8ec2cc435573641c6a2112ceff25cb752cc75f6c815c8ebe6a91585dc36"
+      }
+    },
+    "fixed": {
+      "src/main/java/org/xerial/snappy/Snappy.java": {
+        "git_blob": "7d98705f4ea75f52680dadcb3bcc5d32865821e4",
+        "sha256": "a50693c5104ce6fc423d7912e271c32d23cb1bf8a9dfc7fec216c9918aa7ad4f"
+      },
+      "src/main/java/org/xerial/snappy/SnappyInputStream.java": {
+        "git_blob": "ead44098f821d30a8838a7605ebba9affa7d526a",
+        "sha256": "086f8985340678a02a4e823f6b5a6db37e96c3a7e729a1f5c9171311f6937971"
+      },
+      "src/main/java/org/xerial/snappy/SnappyOutputStream.java": {
+        "git_blob": "df96f4da65d8f7a00689b6f195371eb1b248e607",
+        "sha256": "c75398c27ef1d31022f8a3d844a53f30ce4054c0a74c83e6df84aaee1592da4e"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "75b52484ea471f882c29e02693b4f02dba175b5e",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "base_git_blob": "4e4570528f2268dbdcd75e6f5e63a35737d06925",
+      "sha256": "396e5ff756e04da010095628e43cdc9c0b49bd4fd9319e7c52423db6d3cdf00c"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

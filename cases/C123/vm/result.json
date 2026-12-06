@@ -1,0 +1,19 @@
+{
+  "case_id": "C123",
+  "fixed_commit": "f7b3200e9f3dc9e2cbca966cb255c228453c792f",
+  "scope": "Offline Rust 1.100 Cargo compilation and value-stack reserve overflow verification of wasmi on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "b241c80bcef90ebfcd89e5a2ea613fbeeb72bfeb27f01ca9b30949e75ede25c2",
+  "dependencies_sha256": "a37e96992eb415f7c36bbb3148788bddfe13e2d9ba55ad4c8fa8c830727059c8",
+  "recipe_sha256": "18e3be04811713594e18195db0b2a4bca3e08bc4b63a41d6244e25e34f4dd266",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "0c0e6fb20e6908409f5c31d9197b2a03ac60722519763d288e3a71b6b57d7869"
+}

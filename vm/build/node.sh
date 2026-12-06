@@ -12,5 +12,6 @@ if test -f /build/npm-cache.tar.gz; then
     npm ci
 fi
 if test "$target" = ts; then npm run build; fi
+if test "$target" = prepare; then npm run prepare; fi
 npm pack --ignore-scripts --pack-destination /build/output
 test -n "$(ls /build/output/*.tgz)"

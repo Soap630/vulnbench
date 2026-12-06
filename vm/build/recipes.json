@@ -426,5 +426,119 @@
     "engine": "node",
     "target": "package",
     "scope": "Offline Node.js packaging and Electron IPC sender/allowlist verification of electerm on Debian amd64"
+  },
+  "C117": {
+    "engine": "node",
+    "target": "prepare",
+    "scope": "Offline TypeScript/Node.js full build and drive-prefixed dotdot tar extraction verification of node-tar on Debian amd64"
+  },
+  "C118": {
+    "engine": "node",
+    "target": "prepare",
+    "scope": "Offline TypeScript/Node.js full build and drive-relative symlink escape verification of node-tar on Debian amd64"
+  },
+  "C119": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Offline Node.js packaging and NodeVM builtin/node-prefix isolation verification of vm2 on Debian amd64"
+  },
+  "C120": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Offline Node.js packaging and real Linux /proc PID traversal verification of pidusage on Debian amd64"
+  },
+  "C121": {
+    "engine": "ts_transpile",
+    "target": "src/interfaces/applicationData.js src/debug.ts",
+    "scope": "Offline TypeScript transpilation and real Express applicationData path traversal verification of signalk-server on Debian amd64"
+  },
+  "C122": {
+    "engine": "cargo_pkg",
+    "target": "-p cap-primitives",
+    "scope": "Offline Rust 1.100 Cargo compilation and real Linux O_NOFOLLOW trailing-slash symlink verification of cap-primitives on Debian amd64"
+  },
+  "C123": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmi",
+    "scope": "Offline Rust 1.100 Cargo compilation and value-stack reserve overflow verification of wasmi on Debian amd64"
+  },
+  "C124": {
+    "engine": "cargo_pkg",
+    "target": "-p openssl",
+    "scope": "Offline Rust 1.100 Cargo compilation against Debian libssl and PSK/cookie callback bounds verification of rust-openssl on Debian amd64"
+  },
+  "C125": {
+    "engine": "javac_jar",
+    "module": "computation-local/src/main/java/com/powsybl/computation/local/LocalCommandExecutor.java computation-local/src/main/java/com/powsybl/computation/local/ProcessHelper.java computation-local/src/main/java/com/powsybl/computation/local/AbstractLocalCommandExecutor.java computation-local/src/main/java/com/powsybl/computation/local/UnixLocalCommandExecutor.java computation-local/src/main/java/com/powsybl/computation/local/WindowsLocalCommandExecutor.java",
+    "target": "powsybl-computation-local",
+    "scope": "Offline javac compilation of powsybl-core computation-local and real Linux bash -c command-injection verification on Debian amd64"
+  },
+  "C126": {
+    "engine": "go_pkg",
+    "target": "./pkg/processor/runtime/shell",
+    "scope": "Offline Go 1.26 compilation and real Linux shell runtime command-injection verification of nuclio on Debian amd64"
+  },
+  "C127": {
+    "engine": "go_pkg",
+    "module": "v2",
+    "target": "./internal/frontend/originvalidator",
+    "scope": "Offline Go 1.26 compilation and wildcard OriginValidator boundary verification of wails v2 on Debian amd64"
+  },
+  "C128": {
+    "engine": "go_pkg",
+    "target": "./files",
+    "scope": "Offline Go 1.26 compilation and real Linux BasePathFs escaping-symlink verification of filebrowser on Debian amd64"
+  },
+  "C129": {
+    "engine": "cargo_pkg",
+    "target": "",
+    "scope": "Offline Rust 1.100 Cargo full build and real Linux bash POSIX brace-expansion quoting verification of rust-shlex on Debian amd64"
+  },
+  "C130": {
+    "engine": "go_pkg",
+    "target": "./engine",
+    "scope": "Offline Go 1.26 vendored compilation and embedded BoltDB case-insensitive authorization verification of algernon on Debian amd64"
+  },
+  "C131": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Offline Node.js packaging and auto-updater IPC format/redirect allowlist verification of streambert on Debian amd64"
+  },
+  "C132": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Offline Node.js packaging and real Linux 12 MiB DEFLATE ZIP bomb verification of streambert on Debian amd64"
+  },
+  "C133": {
+    "engine": "python",
+    "module": "virtualenv",
+    "scope": "Python distribution wheel, installed dependencies and real Linux shebang command-substitution verification of virtualenv on Debian amd64"
+  },
+  "C134": {
+    "engine": "javac_jar",
+    "module": "src/main/java",
+    "target": "snappy-java",
+    "scope": "Offline javac compilation of snappy-java with native Linux libsnappyjava.so and JNI bounds verification on Debian amd64"
+  },
+  "C135": {
+    "engine": "javac_jar",
+    "module": "src/main/java",
+    "target": "script-security",
+    "scope": "Offline javac compilation of Jenkins script-security-plugin and Groovy sandbox constructor verification on Debian amd64"
+  },
+  "C136": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime --no-default-features --features component-model,runtime,std",
+    "scope": "Offline Rust 1.100 Cargo compilation and Component Model resource_lift_borrow HandleCounter verification of wasmtime on Debian amd64"
+  },
+  "C137": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime --no-default-features --features component-model,runtime,std",
+    "scope": "Offline Rust 1.100 Cargo compilation and Component Model push_flags bit-bounds verification of wasmtime on Debian amd64"
+  },
+  "C138": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Offline Node.js packaging and real Linux dirCache symlink-poisoning tar extraction verification of node-tar on Debian amd64"
   }
 }

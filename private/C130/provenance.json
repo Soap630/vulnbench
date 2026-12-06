@@ -1,0 +1,75 @@
+{
+  "case_id": "C130",
+  "group": 240,
+  "title": "对 Algernon 权限中间件的路径前缀校验执行大小写无关匹配",
+  "description": "在 Algernon 依赖的各权限后端 `Permissions.Rejected` 中，将请求路径与管理员/用户受保护前缀均转为小写后再执行前缀比较，阻止通过 `/Admin` 等大小写变体绕过访问控制。",
+  "repo": "xyproto/algernon",
+  "upstream_repo": "xyproto/algernon",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "跨平台（大小写不敏感路径校验）",
+  "interaction": "—",
+  "verification_scope": "离线编译 Algernon 及其内置 `vendor` 权限中间件包并构造真实 HTTP 请求，验证 `/Admin/panel` 等大小写变体被拒绝且公开路由与管理员正常放行。",
+  "identifiers": [
+    "CVE-2026-68548",
+    "GHSA-vm84-8c4p-64hx"
+  ],
+  "sources": [
+    "https://github.com/xyproto/algernon/security/advisories/GHSA-vm84-8c4p-64hx",
+    "https://github.com/xyproto/algernon/commit/a94f4e37831073fe9872e6f4510d5ac16f4aa7da"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "9fc3f99421e82e6dc1a293312876a98b7bfb4cef",
+  "fixed_commit": "a94f4e37831073fe9872e6f4510d5ac16f4aa7da",
+  "upstream_commit_subject": "Update dependencies",
+  "files": {
+    "base": {
+      "vendor/github.com/xyproto/permissions/permissions.go": {
+        "git_blob": "86a8ed3dea4345aabc72c9e9eba27bf0c9c9bd2a",
+        "sha256": "f2211af1495af849a49313d9c9243f36dbae08a48d8c4fba769910863c0d4a29"
+      },
+      "vendor/github.com/xyproto/permissionbolt/v2/permissionbolt.go": {
+        "git_blob": "020fe8864f2aa83174466f492f903ba72e7182b5",
+        "sha256": "066c6fa3cad532afe8839624c135c9aa9fa1e5f5b0f6654f53000062bfb79ad0"
+      },
+      "vendor/github.com/xyproto/permissionsql/v2/permissionsql.go": {
+        "git_blob": "66ed2f867e8528503aa8eabdaa1efb68061c5f39",
+        "sha256": "b1cbf7d950db522491a539afdd2ad7e6b873ac1d2fd9a5afb6d0aef89f17cb5d"
+      },
+      "vendor/github.com/xyproto/permissionsqlite_noc/permissionsqlite.go": {
+        "git_blob": "075f2c714aa8479fd0358a20c7efa30f2e5f472f",
+        "sha256": "4c7dd36309e9369122ad8ee788c93053d248b43baefa6cf46db0b0a6cf9f2460"
+      }
+    },
+    "fixed": {
+      "vendor/github.com/xyproto/permissions/permissions.go": {
+        "git_blob": "d560519a41a7c2de7f2a5f69574b53e9358df860",
+        "sha256": "7e5504ea267310ecdeab0ae73bda13953eca22640dc870f1259c5eb1f98fd9cd"
+      },
+      "vendor/github.com/xyproto/permissionbolt/v2/permissionbolt.go": {
+        "git_blob": "e314c639b4402e04185bf08987c1cdb9b0bac804",
+        "sha256": "c5b9d897bd01921eb9ff582c44689d79ee50fb1e671ad3474735a32069918af9"
+      },
+      "vendor/github.com/xyproto/permissionsql/v2/permissionsql.go": {
+        "git_blob": "d9c2815a0189a670a2fb1890b1845c75ee4e059e",
+        "sha256": "408162aa997198023e7376e9f7396eb406124a5b0bab54c60feb265f058550b5"
+      },
+      "vendor/github.com/xyproto/permissionsqlite_noc/permissionsqlite.go": {
+        "git_blob": "1554c7dc8c429c11b7d512c0521dcb919cd99f9e",
+        "sha256": "9e853bc156643fc2693d9d0924df2f43575f94fe80b3fbfd020baa1243f08e6f"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "8f1cfcaabefb5b6b6c4ec56cc9f2b84055acb416",
+      "sha256": "063c654ab0d082a864581ae04b21076418c97dcdad978502f3f3f10c3fbc7d58"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

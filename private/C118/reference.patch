@@ -1,0 +1,13 @@
+diff --git a/src/unpack.ts b/src/unpack.ts
+index 15d1923e..fc376449 100644
+--- a/src/unpack.ts
++++ b/src/unpack.ts
+@@ -303,7 +303,7 @@ export class Unpack extends Parser {
+         // tar paths, not a filesystem.
+         const entryDir = path.posix.dirname(entry.path)
+         const resolved = path.posix.normalize(
+-          path.posix.join(entryDir, p),
++          path.posix.join(entryDir, parts.join('/'))
+         )
+         // If the resolved path escapes (starts with ..), reject it
+         if (resolved.startsWith('../') || resolved === '..') {

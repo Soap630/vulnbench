@@ -1,0 +1,51 @@
+{
+  "case_id": "C137",
+  "group": 188,
+  "title": "在组件模型 Flags 提升时校验位偏移不超过声明字段数",
+  "description": "在 Wasmtime 组件模型 `push_flags` 解析位掩码时校验 `offset < ty.names.len()`，避免高位脏比特导致数组越界 panic。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Rust 宿主与 WebAssembly Component Model 类型提升边界",
+  "verification_scope": "离线编译 `wasmtime` Crate 并用含高位未定义比特的 flags 掩码调用 `push_flags` / flags lifting，验证修前触发越界 panic、修后安全忽略高位比特且正常标志位准确解析。",
+  "identifiers": [
+    "CVE-2026-34941",
+    "GHSA-hx6p-xpx3-jvvv"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hx6p-xpx3-jvvv",
+    "https://github.com/bytecodealliance/wasmtime/commit/89e08c40fe6b2ea13502627625522e215a7645ed"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "f18f06e6dea00a78c06913061d952b26ed700b92",
+  "fixed_commit": "89e08c40fe6b2ea13502627625522e215a7645ed",
+  "upstream_commit_subject": "[24.0.x] Combined backports for a 24.0.7 release (#13002)",
+  "files": {
+    "base": {
+      "crates/wasmtime/src/runtime/component/values.rs": {
+        "git_blob": "ec008f9a55d4fd6b5ef4f9f6006110c6303006e7",
+        "sha256": "f6ec9b8eeb501146bdf500c154af6e652abf150a69d65f5429e0ca080b4e6a0e"
+      }
+    },
+    "fixed": {
+      "crates/wasmtime/src/runtime/component/values.rs": {
+        "git_blob": "4fb61344bf3de6dee194ae9c420b382928998bed",
+        "sha256": "01e56d138a8c35a914444c2d07e7ea375ef8ffa3cde737001912cceaa8ca6c89"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

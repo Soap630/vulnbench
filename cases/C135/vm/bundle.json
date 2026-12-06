@@ -1,0 +1,7 @@
+{
+  "case_id": "C135",
+  "fixed_commit": "5b1969e0bdf5cde04a165b847144756b28495788",
+  "files": {
+    "libs.tar.gz": "d3878502e11eec2d69f0d61078715caa1e9abb071d29a472cbecd0282df87b6f"
+  }
+}
