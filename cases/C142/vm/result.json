@@ -1,0 +1,19 @@
+{
+  "case_id": "C142",
+  "fixed_commit": "9132ad958c83a0d0b199de12b69b877f63edab4c",
+  "scope": "Offline TypeScript transpilation of Deno ext/node child_process and real Linux /bin/sh shell-arg escaping verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "4bc53d90882c4e9a09aca0fd7625e3ed1b821857809ff50e8520aee96d23d889",
+  "dependencies_sha256": "5d81eb51c862d43bfcdfd32d5d77fc9f795ad86fc67230ca89b4fe98fc8ad299",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "ba0f55c531b033402dd0755d7939d6a9ed8d32db78b817f2d3a0edbe18c2b7ef"
+}

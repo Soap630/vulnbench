@@ -1,0 +1,22 @@
+{
+  "case_id": "C141",
+  "project": "gyscos/zstd-rs",
+  "fixed_commit": "20d397c0d68d8b4300c5493875ebfa10e355fcdd",
+  "base_commit": "a9626069d6f2e90b782b8f627f57a361cfe8ef85",
+  "source_url": "https://github.com/gyscos/zstd-rs/tree/20d397c0d68d8b4300c5493875ebfa10e355fcdd",
+  "dependencies_sha256": "303eaf5892e90c6f12dfc164dd23c981c22e469ab3eea9b79258f690c4cf68c5",
+  "scope": "Offline Rust 1.100 Cargo compilation of zstd-safe with bundled C libzstd and InBuffer::pos OOB verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C141.tar",
+    "sha256": "ec9cfffc05f56483ab4881bded5dfd151613e94d9b734658f9142d0cb1e54395",
+    "size": 9963520
+  }
+}

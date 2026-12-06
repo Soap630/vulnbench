@@ -1,0 +1,8 @@
+{
+  "case_id": "C154",
+  "fixed_commit": "20e00ef7808de6d330c5e2fda530f686e08f1c8d",
+  "files": {
+    "deps.tar.gz": "f2667cdd0a8baefd29a266aef53de87226c53a96f0b360219d4e479eaa3bb76e",
+    "typescript.tgz": "72e75dbeb92c2e6eb9a34cb59d74fab5c2ee6f32a0324a89405f6165d5a08374"
+  }
+}

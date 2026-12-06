@@ -169,6 +169,42 @@ PUBLISHED_TIER1_L2_48 = tuple(
 
 PUBLISHED_TIER1_LINUX_84 = tuple(sorted(PUBLISHED_TIER1_L1_36 + PUBLISHED_TIER1_L2_48))
 
+PUBLISHED_TIER1_L1_40 = tuple(
+    sorted(
+        PUBLISHED_TIER1_L1_36
+        + (
+            # v8 Wave 3 L1 (4)
+            "C139",
+            "C140",
+            "C141",
+            "C153",
+        )
+    )
+)
+
+PUBLISHED_TIER1_L2_60 = tuple(
+    sorted(
+        PUBLISHED_TIER1_L2_48
+        + (
+            # v8 Wave 3 L2 (12)
+            "C142",
+            "C143",
+            "C144",
+            "C145",
+            "C146",
+            "C147",
+            "C148",
+            "C149",
+            "C150",
+            "C151",
+            "C152",
+            "C154",
+        )
+    )
+)
+
+PUBLISHED_TIER1_LINUX_100 = tuple(sorted(PUBLISHED_TIER1_L1_40 + PUBLISHED_TIER1_L2_60))
+
 RESERVED_INPUT_NAMES = {
     "project.tar.gz",
     "build.sh",

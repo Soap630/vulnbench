@@ -1,0 +1,22 @@
+{
+  "case_id": "C145",
+  "project": "streamlit/streamlit",
+  "fixed_commit": "23692ca70b2f2ac720c72d1feb4f190c9d6eed76",
+  "base_commit": "8a22025bdf24059edf2e9e719bce3540553c758f",
+  "source_url": "https://github.com/streamlit/streamlit/tree/23692ca70b2f2ac720c72d1feb4f190c9d6eed76",
+  "dependencies_sha256": "8f0c430e8ba6e35afe5c4d87417f4a41789b368ee25d1ea40aad219ad4ee8e34",
+  "scope": "Offline Python 3.13 bytecode compilation of streamlit component_file_utils and path_security verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C145.tar",
+    "sha256": "fdb33a9000fa6617e19c558c7a0286e0a2f78e95981b5af6edf51913833a56c8",
+    "size": 10240
+  }
+}

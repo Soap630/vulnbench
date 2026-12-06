@@ -1,0 +1,9 @@
+{
+  "case_id": "C146",
+  "fixed_commit": "9c67625348747df5568825503d723a5c3f438319",
+  "files": {
+    "Cargo.lock": "b9ce2e8a0ebdb4856d63a2b9d6a1e54e1fbc45422fd0c8cfef7b42fdab452186",
+    "cargo-config.toml": "93b98a0e83d10002c03d62c319c07183a1fa19e9810814625f366b1fcf65b866",
+    "vendor.tar.gz": "29cdb7be6adf89c58ff161cafde3bae55592c93fdac90c7a738427a847d02b45"
+  }
+}

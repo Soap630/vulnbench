@@ -1,0 +1,19 @@
+{
+  "case_id": "C148",
+  "fixed_commit": "67ecb4957dc06563734ba07e18ad690926cfb67a",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http and outgoing path_with_query validation on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "58f61cd063cd1e3a84af1e8cdd95c5d7eb27d4be199bc4d4ed65f1809f4477f4",
+  "dependencies_sha256": "94e676c6ba3c623b506f748383d093a8debf6289b71bc6ba842834f99e7bc18d",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "a6c39dd429732c65edd2c834dab6267d8b7c20197f9554366881531cacf9b8c7"
+}

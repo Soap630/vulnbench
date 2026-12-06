@@ -1,0 +1,19 @@
+{
+  "case_id": "C151",
+  "fixed_commit": "d950ac1239817d17324c035e5c4769ee71fc197d",
+  "scope": "Offline Rust 1.100 Cargo compilation of tauri v2 and IPC invoke-key verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "dfac9f879976b9f91f4aeb0f17bda3c78cb855ceecaa05b32d34cc2f9228d911",
+  "dependencies_sha256": "2144460e58a9b8e16609da846fe5f999742eb54b1707df9a2f6b75707850b5a6",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "47f5a8071ce9ca8596bbc12b36ebbda960edfbe52f0b6e4d116aaffe9c9375a8"
+}

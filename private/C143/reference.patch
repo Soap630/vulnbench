@@ -1,0 +1,195 @@
+diff --git a/src/BinaryExtractionTask.ts b/src/BinaryExtractionTask.ts
+index dbbc5ac8..5f71225d 100644
+--- a/src/BinaryExtractionTask.ts
++++ b/src/BinaryExtractionTask.ts
+@@ -5,6 +5,7 @@ import { ExifToolTask } from "./ExifToolTask";
+ import { Utf8FilenameCharsetArgs } from "./FilenameCharsetArgs";
+ import { Maybe } from "./Maybe";
+ import { toS } from "./String";
++import { validateTagName } from "./TagNameValidation";
+ 
+ export type BinaryExtractionTaskOptions = Pick<
+   ExifToolOptions,
+@@ -37,6 +38,7 @@ export class BinaryExtractionTask extends ExifToolTask<Maybe<string>> {
+     imgDest: string,
+     options?: BinaryExtractionTaskOptions,
+   ): BinaryExtractionTask {
++    validateTagName(tagname);
+     // Ensure the destination directory exists:
+     mkdirSync(path.dirname(imgDest), { recursive: true });
+ 
+diff --git a/src/BinaryToBufferTask.ts b/src/BinaryToBufferTask.ts
+index cbb46e6b..28bf4c14 100644
+--- a/src/BinaryToBufferTask.ts
++++ b/src/BinaryToBufferTask.ts
+@@ -3,6 +3,7 @@ import { ExifToolTask, ExifToolTaskOptions } from "./ExifToolTask";
+ import { Utf8FilenameCharsetArgs } from "./FilenameCharsetArgs";
+ import { Maybe } from "./Maybe";
+ import { notBlank } from "./String";
++import { validateTagName } from "./TagNameValidation";
+ 
+ /**
+  * Task that returns an error string (to prevent retries), or undefined if
+@@ -22,8 +23,7 @@ export class BinaryToBufferTask extends ExifToolTask<Buffer | Error> {
+     imgSrc: string,
+     options?: ExifToolTaskOptions,
+   ): BinaryToBufferTask {
+-    // NOTE TO FUTURE ME: we don't need to escape these arguments, because
+-    // ExifTool separates them via newlines.
++    validateTagName(tagname);
+     const args = [...Utf8FilenameCharsetArgs, "-json", "-b", "-" + tagname];
+     args.push(path.resolve(imgSrc));
+     return new BinaryToBufferTask(tagname, args, options);
+diff --git a/src/ExifTool.ts b/src/ExifTool.ts
+index e6fe6c41..232a50c1 100644
+--- a/src/ExifTool.ts
++++ b/src/ExifTool.ts
+@@ -29,6 +29,7 @@ import { ReadTask, ReadTaskOptionFields, ReadTaskOptions } from "./ReadTask";
+ import { RewriteAllTagsTask } from "./RewriteAllTagsTask";
+ import { Settings } from "./Settings";
+ import { blank, isString, notBlank } from "./String";
++import { validateTagName } from "./TagNameValidation";
+ import { Tags } from "./Tags";
+ import { VersionTask } from "./VersionTask";
+ import { which } from "./Which";
+@@ -103,7 +104,8 @@ export type { BinaryExtractionTaskOptions } from "./BinaryExtractionTask";
+ export type { ContainerDirectoryItem } from "./ContainerDirectoryItem";
+ export type { Defined, DefinedOrNullValued } from "./Defined";
+ export type { ErrorsAndWarnings } from "./ErrorsAndWarnings";
+-export type { ExifToolOptions } from "./ExifToolOptions";
++export { ImageHashTypes } from "./ExifToolOptions";
++export type { ExifToolOptions, ImageHashType } from "./ExifToolOptions";
+ export type { ExifToolTaskOptions } from "./ExifToolTask";
+ export type { ExifToolVendoredTags } from "./ExifToolVendoredTags";
+ export type { GeolocationTags } from "./GeolocationTags";
+@@ -532,12 +534,13 @@ export class ExifTool {
+    * @param {(keyof Tags | string)[]} opts.retain optional. If provided, this is
+    * a list of metadata keys to **not** delete.
+    */
+-  deleteAllTags(
++  async deleteAllTags(
+     file: string,
+     opts?: { retain?: (keyof Tags | string)[] } & Partial<ExifToolTaskOptions>,
+   ): Promise<WriteTaskResult> {
+     const writeArgs = [...DeleteAllTagsArgs];
+     for (const ea of opts?.retain ?? []) {
++      validateTagName(ea, "retain tag name");
+       writeArgs.push(`-${ea}<${ea}`);
+     }
+     return this.write(file, {}, { ...omit(opts ?? {}, "retain"), writeArgs });
+diff --git a/src/ExifToolTask.ts b/src/ExifToolTask.ts
+index e4811259..c3557d63 100644
+--- a/src/ExifToolTask.ts
++++ b/src/ExifToolTask.ts
+@@ -11,6 +11,20 @@ export type ExifToolTaskOptions = Pick<ExifToolOptions, "ignoreMinorErrors">;
+ export abstract class ExifToolTask<T> extends bc.Task<T> {
+   static renderCommand(args: string[], options?: ExifToolTaskOptions): string {
+     const result = args.filter((ea) => !blank(ea));
++    // Defense-in-depth: exiftool is launched with `-stay_open True -@ -` so
++    // args are separated by newlines. Any \r \n or NUL inside an arg would
++    // split one arg into several — an argument-injection primitive. Per-site
++    // validators (see TagNameValidation) should prevent this upstream; this
++    // assertion catches regressions from any new interpolation site that
++    // forgets to validate.
++    for (const a of result) {
++      if (/[\r\n\0]/.test(a)) {
++        throw new Error(
++          "Internal error: argument contains control character: " +
++            JSON.stringify(a),
++        );
++      }
++    }
+     if (options?.ignoreMinorErrors === true) {
+       result.push("-ignoreMinorErrors");
+     }
+diff --git a/src/ReadTask.ts b/src/ReadTask.ts
+index c885804a..38c2ea0d 100644
+--- a/src/ReadTask.ts
++++ b/src/ReadTask.ts
+@@ -24,6 +24,7 @@ import { isObject } from "./Object";
+ import { OnlyZerosRE } from "./OnlyZerosRE";
+ import { pick } from "./Pick";
+ import { isString, notBlank } from "./String";
++import { validateTagName } from "./TagNameValidation";
+ import { Tags } from "./Tags";
+ import {
+   extractTzOffsetFromDatestamps,
+@@ -140,7 +141,10 @@ export class ReadTask extends ExifToolTask<Tags> {
+     }
+     // IMPORTANT: "-all" must be after numeric tag references, as the first
+     // reference in wins
+-    args.push(...opts.numericTags.map((ea) => "-" + ea + "#"));
++    for (const ea of opts.numericTags) {
++      validateTagName(ea, "numericTags entry");
++      args.push("-" + ea + "#");
++    }
+     // We have to add a -all or else we'll only get the numericTags. sad.
+ 
+     // TODO: Do you need -xmp:all, -all, or -all:all? Is -* better?
+diff --git a/src/TagNameValidation.ts b/src/TagNameValidation.ts
+new file mode 100644
+index 00000000..c43514f2
+--- /dev/null
++++ b/src/TagNameValidation.ts
+@@ -0,0 +1,41 @@
++/**
++ * Tag name grammar accepted by ExifTool.
++ *
++ * Legitimate references include:
++ *   Artist
++ *   XMP-dc:Title
++ *   IPTC:By-line
++ *   QuickTime:Keys:DateTimeOriginal
++ *   *Duration*        (glob, see numericTags defaults)
++ *   ?mm               (glob)
++ *   Orientation#      (force numeric on write)
++ *   History+          (list append)
++ *   Versions+         (list append)
++ *
++ * Allowed characters: letters, digits, `:`, `-`, `_`, `*`, `?`, `+`, `#`.
++ * First character may not be `-` — that would be ambiguous with an exiftool
++ * flag (the interpolation site prefixes its own `-`).
++ *
++ * See https://exiftool.org/TagNames/ and https://exiftool.org/exiftool_pod.html
++ */
++const ValidTagNameRE = /^[A-Za-z0-9_:*?+#][A-Za-z0-9_:\-*?+#]*$/;
++
++/**
++ * Throw if `name` is not a safe ExifTool tag reference.
++ *
++ * Because exiftool is launched with `-stay_open True -@ -` and commands are
++ * delimited by newlines, any `\n`, `\r`, `\0`, whitespace, or shell/exiftool
++ * metacharacter inside a tag name would let a caller inject arbitrary
++ * arguments into the exiftool process (e.g. `-o ../exploit`, `-p /etc/passwd`).
++ *
++ * This validator is applied at every site where a caller-supplied tag name is
++ * interpolated into an exiftool argument.
++ */
++export function validateTagName(name: string, context = "tag name"): void {
++  if (typeof name !== "string" || !ValidTagNameRE.test(name)) {
++    throw new Error(
++      `Invalid ${context}: ${JSON.stringify(name)}. ` +
++        `Tag names must match ${ValidTagNameRE}.`,
++    );
++  }
++}
+diff --git a/src/WriteTask.ts b/src/WriteTask.ts
+index 670a3b6b..0242697a 100644
+--- a/src/WriteTask.ts
++++ b/src/WriteTask.ts
+@@ -13,6 +13,7 @@ import { keys } from "./Object";
+ import { pick } from "./Pick";
+ import { isString, splitLines } from "./String";
+ import { isStruct } from "./Struct";
++import { validateTagName } from "./TagNameValidation";
+ import { WriteTags } from "./WriteTags";
+ 
+ const sep = String.fromCharCode(31); // < unit separator
+@@ -198,6 +199,7 @@ export class WriteTask extends ExifToolTask<WriteTaskResult> {
+     const fieldsToSet = [];
+ 
+     for (const key of keys(tags)) {
++      validateTagName(key);
+       const val = tags[key];
+       fieldsToSet.push(`-${key}=${enc(val)}`);
+     }

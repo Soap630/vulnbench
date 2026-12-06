@@ -1,0 +1,22 @@
+{
+  "case_id": "C143",
+  "project": "photostructure/exiftool-vendored.js",
+  "fixed_commit": "5d5b155302c9110ba320cac3ac8a8844a26016ca",
+  "base_commit": "8f999f61c3951c768b8c95b5f7f8195a90e78ed7",
+  "source_url": "https://github.com/photostructure/exiftool-vendored.js/tree/5d5b155302c9110ba320cac3ac8a8844a26016ca",
+  "dependencies_sha256": "9ba92a50d7750fc14a7464c88270322ce5b94a21c1052a10c5d9e9c2512388fc",
+  "scope": "Offline TypeScript transpilation of exiftool-vendored.js and real Node.js argument-injection validation on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C143.tar",
+    "sha256": "1c487a7236c678b57130d1f22e7c44ff21e85865c0b3c7d9f74bf1825a9c48e7",
+    "size": 4423680
+  }
+}

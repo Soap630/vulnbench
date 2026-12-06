@@ -1,0 +1,51 @@
+{
+  "case_id": "C147",
+  "group": 171,
+  "title": "钳制 wasi-http 零值 between_bytes_timeout 以避免 Tokio interval 触发宿主 panic",
+  "description": "Wasmtime `wasmtime-wasi-http` 的 `default_send_request` 直接将 guest 可控的 `between_bytes_timeout` 传入 `tokio::time::interval(...)`。当 guest 传入 0 纳秒超时（`Duration::ZERO`）时，Tokio 立即 panic 并终止整个宿主进程（CVE-2026-115385 / GHSA-mr2v-56...",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "两者兼具",
+  "platform_mechanism": "原生数据结构与资源管理",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Wasmtime wasi-http 出站请求与宿主 Tokio 异步运行时边界",
+  "verification_scope": "离线编译 `wasmtime-wasi-http` 并在容器内启动真实 loopback HTTP 服务端触发 `default_send_request`（传入 `between_bytes_timeout = Duration::ZERO`），验证修前宿主 panic、修后安全返回而不崩溃。",
+  "identifiers": [
+    "CVE-2026-115385",
+    "GHSA-mr2v-56j5-cmfc"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mr2v-56j5-cmfc",
+    "https://github.com/bytecodealliance/wasmtime/commit/882755f0871cb89133acb52327b4390d4563dfc5"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "ebf20ab7cbf35fa3fbd8202562017fda6a541021",
+  "fixed_commit": "882755f0871cb89133acb52327b4390d4563dfc5",
+  "upstream_commit_subject": "[48.0.x] Combined backports and fixes for today's security release (#14476)",
+  "files": {
+    "base": {
+      "crates/wasi-http/src/default_send_request.rs": {
+        "git_blob": "afed96215eb380ec66d3576897d556126b78ee16",
+        "sha256": "761c982b8e75180d6bd750259f54539bc254d2aede479a2c66531a4f300e7106"
+      }
+    },
+    "fixed": {
+      "crates/wasi-http/src/default_send_request.rs": {
+        "git_blob": "99ccb13e4626671e9d2d983edd255177bbe4791a",
+        "sha256": "5cd292bb51cbf106aaae592eed36fc6a9dbfba9daf466c2ece3ab55b93c52582"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

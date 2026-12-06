@@ -1,0 +1,19 @@
+{
+  "case_id": "C149",
+  "fixed_commit": "c5a7efff756a917aa1b7452350c5ea9f60d0654a",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http and outgoing_handler Content-Length validation on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "c9051eedd3dee0dfa31d657f8d829309a2adaedf1b4a6e2c9dea81c5a59015a8",
+  "dependencies_sha256": "b13c335b713d7b59eb5552d59bf1592daec94100752349ce568c3c18f1220b58",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "4af9a03754caa84ce0e346bef02bb5f8bc5f3747e5348c25ec2950a97b5ae7ce"
+}

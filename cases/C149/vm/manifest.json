@@ -1,0 +1,22 @@
+{
+  "case_id": "C149",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "c5a7efff756a917aa1b7452350c5ea9f60d0654a",
+  "base_commit": "5840a8d7861ee217b3e69ebfe7e95f1408393d37",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/c5a7efff756a917aa1b7452350c5ea9f60d0654a",
+  "dependencies_sha256": "b13c335b713d7b59eb5552d59bf1592daec94100752349ce568c3c18f1220b58",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http and outgoing_handler Content-Length validation on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C149.tar",
+    "sha256": "7dffb5f0d629ef2d08124c285f05d08add4fb700e10c0b7e5503246bd1458ca2",
+    "size": 120709120
+  }
+}

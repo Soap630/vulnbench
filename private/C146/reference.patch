@@ -1,0 +1,70 @@
+diff --git a/crates/wasi-io/src/streams.rs b/crates/wasi-io/src/streams.rs
+index 4cbdc55240ba..20896d22d88d 100644
+--- a/crates/wasi-io/src/streams.rs
++++ b/crates/wasi-io/src/streams.rs
+@@ -170,6 +170,13 @@ pub trait OutputStream: Pollable {
+     ///
+     /// Note that this method does not block.
+     ///
++    /// Additionally note that this method controls the allowed allocation size
++    /// of other methods. For example `write_zeroes` will allow up to the
++    /// allowance of `check_write` and will allocate that many zeroes currently.
++    /// This should not be an overly-large value as otherwise guests will be
++    /// able to force the host to perform such an allocation. This number is
++    /// typicall ~64k for WASI streams at this time.
++    ///
+     /// # Errors
+     ///
+     /// Returns an [`StreamError`] if:
+diff --git a/crates/wasi/src/cli/file.rs b/crates/wasi/src/cli/file.rs
+index 3e53f0ff60f9..5d6743368707 100644
+--- a/crates/wasi/src/cli/file.rs
++++ b/crates/wasi/src/cli/file.rs
+@@ -59,7 +59,7 @@ impl OutputStream for OutputFile {
+     }
+ 
+     fn check_write(&mut self) -> StreamResult<usize> {
+-        Ok(1024 * 1024)
++        Ok(crate::MAX_READ_SIZE_ALLOC)
+     }
+ }
+ 
+diff --git a/crates/wasi/src/cli/stdout.rs b/crates/wasi/src/cli/stdout.rs
+index a275364980a8..4771e34c4e84 100644
+--- a/crates/wasi/src/cli/stdout.rs
++++ b/crates/wasi/src/cli/stdout.rs
+@@ -89,7 +89,7 @@ impl OutputStream for StdioOutputStream {
+     }
+ 
+     fn check_write(&mut self) -> p2::StreamResult<usize> {
+-        Ok(1024 * 1024)
++        Ok(crate::MAX_READ_SIZE_ALLOC)
+     }
+ }
+ 
+diff --git a/crates/wasi/src/p2/filesystem.rs b/crates/wasi/src/p2/filesystem.rs
+index 82792fdb61ca..f6e99a9724d7 100644
+--- a/crates/wasi/src/p2/filesystem.rs
++++ b/crates/wasi/src/p2/filesystem.rs
+@@ -433,7 +433,7 @@ impl FileOutputStream {
+ }
+ 
+ // FIXME: configurable? determine from how much space left in file?
+-const FILE_WRITE_CAPACITY: usize = 1024 * 1024;
++const FILE_WRITE_CAPACITY: usize = crate::MAX_READ_SIZE_ALLOC;
+ 
+ #[async_trait::async_trait]
+ impl OutputStream for FileOutputStream {
+diff --git a/crates/wasi/src/p2/pipe.rs b/crates/wasi/src/p2/pipe.rs
+index ea35ac128e10..1103182d12c3 100644
+--- a/crates/wasi/src/p2/pipe.rs
++++ b/crates/wasi/src/p2/pipe.rs
+@@ -277,7 +277,7 @@ impl OutputStream for SinkOutputStream {
+ 
+     fn check_write(&mut self) -> Result<usize, StreamError> {
+         // This stream is always ready for writing.
+-        Ok(usize::MAX)
++        Ok(crate::MAX_READ_SIZE_ALLOC)
+     }
+ }
+ 

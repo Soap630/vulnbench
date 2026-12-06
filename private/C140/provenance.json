@@ -1,0 +1,51 @@
+{
+  "case_id": "C140",
+  "group": 204,
+  "title": "在 Zstd JNI 直接缓冲区边界校验中避免 32 位整数溢出",
+  "description": "`zstd-jni` 的 `src/main/native/jni_zstd.c` 在校验 `DirectByteBuffer` 的偏移量与长度范围时使用 32 位有符号 `jsize` 执行 `src_offset + src_size > src_cap` 或 `src_cap - src_size` 运算（CVE-2026-87823 / GHSA-jfr6-9xqw-2g2q）。当传入接近 `INT_MAX` 的正数参数时...",
+  "repo": "luben/zstd-jni",
+  "upstream_repo": "luben/zstd-jni",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Java DirectByteBuffer 与 JNI C 原生内存边界",
+  "verification_scope": "离线编译真实 Linux amd64 `libzstd-jni.so` 与 Java 类，测试正常压缩/解压与触发 `src_offset + src_size` 32 位整数溢出的恶意偏移参数，验证修前绕过边界检查、修后返回错误码。",
+  "identifiers": [
+    "CVE-2026-87823",
+    "GHSA-jfr6-9xqw-2g2q"
+  ],
+  "sources": [
+    "https://github.com/luben/zstd-jni/security/advisories/GHSA-jfr6-9xqw-2g2q",
+    "https://github.com/luben/zstd-jni/commit/2ba10c0dd9b708624ed23c79a7346096f15589ba"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "fixed_commit": "2ba10c0dd9b708624ed23c79a7346096f15589ba",
+  "upstream_commit_subject": "Fix int overflow",
+  "files": {
+    "base": {
+      "src/main/native/jni_zstd.c": {
+        "git_blob": "6e3f791f0192e882bfcba8734dc1f59072027a31",
+        "sha256": "ae46cbb3c4cedae7de1b16dfa599c83f977fc0875b31e5b2aab3c32eb7191bdb"
+      }
+    },
+    "fixed": {
+      "src/main/native/jni_zstd.c": {
+        "git_blob": "ddfe068ba0d63797030f40bb254cc9237d62bd70",
+        "sha256": "dc91faad542f3fa093fdd3b24a06111d1cf23fc9ed90c4ccb37342eb74cea817"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "27e0944f3930e3eb380644299a7378820b45b35b",
+      "sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C152",
+  "project": "SepineTam/mcp-for-stata",
+  "fixed_commit": "b2bc49ec447836e0b1d442ece472c42b7f78724b",
+  "base_commit": "de13adf9260ef1d846098857489932b48a078573",
+  "source_url": "https://github.com/SepineTam/mcp-for-stata/tree/b2bc49ec447836e0b1d442ece472c42b7f78724b",
+  "dependencies_sha256": "91d42c811dce9b150050d3f1bd453f1924b29d62087b4849249d7eb93fd33888",
+  "scope": "Offline Python 3.13 bytecode compilation of mcp-for-stata ado installers and Stata command-injection verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C152.tar",
+    "sha256": "3c8ca7d1a1c0aa756279d8040514a7a9db745514e838e50ea83fec8548373b8b",
+    "size": 10240
+  }
+}

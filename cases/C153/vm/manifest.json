@@ -1,0 +1,22 @@
+{
+  "case_id": "C153",
+  "project": "luben/zstd-jni",
+  "fixed_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "base_commit": "b74ab242d640c40897e62aab4c744ddfad1f915f",
+  "source_url": "https://github.com/luben/zstd-jni/tree/0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "dependencies_sha256": "d359ed33ca9b523f4f2a7d3d6253f75fa9dbdf94624c5dea74dac609f8a0c08e",
+  "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with dictionary lifetime / UAF verification",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C153.tar",
+    "sha256": "56e4498c77e0527acbbb60a80c6171cb4e978b79b7abdf9bee71573b209d6319",
+    "size": 1433600
+  }
+}

@@ -1,0 +1,433 @@
+diff --git a/src/main/java/com/github/luben/zstd/ZstdCompressCtx.java b/src/main/java/com/github/luben/zstd/ZstdCompressCtx.java
+index 822f3d41..f3765c07 100644
+--- a/src/main/java/com/github/luben/zstd/ZstdCompressCtx.java
++++ b/src/main/java/com/github/luben/zstd/ZstdCompressCtx.java
+@@ -49,6 +49,10 @@ void doClose() {
+                 seqprod = null;
+             }
+         }
++        if (compression_dict != null) {
++            compression_dict.releaseSharedLock();
++            compression_dict = null;
++        }
+     }
+ 
+     private void ensureOpen() {
+@@ -428,12 +432,12 @@ public ZstdCompressCtx loadDict(@Nullable ZstdDictCompress dict) {
+             if (Zstd.isError(result)) {
+                 throw new ZstdException(result);
+             }
++            if (compression_dict != null) {
++                compression_dict.releaseSharedLock();
++            }
+             // keep a reference to the dictionary so it's not garbage collected
+             compression_dict = dict;
+         } finally {
+-            if (dict != null) {
+-                dict.releaseSharedLock();
+-            }
+             releaseSharedLock();
+         }
+         return this;
+@@ -454,7 +458,10 @@ public ZstdCompressCtx loadDict(byte @Nullable [] dict) {
+             if (Zstd.isError(result)) {
+                 throw new ZstdException(result);
+             }
+-            compression_dict = null;
++            if (compression_dict != null) {
++                compression_dict.releaseSharedLock();
++                compression_dict = null;
++            }
+         } finally {
+             releaseSharedLock();
+         }
+@@ -491,6 +498,10 @@ public void reset() {
+             if (Zstd.isError(result)) {
+                 throw new ZstdException(result);
+             }
++            if (compression_dict != null) {
++                compression_dict.releaseSharedLock();
++                compression_dict = null;
++            }
+         } finally {
+             releaseSharedLock();
+         }
+diff --git a/src/main/java/com/github/luben/zstd/ZstdDecompressCtx.java b/src/main/java/com/github/luben/zstd/ZstdDecompressCtx.java
+index 58637fb2..73e0d426 100644
+--- a/src/main/java/com/github/luben/zstd/ZstdDecompressCtx.java
++++ b/src/main/java/com/github/luben/zstd/ZstdDecompressCtx.java
+@@ -40,6 +40,10 @@ void doClose() {
+             free(nativePtr);
+             nativePtr = 0;
+         }
++        if (decompression_dict != null) {
++            decompression_dict.releaseSharedLock();
++            decompression_dict = null;
++        }
+     }
+ 
+     /**
+@@ -72,12 +76,12 @@ public ZstdDecompressCtx loadDict(@Nullable ZstdDictDecompress dict) {
+             if (Zstd.isError(result)) {
+                 throw new ZstdException(result);
+             }
++            if (decompression_dict != null) {
++                decompression_dict.releaseSharedLock();
++            }
+             // keep a reference to the dictionary so it's not garbage collected
+             decompression_dict = dict;
+         } finally {
+-            if (dict != null) {
+-                dict.releaseSharedLock();
+-            }
+             releaseSharedLock();
+         }
+         return this;
+@@ -99,7 +103,10 @@ public ZstdDecompressCtx loadDict(byte @Nullable [] dict) {
+             if (Zstd.isError(result)) {
+                 throw new ZstdException(result);
+             }
+-            decompression_dict = null;
++            if (decompression_dict != null) {
++                decompression_dict.releaseSharedLock();
++                decompression_dict = null;
++            }
+         } finally {
+             releaseSharedLock();
+         }
+@@ -120,6 +127,10 @@ public void reset() {
+             if (Zstd.isError(result)) {
+                 throw new ZstdException(result);
+             }
++            if (decompression_dict != null) {
++                decompression_dict.releaseSharedLock();
++                decompression_dict = null;
++            }
+         } finally {
+             releaseSharedLock();
+         }
+diff --git a/src/main/java/com/github/luben/zstd/ZstdDirectBufferCompressingStreamNoFinalizer.java b/src/main/java/com/github/luben/zstd/ZstdDirectBufferCompressingStreamNoFinalizer.java
+index ddaaba86..c5f326c3 100644
+--- a/src/main/java/com/github/luben/zstd/ZstdDirectBufferCompressingStreamNoFinalizer.java
++++ b/src/main/java/com/github/luben/zstd/ZstdDirectBufferCompressingStreamNoFinalizer.java
+@@ -73,6 +73,10 @@ public ZstdDirectBufferCompressingStreamNoFinalizer(@NotNull ByteBuffer target,
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+         this.dict = null;
++        dict.acquireSharedLock();
++        if (this.fastDict != null) {
++            this.fastDict.releaseSharedLock();
++        }
+         this.fastDict = dict;
+         return this;
+     }
+@@ -88,12 +92,7 @@ public void compress(@NotNull ByteBuffer source) throws IOException {
+             long result = 0;
+             ZstdDictCompress fastDict = this.fastDict;
+             if (fastDict != null) {
+-                fastDict.acquireSharedLock();
+-                try {
+-                    result = initCStreamWithFastDict(stream, fastDict);
+-                } finally {
+-                    fastDict.releaseSharedLock();
+-                }
++                result = initCStreamWithFastDict(stream, fastDict);
+             } else if (dict != null) {
+                 result = initCStreamWithDict(stream, dict, dict.length, level);
+             } else {
+@@ -191,6 +190,11 @@ public void close() throws IOException {
+                 closed = true;
+                 initialized = false;
+                 target = null; // help GC with realizing the buffer can be released
++                if (fastDict != null) {
++                    fastDict.releaseSharedLock();
++                }
++                fastDict = null;
++                dict = null;
+             }
+         }
+     }
+diff --git a/src/main/java/com/github/luben/zstd/ZstdInputStreamNoFinalizer.java b/src/main/java/com/github/luben/zstd/ZstdInputStreamNoFinalizer.java
+index 57763aed..5dd99433 100644
+--- a/src/main/java/com/github/luben/zstd/ZstdInputStreamNoFinalizer.java
++++ b/src/main/java/com/github/luben/zstd/ZstdInputStreamNoFinalizer.java
+@@ -90,6 +90,9 @@ public synchronized boolean getContinuous() {
+     }
+ 
+     public synchronized @NotNull ZstdInputStreamNoFinalizer setDict(byte @NotNull [] dict) throws IOException {
++        if (isClosed) {
++            throw new IOException("Stream closed");
++        }
+         int size = Zstd.loadDictDecompress(stream, dict, dict.length);
+         if (Zstd.isError(size)) {
+             throw new ZstdIOException(size);
+@@ -98,22 +101,32 @@ public synchronized boolean getContinuous() {
+     }
+ 
+     public synchronized @NotNull ZstdInputStreamNoFinalizer setDict(@NotNull ZstdDictDecompress dict) throws IOException {
+-        dict.acquireSharedLock();
+-        try {
+-            int size = Zstd.loadFastDictDecompress(stream, dict);
+-            if (Zstd.isError(size)) {
+-                throw new ZstdIOException(size);
++        if (isClosed) {
++            throw new IOException("Stream closed");
++        }
++        if (dict != null) {
++            dict.acquireSharedLock();
++        }
++        int size = Zstd.loadFastDictDecompress(stream, dict);
++        if (Zstd.isError(size)) {
++            if (dict != null) {
++                dict.releaseSharedLock();
+             }
+-            // keep the dict alive so it's not garbage collected
+-            active_dict = dict;
+-        } finally {
+-            dict.releaseSharedLock();
++            throw new ZstdIOException(size);
+         }
+-
++        // release the shared lock on the previously used dict (if any)
++        if (active_dict != null) {
++            active_dict.releaseSharedLock();
++        }
++        // keep the dict alive so it's not garbage collected
++        active_dict = dict;
+         return this;
+     }
+ 
+     public synchronized @NotNull ZstdInputStreamNoFinalizer setLongMax(int windowLogMax) throws IOException {
++        if (isClosed) {
++            throw new IOException("Stream closed");
++        }
+         int size = Zstd.setDecompressionLongMax(stream, windowLogMax);
+         if (Zstd.isError(size)) {
+             throw new ZstdIOException(size);
+@@ -122,6 +135,9 @@ public synchronized boolean getContinuous() {
+     }
+ 
+     public synchronized @NotNull ZstdInputStreamNoFinalizer setRefMultipleDDicts(boolean useMultiple) throws IOException {
++        if (isClosed) {
++            throw new IOException("Stream closed");
++        }
+         int size = Zstd.setRefMultipleDDicts(stream, useMultiple);
+         if (Zstd.isError(size)) {
+             throw new ZstdIOException(size);
+@@ -131,7 +147,7 @@ public synchronized boolean getContinuous() {
+ 
+     public synchronized int read(byte @NotNull [] dst, int offset, int len) throws IOException {
+         // guard agains buffer overflows
+-        if (offset < 0 || len > dst.length - offset) {
++        if (offset < 0 || len < 0 || len > dst.length - offset) {
+             throw new IndexOutOfBoundsException("Requested length " + len
+                     + " from offset " + offset + " in buffer of size " + dst.length);
+         }
+@@ -147,13 +163,12 @@ public synchronized int read(byte @NotNull [] dst, int offset, int len) throws I
+     }
+ 
+     int readInternal(byte @NotNull [] dst, int offset, int len) throws IOException {
+-
+         if (isClosed) {
+             throw new IOException("Stream closed");
+         }
+ 
+         // guard against buffer overflows
+-        if (offset < 0 || len > dst.length - offset) {
++        if (offset < 0 || len < 0 || len > dst.length - offset) {
+             throw new IndexOutOfBoundsException("Requested length " + len
+                     + " from offset " + offset + " in buffer of size " + dst.length);
+         }
+@@ -272,6 +287,10 @@ public synchronized void close() throws IOException {
+         if (isClosed) {
+             return;
+         }
++        if (active_dict != null) {
++            active_dict.releaseSharedLock();
++            active_dict = null;
++        }
+         isClosed = true;
+         bufferPool.release(srcByteBuffer);
+         freeDStream(stream);
+diff --git a/src/main/java/com/github/luben/zstd/ZstdOutputStreamNoFinalizer.java b/src/main/java/com/github/luben/zstd/ZstdOutputStreamNoFinalizer.java
+index 2be444bf..e145770d 100644
+--- a/src/main/java/com/github/luben/zstd/ZstdOutputStreamNoFinalizer.java
++++ b/src/main/java/com/github/luben/zstd/ZstdOutputStreamNoFinalizer.java
+@@ -95,6 +95,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * Default: false
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setChecksum(boolean useChecksums) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -111,6 +114,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * Default: {@link Zstd#defaultCompressionLevel()}
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setLevel(int level) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -127,6 +133,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * Values for windowLog outside the range 10-27 will disable and reset LDM
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setLong(int windowLog) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -143,6 +152,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * Default: no worker threads.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setWorkers(int n) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -160,6 +172,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setOverlapLog(int overlapLog) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -177,6 +192,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setJobSize(int jobSize) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -193,6 +211,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setTargetLength(int targetLength) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -209,6 +230,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setMinMatch(int minMatch) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -226,6 +250,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setSearchLog(int searchLog) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -243,6 +270,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setChainLog(int chainLog) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -259,6 +289,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setHashLog(int hashLog) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -275,6 +308,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setWindowLog(int windowLog) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -291,6 +327,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+      * See https://facebook.github.io/zstd/zstd_manual.html#Chapter5 for more information.
+      */
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setStrategy(int strategy) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -319,6 +358,9 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+     }
+ 
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setDict(byte @NotNull [] dict) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
+@@ -330,13 +372,26 @@ public ZstdOutputStreamNoFinalizer(@NotNull OutputStream outStream, @NotNull Buf
+     }
+ 
+     public synchronized @NotNull ZstdOutputStreamNoFinalizer setDict(@NotNull ZstdDictCompress dict) throws IOException {
++        if (isClosed) {
++            throw new IOException("StreamClosed");
++        }
+         if (!frameClosed) {
+             throw new IllegalStateException("Change of parameter on initialized stream");
+         }
++        if (dict != null) {
++            dict.acquireSharedLock();
++        }
+         int size = Zstd.loadFastDictCompress(stream, dict);
+         if (Zstd.isError(size)) {
++            if (dict != null) {
++                dict.releaseSharedLock();
++            }
+             throw new ZstdIOException(size);
+         }
++        // release the shared lock on the previously used dict (if any)
++        if (active_dict != null) {
++            active_dict.releaseSharedLock();
++        }
+         // keep the dict alive so it's not garbage collected
+         active_dict = dict;
+         return this;
+@@ -452,6 +507,10 @@ private void close(boolean closeParentStream) throws IOException {
+             }
+         } finally {
+             // release the resources even if underlying stream throw an exception
++            if (active_dict != null) {
++                active_dict.releaseSharedLock();
++                active_dict = null;
++            }
+             isClosed = true;
+             bufferPool.release(dstByteBuffer);
+             freeCStream(stream);

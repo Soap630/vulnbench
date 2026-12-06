@@ -1,10 +1,10 @@
-# 历史源码安全修复 Benchmark（138 题 / 84 题真实容器全量验证）
+# 历史源码安全修复 Benchmark（154 题 / 100 题真实容器全量验证）
 
-本仓库收录 **138 道**基于真实开源项目历史安全缺陷构建的离线修复任务（`C001`–`C138`），覆盖 **88 个上游项目**。其中 **`C117`–`C138`（22 题）**全部采用 **VM-Native 完整项目 + 真实环境离线 Docker 双基线验收**标准建设，使可一键复跑的 **Tier-1 Linux 离线 Docker 真实环境套件**从 62 题扩展至 **84 题**（`l1-36` + `l2-48`）。每道题向模型提供中文问题描述（`ISSUE.md`）与修复前的上游源码，要求提交修复补丁（Git unified diff），由离线隔离评分器输出二元结果（`fixed: true/false`）。
+本仓库收录 **154 道**基于真实开源项目历史安全缺陷构建的离线修复任务（`C001`–`C154`），覆盖 **93 个上游项目**。其中 **`C117`–`C154`（38 题）**全部采用 **VM-Native 完整项目 + 真实环境离线 Docker 双基线验收**标准建设，使可一键复跑的 **Tier-1 Linux 离线 Docker 真实环境套件**从 62 题扩展至 **100 题**（`l1-40` + `l2-60`）。每道题向模型提供中文问题描述（`ISSUE.md`）与修复前的上游源码，要求提交修复补丁（Git unified diff），由离线隔离评分器输出二元结果（`fixed: true/false`）。
 
 ## 从完整项目复跑客机构建
 
-首批 31 题保存了上游已修复提交的完整源码、锁定依赖、Linux 客机镜像、构建日志和产物。每题在独立的写时复制磁盘内离线构建。[31 题验收清单](reports/verified-guest-builds.md) · [138 题状态与 OS 分层快照](reports/vm-build-results.json) · [真实环境推进路线](reports/real-env-roadmap.md) · [构建制品预发行版](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1)
+首批 31 题保存了上游已修复提交的完整源码、锁定依赖、Linux 客机镜像、构建日志和产物。每题在独立的写时复制磁盘内离线构建。[31 题验收清单](reports/verified-guest-builds.md) · [154 题状态与 OS 分层快照](reports/vm-build-results.json) · [真实环境推进路线](reports/real-env-roadmap.md) · [构建制品预发行版](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1)
 
 在 Linux x86-64 宿主机上准备 Python 3.12+、Git、Git LFS 和 zstd。C024 使用 QEMU TCG，还需安装 `qemu-system-x86_64`、`qemu-img` 和 `genisoimage`。源码和依赖从制品标签下载，下载器只拉取该题的归档和所需镜像，逐项验证 SHA-256 后解压。构建卷需要支持稀疏文件，C024 解压后的根文件系统逻辑大小为 14 GiB。
 
@@ -20,12 +20,12 @@ python3 bench.py vm-build C024 \
 
 C024 编译 Linux amd64 原生库和 Java 类，用生成的 JAR 压缩后解压，逐字节对照输入。进程成功退出后，`runs/C024/` 下可查看 `result.json`、`build.log` 和 `artifacts.tar.gz`。其他题目的完整命令见各自 `manifest.json` 中的 `fetch_command` 和 `build_command`。UML 题使用 User Mode Linux 内核。每份题目归档还包含首次验证的 `original-artifacts.tar.gz` 以供对照。
 
-### 一键拉起完整项目隔离环境与 Code Agent 修复闭环（Docker 离线容器，84 道 Linux 题全可复现）
+### 一键拉起完整项目隔离环境与 Code Agent 修复闭环（Docker 离线容器，100 道 Linux 题全可复现）
 
-针对已发布离线依赖的全部 **84 道 Tier-1 Linux 原生代码/依赖题**（统一基于 `vulnbench-vm-debian13:v2` 离线容器镜像，含 `rustc 1.100`/`cargo`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/Meson` 等完整工具链），制品分 7 个 SHA-256 校验的 Git LFS 预发行版托管：[v1 首批 15 题](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1) · [v2 L1/L2 21 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-l1l2-v2) · [v3 Py/C++/Qt6/Node/Electron-IPC 13 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-pycpp-node-v3) · [v4 Rust/Cargo 8 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-rust-v4) · [v5 Tauri/Wasmtime 5 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-tauri-wasmtime-v5) · [v6 Wave-1 12 题（C117–C128）](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-wave1-v6) · [v7 Wave-2 10 题（C129–C138）](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-wave2-v7)。按保真度分为：
-- **`l1-36`（36 道真·完整项目构建）**：原 `l1-26` + `C117`、`C118`、`C119`、`C120`、`C124`、`C125`、`C129`、`C133`、`C134`、`C138`
-- **`l2-48`（48 道真实子包/模块/Crate 编译与运行验收）**：原 `l2-36` + `C121`、`C122`、`C123`、`C126`、`C127`、`C128`、`C130`、`C131`、`C132`、`C135`、`C136`、`C137`
-- **`tier1-linux-84`（默认，全量 84 题）** · 亦保留 `tier1-linux-62`、`l1-26`、`l2-36`、`tier1-l1l2-36`、`l1-24`、`l2-12`、`published-15` 等历史子集名称
+针对已发布离线依赖的全部 **100 道 Tier-1 Linux 原生代码/依赖题**（统一基于 `vulnbench-vm-debian13:v2` 离线容器镜像，含 `rustc 1.100`/`cargo`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/Meson` 等完整工具链），制品分 8 个 SHA-256 校验的 Git LFS 预发行版托管：[v1 首批 15 题](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1) · [v2 L1/L2 21 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-l1l2-v2) · [v3 Py/C++/Qt6/Node/Electron-IPC 13 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-pycpp-node-v3) · [v4 Rust/Cargo 8 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-rust-v4) · [v5 Tauri/Wasmtime 5 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-tauri-wasmtime-v5) · [v6 Wave-1 12 题（C117–C128）](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-wave1-v6) · [v7 Wave-2 10 题（C129–C138）](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-wave2-v7) · [v8 Wave-3 16 题（C139–C154）](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-wave3-v8)。按保真度分为：
+- **`l1-40`（40 道真·完整项目构建）**：原 `l1-36` + `C139`、`C140`、`C141`、`C153`
+- **`l2-60`（60 道真实子包/模块/Crate 编译与运行验收）**：原 `l2-48` + `C142`、`C143`、`C144`、`C145`、`C146`、`C147`、`C148`、`C149`、`C150`、`C151`、`C152`、`C154`
+- **`tier1-linux-100`（默认，全量 100 题）** · 亦保留 `tier1-linux-84`、`l1-36`、`l2-48`、`tier1-linux-62`、`l1-26`、`l2-36`、`tier1-l1l2-36`、`l1-24`、`l2-12`、`published-15` 等历史子集名称
 - 注：其余 18 道 Tier-1 Linux 题为超大型浏览器内核单仓（14 道 `electron/electron` + 1 道 `LadybirdBrowser/ladybird` `C065`）与 3 道纯声明式配置题（`C036`、`C060`、`C070`），暂不纳入容器离线全量构建套件。
 
 在 Linux x86-64 宿主机准备好 Python 3.12+、Git、Git LFS、Docker 和 `mini-swe-agent==2.4.6` 后，可直接通过单条命令完成**镜像构建 → 拉取依赖与 `base_commit` 完整源码 → 断网隔离容器内构建运行与 Agent 修复 → 回收补丁 → 独立隔离容器真实环境评分**：
@@ -34,12 +34,12 @@ C024 编译 Linux amd64 原生库和 Java 类，用生成的 JAR 压缩后解压
 # 0. 可选：显式预构建统一的 Debian 13 离线工具链镜像 vulnbench-vm-debian13:v2（run_vm_suite.py 也会自动按需构建）
 python3 bench.py vm-build-image
 
-# 1. 全量 84 题（默认 --suite tier1-linux-84，或指定 l1-36 / l2-48 / tier1-linux-62 / published-15）无模型自检：
+# 1. 全量 100 题（默认 --suite tier1-linux-100，或指定 l1-40 / l2-60 / tier1-linux-84 / tier1-linux-62 / published-15）无模型自检：
 #    顺序拉起每题 vuln 完整源码隔离容器，构建完整项目并校验修前漏洞必触发
-python3 tools/run_vm_suite.py --suite tier1-linux-84 --mode smoke --out runs/smoke-84
+python3 tools/run_vm_suite.py --suite tier1-linux-100 --mode smoke --out runs/smoke-100
 
-# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C125 与 --resume 断点续跑）
-python3 tools/run_vm_suite.py --suite tier1-linux-84 --mode agent --model openai/gpt-4.1 --out runs/agent-84
+# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C139 与 --resume 断点续跑）
+python3 tools/run_vm_suite.py --suite tier1-linux-100 --mode agent --model openai/gpt-4.1 --out runs/agent-100
 
 # 3. 交互式逐题进入隔离容器手动调试/修复（容器内直接执行 build-project 离线构建，退出后自动回收并判分）
 python3 tools/run_vm_suite.py --cases C024 --mode interactive --out runs/manual-c024
@@ -64,39 +64,39 @@ python3 bench.py vm-grade C024 --patch runs/C024.patch \
   --dependencies inputs/C024/dependencies --out runs/C024-patched
 ```
 
-> 若需使用 UML / QEMU 客机后端复跑，只需在 `vm-grade` 中附加 `--kernel` / `--rootfs`（及 QEMU 的 `--initrd`）。可通过 `python3 tools/audit_vm_builds.py` 审计全量 138 题元数据与 OS 分层。
+> 若需使用 UML / QEMU 客机后端复跑，只需在 `vm-grade` 中附加 `--kernel` / `--rootfs`（及 QEMU 的 `--initrd`）。可通过 `python3 tools/audit_vm_builds.py` 审计全量 154 题元数据与 OS 分层。
 
 ## 数据集概览
 
-138 道题目聚焦跨平台差异与跨语言边界引发的安全缺陷，按维度、任务类型和验证环境分布如下：
+154 道题目聚焦跨平台差异与跨语言边界引发的安全缺陷，按维度、任务类型和验证环境分布如下：
 
 | 分类维度 | 分布情况 |
 |---|---|
-| 跨平台 / 跨语言 | 仅跨平台 **82 题** · 仅跨语言 **43 题** · 两者兼具 **13 题** |
-| 任务类型（`cases.csv` `task_type`） | 代码修复 **119 题** · 声明配置 **10 题** · 依赖配置 **5 题** · 代码与配置混合 **4 题** |
-| 评分验证方式 | 组件执行与内存替身 **101 题**（`C001`–`C116`）· 声明与构建配置解析 **15 题** · 完整项目真实环境离线 Docker 验收 **22 题**（`C117`–`C138`，`vm/verify/`） |
-| 工具链覆盖 | Python **36 题** · Node.js/TS **36 题** · Rust **20 题** · C/C++ **19 题** · Java **16 题** · Go **11 题** |
+| 跨平台 / 跨语言 | 仅跨平台 **85 题** · 仅跨语言 **54 题** · 两者兼具 **15 题** |
+| 任务类型（`cases.csv` `task_type`） | 代码修复 **135 题** · 声明配置 **10 题** · 依赖配置 **5 题** · 代码与配置混合 **4 题** |
+| 评分验证方式 | 组件执行与内存替身 **101 题**（`C001`–`C116`）· 声明与构建配置解析 **15 题** · 完整项目真实环境离线 Docker 验收 **38 题**（`C117`–`C154`，`vm/verify/`） |
+| 工具链覆盖 | Node.js/TS **40 题** · Python **38 题** · Rust **27 题** · C/C++ **20 题** · Java **18 题** · Go **11 题** |
 
 ### 使用建议与数据特性
 
 - **按任务类型分层统计**：[cases.csv](cases.csv) 中的 `task_type` 字段区分了代码修复、混合题、声明配置和依赖配置，评测时建议按子集分别报告通过率。
-- **按上游项目与提交分组**：头部项目包括 `electron/electron`（17 题）、`bytecodealliance/wasmtime`（11 题）、`isaacs/node-tar`（5 题）、`luben/zstd-jni`（4 题）和 `tox-dev/filelock`（4 题，其中 `C040`/`C042` 与 `C041`/`C043` 分别来自同一上游提交）。做数据切分或宏平均统计时，建议保留项目和提交维度的分组。
-- **组件切片与完整项目**：`C001`–`C116` 分发与问题直接相关的生产源码切片（单题总行数中位数 46 行，其中 36 题为 ≤20 行的紧凑片段），主要评测组件级安全契约与局部修复能力；`C117`–`C138` 不再提供切片，仅分发完整上游项目（由 `tools/fetch_base_source.py` 按 `base_commit` 拉取）与离线依赖制品，由 `vm/verify/Cxxx.sh` 在真实工具链中验收。更多规模统计与评测细节见 [质量与评测说明](curation/quality-review.md)。
-- **来源与许可**：137 题记录了上游 CVE/GHSA 编号，`C070` 直接追溯至上游修复提交；全部 138 题均在 `cases/Cxxx/licenses/` 中保留原始上游许可证。其中 `C052` 采用 UnRAR 许可（限制不得用于开发与 RAR/WinRAR 兼容的归档程序），`C036` 附带 GPL 许可与例外条款，`C049` 与 `C054` 采用 AGPL 许可。复用或再分发前请查阅对应文本：[C052](cases/C052/licenses/LICENSE) · [C036](cases/C036/licenses) · [C049](cases/C049/licenses) · [C054](cases/C054/licenses)。
+- **按上游项目与提交分组**：头部项目包括 `electron/electron`（17 题）、`bytecodealliance/wasmtime`（16 题）、`luben/zstd-jni`（6 题）、`isaacs/node-tar`（5 题）和 `tox-dev/filelock`（4 题，其中 `C040`/`C042` 与 `C041`/`C043` 分别来自同一上游提交）。做数据切分或宏平均统计时，建议保留项目和提交维度的分组。
+- **组件切片与完整项目**：`C001`–`C116` 分发与问题直接相关的生产源码切片（单题总行数中位数 46 行，其中 36 题为 ≤20 行的紧凑片段），主要评测组件级安全契约与局部修复能力；`C117`–`C154` 不再提供切片，仅分发完整上游项目（由 `tools/fetch_base_source.py` 按 `base_commit` 拉取）与离线依赖制品，由 `vm/verify/Cxxx.sh` 在真实工具链中验收。更多规模统计与评测细节见 [质量与评测说明](curation/quality-review.md)。
+- **来源与许可**：152 题记录了上游 CVE/GHSA 编号，`C070` 与 `C141` 直接追溯至上游修复提交/PR；全部 154 题均在 `cases/Cxxx/licenses/` 中保留原始上游许可证。其中 `C052` 采用 UnRAR 许可（限制不得用于开发与 RAR/WinRAR 兼容的归档程序），`C036` 附带 GPL 许可与例外条款，`C049` 与 `C054` 采用 AGPL 许可。复用或再分发前请查阅对应文本：[C052](cases/C052/licenses/LICENSE) · [C036](cases/C036/licenses) · [C049](cases/C049/licenses) · [C054](cases/C054/licenses)。
 
 ## 仓库导航
 
 | 角色 | 入口 |
 |---|---|
-| 模型作答 / 参赛者 | [138 道独立题目](cases/)（`C001`–`C116` 含 `ISSUE.md`、`source/` 与 `licenses/`；`C117`–`C138` 含 `ISSUE.md`、`vm/` 与 `licenses/`）、[单题示例](cases/C001/ISSUE.md)、[逐题开发说明](model_env/cases/) |
+| 模型作答 / 参赛者 | [154 道独立题目](cases/)（`C001`–`C116` 含 `ISSUE.md`、`source/` 与 `licenses/`；`C117`–`C154` 含 `ISSUE.md`、`vm/` 与 `licenses/`）、[单题示例](cases/C001/ISSUE.md)、[逐题开发说明](model_env/cases/) |
 | 评测维护者 | [题目索引](cases.csv)、[评分与工作区 CLI](bench.py)、[私有回归检查](evaluator/)、[真实环境验收脚本](vm/verify/)、[参考补丁与溯源清单](private/)、[质量与评测说明](curation/quality-review.md) |
-| 候选扩展与验收 | [302 组候选台账](curation/README.md)、[双版本验收（C001–C115）](reports/acceptance-current.json)、[双版本验收（C116）](reports/acceptance-batch12.json)、[双基线真实环境验收（C117–C138）](reports/vm-build-results.json) |
+| 候选扩展与验收 | [302 组候选台账](curation/README.md)、[双版本验收（C001–C115）](reports/acceptance-current.json)、[双版本验收（C116）](reports/acceptance-batch12.json)、[双基线真实环境验收（C117–C154）](reports/vm-build-results.json) |
 
 > 本仓库公开完整评测套件，`private/` 目录存放维护者参考材料（在公开仓库中可读）。开展盲测时，请使用 `prepare` 或 `export` 导出单题工作区，并限制模型访问本仓库及外部网络。
 
 ## 快速开始：在隔离环境中作答与评分
 
-运行环境要求 Linux x86_64 主机，安装 Python 3.12+、Git 和 Docker。首次构建镜像时下载 pinned 工具链，之后可供 `C001`–`C116` 切片题复用（`C117`–`C138` 仅走上文的 `tools/run_vm_suite.py` / `vm_eval.py` 完整项目链路）。
+运行环境要求 Linux x86_64 主机，安装 Python 3.12+、Git 和 Docker。首次构建镜像时下载 pinned 工具链，之后可供 `C001`–`C116` 切片题复用（`C117`–`C154` 仅走上文的 `tools/run_vm_suite.py` / `vm_eval.py` 完整项目链路）。
 
 ### 1. 构建作答镜像并准备单题工作区
 
@@ -176,7 +176,7 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 
 ### 全库验证与复验报告
 
-维护者可通过以下三条命令从零复验 `C001`–`C116` 切片题（`C117`–`C138` 的双基线复验见上文 `vm_eval.py` / `tools/run_vm_suite.py --mode smoke`）：
+维护者可通过以下三条命令从零复验 `C001`–`C116` 切片题（`C117`–`C154` 的双基线复验见上文 `vm_eval.py` / `tools/run_vm_suite.py --mode smoke`）：
 
 1. **双版本评分验收**（使用包含 `private/` 的 `verifier` 镜像，核验基线哈希 -> 确认修复前触发契约失败 -> 应用参考补丁并核验修复后哈希 -> 确认全部检查通过）：
    ```sh
@@ -210,16 +210,16 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 |---|---|
 | `cases/Cxxx/` | 单题题面（`ISSUE.md`）、完整项目元数据（`vm/`）、上游许可（`licenses/`）；`C001`–`C116` 亦含切片源码（`source/`） |
 | `model_env/cases/Cxxx/` | 首批 `C001`–`C116` 的公开开发适配器、内存替身、普通示例与使用说明 |
-| `cases.csv` | 138 道正式题的完整索引（含项目、平台、机制、`task_type`、验证范围与提交号） |
+| `cases.csv` | 154 道正式题的完整索引（含项目、平台、机制、`task_type`、验证范围与提交号） |
 | `private/Cxxx/` | 维护者参考补丁（`reference.patch`）与溯源清单（`provenance.json`，遵循 [provenance.schema.json](private/provenance.schema.json)） |
 | `evaluator/` | 首批 `C001`–`C116` 私有回归检查、权限隔离模块与多语言探针（`C117+` 统一由 `vm/verify/` 真实环境脚本验收） |
 | `bench.py` / `model_workspace.py` | 评测、导出、作答容器管理与补丁收集入口 |
 | `verify_model_env.py` / `tools/` | 全流程验收脚本、变体对照脚本与 Agent 运行器 |
 | `reports/` | 历史与当前版本的自动化验收报告 |
 | `curation/` | 302 组候选台账、质量说明与溯源复核记录 |
-| `inventory-302.csv` | 原始 302 组调研候选总表（标注已入库的 138 组） |
+| `inventory-302.csv` | 原始 302 组调研候选总表（标注已入库的 154 组） |
 
-## 全部题目一览（C001–C138）
+## 全部题目一览（C001–C154）
 
 | 题号 | 题目 | 上游项目 | 维度 | 类型 |
 |---|---|---|---|---|
@@ -361,3 +361,19 @@ python3 bench.py grade C001 --patch private/C001/reference.patch
 | [C136](cases/C136/ISSUE.md) | 在 Wasmtime 组件借用资源提升时强制执行句柄数量上限 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 |
 | [C137](cases/C137/ISSUE.md) | 在组件模型 Flags 提升时校验位偏移不超过声明字段数 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 |
 | [C138](cases/C138/ISSUE.md) | 当路径不再是目录时从 dirCache 清除缓存以防止符号链接覆盖越界 | `isaacs/node-tar` | 仅跨平台 | 代码 |
+| [C139](cases/C139/ISSUE.md) | 在 WAMR WASI poll_oneoff 中按订阅总数校验输入输出缓冲区边界 | `bytecodealliance/wasm-micro-runtime` | 仅跨语言 | 代码 |
+| [C140](cases/C140/ISSUE.md) | 在 Zstd JNI 直接缓冲区边界校验中避免 32 位整数溢出 | `luben/zstd-jni` | 仅跨语言 | 代码 |
+| [C141](cases/C141/ISSUE.md) | 在将 InBuffer 传入底层 C zstd 前强制校验 pos 不超过缓冲区长度 | `gyscos/zstd-rs` | 仅跨语言 | 代码 |
+| [C142](cases/C142/ISSUE.md) | 在 Node 兼容层 child_process 启用 shell 选项时对独立参数列表执行安全转义 | `denoland/deno` | 仅跨语言 | 代码 |
+| [C143](cases/C143/ISSUE.md) | 加固 ExifTool 任务参数与标签名校验以阻止换行符和选项注入 | `photostructure/exiftool-vendored.js` | 仅跨语言 | 代码 |
+| [C144](cases/C144/ISSUE.md) | 在渲染 SVG Artifact 前使用 DOMPurify 清理脚本与事件处理器以防止 XSS | `lobehub/lobe-chat` | 仅跨平台 | 代码 |
+| [C145](cases/C145/ISSUE.md) | 在解析组件文件路径前集中拦截 UNC 路径、驱动器前缀与空字节穿越模式 | `streamlit/streamlit` | 仅跨平台 | 代码 |
+| [C146](cases/C146/ISSUE.md) | 限制 WASI OutputStream::check_write 返回额度以防止 guest 触发宿主超大内存分配 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 |
+| [C147](cases/C147/ISSUE.md) | 钳制 wasi-http 零值 between_bytes_timeout 以避免 Tokio interval 触发宿主 panic | `bytecodealliance/wasmtime` | 两者兼具 | 代码 |
+| [C148](cases/C148/ISSUE.md) | 在 wasi-http 校验出站请求 path_with_query 必须为空或以斜杠/问号开头 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 |
+| [C149](cases/C149/ISSUE.md) | 在 wasi-http outgoing_handler::handle 中强制校验请求头 Content-Length | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 |
+| [C150](cases/C150/ISSUE.md) | 在 WASI 路径重命名原语中严格拒绝普通文件携带尾部斜杠 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 |
+| [C151](cases/C151/ISSUE.md) | 为 Tauri IPC 请求引入运行时随机 Invoke Key 防止未授权 iframe 绕过来源检查 | `tauri-apps/tauri` | 两者兼具 | 代码 |
+| [C152](cases/C152/ISSUE.md) | 在拼接 Stata ado 包安装命令前校验包名与源地址以防止跨语言命令注入 | `SepineTam/mcp-for-stata` | 仅跨语言 | 代码 |
+| [C153](cases/C153/ISSUE.md) | 在 Zstd 上下文与流对象持有压缩/解压字典期间保持共享锁以防止释放后使用 | `luben/zstd-jni` | 仅跨语言 | 代码 |
+| [C154](cases/C154/ISSUE.md) | 为 Vitest UI API 默认关闭文件写入与任意执行权限（allowWrite / allowExec） | `vitest-dev/vitest` | 仅跨平台 | 代码 |

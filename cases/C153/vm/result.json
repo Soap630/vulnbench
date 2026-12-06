@@ -1,0 +1,19 @@
+{
+  "case_id": "C153",
+  "fixed_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with dictionary lifetime / UAF verification",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "43611ab60c7baa43a41bb5aa0d75c480c9039fa6a1189c7cd52e24dd707a6bae",
+  "dependencies_sha256": "d359ed33ca9b523f4f2a7d3d6253f75fa9dbdf94624c5dea74dac609f8a0c08e",
+  "recipe_sha256": "4ba465d96b0176fff5e92dff5f3f740520ecf9097a731b6253e19b3bb1ab1111",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "457329bcc86e8dd0afe0040f1d64ea0759d3252339c41bc6c4aa35cb5be2d927"
+}

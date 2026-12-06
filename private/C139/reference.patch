@@ -1,0 +1,46 @@
+diff --git a/core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c b/core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c
+index 35d091e78d..fad77406fe 100644
+--- a/core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c
++++ b/core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c
+@@ -927,13 +927,16 @@ wasi_poll_oneoff(wasm_exec_env_t exec_env, const wasi_subscription_t *in,
+     wasm_module_inst_t module_inst = get_module_inst(exec_env);
+     uvwasi_t *uvwasi = get_wasi_ctx(module_inst);
+     uvwasi_size_t nevents;
++    uint64 subscriptions_size =
++        (uint64)nsubscriptions * sizeof(wasi_subscription_t);
++    uint64 events_size = (uint64)nsubscriptions * sizeof(wasi_event_t);
+     wasi_errno_t err;
+ 
+     if (!uvwasi)
+         return (wasi_errno_t)-1;
+ 
+-    if (!validate_native_addr((void *)in, (uint64)sizeof(wasi_subscription_t))
+-        || !validate_native_addr(out, (uint64)sizeof(wasi_event_t))
++    if (!validate_native_addr((void *)in, subscriptions_size)
++        || !validate_native_addr(out, events_size)
+         || !validate_native_addr(nevents_app, (uint64)sizeof(uint32)))
+         return (wasi_errno_t)-1;
+ 
+diff --git a/core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c b/core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c
+index 510004274d..2efd0a6420 100644
+--- a/core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c
++++ b/core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c
+@@ -1095,13 +1095,16 @@ wasi_poll_oneoff(wasm_exec_env_t exec_env, const wasi_subscription_t *in,
+     wasi_ctx_t wasi_ctx = get_wasi_ctx(module_inst);
+     struct fd_table *curfds = wasi_ctx_get_curfds(wasi_ctx);
+     size_t nevents = 0;
++    uint64 subscriptions_size =
++        (uint64)nsubscriptions * sizeof(wasi_subscription_t);
++    uint64 events_size = (uint64)nsubscriptions * sizeof(wasi_event_t);
+     wasi_errno_t err;
+ 
+     if (!wasi_ctx)
+         return (wasi_errno_t)-1;
+ 
+-    if (!validate_native_addr((void *)in, (uint64)sizeof(wasi_subscription_t))
+-        || !validate_native_addr(out, (uint64)sizeof(wasi_event_t))
++    if (!validate_native_addr((void *)in, subscriptions_size)
++        || !validate_native_addr(out, events_size)
+         || !validate_native_addr(nevents_app, (uint64)sizeof(uint32)))
+         return (wasi_errno_t)-1;
+ 

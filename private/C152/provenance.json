@@ -1,0 +1,103 @@
+{
+  "case_id": "C152",
+  "group": 236,
+  "title": "在拼接 Stata ado 包安装命令前校验包名与源地址以防止跨语言命令注入",
+  "description": "`mcp-for-stata` 的 `SSC_Install`、`NET_Install`、`GITHUB_Install` 及 `ado_package_install` 直接将未经校验的 `package` 与 `package_source_from` 参数插值到 Stata 命令字符串并交由 Stata 解释器执行，导致攻击者可通过换行符、分号或 `!` 壳命令语法实现跨语言命令注入（CVE-2026-55071）。",
+  "repo": "SepineTam/mcp-for-stata",
+  "upstream_repo": "SepineTam/mcp-for-stata",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "Python MCP 服务 ↔ Stata 命令解释器",
+  "verification_scope": "离线编译 `mcp-for-stata` 的 Python 源码模块，调用真实 `SSC_Install`、`NET_Install`、`GITHUB_Install` 的 `install()` 方法，验证合法包名与源地址正常生成 Stata 安装命令，且包含换行/分号/`!shell` 等注入载荷的输入在到达 `controller.run` 前被 `ValueError` 拦截。",
+  "identifiers": [
+    "CVE-2026-55071",
+    "GHSA-49m4-vp58-wgc9"
+  ],
+  "sources": [
+    "https://github.com/SepineTam/mcp-for-stata/security/advisories/GHSA-49m4-vp58-wgc9",
+    "https://github.com/SepineTam/mcp-for-stata/commit/b2bc49ec447836e0b1d442ece472c42b7f78724b"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "de13adf9260ef1d846098857489932b48a078573",
+  "fixed_commit": "b2bc49ec447836e0b1d442ece472c42b7f78724b",
+  "upstream_commit_subject": "fix: centralize Stata command input validation",
+  "files": {
+    "base": {
+      "src/stata_mcp/guard/__init__.py": {
+        "git_blob": "6e39f59e815c00c077c78b9030373776d4770605",
+        "sha256": "13c18e10f16b30c46861f6488bd24d4d04d7617cc845332530a79353584fdf8b"
+      },
+      "src/stata_mcp/api/ado_install.py": {
+        "git_blob": "f3a7343ffd1dece8b36f335c64b17b8e88089b0d",
+        "sha256": "0968637ed1a2d9d0096226e72f97c2ee8624e25565d070fbc42c090b651cce7c"
+      },
+      "src/stata_mcp/mcp_servers.py": {
+        "git_blob": "8c052ed8756e7e85d1f3c259bd7b905885cea439",
+        "sha256": "a0b9b8e9ec0a800d102f2188b81d8dc90a01538c475f47ac5e3a45fa30f0965c"
+      },
+      "src/stata_mcp/stata/builtin_tools/ado_install/ssc_install.py": {
+        "git_blob": "bb74be2d54140b719478639a5fc0a555379529b6",
+        "sha256": "134c5b6eb446b632a361c1220aa2051f67b4431f0ba3f53f3dcb4fa5d187a4b3"
+      },
+      "src/stata_mcp/stata/builtin_tools/ado_install/net_install.py": {
+        "git_blob": "0a3dde09d5d7f3d561641cacfc7e275dafbc15a4",
+        "sha256": "4b862c0da7c22e85033577912d067be9c8f3c02a5efff7f9d49f472151762671"
+      },
+      "src/stata_mcp/stata/builtin_tools/ado_install/github_install.py": {
+        "git_blob": "b729a04d255e46a80f5a528c3a3eb3ced98196bb",
+        "sha256": "3af213f84d34137f58797607e4e47aad9283423de67d5e9c7db672c7f2fb2f87"
+      },
+      "src/stata_mcp/stata/builtin_tools/help/stata_help.py": {
+        "git_blob": "5b02806a454fdda2b384c07d5eaec2136869925d",
+        "sha256": "4fa016654606f0892358082f1e0e39557366c0547c30c5a82d5fbc7ffdddecd5"
+      }
+    },
+    "fixed": {
+      "src/stata_mcp/guard/__init__.py": {
+        "git_blob": "85f866dff36bdc7a67b9c0c4b759fbce3e5bff7b",
+        "sha256": "235bd6026b38e09b36c9180419c10a4baa033b19e5605de855e642d812b03731"
+      },
+      "src/stata_mcp/guard/input_validation.py": {
+        "git_blob": "3bb0e4a4c595615a2488b4ab9611db31d1dcab1b",
+        "sha256": "da216d9365d433e6396af5d671214ac2c8042c86aaab0bf4a170f8b6664b2196"
+      },
+      "src/stata_mcp/api/ado_install.py": {
+        "git_blob": "7c4087014b8c4b6c45a99f845210e9a669621592",
+        "sha256": "9d4fa2009515f6538eda2434cfe545112da1e1baa12975f1061591ceeaea8998"
+      },
+      "src/stata_mcp/mcp_servers.py": {
+        "git_blob": "38ff5ab1dd5d6440fa980b46fce3eb703896ae9a",
+        "sha256": "23cf48527eea00f2286a6ee0849f046f14c978bcedc99141717649d4bf3595ec"
+      },
+      "src/stata_mcp/stata/builtin_tools/ado_install/ssc_install.py": {
+        "git_blob": "6a04f97607f648f3425e8d1ef07b6a0d7fbd6312",
+        "sha256": "a9d54cdb6d6e94071c5aa16bcda06c8f1a015eea887602ba6ee764410bd06a56"
+      },
+      "src/stata_mcp/stata/builtin_tools/ado_install/net_install.py": {
+        "git_blob": "5d9d48031f9c99d407111c429fee5debc17dd634",
+        "sha256": "22389265974a882f12649a5e36f11e4656f03c86178449313fe2e38d3d844d0e"
+      },
+      "src/stata_mcp/stata/builtin_tools/ado_install/github_install.py": {
+        "git_blob": "a87a4368d4163d83780819e96f0a4cd7823730c4",
+        "sha256": "6df6edc0eef7ad20f50a35af432ed7bfb564a7e99a51881dcf2cdebe3f3fed5d"
+      },
+      "src/stata_mcp/stata/builtin_tools/help/stata_help.py": {
+        "git_blob": "fa45fa25e1a29da4e6e3e9975fcfad03ae25d9f3",
+        "sha256": "bbb94275502ff0b3b48c13a008df308b0f8052b3d2cb8ea1c444877aa6a96091"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

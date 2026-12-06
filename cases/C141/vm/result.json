@@ -1,0 +1,19 @@
+{
+  "case_id": "C141",
+  "fixed_commit": "20d397c0d68d8b4300c5493875ebfa10e355fcdd",
+  "scope": "Offline Rust 1.100 Cargo compilation of zstd-safe with bundled C libzstd and InBuffer::pos OOB verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "5dae84fd95113f664e957ee21c1aabf2cc897521cf2db806aa640c9dea2be62c",
+  "dependencies_sha256": "303eaf5892e90c6f12dfc164dd23c981c22e469ab3eea9b79258f690c4cf68c5",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "66f7171c0cfa879c522b808fae0c23d12bdd13050196e213f2530003baaf3620"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C146",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "9c67625348747df5568825503d723a5c3f438319",
+  "base_commit": "5cd4bf51aad8ae193823d35a05bfa97dd8dc3f11",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/9c67625348747df5568825503d723a5c3f438319",
+  "dependencies_sha256": "8001fa66ba0ab1456cb6efce291c003adb9c727dc79a35dc5f86b35c2235e92c",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi and OutputStream::check_write cap verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C146.tar",
+    "sha256": "e7bbcf87ff623d8211477d6e8fe0cd4bc329f89d53480d7f10e4c544358333d6",
+    "size": 124088320
+  }
+}

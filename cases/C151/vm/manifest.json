@@ -1,0 +1,22 @@
+{
+  "case_id": "C151",
+  "project": "tauri-apps/tauri",
+  "fixed_commit": "d950ac1239817d17324c035e5c4769ee71fc197d",
+  "base_commit": "beda18bce95fd6e10543b2d8f1eca5fb7ca0655b",
+  "source_url": "https://github.com/tauri-apps/tauri/tree/d950ac1239817d17324c035e5c4769ee71fc197d",
+  "dependencies_sha256": "2144460e58a9b8e16609da846fe5f999742eb54b1707df9a2f6b75707850b5a6",
+  "scope": "Offline Rust 1.100 Cargo compilation of tauri v2 and IPC invoke-key verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C151.tar",
+    "sha256": "30ffdaf13a364c6c5a36b64c390f20203a201f3a54d916b987e7896948e5246e",
+    "size": 114524160
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C154",
+  "fixed_commit": "20e00ef7808de6d330c5e2fda530f686e08f1c8d",
+  "scope": "Offline TypeScript transpilation of vitest API setup and allowWrite/allowExec guard verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "629ca1884bcc31da9de06d233ba8859dcd1e847bd29b1441121d68e5e993cbfb",
+  "dependencies_sha256": "e0eb8725af666737c6f28e7a83dfb141b17796753e402ee5b99016e4a87458ec",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "72c2ef622e96fa240060f11bd1c59fe7c7a2dd1d2738cc14b2a71524244840ae"
+}

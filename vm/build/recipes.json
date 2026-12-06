@@ -540,5 +540,84 @@
     "engine": "node",
     "target": "package",
     "scope": "Offline Node.js packaging and real Linux dirCache symlink-poisoning tar extraction verification of node-tar on Debian amd64"
+  },
+  "C139": {
+    "engine": "cpp_module",
+    "module": "wamr_iwasm",
+    "target": "core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c",
+    "scope": "Offline CMake/Ninja compilation of WAMR iwasm Linux binary and real WASI poll_oneoff OOB verification on Debian amd64"
+  },
+  "C140": {
+    "engine": "jni",
+    "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with DirectByteBuffer int-overflow verification"
+  },
+  "C141": {
+    "engine": "cargo_pkg",
+    "target": "-p zstd-safe --features zstd-safe/pkg-config",
+    "scope": "Offline Rust 1.100 Cargo compilation of zstd-safe with bundled C libzstd and InBuffer::pos OOB verification on Debian amd64"
+  },
+  "C142": {
+    "engine": "ts_transpile",
+    "target": "ext/node/polyfills/internal/child_process.ts",
+    "scope": "Offline TypeScript transpilation of Deno ext/node child_process and real Linux /bin/sh shell-arg escaping verification on Debian amd64"
+  },
+  "C143": {
+    "engine": "ts_transpile",
+    "target": "src",
+    "scope": "Offline TypeScript transpilation of exiftool-vendored.js and real Node.js argument-injection validation on Debian amd64"
+  },
+  "C144": {
+    "engine": "ts_transpile",
+    "target": "packages/utils/src/client/index.ts",
+    "scope": "Offline TypeScript transpilation of lobe-chat SVG sanitizer with real DOMPurify+jsdom XSS verification on Debian amd64"
+  },
+  "C145": {
+    "engine": "py_compile_pkg",
+    "target": "lib/streamlit/web/server/component_file_utils.py",
+    "scope": "Offline Python 3.13 bytecode compilation of streamlit component_file_utils and path_security verification on Debian amd64"
+  },
+  "C146": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi --no-default-features",
+    "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi and OutputStream::check_write cap verification on Debian amd64"
+  },
+  "C147": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi-http --no-default-features --features default-send-request",
+    "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http and real loopback zero-timeout panic verification on Debian amd64"
+  },
+  "C148": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi-http --no-default-features --features p2",
+    "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http and outgoing path_with_query validation on Debian amd64"
+  },
+  "C149": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi-http --no-default-features --features p2",
+    "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http and outgoing_handler Content-Length validation on Debian amd64"
+  },
+  "C150": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi --no-default-features --features p2",
+    "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi and real Linux trailing-slash rename verification on Debian amd64"
+  },
+  "C151": {
+    "engine": "cargo_pkg",
+    "target": "-p tauri --no-default-features --features test,raw-window-handle/std",
+    "scope": "Offline Rust 1.100 Cargo compilation of tauri v2 and IPC invoke-key verification on Debian amd64"
+  },
+  "C152": {
+    "engine": "py_compile_pkg",
+    "target": "src/stata_mcp/stata/builtin_tools/ado_install/ssc_install.py src/stata_mcp/stata/builtin_tools/ado_install/net_install.py src/stata_mcp/stata/builtin_tools/ado_install/github_install.py src/stata_mcp/guard/__init__.py",
+    "scope": "Offline Python 3.13 bytecode compilation of mcp-for-stata ado installers and Stata command-injection verification on Debian amd64"
+  },
+  "C153": {
+    "engine": "jni",
+    "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with dictionary lifetime / UAF verification"
+  },
+  "C154": {
+    "engine": "ts_transpile",
+    "target": "packages/vitest/src/api/setup.ts packages/vitest/src/node/config/resolveConfig.ts",
+    "scope": "Offline TypeScript transpilation of vitest API setup and allowWrite/allowExec guard verification on Debian amd64"
   }
 }

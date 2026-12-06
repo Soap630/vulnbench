@@ -1,0 +1,119 @@
+{
+  "case_id": "C151",
+  "group": 345,
+  "title": "为 Tauri IPC 请求引入运行时随机 Invoke Key 防止未授权 iframe 绕过来源检查",
+  "description": "Tauri v2 的 IPC 协议处理器未校验请求是否源自已初始化的受信任帧，嵌入主窗口的第三方 iframe 可直接向自定义 IPC 协议或 `window.ipc.postMessage` 发送调用以绕过来源限制（GHSA-57fm-592m-34r7）。",
+  "repo": "tauri-apps/tauri",
+  "upstream_repo": "tauri-apps/tauri",
+  "category": "两者兼具",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "通信与网页原生桥",
+  "platform": "Linux",
+  "interaction": "WebView iframe 与 Tauri Rust IPC 协议处理器边界",
+  "verification_scope": "离线编译 `tauri` v2 Crate 并在真实 Rust 单元测试中构造合法与伪造/缺失 `Tauri-Invoke-Key` 的 IPC 消息与协议请求，验证修前无 key 请求被受理、修后仅持有运行时 `invoke_key` 的主帧请求放行。",
+  "identifiers": [
+    "CVE-2024-35222",
+    "GHSA-57fm-592m-34r7"
+  ],
+  "sources": [
+    "https://github.com/tauri-apps/tauri/security/advisories/GHSA-57fm-592m-34r7",
+    "https://github.com/tauri-apps/tauri/commit/d950ac1239817d17324c035e5c4769ee71fc197d"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "beda18bce95fd6e10543b2d8f1eca5fb7ca0655b",
+  "fixed_commit": "d950ac1239817d17324c035e5c4769ee71fc197d",
+  "upstream_commit_subject": "Merge pull request from GHSA-57fm-592m-34r7",
+  "files": {
+    "base": {
+      "core/tauri/scripts/ipc-protocol.js": {
+        "git_blob": "7c18b124d3625bd736068c205f196ec05e5b6381",
+        "sha256": "b88f178b28c8ab5b0776d8734ff74464881ecadfaea91977770dd4d786cd218e"
+      },
+      "core/tauri/src/ipc/protocol.rs": {
+        "git_blob": "17ca5ca4c85efb13c6280d3f06aeb27fa883a196",
+        "sha256": "dea0d836ce6cf5c796ce05d56bc1e03bda01a314c1a122788a955e13d13f1f4e"
+      },
+      "core/tauri/src/manager/webview.rs": {
+        "git_blob": "f1bd790332263896b0a85a7d6975f0458e2dfeb6",
+        "sha256": "fe59f9b9de41d01064f17ad4d168787fadc0daba3d7a127dfd29674f747a862e"
+      },
+      "core/tauri/src/manager/mod.rs": {
+        "git_blob": "283656826b1a7dba8d4ea607ff65fb908fdbb08b",
+        "sha256": "ced2003dfd4f3d1157e6a6cf374dd1d89ae585be18513c6aeb18cb0dbacf506e"
+      },
+      "core/tauri/src/webview/mod.rs": {
+        "git_blob": "f5289d219c7d039d3d8f779aa65b32e6881cfd08",
+        "sha256": "0e061fa46f9e15af32c31adacfc291089f89a053e03254d3c85e05a1c33b2384"
+      },
+      "core/tauri/src/app.rs": {
+        "git_blob": "f4cb654f7a20f91c2e466ee4b626e105a6010df6",
+        "sha256": "1c60f80848997041e34f38cfbbe8d5524e31bf8196c6f4403a040335c611d41f"
+      },
+      "core/tauri/src/error.rs": {
+        "git_blob": "3779076f08f441909ace75a03b9a266d34229e18",
+        "sha256": "586698f9b4d8a54ccdead7a0e2743dbcf720df6c70699c61e4affd6f86910125"
+      },
+      "core/tauri/src/lib.rs": {
+        "git_blob": "43145590b76f02c56ef2d48cb2fb88c4b150d72a",
+        "sha256": "b02e0a967c018ad190b2097a7476fa20d674f29132e04376d830b0cb32b44d28"
+      }
+    },
+    "fixed": {
+      "core/tauri/scripts/ipc-protocol.js": {
+        "git_blob": "ce89b92e05fe85e64ceeed2ff8a15b5a45bb7627",
+        "sha256": "52ad5ef96959f18046d8d6028e38a99329f66b39a3e014f006eca14bb13de27d"
+      },
+      "core/tauri/src/ipc/protocol.rs": {
+        "git_blob": "3d06ecd44886a8d0916f8cce2bfa4557c90bc15f",
+        "sha256": "178854960710346e6743547c103594d16dcf7fe64d28eae2f6ffa7e45961bd25"
+      },
+      "core/tauri/src/manager/webview.rs": {
+        "git_blob": "5f138c0f6cdc7c65722c424bdd817c08f7138ef1",
+        "sha256": "8747560733f4fe57012a95e2cb0d1d8f62f449fbb49b0a202b0cb04dc23b48e6"
+      },
+      "core/tauri/src/manager/mod.rs": {
+        "git_blob": "d6335c70d384ebfa920787c500e269647d6ed2de",
+        "sha256": "8f1a7cb5742203edb6552aafac1fa60a033ba36e44e457f230c33e99b135c98d"
+      },
+      "core/tauri/src/webview/mod.rs": {
+        "git_blob": "1a3791a894c1e2e74849e3d3443aed839456c5b9",
+        "sha256": "45485c401aeb4ac805a7b85c46d080d93dc301486d2d5b25c1824215911bbf01"
+      },
+      "core/tauri/src/app.rs": {
+        "git_blob": "39aec0cf09fa2740480c46cb8a8188dfa52a57c9",
+        "sha256": "5a3be7391c212e9b405181b32f40c506fd004c2f9d6b6adad2ef543283ac51b7"
+      },
+      "core/tauri/src/error.rs": {
+        "git_blob": "0943c390893f353116348377ac300056b1901fdd",
+        "sha256": "8e1d2386a48eb93cc96653a43f7a783324d9e6c3b63d0bf6ea58ac9a14d4e659"
+      },
+      "core/tauri/src/lib.rs": {
+        "git_blob": "cc77c9ae29ffc9be2169cbfe2c30ecaafacac25a",
+        "sha256": "830fe6673fbea84751be42720446241d3f300e2d7d9528a516cc426aed2e157e"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.spdx",
+    "LICENSE_APACHE-2.0",
+    "LICENSE_MIT"
+  ],
+  "license_sources": {
+    "LICENSE.spdx": {
+      "path": "LICENSE.spdx",
+      "base_git_blob": "978d1d4223d3889467880ca1b1c3933170d7054b",
+      "sha256": "aa04489a1f51b62c92624a611f25afad86e205e6a82d860e61b2cd1e14032baf"
+    },
+    "LICENSE_APACHE-2.0": {
+      "path": "LICENSE_APACHE-2.0",
+      "base_git_blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "LICENSE_MIT": {
+      "path": "LICENSE_MIT",
+      "base_git_blob": "b08530d59433b3060f4fad8751ac2610c0b0aff3",
+      "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,63 @@
+{
+  "case_id": "C144",
+  "group": 5,
+  "title": "在渲染 SVG Artifact 前使用 DOMPurify 清理脚本与事件处理器以防止 XSS",
+  "description": "`lobe-chat` 的 `SVG.tsx` 渲染器直接将未经清理的 SVG 内容注入 DOM，导致恶意 SVG 中的 `<script>`、`<embed>`、`<object>` 标签以及 `onload`/`onerror`/`onclick` 等事件属性被执行，引发存储型/反射型 XSS（CVE-2025-59417 / GHSA-m79r-r765-5f9j）。",
+  "repo": "lobehub/lobe-chat",
+  "upstream_repo": "lobehub/lobe-chat",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "WebView/前端 Artifact SVG 渲染边界",
+  "verification_scope": "离线转译 `packages/utils/src/client/sanitize.ts` 与 `dompurify`/`jsdom` 运行时，在真实 Node.js DOM 环境验证合法 SVG 图形保留、`<script>` 与 `onload`/`onclick` 等 XSS 载体被清除且 `SVG.tsx` 调用清理函数。",
+  "identifiers": [
+    "CVE-2025-59417",
+    "GHSA-m79r-r765-5f9j"
+  ],
+  "sources": [
+    "https://github.com/lobehub/lobe-chat/security/advisories/GHSA-m79r-r765-5f9j",
+    "https://github.com/lobehub/lobe-chat/commit/9f044edd07ce102fe9f4b2fb47c62191c36da05c"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "1762dc91481765fb271f5304e561c5d9ad0044b7",
+  "fixed_commit": "9f044edd07ce102fe9f4b2fb47c62191c36da05c",
+  "upstream_commit_subject": "🐛 fix: fix svg xss issue (#9313)",
+  "files": {
+    "base": {
+      "packages/utils/src/client/index.ts": {
+        "git_blob": "5abf30cd88a88fed969a9379e75073fb21d7aa4b",
+        "sha256": "1c726b97f33cc6b835499439ed943eba9c2b5ec479eac8ce608a9ba0a1cc0913"
+      },
+      "src/features/Portal/Artifacts/Body/Renderer/SVG.tsx": {
+        "git_blob": "2bb6b3d4c74b4792723556188966fcd0549b8d11",
+        "sha256": "2c7135eb6ff31705d78db6100e3bff4d480cc04b8784e9dc39b9792434cea9f7"
+      }
+    },
+    "fixed": {
+      "packages/utils/src/client/sanitize.ts": {
+        "git_blob": "cb37abae0ed6049cbb037c4ce94d36d331256093",
+        "sha256": "15f8a22db72295d5b7d33013c6e27e4001aa830ef16069c98efad4a9f9844fa7"
+      },
+      "packages/utils/src/client/index.ts": {
+        "git_blob": "c504effac16324241ae4563f4c35dab452dd5273",
+        "sha256": "50aa980c525db12d7ec2ee9453f6d7a1eab36e43df1c0df280bf04becf28c26a"
+      },
+      "src/features/Portal/Artifacts/Body/Renderer/SVG.tsx": {
+        "git_blob": "49c3114308aa09424401e92e1eb4a3608fa76321",
+        "sha256": "bd86af958630817b7a806d8395a4a58cefd7a022725d7e4a585427d0fbddf2e6"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "4704b86e70a5f6d725e838e9074accb1995b085f",
+      "sha256": "cf28318f07ae199b593f91c8b1d3145dffa4194022a955c4d7322a068df16a70"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

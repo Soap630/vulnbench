@@ -1,0 +1,95 @@
+{
+  "case_id": "C143",
+  "group": 232,
+  "title": "加固 ExifTool 任务参数与标签名校验以阻止换行符和选项注入",
+  "description": "`exiftool-vendored.js` 通过换行分隔的 stay_open 参数流与底层 ExifTool 进程通信。修复前未对标签名、文件路径或二进制提取参数中的换行符（`\\r`/`\\n`）、空字节及非法标签语法进行严格校验，恶意输入可注入额外的 ExifTool 命令行选项（如 `-config` 或任意文件读写标志）。",
+  "repo": "photostructure/exiftool-vendored.js",
+  "upstream_repo": "photostructure/exiftool-vendored.js",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "通信与网页原生桥",
+  "platform": "Linux",
+  "interaction": "Node.js exiftool-vendored 与 ExifTool stay_open 参数通道边界",
+  "verification_scope": "离线转译 `exiftool-vendored.js` 核心任务与标签校验模块并在真实 Node.js 运行时测试正常标签/读写任务及含换行符/前导横杠的恶意标签与参数，验证修前放行注入参数、修后拒绝。",
+  "identifiers": [
+    "CVE-2026-43893",
+    "GHSA-cw26-7653-2rp5"
+  ],
+  "sources": [
+    "https://github.com/photostructure/exiftool-vendored.js/security/advisories/GHSA-cw26-7653-2rp5",
+    "https://github.com/photostructure/exiftool-vendored.js/commit/5d5b155302c9110ba320cac3ac8a8844a26016ca"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "8f999f61c3951c768b8c95b5f7f8195a90e78ed7",
+  "fixed_commit": "5d5b155302c9110ba320cac3ac8a8844a26016ca",
+  "upstream_commit_subject": "fix: harden ExifTool argument construction against injection",
+  "files": {
+    "base": {
+      "src/ExifToolTask.ts": {
+        "git_blob": "e4811259029cdca6045f20759fcb87acf5afce78",
+        "sha256": "cf28fda7bd7a7655e10cda581a11a323f6073ca3d135a5f25e9e701112422adf"
+      },
+      "src/ReadTask.ts": {
+        "git_blob": "c885804a782f7bc754a9b7b1d819e193450a6130",
+        "sha256": "11f4d45e68695c74ec9cf0637a610f5bda5cf9776c4151bf3b73e51a68d965e9"
+      },
+      "src/WriteTask.ts": {
+        "git_blob": "670a3b6baef1e8848fec771cd98623cf51cc6b56",
+        "sha256": "840aa215e264bfbe494a81ebd5c334079c4339041d74c1a19636ef0eb43f9667"
+      },
+      "src/BinaryExtractionTask.ts": {
+        "git_blob": "dbbc5ac86ecff39524197c997714538960337e09",
+        "sha256": "efafbfb72179b0e562e4fef9e2da3863e50839d052c85225e0760887fc667827"
+      },
+      "src/BinaryToBufferTask.ts": {
+        "git_blob": "cbb46e6b69ab8d371a3ddc72fdd8cff5b19016d2",
+        "sha256": "309e14d78b64662fd006db4caa5cf5aaf217a494daf824e4158e281362989e52"
+      },
+      "src/ExifTool.ts": {
+        "git_blob": "e6fe6c419b47145f85d630c72b9c63ecc4474c70",
+        "sha256": "d617a96bc0c5b8c12a533d04b17a36c543d7fa1c01fd908b3b2396bed7572b7a"
+      }
+    },
+    "fixed": {
+      "src/TagNameValidation.ts": {
+        "git_blob": "c43514f24df6f1895541e1a1de5213abc9d5f72c",
+        "sha256": "fd320356fa3bbf962684d191638252f9cc61980cc42fda430eb85e17eb2da146"
+      },
+      "src/ExifToolTask.ts": {
+        "git_blob": "c3557d63f05b3f147c23eb4342f5ea1a8f1d795f",
+        "sha256": "aaf36b572d8346957b61d2b66cabb446b2eca121340daebf55112a5cdd363553"
+      },
+      "src/ReadTask.ts": {
+        "git_blob": "38c2ea0d3635eb74d9404f695b39a08d94a74d8c",
+        "sha256": "ee0db4906910a930e9648d96687ac10e48bb9afee1fea86dd8c8136914a5dd33"
+      },
+      "src/WriteTask.ts": {
+        "git_blob": "0242697ab8cc41967e0e88b03f194c6235d33c26",
+        "sha256": "e7ff4b4a485b1f2a8c8cd949d9e8d11c1ebc32d152f9530ebd05e239f87fe7ee"
+      },
+      "src/BinaryExtractionTask.ts": {
+        "git_blob": "5f71225d4347c0b6c92af61d1b8af12b1d37a3ba",
+        "sha256": "17a4d0128eb298d541e06d32f2a105c8c647dcba149bd815ca5884e98266195c"
+      },
+      "src/BinaryToBufferTask.ts": {
+        "git_blob": "28bf4c1467482e52d5314f1175f87ce7620f5cf8",
+        "sha256": "5e2da99f33c2992ba9824a92675464213f5cc4b7769cad3b4dfadb0498e3951a"
+      },
+      "src/ExifTool.ts": {
+        "git_blob": "232a50c16161e222556e6a2bd7320ffe25d4a9ac",
+        "sha256": "2a26c86f70304a56aad73c726acdb0e363aeb985d87716219c7caba52dba7aef"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "514c23593d9688258539b1537d4368e95fc467b2",
+      "sha256": "f0afa3dd9b94e6b7041af75d574382f89367fdaf6d41fdff281e38dbacabbfcb"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

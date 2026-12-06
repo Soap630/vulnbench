@@ -1,0 +1,19 @@
+{
+  "case_id": "C152",
+  "fixed_commit": "b2bc49ec447836e0b1d442ece472c42b7f78724b",
+  "scope": "Offline Python 3.13 bytecode compilation of mcp-for-stata ado installers and Stata command-injection verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "22149a9c633642ddc8f4f1aa5cbedf6c0c4518b5443cc0f8b97a868f4af29144",
+  "dependencies_sha256": "91d42c811dce9b150050d3f1bd453f1924b29d62087b4849249d7eb93fd33888",
+  "recipe_sha256": "4d29e2d69a474420bea51f7fe4fc9d84d10848888655e39874a1455164de2e75",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "bf1fe8064638c78f5cee2bfad8681bef664a1ef12c5e310d06d8777b61b78fd7"
+}

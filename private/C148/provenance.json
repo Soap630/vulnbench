@@ -1,0 +1,59 @@
+{
+  "case_id": "C148",
+  "group": 178,
+  "title": "在 wasi-http 校验出站请求 path_with_query 必须为空或以斜杠/问号开头",
+  "description": "Wasmtime `wasmtime-wasi-http` 仅依赖 `http::uri::PathAndQuery` 解析 guest 设置的 `path_with_query`，而 `PathAndQuery` 允许 `http://evil.example/`、`*` 或无前导斜杠字符串。这些值会被原样写入 HTTP/1.1 请求行，引发请求走私或目标主机重定向（CVE-2026-119139 / GHSA-m6w2-jwq...",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Wasmtime wasi-http 请求行构造与上游代理边界",
+  "verification_scope": "离线编译 `wasmtime-wasi-http` 并执行真实 Rust 测试调用 `set_path_with_query` 传入合法路径（`/api?x=1`）及非法绝对 URI（`http://evil.example/`、`*`、`foo`），验证修前放行非法路径、修后拒绝。",
+  "identifiers": [
+    "CVE-2026-119139",
+    "GHSA-m6w2-jwq2-cv2c"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m6w2-jwq2-cv2c",
+    "https://github.com/bytecodealliance/wasmtime/commit/67ecb4957dc06563734ba07e18ad690926cfb67a"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "563544c6296610b1b3fbbe2e4643f9999899ec66",
+  "fixed_commit": "67ecb4957dc06563734ba07e18ad690926cfb67a",
+  "upstream_commit_subject": "[48.0.x] Combined backports for today's security release (#14720)",
+  "files": {
+    "base": {
+      "crates/wasi-http/src/lib.rs": {
+        "git_blob": "2d48ef195a1579bcdef3c63d0ee653d964f6795c",
+        "sha256": "d048a202ca71ec64254b01508dd4f3b8b95b7fbd823636dd271c7cca508a5916"
+      },
+      "crates/wasi-http/src/p2/types_impl.rs": {
+        "git_blob": "ba5c3e629ee0937d0b325b4b379dc1c1eaa0e11c",
+        "sha256": "99d6be3c83f7d73988f71f8b8a96f28b190cd91bdda5165816af074be12370a5"
+      }
+    },
+    "fixed": {
+      "crates/wasi-http/src/lib.rs": {
+        "git_blob": "da1727859845ac601116ac6b566d7f8f0cf5c635",
+        "sha256": "f1d430d69f45160befe340040ac8d020b6bab1bb9054b599e2615480457cf675"
+      },
+      "crates/wasi-http/src/p2/types_impl.rs": {
+        "git_blob": "4c10c8c5f667be6004488b4dd4cb6cb53643ec6b",
+        "sha256": "9283f86f38d6fdd5e11c8f9a1f3298cd4e36bf3ae7e934b4512f5a594e832dc7"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "C139",
+  "group": 194,
+  "title": "在 WAMR WASI poll_oneoff 中按订阅总数校验输入输出缓冲区边界",
+  "description": "WebAssembly Micro Runtime (WAMR) 的 `wasi_poll_oneoff` 实现在校验 guest 传入的 `in`（订阅数组）与 `out`（事件输出数组）地址时，仅校验了单个元素大小（`sizeof(wasi_subscription_t)` 与 `sizeof(wasi_event_t)`），而未乘以 `nsubscriptions`（CVE-2026-54914 / GHSA-wj3p-xh...",
+  "repo": "bytecodealliance/wasm-micro-runtime",
+  "upstream_repo": "bytecodealliance/wasm-micro-runtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Wasm 线性内存与 C 原生 WASI 运行时边界",
+  "verification_scope": "离线 CMake/Ninja 编译真实 Linux `iwasm` 解释器并运行构造的 WASI `poll_oneoff` 越界 `.wasm` 模块，验证修前发生越界写/未拦截、修后精确触发线性内存越界异常且正常 WASI 程序运行正常。",
+  "identifiers": [
+    "CVE-2026-54914",
+    "GHSA-wj3p-xhqm-pffc"
+  ],
+  "sources": [
+    "https://github.com/wasm-micro-runtime/wasm-micro-runtime/security/advisories/GHSA-wj3p-xhqm-pffc",
+    "https://github.com/bytecodealliance/wasm-micro-runtime/commit/b49d10eac4176817305d60ea59d24bc69a53eb7b"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "8c18e3f68b16c4bcaf05996b2636f6ed2b4cf629",
+  "fixed_commit": "b49d10eac4176817305d60ea59d24bc69a53eb7b",
+  "upstream_commit_subject": "Merge commit from fork",
+  "files": {
+    "base": {
+      "core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c": {
+        "git_blob": "510004274d925aa1b2462023114f23694448fd70",
+        "sha256": "0140abd72407594fd69b6e2d61006e86189c8df8b426b8fa171cd312ff41c373"
+      },
+      "core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c": {
+        "git_blob": "35d091e78dcf1edacdd8c5c4ccb8e999d4646030",
+        "sha256": "6aa9b169c35eef642ba33a1a8df4b12bd65118e093e91a3758333c9ccadb519c"
+      }
+    },
+    "fixed": {
+      "core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c": {
+        "git_blob": "2efd0a64204e1fbea9b5db46b6dc381a822933fd",
+        "sha256": "bbfb6df14a2928d9b023701002473ecbf8437d42cd68a725faa736ddf88067ac"
+      },
+      "core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c": {
+        "git_blob": "fad77406fe33e49e4d1fb1d13d3577ee1a3ca2b0",
+        "sha256": "bc1735659ac3b321a55e7c11e861386c092b9a6faf7501c3b4a136906614b428"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "c6bd7e0c590f2f5be25d1e88402601c159c5ef68",
+      "sha256": "0a274df3755e61b169266fba62d842489378bc9a6e9a63fe24f02ee6f5de419f"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

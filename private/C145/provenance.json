@@ -1,0 +1,61 @@
+{
+  "case_id": "C145",
+  "group": 106,
+  "title": "在解析组件文件路径前集中拦截 UNC 路径、驱动器前缀与空字节穿越模式",
+  "description": "`streamlit` 的 `build_safe_abspath` 在调用 `os.path.realpath()` 前未先检查不安全路径模式（如 Windows UNC 路径 `\\\\server\\share`、反斜杠、驱动器前缀 `C:` 与空字节），存在路径穿越及在 Windows 上触发 SMB SSRF 的风险。",
+  "repo": "streamlit/streamlit",
+  "upstream_repo": "streamlit/streamlit",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Streamlit 组件文件处理与跨平台路径安全边界",
+  "verification_scope": "离线编译 `component_file_utils.py` 与 `path_security.py` 并在真实 Linux Python 3.13 环境测试正常相对组件文件与 UNC/反斜杠/驱动器前缀/空字节路径，验证修前放行危险模式、修后返回 None。",
+  "identifiers": [
+    "CVE-2026-33682",
+    "GHSA-7p48-42j8-8846"
+  ],
+  "sources": [
+    "https://github.com/streamlit/streamlit/security/advisories/GHSA-7p48-42j8-8846",
+    "https://github.com/streamlit/streamlit/commit/23692ca70b2f2ac720c72d1feb4f190c9d6eed76"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "8a22025bdf24059edf2e9e719bce3540553c758f",
+  "fixed_commit": "23692ca70b2f2ac720c72d1feb4f190c9d6eed76",
+  "upstream_commit_subject": "[security] Prevent SSRF attacks via path traversal in component file handling (#13733)",
+  "files": {
+    "base": {
+      "lib/streamlit/web/server/component_file_utils.py": {
+        "git_blob": "47175019089686718302e177abb3d8cb913bea87",
+        "sha256": "dec03d22eb369a41ad79ce7d8a3b849fcd1827f0c60a98b2da29dbcfc35f2c7b"
+      }
+    },
+    "fixed": {
+      "lib/streamlit/path_security.py": {
+        "git_blob": "76d43fb7d99e3ab655930602bde0773f81f97fc4",
+        "sha256": "1a8da32f2f82475437986e3f3c65046237fe17d0f70465e04635e6fad762e11a"
+      },
+      "lib/streamlit/web/server/component_file_utils.py": {
+        "git_blob": "ad03b3bc1288613a0a83fbcb2f4a3015e26eddc6",
+        "sha256": "58e8c613682029eaea61235a846fb8032a843e325295efba25deb7ab8d9dd373"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICES"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    "NOTICES": {
+      "path": "NOTICES",
+      "base_git_blob": "7b1eb0759530f0219fb1e34b9463919c68eaaeb5",
+      "sha256": "e4e0f804f37a6c03c7a70340696098ca429a25b5e78d28c36be0ccbcaf21faf0"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

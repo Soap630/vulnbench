@@ -1,0 +1,51 @@
+{
+  "case_id": "C142",
+  "group": 185,
+  "title": "在 Node 兼容层 child_process 启用 shell 选项时对独立参数列表执行安全转义",
+  "description": "Deno 的 `ext/node/polyfills/internal/child_process.ts` 在 `normalizeSpawnArguments` 处理 `options.shell` 时，直接通过 `[file, ...args].join(' ')` 拼接命令字符串，未对数组参数中的 Shell 元字符进行转义（CVE-2026-27190 / GHSA-hmh4-3xvx-q5hr）。在 Linux 上传入包...",
+  "repo": "denoland/deno",
+  "upstream_repo": "denoland/deno",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "Deno Node 兼容层与 Linux /bin/sh 命令解释边界",
+  "verification_scope": "离线转译 `ext/node/polyfills/internal/child_process.ts` 并在真实 Linux Node.js 环境调用 `normalizeSpawnArguments` 及真实 `/bin/sh -c` 执行，验证含 `;` / `$(...)` 的参数在修前触发命令注入、修后被单引号安全转义。",
+  "identifiers": [
+    "CVE-2026-27190",
+    "GHSA-hmh4-3xvx-q5hr"
+  ],
+  "sources": [
+    "https://github.com/denoland/deno/security/advisories/GHSA-hmh4-3xvx-q5hr",
+    "https://github.com/denoland/deno/commit/9132ad958c83a0d0b199de12b69b877f63edab4c"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "b51441cc1bf99a0ccc66ff706a1887ee0a933d46",
+  "fixed_commit": "9132ad958c83a0d0b199de12b69b877f63edab4c",
+  "upstream_commit_subject": "fix(ext/node): escape more shell args (#31999)",
+  "files": {
+    "base": {
+      "ext/node/polyfills/internal/child_process.ts": {
+        "git_blob": "32e4dd951fd9e4c95eaf1cb490b0d27b2bfdc07e",
+        "sha256": "767faafdafbbd0c0281eae092e9a32cd47b2469983ac572f1434583734757680"
+      }
+    },
+    "fixed": {
+      "ext/node/polyfills/internal/child_process.ts": {
+        "git_blob": "48b440d114abb12be14c2695e3fdecf35e90f754",
+        "sha256": "63435f5e7575016458e4224fe4c5dd97074b55e7d5b655bfec96e84179502595"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "b641c75c0b04ccfddcb1145d2554ab49b6ca9411",
+      "sha256": "f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

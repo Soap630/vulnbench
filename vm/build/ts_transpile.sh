@@ -11,14 +11,31 @@ const fs = require('fs');
 const path = require('path');
 const ts = require(process.argv[2]);
 const outRoot = process.argv[3];
-const files = process.argv.slice(4);
+const rawInputs = process.argv.slice(4);
+const files = [];
+function collect(p) {
+    if (!fs.existsSync(p)) {
+        throw new Error(`Missing TypeScript file: ${p}`);
+    }
+    const st = fs.statSync(p);
+    if (st.isDirectory()) {
+        for (const ent of fs.readdirSync(p, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+            const full = path.join(p, ent.name);
+            if (ent.isDirectory()) {
+                collect(full);
+            } else if (/\.(?:ts|tsx)$/.test(ent.name) && !/(?:\.d|\.spec|\.test)\.tsx?$/.test(ent.name)) {
+                files.push(full);
+            }
+        }
+    } else {
+        files.push(p);
+    }
+}
+for (const rel of rawInputs) collect(rel);
 
 for (const rel of files) {
-    if (!fs.existsSync(rel)) {
-        throw new Error(`Missing TypeScript file: ${rel}`);
-    }
     const source = fs.readFileSync(rel, 'utf8');
-    const isTopLevelAwait = /^\s*(?:const|let|var)\s+.*=\s*await\s+/m.test(source);
+    const isTopLevelAwait = /^(?:const|let|var)\s+.*=\s*await\s+/m.test(source);
     const res = ts.transpileModule(source, {
         fileName: rel,
         reportDiagnostics: true,

@@ -1,0 +1,59 @@
+{
+  "case_id": "C150",
+  "group": 179,
+  "title": "在 WASI 路径重命名原语中严格拒绝普通文件携带尾部斜杠",
+  "description": "Wasmtime WASI 的 `via_parent/rename.rs` 在剥离路径尾部斜杠以打开父目录时，未妥善在所有分支保留源路径与目标路径的尾部斜杠语义，导致带尾部斜杠的普通文件重命名行为异常或绕过目录类型检查（CVE-2026-119142 / GHSA-3r89-v5mq-j5xf）。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Wasmtime WASI 文件系统能力与 Linux renameat 语义边界",
+  "verification_scope": "离线编译 `wasmtime-wasi` 并在真实 Linux 临时目录调用 `rename` 原语，验证正常文件/目录重命名成功，同时带尾部斜杠的普通文件重命名目标（如 `dst/`）被拒绝并返回非目录错误。",
+  "identifiers": [
+    "CVE-2026-119142",
+    "GHSA-3r89-v5mq-j5xf"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3r89-v5mq-j5xf",
+    "https://github.com/bytecodealliance/wasmtime/commit/67ecb4957dc06563734ba07e18ad690926cfb67a"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "563544c6296610b1b3fbbe2e4643f9999899ec66",
+  "fixed_commit": "67ecb4957dc06563734ba07e18ad690926cfb67a",
+  "upstream_commit_subject": "[48.0.x] Combined backports for today's security release (#14720)",
+  "files": {
+    "base": {
+      "crates/wasi/src/filesystem/primitives/via_parent/rename.rs": {
+        "git_blob": "0e62eb36258bda7b18bd4e6904032d6043b13aca",
+        "sha256": "170d229b6f4109de1acc389614d5b982ca6c73904281cae71a9f87391542164c"
+      },
+      "crates/wasi/src/filesystem/primitives/rustix/fs/dir_utils.rs": {
+        "git_blob": "078b7042f24de953c6e47dfb114f0e94f93e5bfd",
+        "sha256": "b1db2bcdbc47dd57b3dcb0d3c86fab65501c08cbf87d5d6c70193f50dfab8fdb"
+      }
+    },
+    "fixed": {
+      "crates/wasi/src/filesystem/primitives/via_parent/rename.rs": {
+        "git_blob": "b667e6a40c6b96e1b47f818be971cbd77801024c",
+        "sha256": "dedf9f219f224a0c610df8bf50704c6c48ae8eebbe08b24803e33f2961923b28"
+      },
+      "crates/wasi/src/filesystem/primitives/rustix/fs/dir_utils.rs": {
+        "git_blob": "d5ee873a5c0e0926d8c0554ee67ee6522d6d00fe",
+        "sha256": "4d92201c4cf37963eea0fa185568f18a6432b9c0f57fc54d0d6f64959de22367"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

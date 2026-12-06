@@ -1,0 +1,48 @@
+{
+  "case_id": "C141",
+  "group": 261,
+  "title": "在将 InBuffer 传入底层 C zstd 前强制校验 pos 不超过缓冲区长度",
+  "description": "`zstd-safe` 的 `InBuffer` 公开了 `src` 和 `pos` 两个字段，调用方可直接将 `pos` 设置为大于 `src.len()`。但 `InBuffer::wrap()` 未检查 `self.pos <= self.src.len()` 即构造 `ZSTD_inBuffer` 传入 C 端 `libzstd`（PR #384），导致 `ZSTD_seekable_compressStream` 等未做...",
+  "repo": "gyscos/zstd-rs",
+  "upstream_repo": "gyscos/zstd-rs",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Rust zstd-safe 封装与 C libzstd FFI 缓冲区边界",
+  "verification_scope": "离线编译 `zstd-safe`（含 `seekable` 特性与原生 C zstd）并在真实 Rust 测试中构造 `InBuffer { src, pos > src.len() }` 传入 `SeekableCStream::compress_stream`，验证修前越界读取 C 缓冲区、修后立即 panic 阻止越界。",
+  "identifiers": [],
+  "sources": [
+    "https://github.com/gyscos/zstd-rs/pull/384",
+    "https://github.com/gyscos/zstd-rs/commit/20d397c0d68d8b4300c5493875ebfa10e355fcdd"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "a9626069d6f2e90b782b8f627f57a361cfe8ef85",
+  "fixed_commit": "20d397c0d68d8b4300c5493875ebfa10e355fcdd",
+  "upstream_commit_subject": "zstd-safe: check InBuffer::pos before handing it to zstd",
+  "files": {
+    "base": {
+      "zstd-safe/src/lib.rs": {
+        "git_blob": "1f835f4061440fa0fd81962223d42007c9a440b7",
+        "sha256": "5ee4f5bc5954c8cdafc2d736262a955af766a2c65c6d083652682251ded4cecb"
+      }
+    },
+    "fixed": {
+      "zstd-safe/src/lib.rs": {
+        "git_blob": "04bfe8ca85ccd53f95c4d2b8db996f5dc221894b",
+        "sha256": "e93e9d824fd000cb6a16ff7395a6bf6c4f86d54acaac74101005f1c197d9f39b"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "93223ef4ad75203421dd60e1436292b90567a0ff",
+      "sha256": "ce4868c8e4ebe47a7d4b3c93dbf6b802033e5ae2fa7638098173f80836daac60"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

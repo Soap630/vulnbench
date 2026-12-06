@@ -1,0 +1,19 @@
+{
+  "case_id": "C145",
+  "fixed_commit": "23692ca70b2f2ac720c72d1feb4f190c9d6eed76",
+  "scope": "Offline Python 3.13 bytecode compilation of streamlit component_file_utils and path_security verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "cc63e65553befaf7118e1ad68346c85e7797c8dc7189457523a62e9d6d48b3d8",
+  "dependencies_sha256": "8f0c430e8ba6e35afe5c4d87417f4a41789b368ee25d1ea40aad219ad4ee8e34",
+  "recipe_sha256": "4d29e2d69a474420bea51f7fe4fc9d84d10848888655e39874a1455164de2e75",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "aa5889e09aff38041b2172952a211aec0b449434f6292b40dd6788e37def85b4"
+}

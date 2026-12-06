@@ -1,0 +1,67 @@
+{
+  "case_id": "C154",
+  "group": 26,
+  "title": "为 Vitest UI API 默认关闭文件写入与任意执行权限（allowWrite / allowExec）",
+  "description": "当 Vitest UI/API 服务监听对外地址时，未区分本地与非本地访问即允许通过 RPC API 执行文件保存与测试执行，导致远程页面或未授权客户端可修改本地源码并触发代码执行（CVE-2026-47429 / GHSA-5xrq-8626-4rwp）。",
+  "repo": "vitest-dev/vitest",
+  "upstream_repo": "vitest-dev/vitest",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Vitest UI WebSocket API 与本地文件系统边界",
+  "verification_scope": "离线转译 Vitest API 配置与服务端 setup 模块并在真实 Node.js 环境验证默认远程配置下拒绝 `saveTestFile` 等写入调用、显式本地/开启 `allowWrite` 后正常放行。",
+  "identifiers": [
+    "CVE-2026-47429",
+    "GHSA-5xrq-8626-4rwp"
+  ],
+  "sources": [
+    "https://github.com/vitest-dev/vitest/security/advisories/GHSA-5xrq-8626-4rwp",
+    "https://github.com/vitest-dev/vitest/commit/20e00ef7808de6d330c5e2fda530f686e08f1c8d"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "76c4397b58618b6b430b0800487995c77bb6dad7",
+  "fixed_commit": "20e00ef7808de6d330c5e2fda530f686e08f1c8d",
+  "upstream_commit_subject": "feat(api): add `allowWrite` and `allowExec` options to `api` (#9350)",
+  "files": {
+    "base": {
+      "packages/vitest/src/api/setup.ts": {
+        "git_blob": "f4c9a9ced29df5fd00f7d49ac573293dd496941f",
+        "sha256": "ce95f289c9b6b1e533069b4faec87a819528e84a811dc18ea1f3209024bbbe65"
+      },
+      "packages/vitest/src/node/config/resolveConfig.ts": {
+        "git_blob": "665f6efa13600e9fd17e755e19d94573c1e0dea0",
+        "sha256": "a0866ee1daae89979eb73badcf7ebdd46320e6001f76f430b2a4385bf23b2da4"
+      },
+      "packages/vitest/src/node/types/config.ts": {
+        "git_blob": "219bf6bb22b385332e38b178b6e9d6b56687ab95",
+        "sha256": "818ca864d9dcca62d4219311100ea019ed9440b5da36925972e1fb77637a23ee"
+      }
+    },
+    "fixed": {
+      "packages/vitest/src/api/setup.ts": {
+        "git_blob": "c04c4dd73adbc58e06bec06b16774c08b60e9002",
+        "sha256": "4e233be9f7165b53cd58e8ba2109f4636200e90a7bd60560da495d0577ee0e7f"
+      },
+      "packages/vitest/src/node/config/resolveConfig.ts": {
+        "git_blob": "14005c02708de7b65e6f868e6b5e0284fdd8825a",
+        "sha256": "87b94ab628218cc8589cbf4c09cc81c3bbe2f8dc99db95cc115e22e91b7c0831"
+      },
+      "packages/vitest/src/node/types/config.ts": {
+        "git_blob": "49e5caee242a13518d4d2a82d9f3c926b32ae4d1",
+        "sha256": "4435dc4915241d5d5a88fea589cbfcf4dc9791654873c53b4d786faac959d4bf"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "0e5771dddf4e96ebc77c349f53fc763b910e63c0",
+      "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

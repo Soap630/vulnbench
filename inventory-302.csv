@@ -1,7 +1,7 @@
 group,project,category,platform_mechanism,language_mechanism,case_id,status,identifiers,source
 1,brettwooldridge/NuProcess,两者兼具,进程启动与外部程序调用,原生函数接口与 ABI,C001,首批入选,CVE-2022-39243 / GHSA-cxgf-v2p8-7ph7,https://github.com/brettwooldridge/NuProcess/security/advisories/GHSA-cxgf-v2p8-7ph7
 2,powsybl/powsybl-core,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,C125,VM原生扩展入选,CVE-2026-55673 / GHSA-jqvf-j3ww-r8c7,https://github.com/powsybl/powsybl-core/security/advisories/GHSA-jqvf-j3ww-r8c7
-5,lobehub/lobe-chat,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2025-59417 / GHSA-m79r-r765-5f9j,https://github.com/lobehub/lobe-chat/security/advisories/GHSA-m79r-r765-5f9j
+5,lobehub/lobe-chat,仅跨平台,网页与宿主权限,,C144,VM原生扩展入选,CVE-2025-59417 / GHSA-m79r-r765-5f9j,https://github.com/lobehub/lobe-chat/security/advisories/GHSA-m79r-r765-5f9j
 6,bytecodealliance/wasmtime,两者兼具,文件路径与资源定位,多语言运行时与组件接口,C053,第七批入选,CVE-2026-115392 / GHSA-vqjp-4c8c-hfgg,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-vqjp-4c8c-hfgg
 7,bytecodealliance/wasmtime,两者兼具,文件路径与资源定位,多语言运行时与组件接口,,候选，未验收,CVE-2026-118688 / GHSA-m9f7-9w4p-gv38,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m9f7-9w4p-gv38
 8,Electron,仅跨平台,进程启动与外部程序调用,,,候选，未验收,CVE-2018-1000006 / GHSA-w222-53c6-c86p,https://github.com/advisories/GHSA-w222-53c6-c86p
@@ -19,7 +19,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 22,junrar/junrar,仅跨平台,文件路径与资源定位,,C052,第六批入选,CVE-2026-28208 / GHSA-j273-m5qq-6825,https://github.com/junrar/junrar/security/advisories/GHSA-j273-m5qq-6825
 24,isaacs/node-tar,仅跨平台,文件路径与资源定位,,C117,VM原生扩展入选,CVE-2026-29786 / GHSA-qffp-2rhf-9h96,https://github.com/isaacs/node-tar/security/advisories/GHSA-qffp-2rhf-9h96
 25,isaacs/node-tar,仅跨平台,文件路径与资源定位,,C118,VM原生扩展入选,CVE-2026-31802 / GHSA-9ppj-qmqm-q256,https://github.com/isaacs/node-tar/security/advisories/GHSA-9ppj-qmqm-q256
-26,vitest-dev/vitest,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-47429 / GHSA-5xrq-8626-4rwp,https://github.com/vitest-dev/vitest/security/advisories/GHSA-5xrq-8626-4rwp
+26,vitest-dev/vitest,仅跨平台,文件路径与资源定位,,C154,VM原生扩展入选,CVE-2026-47429 / GHSA-5xrq-8626-4rwp,https://github.com/vitest-dev/vitest/security/advisories/GHSA-5xrq-8626-4rwp
 27,electerm/electerm,仅跨语言,,生成代码或命令并解释,C004,首批入选,CVE-2026-49255 / GHSA-v5ff-xmfp-p245,https://github.com/electerm/electerm/security/advisories/GHSA-v5ff-xmfp-p245
 28,truelockmc/streambert,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-52873 / GHSA-2j2q-qvpf-wh43,https://github.com/truelockmc/streambert/security/advisories/GHSA-2j2q-qvpf-wh43
 29,truelockmc/streambert,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-52875 / GHSA-c64m-cx97-6rc9,https://github.com/truelockmc/streambert/security/advisories/GHSA-c64m-cx97-6rc9
@@ -83,7 +83,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 102,xerial/snappy-java,仅跨语言,,原生函数接口与 ABI,C134,VM原生扩展入选,CVE-2026-116590 / GHSA-xqrx-qh46-34m7,https://github.com/xerial/snappy-java/security/advisories/GHSA-xqrx-qh46-34m7
 103,zuke-build/zuke,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,,候选，未验收,CVE-2026-119288 / GHSA-7h34-cmvx-hg95,https://github.com/zuke-build/zuke/security/advisories/GHSA-7h34-cmvx-hg95
 104,theupdateframework/python-tuf,仅跨平台,文件路径与资源定位,,C074,第十批入选,CVE-2026-123806 / GHSA-qp9x-wp8f-qgjj,https://github.com/theupdateframework/python-tuf/security/advisories/GHSA-qp9x-wp8f-qgjj
-106,streamlit/streamlit,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-33682 / GHSA-7p48-42j8-8846,https://github.com/streamlit/streamlit/security/advisories/GHSA-7p48-42j8-8846
+106,streamlit/streamlit,仅跨平台,文件路径与资源定位,,C145,VM原生扩展入选,CVE-2026-33682 / GHSA-7p48-42j8-8846,https://github.com/streamlit/streamlit/security/advisories/GHSA-7p48-42j8-8846
 109,uutils/coreutils,仅跨平台,文件路径与资源定位,,C038,第三批入选,CVE-2026-35362 / GHSA-w6xc-g9qj-vp32,https://github.com/uutils/coreutils/security/advisories/GHSA-w6xc-g9qj-vp32
 110,openclaw/openclaw,仅跨语言,,通信与网页原生桥,,候选，未验收,CVE-2026-35643 / GHSA-cxmw-p77q-wchg,https://github.com/openclaw/openclaw/security/advisories/GHSA-cxmw-p77q-wchg
 111,zauberzeug/nicegui,仅跨平台,文件路径与资源定位,,C013,首批入选,CVE-2026-39844 / GHSA-w8wv-vfpc-hw2w,https://github.com/zauberzeug/nicegui/security/advisories/GHSA-w8wv-vfpc-hw2w
@@ -139,20 +139,20 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 166,denoland/deno,两者兼具,进程启动与外部程序调用,生成代码或命令并解释,,候选，未验收,CVE-2025-61787 / GHSA-m2gf-x3f6-8hq3,https://github.com/denoland/deno/security/advisories/GHSA-m2gf-x3f6-8hq3
 168,jgraph/drawio-desktop,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-114606 / GHSA-fjgc-8xgj-rvh4,https://github.com/jgraph/drawio-desktop/security/advisories/GHSA-fjgc-8xgj-rvh4
 169,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-115380 / GHSA-j366-h8gg-77pm,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-j366-h8gg-77pm
-170,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-115381 / GHSA-gqmc-89g8-p25r,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gqmc-89g8-p25r
-171,bytecodealliance/wasmtime,两者兼具,原生数据结构与资源管理,多语言运行时与组件接口,,候选，未验收,CVE-2026-115385 / GHSA-mr2v-56j5-cmfc,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mr2v-56j5-cmfc
+170,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C146,VM原生扩展入选,CVE-2026-115381 / GHSA-gqmc-89g8-p25r,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gqmc-89g8-p25r
+171,bytecodealliance/wasmtime,两者兼具,原生数据结构与资源管理,多语言运行时与组件接口,C147,VM原生扩展入选,CVE-2026-115385 / GHSA-mr2v-56j5-cmfc,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mr2v-56j5-cmfc
 172,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C095,第十一批入选,CVE-2026-115387 / GHSA-j2g9-4prp-pf6h,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-j2g9-4prp-pf6h
 173,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-115892 / GHSA-9pvw-hwfg-92h5,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-9pvw-hwfg-92h5
 176,randombit/botan,仅跨语言,,原生函数接口与 ABI,C086,第十批入选,CVE-2026-118769 / GHSA-c68p-822g-jfvr,https://github.com/randombit/botan/security/advisories/GHSA-c68p-822g-jfvr
 177,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C079,第十批入选,CVE-2026-119131 / GHSA-w36r-2hch-9xp9,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w36r-2hch-9xp9
-178,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-119139 / GHSA-m6w2-jwq2-cv2c,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m6w2-jwq2-cv2c
-179,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-119142 / GHSA-3r89-v5mq-j5xf,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3r89-v5mq-j5xf
+178,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C148,VM原生扩展入选,CVE-2026-119139 / GHSA-m6w2-jwq2-cv2c,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m6w2-jwq2-cv2c
+179,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C150,VM原生扩展入选,CVE-2026-119142 / GHSA-3r89-v5mq-j5xf,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3r89-v5mq-j5xf
 180,PrefectHQ/prefab,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-120338 / GHSA-595q-jv4r-q7j9,https://github.com/PrefectHQ/prefab/security/advisories/GHSA-595q-jv4r-q7j9
 181,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-121439 / GHSA-9prg-84vf-g5fc,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-9prg-84vf-g5fc
 182,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-121440 / GHSA-jxcf-8qw5-5c33,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jxcf-8qw5-5c33
 183,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C136,VM原生扩展入选,CVE-2026-126407 / GHSA-6fr9-xmw9-5352,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-6fr9-xmw9-5352
-184,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-126408 / GHSA-3982-jqvv-277m,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3982-jqvv-277m
-185,denoland/deno,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-27190 / GHSA-hmh4-3xvx-q5hr,https://github.com/denoland/deno/security/advisories/GHSA-hmh4-3xvx-q5hr
+184,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C149,VM原生扩展入选,CVE-2026-126408 / GHSA-3982-jqvv-277m,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3982-jqvv-277m
+185,denoland/deno,仅跨语言,,生成代码或命令并解释,C142,VM原生扩展入选,CVE-2026-27190 / GHSA-hmh4-3xvx-q5hr,https://github.com/denoland/deno/security/advisories/GHSA-hmh4-3xvx-q5hr
 186,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C056,第八批入选,CVE-2026-27572 / GHSA-243v-98vx-264h,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-243v-98vx-264h
 188,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C137,VM原生扩展入选,CVE-2026-34941 / GHSA-hx6p-xpx3-jvvv,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hx6p-xpx3-jvvv
 189,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-35195 / GHSA-394w-hwhg-8vgm,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-394w-hwhg-8vgm
@@ -160,7 +160,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 191,dail8859/NotepadNext,仅跨语言,,生成代码或命令并解释,C083,第十批入选,CVE-2026-42214 / GHSA-m5fq-c9x5-w54g,https://github.com/dail8859/NotepadNext/security/advisories/GHSA-m5fq-c9x5-w54g
 192,TriliumNext/Trilium,仅跨平台,网页与宿主权限,,C078,第十批入选,CVE-2026-45733 / GHSA-h45q-4qc4-8hhg,https://github.com/TriliumNext/Trilium/security/advisories/GHSA-h45q-4qc4-8hhg
 193,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C021,首批入选,CVE-2026-54786 / GHSA-3p27-qvp9-27qf,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3p27-qvp9-27qf
-194,wasm-micro-runtime/wasm-micro-runtime,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-54914 / GHSA-wj3p-xhqm-pffc,https://github.com/wasm-micro-runtime/wasm-micro-runtime/security/advisories/GHSA-wj3p-xhqm-pffc
+194,wasm-micro-runtime/wasm-micro-runtime,仅跨语言,,多语言运行时与组件接口,C139,VM原生扩展入选,CVE-2026-54914 / GHSA-wj3p-xhqm-pffc,https://github.com/wasm-micro-runtime/wasm-micro-runtime/security/advisories/GHSA-wj3p-xhqm-pffc
 195,bytecodealliance/wasmtime,仅跨语言,,多语言运行时与组件接口,C107,第十一批入选,CVE-2026-58494 / GHSA-4ch3-9j33-3pmj,https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-4ch3-9j33-3pmj
 196,llama.cpp,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-70638,https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/70xxx/CVE-2026-70638.json
 197,llama.cpp,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-70639,https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/70xxx/CVE-2026-70639.json
@@ -170,9 +170,9 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 201,jupyterlab/jupyterlab-desktop,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-86044 / GHSA-2mr8-962v-wc67,https://github.com/jupyterlab/jupyterlab-desktop/security/advisories/GHSA-2mr8-962v-wc67
 202,electerm/electerm,仅跨平台,网页与宿主权限,,C115,第十一批入选,CVE-2026-86711 / GHSA-qc8j-6jr2-qr32,https://github.com/electerm/electerm/security/advisories/GHSA-qc8j-6jr2-qr32
 203,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,C096,第十一批入选,CVE-2026-87795 / GHSA-ff36-7w3w-g8rm,https://github.com/luben/zstd-jni/security/advisories/GHSA-ff36-7w3w-g8rm
-204,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-87823 / GHSA-jfr6-9xqw-2g2q,https://github.com/luben/zstd-jni/security/advisories/GHSA-jfr6-9xqw-2g2q
+204,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,C140,VM原生扩展入选,CVE-2026-87823 / GHSA-jfr6-9xqw-2g2q,https://github.com/luben/zstd-jni/security/advisories/GHSA-jfr6-9xqw-2g2q
 205,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-87824 / GHSA-257p-3h6w-pg7h,https://github.com/luben/zstd-jni/security/advisories/GHSA-257p-3h6w-pg7h
-206,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2026-87825 / GHSA-947w-pxjj-c7m9,https://github.com/luben/zstd-jni/security/advisories/GHSA-947w-pxjj-c7m9
+206,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,C153,VM原生扩展入选,CVE-2026-87825 / GHSA-947w-pxjj-c7m9,https://github.com/luben/zstd-jni/security/advisories/GHSA-947w-pxjj-c7m9
 207,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,C105,第十一批入选,CVE-2026-87877 / GHSA-2jw3-mg7f-vw4q,https://github.com/luben/zstd-jni/security/advisories/GHSA-2jw3-mg7f-vw4q
 208,luben/zstd-jni,仅跨语言,,原生函数接口与 ABI,C102,第十一批入选,CVE-2026-89046 / GHSA-rm53-6wf5-f34m,https://github.com/luben/zstd-jni/security/advisories/GHSA-rm53-6wf5-f34m
 209,tauri-apps/tauri,两者兼具,网页与宿主权限,通信与网页原生桥,,候选，未验收,CVE-2026-95624 / GHSA-rjc6-5hfg-grp9,https://github.com/tauri-apps/tauri/security/advisories/GHSA-rjc6-5hfg-grp9
@@ -196,11 +196,11 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 229,electron/electron,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-34779 / GHSA-5rqw-r77c-jp79,https://github.com/electron/electron/security/advisories/GHSA-5rqw-r77c-jp79
 230,open-telemetry/opentelemetry-go,仅跨平台,进程启动与外部程序调用,,C068,第九批入选,CVE-2026-39883 / GHSA-hfvc-g4fc-pqhx,https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-hfvc-g4fc-pqhx
 231,actualbudget/actual,仅跨平台,身份、权限与沙箱,,C116,第十二批入选,CVE-2026-42890 / GHSA-7rvm-xjpp-63r9,https://github.com/actualbudget/actual/security/advisories/GHSA-7rvm-xjpp-63r9
-232,photostructure/exiftool-vendored.js,仅跨语言,,通信与网页原生桥,,候选，未验收,CVE-2026-43893 / GHSA-cw26-7653-2rp5,https://github.com/photostructure/exiftool-vendored.js/security/advisories/GHSA-cw26-7653-2rp5
+232,photostructure/exiftool-vendored.js,仅跨语言,,通信与网页原生桥,C143,VM原生扩展入选,CVE-2026-43893 / GHSA-cw26-7653-2rp5,https://github.com/photostructure/exiftool-vendored.js/security/advisories/GHSA-cw26-7653-2rp5
 233,siyuan-note/siyuan,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-44670 / GHSA-2h64-c999-c9r6,https://github.com/siyuan-note/siyuan/security/advisories/GHSA-2h64-c999-c9r6
 234,apache/cordova-plugin-inappbrowser,两者兼具,网页与宿主权限,通信与网页原生桥,,候选，未验收,CVE-2026-47430 / GHSA-q42j-x8rq-pjg6,https://github.com/apache/cordova-plugin-inappbrowser
 235,Mintplex-Labs/anything-llm,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-48789 / GHSA-j4m9-wwcq-m868,https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-j4m9-wwcq-m868
-236,SepineTam/mcp-for-stata,仅跨语言,,生成代码或命令并解释,,候选，未验收,CVE-2026-55071 / GHSA-49m4-vp58-wgc9,https://github.com/SepineTam/mcp-for-stata/security/advisories/GHSA-49m4-vp58-wgc9
+236,SepineTam/mcp-for-stata,仅跨语言,,生成代码或命令并解释,C152,VM原生扩展入选,CVE-2026-55071 / GHSA-49m4-vp58-wgc9,https://github.com/SepineTam/mcp-for-stata/security/advisories/GHSA-49m4-vp58-wgc9
 237,Orkes Conductor,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-58138,https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/58xxx/CVE-2026-58138.json
 238,LadybirdBrowser/ladybird,仅跨语言,,多语言运行时与组件接口,C065,第八批入选,CVE-2026-58592,https://github.com/LadybirdBrowser/ladybird/issues/11569
 239,ArcadeData/arcadedb,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2026-67340 / GHSA-x9f9-r4m8-9xc2,https://github.com/ArcadeData/arcadedb/security/advisories/GHSA-x9f9-r4m8-9xc2
@@ -224,7 +224,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 258,WAVM/WAVM,仅跨语言,,多语言运行时与组件接口,,候选，未验收,CVE-2018-17293,https://github.com/WAVM/WAVM/issues/110#issuecomment-421764693
 259,develar/app-builder,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-13723,https://github.com/develar/app-builder/pull/163
 260,Go 标准库,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2026-32282,https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/32xxx/CVE-2026-32282.json
-261,gyscos/zstd-rs,仅跨语言,,原生函数接口与 ABI,,候选，未验收,,https://github.com/gyscos/zstd-rs/pull/384
+261,gyscos/zstd-rs,仅跨语言,,原生函数接口与 ABI,C141,VM原生扩展入选,,https://github.com/gyscos/zstd-rs/pull/384
 263,denoland/deno,仅跨语言,,原生函数接口与 ABI,,候选，未验收,CVE-2024-27934 / GHSA-3j27-563v-28wf,https://github.com/denoland/deno/security/advisories/GHSA-3j27-563v-28wf
 264,siyuan-note/siyuan,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-100640 / GHSA-mjmm-hgmc-m7qf,https://github.com/siyuan-note/siyuan/security/advisories/GHSA-mjmm-hgmc-m7qf
 266,Legcord/Legcord,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-105293,https://github.com/Legcord/Legcord/issues/1163
@@ -292,7 +292,7 @@ group,project,category,platform_mechanism,language_mechanism,case_id,status,iden
 342,NiklasMerz/cordova-plugin-fingerprint-aio,仅跨平台,身份、权限与沙箱,,C034,第二批入选,CVE-2021-43849 / GHSA-7vfx-hfvm-rhr8,https://github.com/NiklasMerz/cordova-plugin-fingerprint-aio/security/advisories/GHSA-7vfx-hfvm-rhr8
 343,tauri-apps/tauri,仅跨平台,文件路径与资源定位,,C029,首批入选,CVE-2023-34460 / GHSA-wmff-grcw-jcfm,https://github.com/tauri-apps/tauri/security/advisories/GHSA-wmff-grcw-jcfm
 344,mrousavy/react-native-mmkv,仅跨平台,身份、权限与沙箱,,C030,首批入选,CVE-2024-21668 / GHSA-4jh3-6jhv-2mgp,https://github.com/mrousavy/react-native-mmkv/security/advisories/GHSA-4jh3-6jhv-2mgp
-345,tauri-apps/tauri,两者兼具,网页与宿主权限,通信与网页原生桥,,候选，未验收,CVE-2024-35222 / GHSA-57fm-592m-34r7,https://github.com/tauri-apps/tauri/security/advisories/GHSA-57fm-592m-34r7
+345,tauri-apps/tauri,两者兼具,网页与宿主权限,通信与网页原生桥,C151,VM原生扩展入选,CVE-2024-35222 / GHSA-57fm-592m-34r7,https://github.com/tauri-apps/tauri/security/advisories/GHSA-57fm-592m-34r7
 346,tauri-apps/plugins-workspace,两者兼具,进程启动与外部程序调用,通信与网页原生桥,C059,第八批入选,CVE-2025-31477 / GHSA-c9pr-q8gx-3mgp,https://github.com/tauri-apps/plugins-workspace/security/advisories/GHSA-c9pr-q8gx-3mgp
 347,ionic-team/capacitor,仅跨平台,网页与宿主权限,,,候选，未验收,CVE-2026-103922 / GHSA-rvm3-566m-v7fv,https://github.com/ionic-team/capacitor/security/advisories/GHSA-rvm3-566m-v7fv
 348,tauri-apps/tauri,仅跨平台,文件路径与资源定位,,,候选，未验收,CVE-2022-41874 / GHSA-q9wv-22m9-vhqh,https://github.com/tauri-apps/tauri/security/advisories/GHSA-q9wv-22m9-vhqh

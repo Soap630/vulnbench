@@ -1,0 +1,83 @@
+{
+  "case_id": "C153",
+  "group": 206,
+  "title": "在 Zstd 上下文与流对象持有压缩/解压字典期间保持共享锁以防止释放后使用",
+  "description": "`zstd-jni` 的 `ZstdCompressCtx`、`ZstdDecompressCtx` 与流式包装类仅在调用原生 `loadFastDict` 期间短暂持有字典对象的共享锁并随即释放，允许调用方在上下文或流仍引用底层 C 字典指针时提前调用 `dict.close()` 释放原生内存，触发跨语言 Use-After-Free 与 JVM 崩溃。",
+  "repo": "luben/zstd-jni",
+  "upstream_repo": "luben/zstd-jni",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Java ↔ 原生 C/C++ (JNI)",
+  "verification_scope": "完整离线编译 `zstd-jni` 原生 C 共享库与 Java JAR（JNI L1），验证通过字典正常压缩/解压可用，且在 `ZstdCompressCtx`/`ZstdDecompressCtx` 持有字典期间提前调用 `dict.close()` 会抛出 `IllegalStateException` 阻止释放，上下文关闭后方可安全关闭字典。",
+  "identifiers": [
+    "CVE-2026-87825",
+    "GHSA-947w-pxjj-c7m9"
+  ],
+  "sources": [
+    "https://github.com/luben/zstd-jni/security/advisories/GHSA-947w-pxjj-c7m9",
+    "https://github.com/luben/zstd-jni/commit/0d64de4dee6606ff506be36c7f2e714ad0c80fdb"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "b74ab242d640c40897e62aab4c744ddfad1f915f",
+  "fixed_commit": "0d64de4dee6606ff506be36c7f2e714ad0c80fdb",
+  "upstream_commit_subject": "Add more checks and revert the AutoCloseBase.close() behaviour",
+  "files": {
+    "base": {
+      "src/main/java/com/github/luben/zstd/ZstdCompressCtx.java": {
+        "git_blob": "822f3d41ce8451e5656abb41408fccdbdde23d3c",
+        "sha256": "ef5caf136ef6bd61e99d6dc2049931931552683361859bb186a8a6615f11063a"
+      },
+      "src/main/java/com/github/luben/zstd/ZstdDecompressCtx.java": {
+        "git_blob": "58637fb25beb4b38422aa15aec5847bb38854872",
+        "sha256": "6615e5b346d2f8fa2c54b70d67b16a8a7851f97af0a9a64a9dcee547eb94c1d0"
+      },
+      "src/main/java/com/github/luben/zstd/ZstdInputStreamNoFinalizer.java": {
+        "git_blob": "57763aedb1b73cbb2e3781e66131996cdee5e88a",
+        "sha256": "9e4f1d1c6172899f6c02fca027563b74f0a818ea1b855a5cb12e0aa47b239324"
+      },
+      "src/main/java/com/github/luben/zstd/ZstdOutputStreamNoFinalizer.java": {
+        "git_blob": "2be444bf37466b16fe1117388f892f0ab8742c0b",
+        "sha256": "045bdd4a31c84e2119115270f91966c75f84d0810ef8b2fffd82c7d6c0bee9c0"
+      },
+      "src/main/java/com/github/luben/zstd/ZstdDirectBufferCompressingStreamNoFinalizer.java": {
+        "git_blob": "ddaaba866ac2e177f6c9c6dd6328c47043208507",
+        "sha256": "ff48e2ef8d29ff28b5fb6dc7c07b0004bb7d2f723aa27e3c1ef2c95fe29b5491"
+      }
+    },
+    "fixed": {
+      "src/main/java/com/github/luben/zstd/ZstdCompressCtx.java": {
+        "git_blob": "f3765c0711003f3cc5b88391511a48600a494671",
+        "sha256": "0547788868d2a8f3896a75517fe832f1b5c292ef9f27bd969501c6e9fbb78a1d"
+      },
+      "src/main/java/com/github/luben/zstd/ZstdDecompressCtx.java": {
+        "git_blob": "73e0d42659fbca378a7178e58cd35de056335f7e",
+        "sha256": "c0ac64df751d0e6f7791b36f681856538eb5a16b487c28dbe767297b368e3f85"
+      },
+      "src/main/java/com/github/luben/zstd/ZstdInputStreamNoFinalizer.java": {
+        "git_blob": "5dd994332ff6fa00be76ee8f996220d5ab1ceda9",
+        "sha256": "a9fe81c330c70f7e1a84cafb265ee1ef2faa08b6ba61365a2db0ddd9c59c7ea7"
+      },
+      "src/main/java/com/github/luben/zstd/ZstdOutputStreamNoFinalizer.java": {
+        "git_blob": "e145770dd214dfb7aaedefd0f254ab0a967c67b6",
+        "sha256": "4907604b25ced9d9fec559d60df6bbcc98f9c1e70bf2c56346ce6f0058945918"
+      },
+      "src/main/java/com/github/luben/zstd/ZstdDirectBufferCompressingStreamNoFinalizer.java": {
+        "git_blob": "c5f326c3ec061e203b15ae4c5c4580e61d0ae0a2",
+        "sha256": "5fee141d69ca0ad8aa95da1230c4b85d5a3a98b80fd16f8cddf28d87cc086007"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "27e0944f3930e3eb380644299a7378820b45b35b",
+      "sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

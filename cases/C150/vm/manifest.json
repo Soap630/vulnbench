@@ -1,0 +1,22 @@
+{
+  "case_id": "C150",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "67ecb4957dc06563734ba07e18ad690926cfb67a",
+  "base_commit": "563544c6296610b1b3fbbe2e4643f9999899ec66",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/67ecb4957dc06563734ba07e18ad690926cfb67a",
+  "dependencies_sha256": "bbfcab3ae1a7cd86c3286ceda1250d97125fa83ffd59d0c43128b6ac42ba07ec",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi and real Linux trailing-slash rename verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C150.tar",
+    "sha256": "f575ba142f4ff0337da6b25c073d94d2b6a22c49ba5dac6d67a85d8ec4c12ea1",
+    "size": 120688640
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C150",
+  "fixed_commit": "67ecb4957dc06563734ba07e18ad690926cfb67a",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi and real Linux trailing-slash rename verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "0390bff8b1b137097d813d7397eef6a0c6c14fadd55f07f8fdec2d3c23e2ac85",
+  "dependencies_sha256": "bbfcab3ae1a7cd86c3286ceda1250d97125fa83ffd59d0c43128b6ac42ba07ec",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "89fafde8dc55cfadfa6dbdd5b747ad1c66b3e2a59753e610dada0491ba2d300c"
+}

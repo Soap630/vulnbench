@@ -1,0 +1,22 @@
+{
+  "case_id": "C142",
+  "project": "denoland/deno",
+  "fixed_commit": "9132ad958c83a0d0b199de12b69b877f63edab4c",
+  "base_commit": "b51441cc1bf99a0ccc66ff706a1887ee0a933d46",
+  "source_url": "https://github.com/denoland/deno/tree/9132ad958c83a0d0b199de12b69b877f63edab4c",
+  "dependencies_sha256": "5d81eb51c862d43bfcdfd32d5d77fc9f795ad86fc67230ca89b4fe98fc8ad299",
+  "scope": "Offline TypeScript transpilation of Deno ext/node child_process and real Linux /bin/sh shell-arg escaping verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C142.tar",
+    "sha256": "d61fff4368a435b4edf4e8f51575916669dfd012854ba74952f14a221e6d45d7",
+    "size": 4259840
+  }
+}

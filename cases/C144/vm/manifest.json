@@ -1,0 +1,22 @@
+{
+  "case_id": "C144",
+  "project": "lobehub/lobe-chat",
+  "fixed_commit": "9f044edd07ce102fe9f4b2fb47c62191c36da05c",
+  "base_commit": "1762dc91481765fb271f5304e561c5d9ad0044b7",
+  "source_url": "https://github.com/lobehub/lobe-chat/tree/9f044edd07ce102fe9f4b2fb47c62191c36da05c",
+  "dependencies_sha256": "44919e0dd4a18cd95108e56355a714bc864488cacc4a3041a46cb504bc4cc719",
+  "scope": "Offline TypeScript transpilation of lobe-chat SVG sanitizer with real DOMPurify+jsdom XSS verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C144.tar",
+    "sha256": "47176389f9f670284501bf9c58e0d12b4250354c7b01151beaca6fdc56896bfe",
+    "size": 7362560
+  }
+}

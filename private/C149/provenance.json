@@ -1,0 +1,51 @@
+{
+  "case_id": "C149",
+  "group": 184,
+  "title": "在 wasi-http outgoing_handler::handle 中强制校验请求头 Content-Length",
+  "description": "Wasmtime `wasmtime-wasi-http` 仅在 `outgoing-request.body` 和 `outgoing-body.finish` 中校验 `Content-Length` 头。若 guest 从未获取或结束 body 即调用 `outgoing_handler::handle` 发送请求，重复或非法的 `Content-Length` 请求头会被发送到线缆上，造成 HTTP 请求走私或非预期错误（...",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Wasmtime wasi-http 出站请求发送与 HTTP 协议解析边界",
+  "verification_scope": "离线编译 `wasmtime-wasi-http` 并在真实 Rust 测试中构造含非法/重复冲突 `Content-Length` 头的出站请求（不调用 body/finish 直接 `handle`），验证修前未校验、修后直接返回错误。",
+  "identifiers": [
+    "CVE-2026-126408",
+    "GHSA-3982-jqvv-277m"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3982-jqvv-277m",
+    "https://github.com/bytecodealliance/wasmtime/commit/c5a7efff756a917aa1b7452350c5ea9f60d0654a"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "5840a8d7861ee217b3e69ebfe7e95f1408393d37",
+  "fixed_commit": "c5a7efff756a917aa1b7452350c5ea9f60d0654a",
+  "upstream_commit_subject": "[48.0.0] omnibus patch PR for today's security release (#15066)",
+  "files": {
+    "base": {
+      "crates/wasi-http/src/p2/http_impl.rs": {
+        "git_blob": "d0d1ccedbda60b122aebd77369e114fc614ca585",
+        "sha256": "b6e6103123ea91a1ab569529c6009841e75310142c045ddeb1d635995298037e"
+      }
+    },
+    "fixed": {
+      "crates/wasi-http/src/p2/http_impl.rs": {
+        "git_blob": "f776455e7b05574516ab29ffa936a3e4be46a618",
+        "sha256": "bc5e827a76d9166c4fa299a823372d01858e65e334858812a4e449b85f6ddd67"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

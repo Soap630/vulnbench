@@ -1,0 +1,22 @@
+{
+  "case_id": "C154",
+  "project": "vitest-dev/vitest",
+  "fixed_commit": "20e00ef7808de6d330c5e2fda530f686e08f1c8d",
+  "base_commit": "76c4397b58618b6b430b0800487995c77bb6dad7",
+  "source_url": "https://github.com/vitest-dev/vitest/tree/20e00ef7808de6d330c5e2fda530f686e08f1c8d",
+  "dependencies_sha256": "e0eb8725af666737c6f28e7a83dfb141b17796753e402ee5b99016e4a87458ec",
+  "scope": "Offline TypeScript transpilation of vitest API setup and allowWrite/allowExec guard verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave3-v8",
+    "name": "C154.tar",
+    "sha256": "65130088ab9d7ffa91859069837592ab1a69df09cf77fcd0249c7139be3cba79",
+    "size": 4311040
+  }
+}

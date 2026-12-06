@@ -1,0 +1,19 @@
+{
+  "case_id": "C147",
+  "fixed_commit": "882755f0871cb89133acb52327b4390d4563dfc5",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http and real loopback zero-timeout panic verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "4c4bd552050f6d44f20eadfb7bfaaa8652dfc6aecf04352d9dd542f7739c9494",
+  "dependencies_sha256": "48796e46c0fc51c3729f791d93b796c71681b7d672e68b68615f19171f2c538f",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "57a78d68455e46993df9d121e839c686ae12789d661a7841d253dc9abbf832c5"
+}

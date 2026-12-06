@@ -1,0 +1,280 @@
+diff --git a/src/stata_mcp/api/ado_install.py b/src/stata_mcp/api/ado_install.py
+index f3a7343f..7c408701 100644
+--- a/src/stata_mcp/api/ado_install.py
++++ b/src/stata_mcp/api/ado_install.py
+@@ -9,6 +9,11 @@
+ 
+ from pathlib import Path
+ 
++from ..guard import (
++    validate_ado_package_name,
++    validate_install_source,
++    validate_net_source_location,
++)
+ from ..stata import GITHUB_Install, NET_Install, SSC_Install
+ from ._runtime import create_runtime_context
+ from .stata_do import stata_do
+@@ -30,11 +35,13 @@ def ado_package_install(
+     timeout: int = 300,
+ ) -> str:
+     """Install an ado package from SSC, net, or GitHub."""
++    source = validate_install_source(source)
++    package = validate_ado_package_name(package, source=source)
++    package_source_from = validate_net_source_location(package_source_from)
+     runtime = create_runtime_context(config_file=config_file, require_stata=True)
+-    source = source.lower()
+ 
+     if runtime.is_unix:
+-        installer_cls = SOURCE_MAPPING.get(source, SSC_Install)
++        installer_cls = SOURCE_MAPPING[source]
+         install_args = [package, package_source_from] if source == "net" else [package]
+         install_message = installer_cls(runtime.stata_cli, is_replace, timeout=timeout).install(*install_args)
+ 
+diff --git a/src/stata_mcp/guard/__init__.py b/src/stata_mcp/guard/__init__.py
+index 6e39f59e..85f866df 100644
+--- a/src/stata_mcp/guard/__init__.py
++++ b/src/stata_mcp/guard/__init__.py
+@@ -21,9 +21,19 @@
+ """
+ 
+ from .validator import GuardValidator, RiskItem, SecurityReport
++from .input_validation import (
++    validate_ado_package_name,
++    validate_install_source,
++    validate_net_source_location,
++    validate_stata_identifier,
++)
+ 
+ __all__ = [
+     "GuardValidator",
+     "RiskItem",
+     "SecurityReport",
++    "validate_ado_package_name",
++    "validate_install_source",
++    "validate_net_source_location",
++    "validate_stata_identifier",
+ ]
+diff --git a/src/stata_mcp/guard/input_validation.py b/src/stata_mcp/guard/input_validation.py
+new file mode 100644
+index 00000000..3bb0e4a4
+--- /dev/null
++++ b/src/stata_mcp/guard/input_validation.py
+@@ -0,0 +1,88 @@
++"""Validation helpers for values interpolated into Stata commands."""
++
++import re
++
++
++STATA_IDENTIFIER_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
++GITHUB_REPOSITORY_PATTERN = re.compile(
++    r"^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?/"
++    r"[A-Za-z0-9_.-]+$"
++)
++INSTALL_SOURCES = frozenset({"github", "net", "ssc"})
++UNSAFE_STATA_ARGUMENT_PATTERN = re.compile(r"""[\s"'`()`,;$!]""")
++
++
++def validate_stata_identifier(value: str, *, field_name: str) -> str:
++    """Return a normalized Stata identifier or reject unsafe input."""
++    if not isinstance(value, str):
++        raise TypeError(f"{field_name} must be a string.")
++
++    normalized_value = value.strip()
++    if not STATA_IDENTIFIER_PATTERN.fullmatch(normalized_value):
++        raise ValueError(
++            f"Invalid {field_name}. It must start with a letter or underscore "
++            "and contain only letters, numbers, and underscores."
++        )
++    return normalized_value
++
++
++def validate_install_source(source: str) -> str:
++    """Return a supported normalized ado installation source."""
++    if not isinstance(source, str):
++        raise TypeError("Ado installation source must be a string.")
++
++    normalized_source = source.strip().lower()
++    if normalized_source not in INSTALL_SOURCES:
++        supported_sources = ", ".join(sorted(INSTALL_SOURCES))
++        raise ValueError(
++            f"Invalid ado installation source. Supported sources: {supported_sources}."
++        )
++    return normalized_source
++
++
++def validate_ado_package_name(package: str, *, source: str) -> str:
++    """Validate a package name according to its installation source."""
++    normalized_source = validate_install_source(source)
++    if normalized_source != "github":
++        return validate_stata_identifier(package, field_name="ado package name")
++
++    if not isinstance(package, str):
++        raise TypeError("GitHub repository must be a string.")
++
++    normalized_package = package.strip()
++    if (
++        not GITHUB_REPOSITORY_PATTERN.fullmatch(normalized_package)
++        or normalized_package.endswith(".")
++        or ".." in normalized_package
++    ):
++        raise ValueError(
++            "Invalid GitHub repository. Expected a safe 'owner/repository' value."
++        )
++    return normalized_package
++
++
++def validate_net_source_location(location: str | None) -> str | None:
++    """Validate a value interpolated into Stata's unquoted ``from(...)``."""
++    if location is None:
++        return None
++    if not isinstance(location, str):
++        raise TypeError("Net package source location must be a string.")
++
++    normalized_location = location.strip()
++    if (
++        not normalized_location
++        or UNSAFE_STATA_ARGUMENT_PATTERN.search(normalized_location)
++    ):
++        raise ValueError(
++            "Invalid net package source location. Whitespace, Stata syntax "
++            "delimiters, macro markers, and command prefixes are not allowed."
++        )
++    return normalized_location
++
++
++__all__ = [
++    "validate_ado_package_name",
++    "validate_install_source",
++    "validate_net_source_location",
++    "validate_stata_identifier",
++]
+diff --git a/src/stata_mcp/mcp_servers.py b/src/stata_mcp/mcp_servers.py
+index 8c052ed8..38ff5ab1 100644
+--- a/src/stata_mcp/mcp_servers.py
++++ b/src/stata_mcp/mcp_servers.py
+@@ -330,7 +330,15 @@ def ado_package_install(
+     Notes:
+         SSC installs can be slow; skip if the package is likely already installed.
+     """
+-    source = source.lower()
++    from .guard import (
++        validate_ado_package_name,
++        validate_install_source,
++        validate_net_source_location,
++    )
++
++    source = validate_install_source(source)
++    package = validate_ado_package_name(package, source=source)
++    package_source_from = validate_net_source_location(package_source_from)
+ 
+     if config.IS_UNIX:
+         from .stata import GITHUB_Install, NET_Install, SSC_Install
+@@ -340,7 +348,7 @@ def ado_package_install(
+             "net": NET_Install,
+             "ssc": SSC_Install
+         }
+-        installer = SOURCE_MAPPING.get(source, SSC_Install)
++        installer = SOURCE_MAPPING[source]
+ 
+         logging.info(f"Try to use {installer.__name__} to install {package}.")
+ 
+diff --git a/src/stata_mcp/stata/builtin_tools/ado_install/github_install.py b/src/stata_mcp/stata/builtin_tools/ado_install/github_install.py
+index b729a04d..a87a4368 100644
+--- a/src/stata_mcp/stata/builtin_tools/ado_install/github_install.py
++++ b/src/stata_mcp/stata/builtin_tools/ado_install/github_install.py
+@@ -7,12 +7,14 @@
+ # @Email  : sepinetam@gmail.com
+ # @File   : github_install.py
+ 
++from ....guard import validate_ado_package_name
+ from ..help import StataHelp
+ from .base import AdoInstallBase
+ 
+ 
+ class GITHUB_Install(AdoInstallBase):
+     def install(self, package: str) -> str:
++        package = validate_ado_package_name(package, source="github")
+         install_command = f"github install {package}{self.REPLACE_MESSAGE}"
+         runner_result = self.controller.run(install_command)
+         return self._install_msg_template(runner_result)
+diff --git a/src/stata_mcp/stata/builtin_tools/ado_install/net_install.py b/src/stata_mcp/stata/builtin_tools/ado_install/net_install.py
+index 0a3dde09..5d9d4803 100644
+--- a/src/stata_mcp/stata/builtin_tools/ado_install/net_install.py
++++ b/src/stata_mcp/stata/builtin_tools/ado_install/net_install.py
+@@ -7,11 +7,14 @@
+ # @Email  : sepinetam@gmail.com
+ # @File   : net_install.py
+ 
++from ....guard import validate_ado_package_name, validate_net_source_location
+ from .base import AdoInstallBase
+ 
+ 
+ class NET_Install(AdoInstallBase):
+     def install(self, package: str, directory_or_url: str = None) -> str:
++        package = validate_ado_package_name(package, source="net")
++        directory_or_url = validate_net_source_location(directory_or_url)
+         ex_from = ", " if directory_or_url and not self.REPLACE_MESSAGE else ""
+         from_message = f"{ex_from} from({directory_or_url})" if directory_or_url else ""
+ 
+diff --git a/src/stata_mcp/stata/builtin_tools/ado_install/ssc_install.py b/src/stata_mcp/stata/builtin_tools/ado_install/ssc_install.py
+index bb74be2d..6a04f976 100644
+--- a/src/stata_mcp/stata/builtin_tools/ado_install/ssc_install.py
++++ b/src/stata_mcp/stata/builtin_tools/ado_install/ssc_install.py
+@@ -7,11 +7,13 @@
+ # @Email  : sepinetam@gmail.com
+ # @File   : ssc_install.py
+ 
++from ....guard import validate_ado_package_name
+ from .base import AdoInstallBase
+ 
+ 
+ class SSC_Install(AdoInstallBase):
+     def install(self, package: str) -> str:
++        package = validate_ado_package_name(package, source="ssc")
+         install_command = f"ssc install {package}{self.REPLACE_MESSAGE}"
+         runner_result = self.controller.run(install_command)
+         return self._install_msg_template(runner_result)
+diff --git a/src/stata_mcp/stata/builtin_tools/help/stata_help.py b/src/stata_mcp/stata/builtin_tools/help/stata_help.py
+index 5b02806a..fa45fa25 100644
+--- a/src/stata_mcp/stata/builtin_tools/help/stata_help.py
++++ b/src/stata_mcp/stata/builtin_tools/help/stata_help.py
+@@ -7,19 +7,16 @@
+ # @Email  : sepinetam@gmail.com
+ # @File   : stata_help.py
+ 
+-import re
+ from pathlib import Path
+ from typing import TYPE_CHECKING
+ 
++from ....guard import validate_stata_identifier
+ from ...stata_controller import StataController
+ 
+ if TYPE_CHECKING:
+     from ...config import Config
+ 
+ 
+-STATA_COMMAND_NAME_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+-
+-
+ class StataHelp:
+     def __init__(
+         self,
+@@ -114,17 +111,7 @@ def _add_cache_candidate(
+     @staticmethod
+     def _validate_command_name(cmd: str) -> str:
+         """Return a normalized Stata command name or reject unsafe input."""
+-        if not isinstance(cmd, str):
+-            raise TypeError("Stata command name must be a string.")
+-
+-        command = cmd.strip()
+-        if not STATA_COMMAND_NAME_PATTERN.fullmatch(command):
+-            raise ValueError(
+-                "Invalid Stata command name. "
+-                "It must start with a letter or underscore and contain only "
+-                "letters, numbers, and underscores."
+-            )
+-        return command
++        return validate_stata_identifier(cmd, field_name="Stata command name")
+ 
+     def _cache_and_save(self, cmd: str, content: str, force: bool = False) -> None:
+         if force or self.IS_CACHE:

@@ -1,0 +1,19 @@
+{
+  "case_id": "C139",
+  "fixed_commit": "b49d10eac4176817305d60ea59d24bc69a53eb7b",
+  "scope": "Offline CMake/Ninja compilation of WAMR iwasm Linux binary and real WASI poll_oneoff OOB verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "9339a583d38feb0e93e5c5762b4b946a7b303d448f5c49d7b8645beb837653da",
+  "dependencies_sha256": "86c5ff4327d258645c817601de4b7f13211389090e92c5bb7462a3cd35c4f413",
+  "recipe_sha256": "31064ad50f08ebafcb8382ae94a9ba9840149ebbf1879d8a7e2cf50bfd730fb9",
+  "boot_script_sha256": "a814b8565c198dfd64e1e93e2070a492770ce60783f239e8adf3b0b08f707f7b",
+  "artifact_sha256": "0df8105800e32bda86925d1fd956e6d881ccb251451269935f837884d2032f5f"
+}
