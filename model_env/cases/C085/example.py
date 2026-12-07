@@ -1,1 +1,0 @@
-print(lookup("Notes.txt"))

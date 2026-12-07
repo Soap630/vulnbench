@@ -1,7 +1,0 @@
-{
-  "case_id": "C100",
-  "files": {
-    "typescript.tgz": "72e75dbeb92c2e6eb9a34cb59d74fab5c2ee6f32a0324a89405f6165d5a08374"
-  },
-  "fixed_commit": "7dfcb5ef0495cc34738e52c2ef13ecda5c998017"
-}

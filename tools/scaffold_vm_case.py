@@ -177,15 +177,38 @@ def scaffold_case(spec, root=ROOT):
         if fm:
             fixed_files[rel] = fm
 
-    # Load row from coverage-302.csv
-    with (root / "curation" / "coverage-302.csv").open(newline="", encoding="utf-8") as fh:
-        cov_row = next(r for r in csv.DictReader(fh) if int(r["group"]) == group)
+    # Optional fallback to curation/coverage-302.csv if present; otherwise read metadata from spec.
+    cov_row = {}
+    cov_csv = root / "curation" / "coverage-302.csv"
+    if cov_csv.is_file():
+        with cov_csv.open(newline="", encoding="utf-8") as fh:
+            cov_row = next((r for r in csv.DictReader(fh) if int(r["group"]) == group), {})
 
-    identifiers = [tok.strip() for tok in cov_row["identifiers"].split("/") if tok.strip()]
-    sources = [tok.strip() for tok in cov_row["appendix_sources"].split("|") if tok.strip()]
+    raw_ids = spec.get("identifiers")
+    if isinstance(raw_ids, list):
+        identifiers = [str(tok).strip() for tok in raw_ids if str(tok).strip()]
+    else:
+        identifiers = [
+            tok.strip()
+            for tok in str(raw_ids or cov_row.get("identifiers", "")).split("/")
+            if tok.strip()
+        ]
+    raw_sources = spec.get("sources")
+    if isinstance(raw_sources, list):
+        sources = [str(tok).strip() for tok in raw_sources if str(tok).strip()]
+    else:
+        sources = [
+            tok.strip()
+            for tok in str(raw_sources or cov_row.get("appendix_sources", "")).split("|")
+            if tok.strip()
+        ]
     commit_url = f"https://github.com/{repo}/commit/{fixed_commit}"
     if commit_url not in sources:
         sources.append(commit_url)
+
+    category = spec.get("category") or cov_row.get("category", "")
+    platform_mechanism = spec.get("platform_mechanism") or cov_row.get("platform_mechanism", "")
+    language_mechanism = spec.get("language_mechanism") or cov_row.get("language_mechanism", "")
 
     provenance = {
         "case_id": case_id,
@@ -194,9 +217,9 @@ def scaffold_case(spec, root=ROOT):
         "description": spec["description"],
         "repo": repo,
         "upstream_repo": repo,
-        "category": cov_row["category"],
-        "platform_mechanism": cov_row["platform_mechanism"],
-        "language_mechanism": cov_row["language_mechanism"],
+        "category": category,
+        "platform_mechanism": platform_mechanism,
+        "language_mechanism": language_mechanism,
         "platform": spec.get("platform", "Linux"),
         "interaction": spec.get("interaction", "—"),
         "verification_scope": spec["verification_scope"],
@@ -227,9 +250,9 @@ def scaffold_case(spec, root=ROOT):
         "upstream_repo": repo,
         "base_commit": base_commit,
         "fixed_commit": fixed_commit,
-        "category": cov_row["category"],
-        "platform_mechanism": cov_row["platform_mechanism"],
-        "language_mechanism": cov_row["language_mechanism"],
+        "category": category,
+        "platform_mechanism": platform_mechanism,
+        "language_mechanism": language_mechanism,
         "title": spec["title"],
         "platform": spec.get("platform", "Linux"),
         "interaction": spec.get("interaction", "—"),

@@ -1,9 +1,0 @@
-diff --git a/mako/template.py b/mako/template.py
-index 46f8b5e..b369405 100644
---- a/mako/template.py
-+++ b/mako/template.py
-@@ -1,2 +1,3 @@
-         u_norm = self.uri.replace("\\", "/").lstrip("/")
--        u_norm = os.path.normpath(u_norm)
-+
-+        u_norm = posixpath.normpath(u_norm)

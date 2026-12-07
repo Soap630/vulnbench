@@ -8,11 +8,6 @@
     "target": "packages/internal-helpers/src/path.ts",
     "scope": "Offline TypeScript compilation of target production module(s) with tsc on Linux amd64"
   },
-  "C003": {
-    "engine": "node",
-    "target": "package",
-    "scope": "Install dependencies and package the npm distribution on Linux amd64"
-  },
   "C004": {
     "engine": "node",
     "target": "package",
@@ -23,11 +18,6 @@
     "target": "package",
     "scope": "Install dependencies and package the npm distribution on Linux amd64"
   },
-  "C006": {
-    "engine": "rust",
-    "target": "whoami",
-    "scope": "Release Rust library for Linux amd64"
-  },
   "C007": {
     "engine": "maven",
     "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64"
@@ -37,19 +27,9 @@
     "module": "gradio",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
-  "C010": {
-    "engine": "rust",
-    "target": "thread-amount",
-    "scope": "Release Rust library for Linux amd64"
-  },
   "C012": {
     "engine": "python",
     "module": "virtualenv",
-    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
-  },
-  "C013": {
-    "engine": "python",
-    "module": "nicegui",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
   "C014": {
@@ -68,19 +48,9 @@
     "module": "thumbor",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
-  "C017": {
-    "engine": "python",
-    "module": "PIL._imaging",
-    "scope": "Pillow wheel with native imaging extension, installed dependencies and isolated native import on Debian amd64"
-  },
   "C018": {
     "engine": "maven",
     "scope": "Offline Maven package of the upstream reactor, dependency resolution and JAR/HPI artifacts on Debian amd64"
-  },
-  "C020": {
-    "engine": "go",
-    "target": "git-sizer",
-    "scope": "Windows amd64 executable built in Debian"
   },
   "C021": {
     "engine": "cargo_pkg",
@@ -127,11 +97,6 @@
     "module": "pycares",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
-  "C036": {
-    "engine": "config_pkg",
-    "target": "src-tauri/capabilities/default.json",
-    "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64"
-  },
   "C037": {
     "engine": "javac_jar",
     "target": "script-security",
@@ -147,17 +112,7 @@
     "target": "package",
     "scope": "Install dependencies and package the npm distribution on Linux amd64"
   },
-  "C041": {
-    "engine": "python",
-    "module": "filelock",
-    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
-  },
   "C042": {
-    "engine": "python",
-    "module": "filelock",
-    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
-  },
-  "C043": {
     "engine": "python",
     "module": "filelock",
     "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
@@ -188,11 +143,6 @@
     "target": "store/cafs/src/parseTarball.ts",
     "scope": "Offline TypeScript compilation of target production module(s) with tsc on Linux amd64"
   },
-  "C051": {
-    "engine": "python",
-    "module": "stata_mcp",
-    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
-  },
   "C052": {
     "engine": "junrar",
     "scope": "Production JAR from every Java source and resource using javac --release 8 and the declared SLF4J dependency, with a public class loading check"
@@ -222,16 +172,6 @@
     "target": "-p tauri-plugin-shell",
     "scope": "Offline Rust 1.100 Cargo compilation and OpenScope validation verification of tauri-plugin-shell on Debian amd64"
   },
-  "C060": {
-    "engine": "config_pkg",
-    "target": "packages/components/package.json packages/components/src/index.ts",
-    "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64"
-  },
-  "C061": {
-    "engine": "ts_transpile",
-    "target": "lib/browser/guest-window-manager.ts lib/browser/parse-features-string.ts",
-    "scope": "Offline TypeScript transpilation and Node.js 20 verification of Electron openGuestWindow inheritedSandboxFlags on Debian amd64"
-  },
   "C063": {
     "engine": "javac_jar",
     "target": "email-ext",
@@ -242,41 +182,16 @@
     "target": "-p cranelift-codegen --features x86",
     "scope": "Offline Rust 1.100 Cargo compilation and VCodeBuilder reftyped_vregs verification of cranelift-codegen on Debian amd64"
   },
-  "C065": {
-    "engine": "cpp_module",
-    "target": "Libraries/LibWeb/WebAssembly/WebAssembly.cpp",
-    "scope": "Offline C++20 AddressSanitizer compilation and UAF verification of Ladybird WebAssembly create_host_function on Debian amd64"
-  },
-  "C067": {
-    "engine": "rust",
-    "target": "iana-time-zone",
-    "scope": "Release Rust library for Linux amd64"
-  },
   "C069": {
     "engine": "maven",
     "target": "freemarker",
     "module": "-DskipTests -Dcheckstyle.skip=true -Dspotbugs.skip=true -Dpmd.skip=true -Denforcer.skip=true -Djacoco.skip=true",
     "scope": "Offline Maven package of jdbi3-freemarker reactor module on Debian amd64"
   },
-  "C070": {
-    "engine": "config_pkg",
-    "target": "frontend/src-tauri/tauri.conf.json",
-    "scope": "Offline validation and packaging of upstream security configuration/manifest artifacts on Debian amd64"
-  },
-  "C074": {
-    "engine": "python",
-    "module": "tuf",
-    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
-  },
   "C075": {
     "engine": "py_compile_pkg",
     "target": "packages/jupyterlab/jupyterlab_git/handlers.py",
     "scope": "Offline Python 3.13 bytecode compilation and real jupyter_server/tornado runtime verification of jupyterlab_git on Debian amd64"
-  },
-  "C076": {
-    "engine": "ts_transpile",
-    "target": "lib/browser/guest-window-manager.js lib/common/parse-features-string.js",
-    "scope": "Offline JS syntax verification and Node.js 20 execution of Electron guest-window-manager mergeOptions webPreferences merging on Debian amd64"
   },
   "C077": {
     "engine": "py_compile_pkg",
@@ -298,11 +213,6 @@
     "target": "./pkg/modules/api",
     "scope": "Offline Go 1.26 compilation and package verification of ./pkg/modules/api on Debian amd64"
   },
-  "C081": {
-    "engine": "ts_transpile",
-    "target": "lib/browser/guest-window-manager.ts lib/browser/guest-view-manager.ts lib/browser/parse-features-string.ts",
-    "scope": "Offline TypeScript transpilation and Node.js 20 verification of Electron nodeIntegrationInWorker securityWebPreferences inheritance on Debian amd64"
-  },
   "C082": {
     "engine": "go_pkg",
     "target": "./http",
@@ -313,11 +223,6 @@
     "module": "notepadnext_lua",
     "target": "src/LuaState.cpp src/LuaState.h src/NotepadNextApplication.cpp",
     "scope": "Offline C++20 compilation of NotepadNext LuaState linked against real Debian 13 Qt6Core and bundled Lua 5.x on Debian amd64"
-  },
-  "C084": {
-    "engine": "node",
-    "target": "ts",
-    "scope": "Install dependencies and package the npm distribution on Linux amd64"
   },
   "C085": {
     "engine": "python",
@@ -334,21 +239,6 @@
     "engine": "node",
     "target": "package",
     "scope": "Offline Node.js packaging and Electron IPC open-external protocol verification of streambert on Debian amd64"
-  },
-  "C088": {
-    "engine": "ts_transpile",
-    "target": "lib/browser/api/web-contents.ts",
-    "scope": "Offline TypeScript transpilation and Node.js 20 verification of Electron WebContents select-bluetooth-device listenerCount check on Debian amd64"
-  },
-  "C090": {
-    "engine": "python",
-    "module": "mako",
-    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
-  },
-  "C092": {
-    "engine": "python",
-    "module": "mako",
-    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
   "C093": {
     "engine": "go_pkg",
@@ -368,11 +258,6 @@
     "engine": "ts_transpile",
     "target": "src/util/import.ts",
     "scope": "Offline TypeScript 5.8 transpilation and real jsdom HTML5 DOMParser XSS verification of twinejs on Debian amd64"
-  },
-  "C100": {
-    "engine": "ts_transpile",
-    "target": "lib/browser/guest-window-manager.js lib/common/parse-features-string.js",
-    "scope": "Offline JS syntax verification and Node.js 20 execution of Electron GUEST_WINDOW_MANAGER_WINDOW_OPEN sandbox/nativeWindowOpen guard on Debian amd64"
   },
   "C102": {
     "engine": "jni",
@@ -406,11 +291,6 @@
     "engine": "ts_transpile",
     "target": "electron/shared-with-frontend/ipc-events.const.ts electron/preload.ts electron/ipc-handler.ts",
     "scope": "Offline TypeScript 5.8 transpilation and Electron preload/IPC EXEC bridge removal verification of super-productivity on Debian amd64"
-  },
-  "C111": {
-    "engine": "python",
-    "module": "git",
-    "scope": "Python distribution wheel, installed dependencies and import on Debian amd64"
   },
   "C112": {
     "engine": "cargo_pkg",

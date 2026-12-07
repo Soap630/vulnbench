@@ -1,4 +1,4 @@
-"""Audit VM build manifests, result schemas, and 116-case OS-tier inventory."""
+"""Audit VM build manifests, result schemas, and the 100-case real-env benchmark inventory."""
 
 import argparse
 import csv
@@ -227,6 +227,9 @@ def audit(root=ROOT):
                 }
             )
 
+        if (root / "cases" / case_id / "source").exists():
+            errors.append(f"{case_id}: legacy snippet directory cases/{case_id}/source must not exist")
+
         if (root / "vm" / "verify" / f"{case_id}.sh").is_file():
             verifiable_cases.append(case_id)
 
@@ -280,7 +283,9 @@ def main():
             f"result.json schema: {report['result_schema_v2_count']} v2, "
             f"{report['result_schema_legacy_count']} legacy"
         )
-        print(f"OS tier distribution (116 cases): {report['os_tier_counts']}")
+        print(
+            f"OS tier distribution ({report['total_benchmark_cases']} cases): {report['os_tier_counts']}"
+        )
         print(
             f"Released builds with non-Linux target OS caveat: {report['linux_mismatched_released_count']}"
         )

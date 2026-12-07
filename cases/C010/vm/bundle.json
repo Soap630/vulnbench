@@ -1,7 +1,0 @@
-{
-  "case_id": "C010",
-  "fixed_commit": "28860d4a38286609cb884c13b5b7941edc2390e5",
-  "files": {
-    "vendor.tar.gz": "2df90ecc67a0a95b2bb88ced33aa47ead1441a92f6e58bb329dcc59971501495"
-  }
-}

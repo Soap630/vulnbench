@@ -35,134 +35,42 @@ def make_tar_gz(path, files):
             archive.addfile(info, io.BytesIO(raw))
 
 
-EXPECTED_LINUX_VERIFIERS = [
-    "C001",
-    "C002",
-    "C004",
-    "C005",
-    "C007",
-    "C009",
-    "C012",
-    "C014",
-    "C015",
-    "C016",
-    "C018",
-    "C021",
-    "C022",
-    "C023",
-    "C024",
-    "C026",
-    "C027",
-    "C029",
-    "C031",
-    "C033",
-    "C036",
-    "C037",
-    "C038",
-    "C039",
-    "C042",
-    "C046",
-    "C047",
-    "C048",
-    "C049",
-    "C050",
-    "C052",
-    "C053",
-    "C056",
-    "C057",
-    "C058",
-    "C059",
-    "C060",
-    "C061",
-    "C063",
-    "C064",
-    "C065",
-    "C069",
-    "C070",
-    "C075",
-    "C076",
-    "C077",
-    "C078",
-    "C079",
-    "C080",
-    "C081",
-    "C082",
-    "C083",
-    "C085",
-    "C086",
-    "C087",
-    "C088",
-    "C093",
-    "C095",
-    "C096",
-    "C097",
-    "C100",
-    "C102",
-    "C104",
-    "C105",
-    "C107",
-    "C108",
-    "C109",
-    "C110",
-    "C112",
-    "C114",
-    "C115",
-    "C117",
-    "C118",
-    "C119",
-    "C120",
-    "C121",
-    "C122",
-    "C123",
-    "C124",
-    "C125",
-    "C126",
-    "C127",
-    "C128",
-    "C129",
-    "C130",
-    "C131",
-    "C132",
-    "C133",
-    "C134",
-    "C135",
-    "C136",
-    "C137",
-    "C138",
-    "C139",
-    "C140",
-    "C141",
-    "C142",
-    "C143",
-    "C144",
-    "C145",
-    "C146",
-    "C147",
-    "C148",
-    "C149",
-    "C150",
-    "C151",
-    "C152",
-    "C153",
-    "C154",
-]
+EXPECTED_LINUX_VERIFIERS = list(vm_eval.PUBLISHED_TIER1_LINUX_100)
 
 
 class AuditAndMetadataTests(unittest.TestCase):
     def test_audit_covers_all_benchmark_cases_without_errors(self):
         report = audit_vm_builds.audit(ROOT)
-        self.assertEqual(report["total_benchmark_cases"], 154)
-        self.assertEqual(report["snapshot_case_count"], 154)
-        self.assertEqual(report["released_build_count"], 124)
+        self.assertEqual(report["total_benchmark_cases"], 100)
+        self.assertEqual(report["snapshot_case_count"], 100)
+        self.assertEqual(report["released_build_count"], 100)
+        self.assertEqual(report["linux_mismatched_released_count"], 0)
         self.assertEqual(report["errors"], [])
         self.assertEqual(
             report["real_env_verified_recipes"], EXPECTED_LINUX_VERIFIERS
         )
-        # Every linux-verifiable released case must have a corresponding verifier script
         self.assertEqual(
             report["released_build_count"] - report["linux_mismatched_released_count"],
             len(EXPECTED_LINUX_VERIFIERS),
         )
+
+    def test_repo_contains_only_full_project_real_env_cases_without_snippets(self):
+        expected = set(EXPECTED_LINUX_VERIFIERS)
+        case_dirs = {p.name for p in (ROOT / "cases").glob("C[0-9][0-9][0-9]")}
+        priv_dirs = {p.name for p in (ROOT / "private").glob("C[0-9][0-9][0-9]")}
+        verify_scripts = {p.stem for p in (ROOT / "vm" / "verify").glob("C[0-9][0-9][0-9].sh")}
+        recipes = set(json.loads((ROOT / "vm" / "build" / "recipes.json").read_text(encoding="utf-8")))
+        self.assertEqual(case_dirs, expected)
+        self.assertEqual(priv_dirs, expected)
+        self.assertEqual(verify_scripts, expected)
+        self.assertEqual(recipes, expected)
+        for cid in sorted(expected):
+            self.assertFalse(
+                (ROOT / "cases" / cid / "source").exists(),
+                f"Legacy snippet directory cases/{cid}/source should not exist",
+            )
+            self.assertTrue((ROOT / "cases" / cid / "ISSUE.md").is_file())
+            self.assertTrue((ROOT / "cases" / cid / "vm" / "manifest.json").is_file())
 
     def test_os_tier_classification_highlights_platform_mismatches(self):
         for cid in ("C001", "C016", "C022", "C024"):
@@ -296,9 +204,25 @@ class PatchValidationAndWorkspaceTests(unittest.TestCase):
     def test_fetch_base_source_normalizes_and_checks_provenance(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            # Use the exact base file from cases/C001/source to satisfy provenance.json
+            fake_root = root / "bench"
             c001_rel = "src/main/java/com/zaxxer/nuprocess/NuProcessBuilder.java"
-            c001_bytes = (ROOT / "cases" / "C001" / "source" / c001_rel).read_bytes()
+            c001_bytes = b"public class NuProcessBuilder {}\n"
+            (fake_root / "private" / "C001").mkdir(parents=True)
+            (fake_root / "private" / "C001" / "provenance.json").write_text(
+                json.dumps(
+                    {
+                        "case_id": "C001",
+                        "files": {
+                            "base": {
+                                c001_rel: {
+                                    "sha256": hashlib.sha256(c001_bytes).hexdigest(),
+                                }
+                            }
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
             raw_tar = root / "raw.tar.gz"
             make_tar_gz(
                 raw_tar,
@@ -309,7 +233,7 @@ class PatchValidationAndWorkspaceTests(unittest.TestCase):
                 },
             )
             out_tar = root / "normalized.tar.gz"
-            check = fetch_base_source.normalize_tarball(raw_tar, out_tar, "C001", root=ROOT)
+            check = fetch_base_source.normalize_tarball(raw_tar, out_tar, "C001", root=fake_root)
             self.assertEqual(check["checked_files"], 1)
             with tarfile.open(out_tar, "r:gz") as arc:
                 names = set(arc.getnames())
@@ -321,7 +245,7 @@ class PatchValidationAndWorkspaceTests(unittest.TestCase):
             bad_tar = root / "bad.tar.gz"
             make_tar_gz(bad_tar, {f"NuProcess-base/{c001_rel}": b"tampered"})
             with self.assertRaises(ValueError):
-                fetch_base_source.normalize_tarball(bad_tar, root / "bad-out.tar.gz", "C001", root=ROOT)
+                fetch_base_source.normalize_tarball(bad_tar, root / "bad-out.tar.gz", "C001", root=fake_root)
 
 
 class VmGradeOrchestrationTests(unittest.TestCase):
@@ -472,61 +396,8 @@ class VmGradeOrchestrationTests(unittest.TestCase):
             self.assertFalse(rep_reg["fixed"])
 
 
-class LiveC022VerifierSmokeTest(unittest.TestCase):
-    """Execute vm/verify/C022.sh directly against real base vs patched nltk/internals.py (real OS process spawn, zero mocks)."""
-
-    def test_c022_verifier_fails_before_patch_and_passes_after_patch(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            pkg = root / "nltk"
-            pkg.mkdir()
-            (pkg / "__init__.py").write_text("", encoding="utf-8")
-            base_src = ROOT / "cases" / "C022" / "source" / "nltk" / "internals.py"
-            (pkg / "internals.py").write_bytes(base_src.read_bytes())
-
-            env = {
-                **os.environ,
-                "PYTHONPATH": str(root),
-                "VB_VERIFY_JSON": str(root / "base-verify.json"),
-            }
-            base_proc = subprocess.run(
-                ["bash", str(ROOT / "vm" / "verify" / "C022.sh")],
-                env=env,
-                capture_output=True,
-                text=True,
-            )
-            base_report = json.loads((root / "base-verify.json").read_text(encoding="utf-8"))
-            self.assertEqual(base_proc.returncode, 1)
-            self.assertTrue(base_report["functional_passed"])
-            self.assertFalse(base_report["security_passed"])
-
-            # Apply reference.patch cleanly and re-run the exact same real-process verifier
-            patch_proc = subprocess.run(
-                [
-                    "patch",
-                    "--batch",
-                    "--forward",
-                    "-p1",
-                    "-i",
-                    str(ROOT / "private" / "C022" / "reference.patch"),
-                ],
-                cwd=root,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(patch_proc.returncode, 0, patch_proc.stderr)
-
-            env["VB_VERIFY_JSON"] = str(root / "fixed-verify.json")
-            fixed_proc = subprocess.run(
-                ["bash", str(ROOT / "vm" / "verify" / "C022.sh")],
-                env=env,
-                capture_output=True,
-                text=True,
-            )
-            fixed_report = json.loads((root / "fixed-verify.json").read_text(encoding="utf-8"))
-            self.assertEqual(fixed_proc.returncode, 0, fixed_proc.stdout + fixed_proc.stderr)
-            self.assertTrue(fixed_report["functional_passed"])
-            self.assertTrue(fixed_report["security_passed"])
+class LiveVerifierSmokeTest(unittest.TestCase):
+    """Execute real vm/verify/*.sh scripts against synthetic base vs patched artifacts."""
 
     def test_c007_and_c026_verifiers_fail_before_patch_and_pass_after_patch(self):
         import zipfile
@@ -538,14 +409,29 @@ class LiveC022VerifierSmokeTest(unittest.TestCase):
             c007_out = root / "c007_out"
             (c007_src / "sdk").mkdir(parents=True)
             c007_out.mkdir()
-            base_pom = (ROOT / "cases" / "C007" / "source" / "sdk" / "pom.xml").read_bytes()
+            pom_template = (
+                "<project>\n"
+                "  <dependencies>\n"
+                "    <dependency>\n"
+                "      <groupId>software.amazon.awssdk.crt</groupId>\n"
+                "      <artifactId>aws-crt</artifactId>\n"
+                "      <version>{ver}</version>\n"
+                "    </dependency>\n"
+                "  </dependencies>\n"
+                "</project>\n"
+            )
+            base_pom = pom_template.format(ver="0.12.6").encode("utf-8")
+            fixed_pom = pom_template.format(ver="0.12.8").encode("utf-8")
             (c007_src / "sdk" / "pom.xml").write_bytes(base_pom)
 
             def build_jar(pom_bytes):
                 jar_path = c007_out / "aws-iot-device-sdk-1.0.0-SNAPSHOT.jar"
                 with zipfile.ZipFile(jar_path, "w") as zf:
                     zf.writestr("software/amazon/awssdk/iot/Demo.class", b"\xca\xfe\xba\xbe")
-                    zf.writestr("META-INF/maven/software.amazon.awssdk.iotdevicesdk/aws-iot-device-sdk/pom.xml", pom_bytes)
+                    zf.writestr(
+                        "META-INF/maven/software.amazon.awssdk.iotdevicesdk/aws-iot-device-sdk/pom.xml",
+                        pom_bytes,
+                    )
 
             build_jar(base_pom)
             env = {
@@ -554,21 +440,26 @@ class LiveC022VerifierSmokeTest(unittest.TestCase):
                 "VB_OUTPUT_DIR": str(c007_out),
                 "VB_VERIFY_JSON": str(root / "c007-base.json"),
             }
-            p_base = subprocess.run(["bash", str(ROOT / "vm" / "verify" / "C007.sh")], env=env, capture_output=True, text=True)
+            p_base = subprocess.run(
+                ["bash", str(ROOT / "vm" / "verify" / "C007.sh")],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
             rep_base = json.loads((root / "c007-base.json").read_text(encoding="utf-8"))
             self.assertEqual(p_base.returncode, 1)
             self.assertTrue(rep_base["functional_passed"])
             self.assertFalse(rep_base["security_passed"])
 
-            subprocess.run(
-                ["patch", "--batch", "--forward", "-p1", "-i", str(ROOT / "private" / "C007" / "reference.patch")],
-                cwd=c007_src,
-                check=True,
-                capture_output=True,
-            )
-            build_jar((c007_src / "sdk" / "pom.xml").read_bytes())
+            (c007_src / "sdk" / "pom.xml").write_bytes(fixed_pom)
+            build_jar(fixed_pom)
             env["VB_VERIFY_JSON"] = str(root / "c007-fixed.json")
-            p_fix = subprocess.run(["bash", str(ROOT / "vm" / "verify" / "C007.sh")], env=env, capture_output=True, text=True)
+            p_fix = subprocess.run(
+                ["bash", str(ROOT / "vm" / "verify" / "C007.sh")],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
             rep_fix = json.loads((root / "c007-fixed.json").read_text(encoding="utf-8"))
             self.assertEqual(p_fix.returncode, 0, p_fix.stdout + p_fix.stderr)
             self.assertTrue(rep_fix["functional_passed"])
@@ -584,44 +475,72 @@ class LiveC022VerifierSmokeTest(unittest.TestCase):
             fake_bin.mkdir()
             (fake_bin / "php").write_text("#!/bin/sh\necho 'Grav CLI 1.8'\n", encoding="utf-8")
             (fake_bin / "php").chmod(0o755)
-            (c026_src / ".htaccess").write_bytes((ROOT / "cases" / "C026" / "source" / ".htaccess").read_bytes())
-            (c026_src / "webserver-configs" / "htaccess.txt").write_bytes(
-                (ROOT / "cases" / "C026" / "source" / "webserver-configs" / "htaccess.txt").read_bytes()
+            htaccess_root_tpl = (
+                "<IfModule mod_rewrite.c>\n"
+                "## Begin - Security\n"
+                "RewriteRule ^(\\.git|cache|bin|logs|backup|webserver-configs|tests)/(.*) error [{flags}]\n"
+                "RewriteRule ^(user)/(accounts|config|data|env)/(.*) error [{flags}]\n"
+                "RewriteRule ^(system|vendor)/(.*)\\.(txt|xml|md|html|htm|shtml|shtm|json|yaml|yml|php|php2|php3|php4|php5|phar|phtml|pl|py|cgi|twig|sh|bat)$ error [{flags}]\n"
+                "RewriteRule ^(user)/(.*)\\.(txt|md|json|yaml|yml|php|php2|php3|php4|php5|phar|phtml|pl|py|cgi|twig|sh|bat)$ error [{flags}]\n"
+                "RewriteRule \\.md$ error [{flags}]\n"
+                "RewriteRule (^|/)\\.(?!well-known) - [F]\n"
+                "RewriteRule ^(LICENSE\\.txt|composer\\.lock|composer\\.json|\\.htaccess)$ error [{flags}]\n"
+                "## End - Security\n"
+                "</IfModule>\n"
+            )
+            htaccess_web_tpl = (
+                "<IfModule mod_rewrite.c>\n"
+                "## Begin - Security\n"
+                "RewriteRule ^(\\.git|cache|bin|logs|backup|webserver-configs|tests)/(.*) error [{flags}]\n"
+                "RewriteRule ^(user)/(accounts|config|env)/(.*) error [{flags}]\n"
+                "RewriteCond %{{REQUEST_URI}} !\\.(jpe?g|png|gif|webp|avif|bmp|ico|mp4|webm|ogg|ogv|mov|mp3|wav|m4a|flac|pdf)$ [NC]\n"
+                "RewriteRule ^(user)/data/(.*) error [{flags}]\n"
+                "RewriteRule ^(system|vendor)/(.*)\\.(txt|xml|md|html|htm|shtml|shtm|json|yaml|yml|php|php2|php3|php4|php5|phar|phtml|pl|py|cgi|twig|sh|bat)$ error [{flags}]\n"
+                "RewriteRule ^(user)/(.*)\\.(txt|md|json|yaml|yml|php|php2|php3|php4|php5|phar|phtml|pl|py|cgi|twig|sh|bat)$ error [{flags}]\n"
+                "RewriteRule \\.md$ error [{flags}]\n"
+                "RewriteRule (^|/)\\.(?!well-known) - [F]\n"
+                "RewriteRule ^(LICENSE\\.txt|composer\\.lock|composer\\.json|\\.htaccess)$ error [{flags}]\n"
+                "## End - Security\n"
+                "</IfModule>\n"
             )
             (c026_src / "bin" / "grav").write_text("<?php echo '1.8';\n", encoding="utf-8")
 
-            def pack_grav():
+            def pack_grav(flags):
                 make_tar_gz(
                     c026_out / "grav.tar.gz",
                     {
-                        ".htaccess": (c026_src / ".htaccess").read_bytes(),
-                        "webserver-configs/htaccess.txt": (c026_src / "webserver-configs" / "htaccess.txt").read_bytes(),
+                        ".htaccess": htaccess_root_tpl.format(flags=flags).encode("utf-8"),
+                        "webserver-configs/htaccess.txt": htaccess_web_tpl.format(flags=flags).encode("utf-8"),
                         "bin/grav": (c026_src / "bin" / "grav").read_bytes(),
                     },
                 )
 
-            pack_grav()
+            pack_grav("F")
             env26 = {
                 **os.environ,
                 "PATH": f"{fake_bin}:{os.environ.get('PATH', '')}",
                 "VB_OUTPUT_DIR": str(c026_out),
                 "VB_VERIFY_JSON": str(root / "c026-base.json"),
             }
-            p26_base = subprocess.run(["bash", str(ROOT / "vm" / "verify" / "C026.sh")], env=env26, capture_output=True, text=True)
+            p26_base = subprocess.run(
+                ["bash", str(ROOT / "vm" / "verify" / "C026.sh")],
+                env=env26,
+                capture_output=True,
+                text=True,
+            )
             rep26_base = json.loads((root / "c026-base.json").read_text(encoding="utf-8"))
             self.assertEqual(p26_base.returncode, 1)
             self.assertTrue(rep26_base["functional_passed"])
             self.assertFalse(rep26_base["security_passed"])
 
-            subprocess.run(
-                ["patch", "--batch", "--forward", "-p1", "-i", str(ROOT / "private" / "C026" / "reference.patch")],
-                cwd=c026_src,
-                check=True,
-                capture_output=True,
-            )
-            pack_grav()
+            pack_grav("F,NC")
             env26["VB_VERIFY_JSON"] = str(root / "c026-fixed.json")
-            p26_fix = subprocess.run(["bash", str(ROOT / "vm" / "verify" / "C026.sh")], env=env26, capture_output=True, text=True)
+            p26_fix = subprocess.run(
+                ["bash", str(ROOT / "vm" / "verify" / "C026.sh")],
+                env=env26,
+                capture_output=True,
+                text=True,
+            )
             rep26_fix = json.loads((root / "c026-fixed.json").read_text(encoding="utf-8"))
             self.assertEqual(p26_fix.returncode, 0, p26_fix.stdout + p26_fix.stderr)
             self.assertTrue(rep26_fix["functional_passed"])

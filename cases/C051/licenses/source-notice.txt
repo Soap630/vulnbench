@@ -1,5 +1,0 @@
-# Copyright (C) 2025 - Present Sepine Tam, Inc. All Rights Reserved
-#
-# @Author : Sepine Tam
-# @Email  : sepinetam@gmail.com
-# @File   : do.py
