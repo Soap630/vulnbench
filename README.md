@@ -2,25 +2,16 @@
 
 本仓库收录 **100 道**基于真实开源项目历史安全缺陷构建的**完整项目 + 真实环境离线容器**修复任务，覆盖 **65 个上游项目**。全部 100 道题均已完成 **Tier-1 Linux 离线 Docker 双基线验收**（`base_commit` 构建通过且漏洞 PoC 必触发，应用参考补丁后构建通过、PoC 通过且功能回归无退化），不包含漏洞代码片段摘录或内存替身（Mock）评测题。
 
-> 题号保留原始编号（位于 `C001`–`C154` 区间内，共 100 题），以与远端 8 个 SHA-256 校验的离线依赖预发行版制品保持完全兼容。
+> 题号保留原始编号（位于 `C001`–`C154` 区间内，共 100 题），每题对应的离线依赖包均通过 SHA-256 校验并由工具自动按题号拉取。
 
 ## 一键拉起完整项目隔离环境与 Code Agent 修复闭环
 
-全部 **100 道题**统一基于 `vulnbench-vm-debian13:v2` 离线 Debian 13 容器镜像（内置 `rustc`/`cargo`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/GCC/Meson`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1` 等完整工具链）。离线依赖制品分 8 个 SHA-256 校验的 Git LFS 预发行版托管：
+全部 **100 道题**统一基于 `vulnbench-vm-debian13:v2` 离线 Debian 13 容器镜像（内置 `rustc`/`cargo`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/GCC/Meson`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1` 等完整工具链）。每道题所需的离线依赖制品均通过 Git LFS 托管并做 SHA-256 校验，运行套件时自动拉取。
 
-- [v1 首批 15 题](https://github.com/Soap630/vulnbench/releases/tag/vm-fixed-builds-31-v1)
-- [v2 L1/L2 21 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-l1l2-v2)
-- [v3 Py/C++/Qt6/Node/Electron-IPC 13 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-pycpp-node-v3)
-- [v4 Rust/Cargo 8 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-rust-v4)
-- [v5 Tauri/Wasmtime 5 题](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-tauri-wasmtime-v5)
-- [v6 Wave-1 12 题（C117–C128）](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-wave1-v6)
-- [v7 Wave-2 10 题（C129–C138）](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-wave2-v7)
-- [v8 Wave-3 16 题（C139–C154）](https://github.com/Soap630/vulnbench/releases/tag/vm-deps-tier1-wave3-v8)
-
-按构建保真度分为两组套件：
+按构建保真度分为以下套件：
+- **`tier1-linux-100`（默认，全量 100 题）**：覆盖全部 100 道真实环境离线修复题目
 - **`l1-40`（40 题）**：完整上游项目全量离线构建与真实运行验收
 - **`l2-60`（60 题）**：完整上游仓库内真实子包 / 模块 / Crate 离线编译与运行验收
-- **`tier1-linux-100`（默认，全量 100 题）**：亦保留 `tier1-linux-84`、`l1-36`、`l2-48`、`tier1-linux-62`、`l1-26`、`l2-36`、`tier1-l1l2-36`、`l1-24`、`l2-12`、`published-15` 等子集别名
 
 ### 快速开始
 
@@ -62,7 +53,7 @@ python3 bench.py vm-grade C024 --patch runs/C024.patch \
   --dependencies inputs/C024/dependencies --out runs/C024-patched
 ```
 
-> 若需在 Linux x86-64 宿主机使用 UML / QEMU 客机后端复跑（`v1` 批次支持），可在 `fetch_vm_build.py` 中省略 `--deps-only`，并在 `vm-grade` 或 `vm-build` 中传入 `--kernel` / `--rootfs`（QEMU 另需 `--initrd`）。
+> 若需在 Linux x86-64 宿主机使用 UML / QEMU 客机后端复跑（适用于提供客机镜像的题目），可在 `fetch_vm_build.py` 中省略 `--deps-only`，并在 `vm-grade` 或 `vm-build` 中传入 `--kernel` / `--rootfs`（QEMU 另需 `--initrd`）。
 
 ### 仓库一致性审计与单测
 
@@ -106,6 +97,7 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 | `bench.py` / `vm_eval.py` / `vm_build.py` | 工作区准备、隔离容器调试、补丁回收与真实环境评分 CLI |
 | `tools/` | 一键套件与 Agent 运行器（`run_vm_suite.py`）、依赖/源码拉取器（`fetch_vm_build.py`、`fetch_base_source.py`）、元数据审计器（`audit_vm_builds.py`）与建题脚手架（`scaffold_vm_case.py`） |
 | `reports/vm-build-results.json` | 100 题真实环境验收状态快照 |
+| [`reports/vulnbench_report.md`](reports/vulnbench_report.md) | 评测流程、题目分析与 `mini-swe-agent` 两轮评测报告（含流程图 `reports/vulnbench_pipeline.png`） |
 | `tests/test_vm_pipeline.py` | 全链路单元测试与元数据一致性校验 |
 
 ## 全部题目一览（100 题）
