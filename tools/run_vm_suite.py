@@ -341,13 +341,20 @@ def run_single_case(
 
     base_tar, deps_dir = ensure_case_inputs(case_id, args.cache_dir, root=root)
     workspace = case_out / "workspace"
-    print(f"[{case_id}] Preparing isolated full-project vuln workspace...", flush=True)
+    issue_granularity = getattr(
+        args, "issue_granularity", vm_eval.DEFAULT_ISSUE_GRANULARITY
+    )
+    print(
+        f"[{case_id}] Preparing isolated full-project vuln workspace (issue={issue_granularity})...",
+        flush=True,
+    )
     ws_meta = vm_eval.prepare_workspace(
         case_id,
         base_tar,
         workspace,
         dependencies=deps_dir,
         docker_image=args.docker_image,
+        issue_granularity=issue_granularity,
         root=root,
     )
 
@@ -357,6 +364,7 @@ def run_single_case(
         "base_commit": ws_meta["base_commit"],
         "engine": ws_meta["engine"],
         "mode": args.mode,
+        "issue_granularity": ws_meta["issue_granularity"],
         "docker_image": args.docker_image,
         "docker_image_id": image_id,
         "workspace": str(workspace),
@@ -485,6 +493,12 @@ def build_parser():
         help="LiteLLM provider/model ID for mini-swe-agent (e.g. openai/gpt-4.1, anthropic/claude-sonnet-4-20250514)",
     )
     parser.add_argument(
+        "--issue-granularity",
+        choices=vm_eval.ISSUE_GRANULARITIES,
+        default=vm_eval.DEFAULT_ISSUE_GRANULARITY,
+        help=f"Issue description granularity to mount into each workspace (default: {vm_eval.DEFAULT_ISSUE_GRANULARITY})",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         required=True,
@@ -550,6 +564,7 @@ def main(argv=None):
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "mode": args.mode,
         "model": args.model,
+        "issue_granularity": args.issue_granularity,
         "suite": args.suite if not args.cases else "custom",
         "docker_image": args.docker_image,
         "docker_image_id": image_id,
@@ -566,7 +581,12 @@ def main(argv=None):
         res_file = case_out / "result.json"
         if args.resume and res_file.is_file():
             prev = json.loads(res_file.read_text(encoding="utf-8"))
-            if prev.get("ok") and prev.get("mode") == args.mode:
+            if (
+                prev.get("ok")
+                and prev.get("mode") == args.mode
+                and prev.get("issue_granularity", vm_eval.DEFAULT_ISSUE_GRANULARITY)
+                == args.issue_granularity
+            ):
                 print(f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}) [SKIPPED: already passed] ===", flush=True)
                 summary["results"].append(prev)
                 summary["completed"] = len(summary["results"])

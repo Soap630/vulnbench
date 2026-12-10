@@ -21,9 +21,9 @@
 | 任务类型（`task_type`） | 题数 | 占比 | 具体题号与核心内容 |
 |---|---:|---:|---|
 | **代码修复（`code`）** | 93 | 93% | 路径穿越、命令注入、JNI/FFI 越界与整数溢出、UAF/锁生命周期、沙箱逃逸、WASI 资源上限、XSS/IPC 来源校验等 |
-| **依赖升级（`dependency`）** | 4 | 4% | [C007](../cases/C007/ISSUE.md)（`aws-crt` `0.12.6→0.12.8`）、[C037](../cases/C037/ISSUE.md)（`groovy-sandbox` `1.19→1.20`）、[C053](../cases/C053/ISSUE.md)（`cap-std`/`cap-fs-ext` `4.0.2→4.0.3`）、[C079](../cases/C079/ISSUE.md)（`http` `1.3.1→1.5.0` 并同步 `Cargo.lock` 校验和） |
-| **声明配置（`configuration`）** | 2 | 2% | [C026](../cases/C026/ISSUE.md)（Grav 两份 `.htaccess` 补加 `[F,NC]` 大小写无关标志）、[C038](../cases/C038/ISSUE.md)（`uutils/coreutils` Rust `#[cfg]` 目标条件调整） |
-| **代码与配置混合（`code+configuration`）** | 1 | 1% | [C057](../cases/C057/ISSUE.md)（Jenkins `matrix-project-plugin` 改写 `FilterScript.java` 上下文绑定 + 升级 `script-security` 至 `1.54`） |
+| **依赖升级（`dependency`）** | 4 | 4% | [C007](../cases/C007/ISSUE_FINE.md)（`aws-crt` `0.12.6→0.12.8`）、[C037](../cases/C037/ISSUE_FINE.md)（`groovy-sandbox` `1.19→1.20`）、[C053](../cases/C053/ISSUE_FINE.md)（`cap-std`/`cap-fs-ext` `4.0.2→4.0.3`）、[C079](../cases/C079/ISSUE_FINE.md)（`http` `1.3.1→1.5.0` 并同步 `Cargo.lock` 校验和） |
+| **声明配置（`configuration`）** | 2 | 2% | [C026](../cases/C026/ISSUE_FINE.md)（Grav 两份 `.htaccess` 补加 `[F,NC]` 大小写无关标志）、[C038](../cases/C038/ISSUE_FINE.md)（`uutils/coreutils` Rust `#[cfg]` 目标条件调整） |
+| **代码与配置混合（`code+configuration`）** | 1 | 1% | [C057](../cases/C057/ISSUE_FINE.md)（Jenkins `matrix-project-plugin` 改写 `FilterScript.java` 上下文绑定 + 升级 `script-security` 至 `1.54`） |
 
 ### 2. 语言工具链 × 构建保真度（L1 / L2）统计
 

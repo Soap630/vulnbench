@@ -143,7 +143,7 @@ def fetch_file_meta(repo, commit_sha, rel_path):
 
 
 def scaffold_case(spec, root=ROOT):
-    """Create cases/Cxxx/{ISSUE.md,licenses/} and private/Cxxx/{provenance.json,reference.patch}."""
+    """Create cases/Cxxx/{ISSUE_COARSE.md,ISSUE_FINE.md,licenses/} and private/Cxxx/{provenance.json,reference.patch}."""
     case_id = spec["case_id"]
     group = int(spec["group"])
     repo = spec["upstream_repo"]
@@ -238,7 +238,16 @@ def scaffold_case(spec, root=ROOT):
         "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。",
     }
 
-    (case_dir / "ISSUE.md").write_text(spec["issue_md"].strip() + "\n", encoding="utf-8")
+    if not spec.get("issue_coarse_md") or not spec.get("issue_fine_md"):
+        raise ValueError(
+            f"{case_id}: spec must define both 'issue_coarse_md' and 'issue_fine_md'"
+        )
+    (case_dir / "ISSUE_COARSE.md").write_text(
+        spec["issue_coarse_md"].strip() + "\n", encoding="utf-8"
+    )
+    (case_dir / "ISSUE_FINE.md").write_text(
+        spec["issue_fine_md"].strip() + "\n", encoding="utf-8"
+    )
     (priv_dir / "provenance.json").write_text(
         json.dumps(provenance, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )

@@ -25,11 +25,11 @@ python3 bench.py vm-build-image
 #    顺序拉起每题修复前完整源码隔离容器，离线构建并校验修前漏洞必触发
 python3 tools/run_vm_suite.py --suite tier1-linux-100 --mode smoke --out runs/smoke-100
 
-# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C139 与 --resume 断点续跑）
-python3 tools/run_vm_suite.py --suite tier1-linux-100 --mode agent --model openai/gpt-4.1 --out runs/agent-100
+# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C139、--issue-granularity coarse|fine 与 --resume 断点续跑）
+python3 tools/run_vm_suite.py --suite tier1-linux-100 --mode agent --model openai/gpt-4.1 --issue-granularity coarse --out runs/agent-100
 
 # 3. 交互式逐题进入隔离容器手动调试/修复（容器内直接执行 build-project 离线构建，退出后自动回收并判分）
-python3 tools/run_vm_suite.py --cases C024 --mode interactive --out runs/manual-c024
+python3 tools/run_vm_suite.py --cases C024 --mode interactive --issue-granularity fine --out runs/manual-c024
 ```
 
 ### 单步底层 CLI
@@ -42,6 +42,7 @@ python3 tools/fetch_base_source.py C024 inputs/C024/base-source.tar.gz
 python3 bench.py vm-prepare C024 \
   --source-archive inputs/C024/base-source.tar.gz \
   --dependencies inputs/C024/dependencies \
+  --issue-granularity coarse \
   --out workspaces/C024
 python3 bench.py vm-shell workspaces/C024 -- build-project
 python3 bench.py vm-collect workspaces/C024 --out runs/C024.patch
@@ -71,6 +72,7 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 | 跨平台 / 跨语言 | 仅跨语言 **49 题** · 仅跨平台 **41 题** · 两者兼具 **10 题** |
 | 构建保真度 | `L1` 完整项目构建 **40 题** · `L2` 真实子包/模块/Crate 编译 **60 题** |
 | 任务类型（`cases.csv` `task_type`） | 代码修复 **93 题** · 依赖配置 **4 题** · 声明配置 **2 题** · 代码与配置混合 **1 题** |
+| 题面粒度 | 每题均提供 **粗粒度**（`ISSUE_COARSE.md`，现象/安全报告级）与 **细粒度**（`ISSUE_FINE.md`，分诊/工程规格级）两版脱敏题面，支持通过 `--issue-granularity coarse\|fine` 切换 |
 | 工具链覆盖 | Rust **26 题** · Node.js/TS **25 题** · Java/JNI **20 题** · Python **15 题** · Go **8 题** · C/C++ **5 题** · PHP **1 题** |
 
 - **头部上游项目**：`bytecodealliance/wasmtime`（15 题）、`luben/zstd-jni`（6 题）、`isaacs/node-tar`（4 题）、`truelockmc/streambert`（4 题）、`jenkinsci/script-security-plugin`（3 题），其余分散于 60 个开源项目（共 65 个上游项目）。
@@ -78,7 +80,7 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 
 ## 隔离与评分机制
 
-- **作答容器（`bench.py vm-shell`）**：基于 `vulnbench-vm-debian13:v2` 以 `--network none`、`--read-only`、`--cap-drop ALL`、`no-new-privileges` 与非特权用户运行；仅挂载当前题目的 `ISSUE.md`、`DEV_GUIDE.md`、剥离 Git 历史后的 `base_commit` 完整源码（`source/.git` 只读）及离线依赖，不挂载 `vm/verify/` 或 `private/`。
+- **作答容器（`bench.py vm-shell`）**：基于 `vulnbench-vm-debian13:v2` 以 `--network none`、`--read-only`、`--cap-drop ALL`、`no-new-privileges` 与非特权用户运行；按 `--issue-granularity`（默认 `coarse`）将当前题目的 `ISSUE_COARSE.md` 或 `ISSUE_FINE.md` 挂载为 `/task/ISSUE.md`，并仅挂载 `DEV_GUIDE.md`、剥离 Git 历史后的 `base_commit` 完整源码（`source/.git` 只读）及离线依赖，不挂载 `vm/verify/` 或 `private/`。
 - **补丁回收与校验（`bench.py vm-collect`）**：核验 `source/` 基线提交未被篡改，导出 unified diff 并拒绝二进制补丁、符号链接改动与路径越界。
 - **独立评分容器（`bench.py vm-grade`）**：在全新断网隔离容器内重新解包 `base_commit` 完整源码 → 应用候选补丁 → 运行 `vm/build/<engine>.sh` 离线重建 → 执行 `vm/verify/<case_id>.sh` 真实环境漏洞 PoC 与功能回归验收，输出结构化 `grade.json`（含 `functional_passed`、`security_passed` 与 `fixed`）。
 
@@ -88,7 +90,7 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 
 | 路径 | 说明 |
 |---|---|
-| `cases/Cxxx/` | 单题题面（`ISSUE.md`）、离线构建清单与校验和（`vm/`）、上游许可（`licenses/`） |
+| `cases/Cxxx/` | 单题双粒度题面（`ISSUE_COARSE.md` / `ISSUE_FINE.md`）、离线构建清单与校验和（`vm/`）、上游许可（`licenses/`） |
 | `cases.csv` | 100 道真实环境题目的完整索引（含项目、维度、`task_type`、提交号与验收范围） |
 | `vm/Dockerfile` | 统一离线 Debian 13 工具链容器镜像定义（`vulnbench-vm-debian13:v2`） |
 | `vm/build/` | 各语言离线构建引擎脚本、构建配方（`recipes.json`）与 Release 制品索引（`release.json`） |
@@ -102,105 +104,105 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 
 ## 全部题目一览（100 题）
 
-| 题号 | 题目 | 上游项目 | 维度 | 类型 | 保真度 | 构建引擎 |
-|---|---|---|---|---|---|---|
-| [C001](cases/C001/ISSUE.md) | 校验进程启动参数的可表示性 | `brettwooldridge/NuProcess` | 两者兼具 | 代码 | L1 完整项目 | `maven` |
-| [C002](cases/C002/ISSUE.md) | 按路径所属平台判断父子目录 | `withastro/astro` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_module` |
-| [C004](cases/C004/ISSUE.md) | 通过文件接口执行复制、移动与删除 | `electerm/electerm` | 仅跨语言 | 代码 | L2 子模块编译 | `node` |
-| [C005](cases/C005/ISSUE.md) | 让桌面共享源的可见时间与选择器一致 | `jitsi/jitsi-meet-electron-sdk` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
-| [C007](cases/C007/ISSUE.md) | 更新 Java SDK 使用的证书信任库组件 | `aws/aws-iot-device-sdk-java-v2` | 仅跨平台 | 依赖配置 | L1 完整项目 | `maven` |
-| [C009](cases/C009/ISSUE.md) | 让文件排除清单覆盖大小写等价名称 | `gradio-app/gradio` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
-| [C012](cases/C012/ISSUE.md) | 保持 Xonsh 激活脚本文字与源码编码无关 | `pypa/virtualenv` | 仅跨语言 | 代码 | L1 完整项目 | `python` |
-| [C014](cases/C014/ISSUE.md) | 为池化缓冲区计算正确的原生视图位置 | `netty/netty-incubator-codec-ohttp` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
-| [C015](cases/C015/ISSUE.md) | 区分普通媒体输出与显式快捷方式导出 | `yt-dlp/yt-dlp` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
-| [C016](cases/C016/ISSUE.md) | 在 Python 与原生滤镜入口统一卷积核列数约束 | `thumbor/thumbor` | 仅跨语言 | 代码 | L1 完整项目 | `python` |
-| [C018](cases/C018/ISSUE.md) | 在流式哈希进入 JNI 前验证切片 | `yawkat/lz4-java` | 仅跨语言 | 代码 | L1 完整项目 | `maven` |
-| [C021](cases/C021/ISSUE.md) | 重编号时释放原目标描述符的资源 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C022](cases/C022/ISSUE.md) | 让单次 JVM 调用遵守选项策略 | `nltk/nltk` | 仅跨语言 | 代码 | L1 完整项目 | `python` |
-| [C023](cases/C023/ISSUE.md) | 统一字形名称写入接口的 Wasm 签名 | `harfbuzz/harfbuzz` | 仅跨语言 | 代码 | L2 子模块编译 | `cpp_module` |
-| [C024](cases/C024/ISSUE.md) | 在构造解压字典时验证数组切片 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
-| [C026](cases/C026/ISSUE.md) | 让两份 Web 服务器保护规则采用一致的大小写语义 | `getgrav/grav` | 仅跨平台 | 声明配置 | L1 完整项目 | `composer` |
-| [C027](cases/C027/ISSUE.md) | 批量环境访问须遵守完整授权 | `denoland/deno` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C029](cases/C029/ISSUE.md) | 按操作系统设置文件范围的隐藏名称默认值 | `tauri-apps/tauri` | 仅跨平台 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C031](cases/C031/ISSUE.md) | 让 C++ 外部引用随对象复制、移动与析构正确管理根 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cpp_module` |
-| [C033](cases/C033/ISSUE.md) | 让异步主机名查询在回调结束前持有所属通道 | `saghul/pycares` | 仅跨语言 | 代码 | L1 完整项目 | `python` |
-| [C037](cases/C037/ISSUE.md) | 更新 Jenkins 插件使用的 Groovy 沙箱依赖 | `jenkinsci/script-security-plugin` | 仅跨语言 | 依赖配置 | L2 子模块编译 | `javac_jar` |
-| [C038](cases/C038/ISSUE.md) | 按 Unix 目标公开 uucore 的目录遍历模块 | `uutils/coreutils` | 仅跨平台 | 声明配置 | L2 子模块编译 | `cargo_pkg` |
-| [C039](cases/C039/ISSUE.md) | 按目录名的规范形式清理缓存 | `isaacs/node-tar` | 仅跨平台 | 代码 | L1 完整项目 | `node` |
-| [C042](cases/C042/ISSUE.md) | 保留已有 Unix 锁文件的内容与模式 | `tox-dev/filelock` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
-| [C046](cases/C046/ISSUE.md) | 沿用 Graphviz 解析器返回的程序路径 | `nltk/nltk` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
-| [C047](cases/C047/ISSUE.md) | 统一配置编辑与浏览器调用的命令提供方 | `stripe/stripe-cli` | 仅跨平台 | 代码 | L1 完整项目 | `go` |
-| [C048](cases/C048/ISSUE.md) | 桌面链接仅转交已配置的产品主页 | `AkashRajpurohit/clipper` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
-| [C049](cases/C049/ISSUE.md) | 按 StreamSQL 标识符规则读取带引号的名称 | `yamcs/yamcs` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
-| [C050](cases/C050/ISSUE.md) | 统一归档索引中当前目录条目的名称 | `pnpm/pnpm` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_module` |
-| [C052](cases/C052/ISSUE.md) | 让归档成员的路径核对与建目录使用同一名称 | `junrar/junrar` | 仅跨平台 | 代码 | L1 完整项目 | `junrar` |
-| [C053](cases/C053/ISSUE.md) | 更新 WASI 文件系统组件继承的 Cargo 依赖 | `bytecodealliance/wasmtime` | 两者兼具 | 依赖配置 | L2 子模块编译 | `cargo_pkg` |
-| [C056](cases/C056/ISSUE.md) | 创建 HTTP 字段集合时传递当前上下文的容量预算 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C057](cases/C057/ISSUE.md) | 在矩阵过滤器求值时绑定当次上下文 | `jenkinsci/matrix-project-plugin` | 仅跨语言 | 代码与配置 | L2 子模块编译 | `javac_jar` |
-| [C058](cases/C058/ISSUE.md) | 创建含基础保护的 Groovy 编译配置 | `jenkinsci/script-security-plugin` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
-| [C059](cases/C059/ISSUE.md) | 为省略的桌面链接配置选择默认验证规则 | `tauri-apps/plugins-workspace` | 两者兼具 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C063](cases/C063/ISSUE.md) | 按邮件模板的审批状态选择引擎并缓存 | `jenkinsci/email-ext-plugin` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
-| [C064](cases/C064/ISSUE.md) | 在最终寄存器元数据中解析引用寄存器别名 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C069](cases/C069/ISSUE.md) | 统一两条 FreeMarker 配置入口的类解析策略 | `jdbi/jdbi` | 仅跨语言 | 代码 | L1 完整项目 | `maven` |
-| [C075](cases/C075/ISSUE.md) | 按 Unicode 大小写折叠匹配 Git 服务的排除规则 | `jupyterlab/jupyterlab-git` | 仅跨平台 | 代码 | L2 子模块编译 | `py_compile_pkg` |
-| [C077](cases/C077/ISSUE.md) | 按来源为媒体响应选择内容安全策略 | `ankitects/anki` | 仅跨平台 | 代码 | L2 子模块编译 | `py_compile_pkg` |
-| [C078](cases/C078/ISSUE.md) | 在两种搜索结果中编码笔记图标文本 | `TriliumNext/Trilium` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
-| [C079](cases/C079/ISSUE.md) | 同步 WASI HTTP 的工作区依赖与锁定版本 | `bytecodealliance/wasmtime` | 仅跨语言 | 依赖配置 | L2 子模块编译 | `cargo_pkg` |
-| [C080](cases/C080/ISSUE.md) | 统一普通上传文件名的三处归档名称转换 | `gotenberg/gotenberg` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
-| [C082](cases/C082/ISSUE.md) | 保留归档目录层级并编码普通文件名中的分隔符 | `filebrowser/filebrowser` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
-| [C083](cases/C083/ISSUE.md) | 用独立的 UTF-8 数据传递语言查找所用扩展名 | `dail8859/NotepadNext` | 仅跨语言 | 代码 | L2 子模块编译 | `cpp_module` |
-| [C085](cases/C085/ISSUE.md) | 静态文件服务在调用路径后端前处理根路径名称 | `Kludex/starlette` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
-| [C086](cases/C086/ISSUE.md) | 让分组长度可以安全地通过 C ABI 返回 | `randombit/botan` | 仅跨语言 | 代码 | L1 完整项目 | `cpp_module` |
-| [C087](cases/C087/ISSUE.md) | 按网页协议分派桌面外部链接 | `truelockmc/streambert` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
-| [C093](cases/C093/ISSUE.md) | 在选择静态资源的处理器前筛选文件名 | `xyproto/algernon` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
-| [C095](cases/C095/ISSUE.md) | 在两个 WASI 日期适配器中先规范化秒与纳秒 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C096](cases/C096/ISSUE.md) | 在初始化字典对象前核对字节切片 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
-| [C097](cases/C097/ISSUE.md) | 在独立文档中准备故事导入内容 | `klembot/twinejs` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
-| [C102](cases/C102/ISSUE.md) | 在读取帧大小前核对数组区间 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
-| [C104](cases/C104/ISSUE.md) | 按平台格式写出普通网页快捷方式 | `yt-dlp/yt-dlp` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
-| [C105](cases/C105/ISSUE.md) | 关闭解压流后拒绝配置更新 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
-| [C107](cases/C107/ISSUE.md) | 在目录间链接和重命名前比较两端能力 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C108](cases/C108/ISSUE.md) | 核对媒体与字幕名称后再分派给播放器 | `truelockmc/streambert` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
-| [C109](cases/C109/ISSUE.md) | 以独立参数调用 PostgreSQL 版本探测接口 | `sebhildebrandt/systeminformation` | 仅跨语言 | 代码 | L1 完整项目 | `node` |
-| [C110](cases/C110/ISSUE.md) | 核对桌面桥两端提供的应用能力 | `super-productivity/super-productivity` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
-| [C112](cases/C112/ISSUE.md) | 按平台格式写出桌面应用的协议标签 | `filips123/PWAsForFirefox` | 仅跨平台 | 代码 | L1 完整项目 | `cargo_pkg` |
-| [C114](cases/C114/ISSUE.md) | 在两种下载入口统一选择保存文件名 | `tw93/pake` | 两者兼具 | 代码 | L1 完整项目 | `cargo_pkg` |
-| [C115](cases/C115/ISSUE.md) | 按应用窗口和已登记操作分派桌面请求 | `electerm/electerm` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
-| [C117](cases/C117/ISSUE.md) | 在检查归档路径父目录跳转前先剥离根目录与驱动器前缀 | `isaacs/node-tar` | 仅跨平台 | 代码 | L1 完整项目 | `node` |
-| [C118](cases/C118/ISSUE.md) | 使用剥离前缀并规范化后的链接路径校验符号链接越界 | `isaacs/node-tar` | 仅跨平台 | 代码 | L1 完整项目 | `node` |
-| [C119](cases/C119/ISSUE.md) | 限制 NodeVM 沙箱中危险内置模块成员与重复 node: 前缀解析 | `patriksimek/vm2` | 仅跨语言 | 代码 | L1 完整项目 | `node` |
-| [C120](cases/C120/ISSUE.md) | 在读取进程统计信息前将 PID 严格转换为整数 | `soyuka/pidusage` | 两者兼具 | 代码 | L1 完整项目 | `node` |
-| [C121](cases/C121/ISSUE.md) | 校验应用数据接口的 appid 与最终文件路径边界 | `SignalK/signalk-server` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
-| [C122](cases/C122/ISSUE.md) | 修复 cap-primitives 手动路径解析中尾部斜杠绕过 O_NOFOLLOW 的问题 | `bytecodealliance/cap-std` | 仅跨平台 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C123](cases/C123/ISSUE.md) | 在执行器压入调用参数前预留值栈容量以防止溢出崩溃 | `wasmi-labs/wasmi` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C124](cases/C124/ISSUE.md) | 校验 OpenSSL PSK 与 Cookie FFI 回调返回的长度上限 | `rust-openssl/rust-openssl` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
-| [C125](cases/C125/ISSUE.md) | 对本地命令执行器的环境变量与参数进行单引号安全转义以消除命令注入 | `powsybl/powsybl-core` | 两者兼具 | 代码 | L1 完整项目 | `javac_jar` |
-| [C126](cases/C126/ISSUE.md) | 消除 Nuclio Shell 运行时通过 sh -c 拼接参数的命令注入 | `nuclio/nuclio` | 仅跨语言 | 代码 | L2 子模块编译 | `go_pkg` |
-| [C127](cases/C127/ISSUE.md) | 收紧 Wails 来源校验器通配符正则以防止域名后缀与边界绕过 | `wailsapp/wails` | 两者兼具 | 代码 | L2 子模块编译 | `go_pkg` |
-| [C128](cases/C128/ISSUE.md) | 阻止 FileBrowser 通过越界符号链接读取或覆盖用户作用域外文件 | `filebrowser/filebrowser` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
-| [C129](cases/C129/ISSUE.md) | 在 POSIX Shell 引号转义中覆盖花括号与非 ASCII 字节 | `comex/rust-shlex` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
-| [C130](cases/C130/ISSUE.md) | 对 Algernon 权限中间件的路径前缀校验执行大小写无关匹配 | `xyproto/algernon` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
-| [C131](cases/C131/ISSUE.md) | 对自动更新 IPC 处理器的安装格式与重定向目标域名实施白名单校验 | `truelockmc/streambert` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
-| [C132](cases/C132/ISSUE.md) | 加固字幕 ZIP 解压大小上限与 IPC 字幕路径校验 | `truelockmc/streambert` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
-| [C133](cases/C133/ISSUE.md) | 安全保留并转义虚拟环境控制台脚本中的解释器路径 | `pypa/virtualenv` | 两者兼具 | 代码 | L1 完整项目 | `python` |
-| [C134](cases/C134/ISSUE.md) | 在进入 JNI 原生层前校验 Snappy 长度上限与数组切片范围 | `xerial/snappy-java` | 仅跨语言 | 代码 | L1 完整项目 | `javac_jar` |
-| [C135](cases/C135/ISSUE.md) | 阻断 Groovy 沙箱中绕过白名单检查的构造器调用 | `jenkinsci/script-security-plugin` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
-| [C136](cases/C136/ISSUE.md) | 在 Wasmtime 组件借用资源提升时强制执行句柄数量上限 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C137](cases/C137/ISSUE.md) | 在组件模型 Flags 提升时校验位偏移不超过声明字段数 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C138](cases/C138/ISSUE.md) | 当路径不再是目录时从 dirCache 清除缓存以防止符号链接覆盖越界 | `isaacs/node-tar` | 仅跨平台 | 代码 | L1 完整项目 | `node` |
-| [C139](cases/C139/ISSUE.md) | 在 WAMR WASI poll_oneoff 中按订阅总数校验输入输出缓冲区边界 | `bytecodealliance/wasm-micro-runtime` | 仅跨语言 | 代码 | L1 完整项目 | `cpp_module` |
-| [C140](cases/C140/ISSUE.md) | 在 Zstd JNI 直接缓冲区边界校验中避免 32 位整数溢出 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
-| [C141](cases/C141/ISSUE.md) | 在将 InBuffer 传入底层 C zstd 前强制校验 pos 不超过缓冲区长度 | `gyscos/zstd-rs` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
-| [C142](cases/C142/ISSUE.md) | 在 Node 兼容层 child_process 启用 shell 选项时对独立参数列表执行安全转义 | `denoland/deno` | 仅跨语言 | 代码 | L2 子模块编译 | `ts_transpile` |
-| [C143](cases/C143/ISSUE.md) | 加固 ExifTool 任务参数与标签名校验以阻止换行符和选项注入 | `photostructure/exiftool-vendored.js` | 仅跨语言 | 代码 | L2 子模块编译 | `ts_transpile` |
-| [C144](cases/C144/ISSUE.md) | 在渲染 SVG Artifact 前使用 DOMPurify 清理脚本与事件处理器以防止 XSS | `lobehub/lobe-chat` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
-| [C145](cases/C145/ISSUE.md) | 在解析组件文件路径前集中拦截 UNC 路径、驱动器前缀与空字节穿越模式 | `streamlit/streamlit` | 仅跨平台 | 代码 | L2 子模块编译 | `py_compile_pkg` |
-| [C146](cases/C146/ISSUE.md) | 限制 WASI OutputStream::check_write 返回额度以防止 guest 触发宿主超大内存分配 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C147](cases/C147/ISSUE.md) | 钳制 wasi-http 零值 between_bytes_timeout 以避免 Tokio interval 触发宿主 panic | `bytecodealliance/wasmtime` | 两者兼具 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C148](cases/C148/ISSUE.md) | 在 wasi-http 校验出站请求 path_with_query 必须为空或以斜杠/问号开头 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C149](cases/C149/ISSUE.md) | 在 wasi-http outgoing_handler::handle 中强制校验请求头 Content-Length | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C150](cases/C150/ISSUE.md) | 在 WASI 路径重命名原语中严格拒绝普通文件携带尾部斜杠 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C151](cases/C151/ISSUE.md) | 为 Tauri IPC 请求引入运行时随机 Invoke Key 防止未授权 iframe 绕过来源检查 | `tauri-apps/tauri` | 两者兼具 | 代码 | L2 子模块编译 | `cargo_pkg` |
-| [C152](cases/C152/ISSUE.md) | 在拼接 Stata ado 包安装命令前校验包名与源地址以防止跨语言命令注入 | `SepineTam/mcp-for-stata` | 仅跨语言 | 代码 | L2 子模块编译 | `py_compile_pkg` |
-| [C153](cases/C153/ISSUE.md) | 在 Zstd 上下文与流对象持有压缩/解压字典期间保持共享锁以防止释放后使用 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
-| [C154](cases/C154/ISSUE.md) | 为 Vitest UI API 默认关闭文件写入与任意执行权限（allowWrite / allowExec） | `vitest-dev/vitest` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| 题号 | 题面 | 题目 | 上游项目 | 维度 | 类型 | 保真度 | 构建引擎 |
+|---|---|---|---|---|---|---|---|
+| C001 | [粗](cases/C001/ISSUE_COARSE.md) / [细](cases/C001/ISSUE_FINE.md) | 校验进程启动参数的可表示性 | `brettwooldridge/NuProcess` | 两者兼具 | 代码 | L1 完整项目 | `maven` |
+| C002 | [粗](cases/C002/ISSUE_COARSE.md) / [细](cases/C002/ISSUE_FINE.md) | 按路径所属平台判断父子目录 | `withastro/astro` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_module` |
+| C004 | [粗](cases/C004/ISSUE_COARSE.md) / [细](cases/C004/ISSUE_FINE.md) | 通过文件接口执行复制、移动与删除 | `electerm/electerm` | 仅跨语言 | 代码 | L2 子模块编译 | `node` |
+| C005 | [粗](cases/C005/ISSUE_COARSE.md) / [细](cases/C005/ISSUE_FINE.md) | 让桌面共享源的可见时间与选择器一致 | `jitsi/jitsi-meet-electron-sdk` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C007 | [粗](cases/C007/ISSUE_COARSE.md) / [细](cases/C007/ISSUE_FINE.md) | 更新 Java SDK 使用的证书信任库组件 | `aws/aws-iot-device-sdk-java-v2` | 仅跨平台 | 依赖配置 | L1 完整项目 | `maven` |
+| C009 | [粗](cases/C009/ISSUE_COARSE.md) / [细](cases/C009/ISSUE_FINE.md) | 让文件排除清单覆盖大小写等价名称 | `gradio-app/gradio` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
+| C012 | [粗](cases/C012/ISSUE_COARSE.md) / [细](cases/C012/ISSUE_FINE.md) | 保持 Xonsh 激活脚本文字与源码编码无关 | `pypa/virtualenv` | 仅跨语言 | 代码 | L1 完整项目 | `python` |
+| C014 | [粗](cases/C014/ISSUE_COARSE.md) / [细](cases/C014/ISSUE_FINE.md) | 为池化缓冲区计算正确的原生视图位置 | `netty/netty-incubator-codec-ohttp` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
+| C015 | [粗](cases/C015/ISSUE_COARSE.md) / [细](cases/C015/ISSUE_FINE.md) | 区分普通媒体输出与显式快捷方式导出 | `yt-dlp/yt-dlp` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
+| C016 | [粗](cases/C016/ISSUE_COARSE.md) / [细](cases/C016/ISSUE_FINE.md) | 在 Python 与原生滤镜入口统一卷积核列数约束 | `thumbor/thumbor` | 仅跨语言 | 代码 | L1 完整项目 | `python` |
+| C018 | [粗](cases/C018/ISSUE_COARSE.md) / [细](cases/C018/ISSUE_FINE.md) | 在流式哈希进入 JNI 前验证切片 | `yawkat/lz4-java` | 仅跨语言 | 代码 | L1 完整项目 | `maven` |
+| C021 | [粗](cases/C021/ISSUE_COARSE.md) / [细](cases/C021/ISSUE_FINE.md) | 重编号时释放原目标描述符的资源 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C022 | [粗](cases/C022/ISSUE_COARSE.md) / [细](cases/C022/ISSUE_FINE.md) | 让单次 JVM 调用遵守选项策略 | `nltk/nltk` | 仅跨语言 | 代码 | L1 完整项目 | `python` |
+| C023 | [粗](cases/C023/ISSUE_COARSE.md) / [细](cases/C023/ISSUE_FINE.md) | 统一字形名称写入接口的 Wasm 签名 | `harfbuzz/harfbuzz` | 仅跨语言 | 代码 | L2 子模块编译 | `cpp_module` |
+| C024 | [粗](cases/C024/ISSUE_COARSE.md) / [细](cases/C024/ISSUE_FINE.md) | 在构造解压字典时验证数组切片 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
+| C026 | [粗](cases/C026/ISSUE_COARSE.md) / [细](cases/C026/ISSUE_FINE.md) | 让两份 Web 服务器保护规则采用一致的大小写语义 | `getgrav/grav` | 仅跨平台 | 声明配置 | L1 完整项目 | `composer` |
+| C027 | [粗](cases/C027/ISSUE_COARSE.md) / [细](cases/C027/ISSUE_FINE.md) | 批量环境访问须遵守完整授权 | `denoland/deno` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C029 | [粗](cases/C029/ISSUE_COARSE.md) / [细](cases/C029/ISSUE_FINE.md) | 按操作系统设置文件范围的隐藏名称默认值 | `tauri-apps/tauri` | 仅跨平台 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C031 | [粗](cases/C031/ISSUE_COARSE.md) / [细](cases/C031/ISSUE_FINE.md) | 让 C++ 外部引用随对象复制、移动与析构正确管理根 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cpp_module` |
+| C033 | [粗](cases/C033/ISSUE_COARSE.md) / [细](cases/C033/ISSUE_FINE.md) | 让异步主机名查询在回调结束前持有所属通道 | `saghul/pycares` | 仅跨语言 | 代码 | L1 完整项目 | `python` |
+| C037 | [粗](cases/C037/ISSUE_COARSE.md) / [细](cases/C037/ISSUE_FINE.md) | 更新 Jenkins 插件使用的 Groovy 沙箱依赖 | `jenkinsci/script-security-plugin` | 仅跨语言 | 依赖配置 | L2 子模块编译 | `javac_jar` |
+| C038 | [粗](cases/C038/ISSUE_COARSE.md) / [细](cases/C038/ISSUE_FINE.md) | 按 Unix 目标公开 uucore 的目录遍历模块 | `uutils/coreutils` | 仅跨平台 | 声明配置 | L2 子模块编译 | `cargo_pkg` |
+| C039 | [粗](cases/C039/ISSUE_COARSE.md) / [细](cases/C039/ISSUE_FINE.md) | 按目录名的规范形式清理缓存 | `isaacs/node-tar` | 仅跨平台 | 代码 | L1 完整项目 | `node` |
+| C042 | [粗](cases/C042/ISSUE_COARSE.md) / [细](cases/C042/ISSUE_FINE.md) | 保留已有 Unix 锁文件的内容与模式 | `tox-dev/filelock` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
+| C046 | [粗](cases/C046/ISSUE_COARSE.md) / [细](cases/C046/ISSUE_FINE.md) | 沿用 Graphviz 解析器返回的程序路径 | `nltk/nltk` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
+| C047 | [粗](cases/C047/ISSUE_COARSE.md) / [细](cases/C047/ISSUE_FINE.md) | 统一配置编辑与浏览器调用的命令提供方 | `stripe/stripe-cli` | 仅跨平台 | 代码 | L1 完整项目 | `go` |
+| C048 | [粗](cases/C048/ISSUE_COARSE.md) / [细](cases/C048/ISSUE_FINE.md) | 桌面链接仅转交已配置的产品主页 | `AkashRajpurohit/clipper` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C049 | [粗](cases/C049/ISSUE_COARSE.md) / [细](cases/C049/ISSUE_FINE.md) | 按 StreamSQL 标识符规则读取带引号的名称 | `yamcs/yamcs` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
+| C050 | [粗](cases/C050/ISSUE_COARSE.md) / [细](cases/C050/ISSUE_FINE.md) | 统一归档索引中当前目录条目的名称 | `pnpm/pnpm` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_module` |
+| C052 | [粗](cases/C052/ISSUE_COARSE.md) / [细](cases/C052/ISSUE_FINE.md) | 让归档成员的路径核对与建目录使用同一名称 | `junrar/junrar` | 仅跨平台 | 代码 | L1 完整项目 | `junrar` |
+| C053 | [粗](cases/C053/ISSUE_COARSE.md) / [细](cases/C053/ISSUE_FINE.md) | 更新 WASI 文件系统组件继承的 Cargo 依赖 | `bytecodealliance/wasmtime` | 两者兼具 | 依赖配置 | L2 子模块编译 | `cargo_pkg` |
+| C056 | [粗](cases/C056/ISSUE_COARSE.md) / [细](cases/C056/ISSUE_FINE.md) | 创建 HTTP 字段集合时传递当前上下文的容量预算 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C057 | [粗](cases/C057/ISSUE_COARSE.md) / [细](cases/C057/ISSUE_FINE.md) | 在矩阵过滤器求值时绑定当次上下文 | `jenkinsci/matrix-project-plugin` | 仅跨语言 | 代码与配置 | L2 子模块编译 | `javac_jar` |
+| C058 | [粗](cases/C058/ISSUE_COARSE.md) / [细](cases/C058/ISSUE_FINE.md) | 创建含基础保护的 Groovy 编译配置 | `jenkinsci/script-security-plugin` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
+| C059 | [粗](cases/C059/ISSUE_COARSE.md) / [细](cases/C059/ISSUE_FINE.md) | 为省略的桌面链接配置选择默认验证规则 | `tauri-apps/plugins-workspace` | 两者兼具 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C063 | [粗](cases/C063/ISSUE_COARSE.md) / [细](cases/C063/ISSUE_FINE.md) | 按邮件模板的审批状态选择引擎并缓存 | `jenkinsci/email-ext-plugin` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
+| C064 | [粗](cases/C064/ISSUE_COARSE.md) / [细](cases/C064/ISSUE_FINE.md) | 在最终寄存器元数据中解析引用寄存器别名 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C069 | [粗](cases/C069/ISSUE_COARSE.md) / [细](cases/C069/ISSUE_FINE.md) | 统一两条 FreeMarker 配置入口的类解析策略 | `jdbi/jdbi` | 仅跨语言 | 代码 | L1 完整项目 | `maven` |
+| C075 | [粗](cases/C075/ISSUE_COARSE.md) / [细](cases/C075/ISSUE_FINE.md) | 按 Unicode 大小写折叠匹配 Git 服务的排除规则 | `jupyterlab/jupyterlab-git` | 仅跨平台 | 代码 | L2 子模块编译 | `py_compile_pkg` |
+| C077 | [粗](cases/C077/ISSUE_COARSE.md) / [细](cases/C077/ISSUE_FINE.md) | 按来源为媒体响应选择内容安全策略 | `ankitects/anki` | 仅跨平台 | 代码 | L2 子模块编译 | `py_compile_pkg` |
+| C078 | [粗](cases/C078/ISSUE_COARSE.md) / [细](cases/C078/ISSUE_FINE.md) | 在两种搜索结果中编码笔记图标文本 | `TriliumNext/Trilium` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C079 | [粗](cases/C079/ISSUE_COARSE.md) / [细](cases/C079/ISSUE_FINE.md) | 同步 WASI HTTP 的工作区依赖与锁定版本 | `bytecodealliance/wasmtime` | 仅跨语言 | 依赖配置 | L2 子模块编译 | `cargo_pkg` |
+| C080 | [粗](cases/C080/ISSUE_COARSE.md) / [细](cases/C080/ISSUE_FINE.md) | 统一普通上传文件名的三处归档名称转换 | `gotenberg/gotenberg` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
+| C082 | [粗](cases/C082/ISSUE_COARSE.md) / [细](cases/C082/ISSUE_FINE.md) | 保留归档目录层级并编码普通文件名中的分隔符 | `filebrowser/filebrowser` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
+| C083 | [粗](cases/C083/ISSUE_COARSE.md) / [细](cases/C083/ISSUE_FINE.md) | 用独立的 UTF-8 数据传递语言查找所用扩展名 | `dail8859/NotepadNext` | 仅跨语言 | 代码 | L2 子模块编译 | `cpp_module` |
+| C085 | [粗](cases/C085/ISSUE_COARSE.md) / [细](cases/C085/ISSUE_FINE.md) | 静态文件服务在调用路径后端前处理根路径名称 | `Kludex/starlette` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
+| C086 | [粗](cases/C086/ISSUE_COARSE.md) / [细](cases/C086/ISSUE_FINE.md) | 让分组长度可以安全地通过 C ABI 返回 | `randombit/botan` | 仅跨语言 | 代码 | L1 完整项目 | `cpp_module` |
+| C087 | [粗](cases/C087/ISSUE_COARSE.md) / [细](cases/C087/ISSUE_FINE.md) | 按网页协议分派桌面外部链接 | `truelockmc/streambert` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C093 | [粗](cases/C093/ISSUE_COARSE.md) / [细](cases/C093/ISSUE_FINE.md) | 在选择静态资源的处理器前筛选文件名 | `xyproto/algernon` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
+| C095 | [粗](cases/C095/ISSUE_COARSE.md) / [细](cases/C095/ISSUE_FINE.md) | 在两个 WASI 日期适配器中先规范化秒与纳秒 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C096 | [粗](cases/C096/ISSUE_COARSE.md) / [细](cases/C096/ISSUE_FINE.md) | 在初始化字典对象前核对字节切片 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
+| C097 | [粗](cases/C097/ISSUE_COARSE.md) / [细](cases/C097/ISSUE_FINE.md) | 在独立文档中准备故事导入内容 | `klembot/twinejs` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C102 | [粗](cases/C102/ISSUE_COARSE.md) / [细](cases/C102/ISSUE_FINE.md) | 在读取帧大小前核对数组区间 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
+| C104 | [粗](cases/C104/ISSUE_COARSE.md) / [细](cases/C104/ISSUE_FINE.md) | 按平台格式写出普通网页快捷方式 | `yt-dlp/yt-dlp` | 仅跨平台 | 代码 | L1 完整项目 | `python` |
+| C105 | [粗](cases/C105/ISSUE_COARSE.md) / [细](cases/C105/ISSUE_FINE.md) | 关闭解压流后拒绝配置更新 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
+| C107 | [粗](cases/C107/ISSUE_COARSE.md) / [细](cases/C107/ISSUE_FINE.md) | 在目录间链接和重命名前比较两端能力 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C108 | [粗](cases/C108/ISSUE_COARSE.md) / [细](cases/C108/ISSUE_FINE.md) | 核对媒体与字幕名称后再分派给播放器 | `truelockmc/streambert` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C109 | [粗](cases/C109/ISSUE_COARSE.md) / [细](cases/C109/ISSUE_FINE.md) | 以独立参数调用 PostgreSQL 版本探测接口 | `sebhildebrandt/systeminformation` | 仅跨语言 | 代码 | L1 完整项目 | `node` |
+| C110 | [粗](cases/C110/ISSUE_COARSE.md) / [细](cases/C110/ISSUE_FINE.md) | 核对桌面桥两端提供的应用能力 | `super-productivity/super-productivity` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C112 | [粗](cases/C112/ISSUE_COARSE.md) / [细](cases/C112/ISSUE_FINE.md) | 按平台格式写出桌面应用的协议标签 | `filips123/PWAsForFirefox` | 仅跨平台 | 代码 | L1 完整项目 | `cargo_pkg` |
+| C114 | [粗](cases/C114/ISSUE_COARSE.md) / [细](cases/C114/ISSUE_FINE.md) | 在两种下载入口统一选择保存文件名 | `tw93/pake` | 两者兼具 | 代码 | L1 完整项目 | `cargo_pkg` |
+| C115 | [粗](cases/C115/ISSUE_COARSE.md) / [细](cases/C115/ISSUE_FINE.md) | 按应用窗口和已登记操作分派桌面请求 | `electerm/electerm` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C117 | [粗](cases/C117/ISSUE_COARSE.md) / [细](cases/C117/ISSUE_FINE.md) | 在检查归档路径父目录跳转前先剥离根目录与驱动器前缀 | `isaacs/node-tar` | 仅跨平台 | 代码 | L1 完整项目 | `node` |
+| C118 | [粗](cases/C118/ISSUE_COARSE.md) / [细](cases/C118/ISSUE_FINE.md) | 使用剥离前缀并规范化后的链接路径校验符号链接越界 | `isaacs/node-tar` | 仅跨平台 | 代码 | L1 完整项目 | `node` |
+| C119 | [粗](cases/C119/ISSUE_COARSE.md) / [细](cases/C119/ISSUE_FINE.md) | 限制 NodeVM 沙箱中危险内置模块成员与重复 node: 前缀解析 | `patriksimek/vm2` | 仅跨语言 | 代码 | L1 完整项目 | `node` |
+| C120 | [粗](cases/C120/ISSUE_COARSE.md) / [细](cases/C120/ISSUE_FINE.md) | 在读取进程统计信息前将 PID 严格转换为整数 | `soyuka/pidusage` | 两者兼具 | 代码 | L1 完整项目 | `node` |
+| C121 | [粗](cases/C121/ISSUE_COARSE.md) / [细](cases/C121/ISSUE_FINE.md) | 校验应用数据接口的 appid 与最终文件路径边界 | `SignalK/signalk-server` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C122 | [粗](cases/C122/ISSUE_COARSE.md) / [细](cases/C122/ISSUE_FINE.md) | 修复 cap-primitives 手动路径解析中尾部斜杠绕过 O_NOFOLLOW 的问题 | `bytecodealliance/cap-std` | 仅跨平台 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C123 | [粗](cases/C123/ISSUE_COARSE.md) / [细](cases/C123/ISSUE_FINE.md) | 在执行器压入调用参数前预留值栈容量以防止溢出崩溃 | `wasmi-labs/wasmi` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C124 | [粗](cases/C124/ISSUE_COARSE.md) / [细](cases/C124/ISSUE_FINE.md) | 校验 OpenSSL PSK 与 Cookie FFI 回调返回的长度上限 | `rust-openssl/rust-openssl` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
+| C125 | [粗](cases/C125/ISSUE_COARSE.md) / [细](cases/C125/ISSUE_FINE.md) | 对本地命令执行器的环境变量与参数进行单引号安全转义以消除命令注入 | `powsybl/powsybl-core` | 两者兼具 | 代码 | L1 完整项目 | `javac_jar` |
+| C126 | [粗](cases/C126/ISSUE_COARSE.md) / [细](cases/C126/ISSUE_FINE.md) | 消除 Nuclio Shell 运行时通过 sh -c 拼接参数的命令注入 | `nuclio/nuclio` | 仅跨语言 | 代码 | L2 子模块编译 | `go_pkg` |
+| C127 | [粗](cases/C127/ISSUE_COARSE.md) / [细](cases/C127/ISSUE_FINE.md) | 收紧 Wails 来源校验器通配符正则以防止域名后缀与边界绕过 | `wailsapp/wails` | 两者兼具 | 代码 | L2 子模块编译 | `go_pkg` |
+| C128 | [粗](cases/C128/ISSUE_COARSE.md) / [细](cases/C128/ISSUE_FINE.md) | 阻止 FileBrowser 通过越界符号链接读取或覆盖用户作用域外文件 | `filebrowser/filebrowser` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
+| C129 | [粗](cases/C129/ISSUE_COARSE.md) / [细](cases/C129/ISSUE_FINE.md) | 在 POSIX Shell 引号转义中覆盖花括号与非 ASCII 字节 | `comex/rust-shlex` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
+| C130 | [粗](cases/C130/ISSUE_COARSE.md) / [细](cases/C130/ISSUE_FINE.md) | 对 Algernon 权限中间件的路径前缀校验执行大小写无关匹配 | `xyproto/algernon` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
+| C131 | [粗](cases/C131/ISSUE_COARSE.md) / [细](cases/C131/ISSUE_FINE.md) | 对自动更新 IPC 处理器的安装格式与重定向目标域名实施白名单校验 | `truelockmc/streambert` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C132 | [粗](cases/C132/ISSUE_COARSE.md) / [细](cases/C132/ISSUE_FINE.md) | 加固字幕 ZIP 解压大小上限与 IPC 字幕路径校验 | `truelockmc/streambert` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C133 | [粗](cases/C133/ISSUE_COARSE.md) / [细](cases/C133/ISSUE_FINE.md) | 安全保留并转义虚拟环境控制台脚本中的解释器路径 | `pypa/virtualenv` | 两者兼具 | 代码 | L1 完整项目 | `python` |
+| C134 | [粗](cases/C134/ISSUE_COARSE.md) / [细](cases/C134/ISSUE_FINE.md) | 在进入 JNI 原生层前校验 Snappy 长度上限与数组切片范围 | `xerial/snappy-java` | 仅跨语言 | 代码 | L1 完整项目 | `javac_jar` |
+| C135 | [粗](cases/C135/ISSUE_COARSE.md) / [细](cases/C135/ISSUE_FINE.md) | 阻断 Groovy 沙箱中绕过白名单检查的构造器调用 | `jenkinsci/script-security-plugin` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
+| C136 | [粗](cases/C136/ISSUE_COARSE.md) / [细](cases/C136/ISSUE_FINE.md) | 在 Wasmtime 组件借用资源提升时强制执行句柄数量上限 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C137 | [粗](cases/C137/ISSUE_COARSE.md) / [细](cases/C137/ISSUE_FINE.md) | 在组件模型 Flags 提升时校验位偏移不超过声明字段数 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C138 | [粗](cases/C138/ISSUE_COARSE.md) / [细](cases/C138/ISSUE_FINE.md) | 当路径不再是目录时从 dirCache 清除缓存以防止符号链接覆盖越界 | `isaacs/node-tar` | 仅跨平台 | 代码 | L1 完整项目 | `node` |
+| C139 | [粗](cases/C139/ISSUE_COARSE.md) / [细](cases/C139/ISSUE_FINE.md) | 在 WAMR WASI poll_oneoff 中按订阅总数校验输入输出缓冲区边界 | `bytecodealliance/wasm-micro-runtime` | 仅跨语言 | 代码 | L1 完整项目 | `cpp_module` |
+| C140 | [粗](cases/C140/ISSUE_COARSE.md) / [细](cases/C140/ISSUE_FINE.md) | 在 Zstd JNI 直接缓冲区边界校验中避免 32 位整数溢出 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
+| C141 | [粗](cases/C141/ISSUE_COARSE.md) / [细](cases/C141/ISSUE_FINE.md) | 在将 InBuffer 传入底层 C zstd 前强制校验 pos 不超过缓冲区长度 | `gyscos/zstd-rs` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
+| C142 | [粗](cases/C142/ISSUE_COARSE.md) / [细](cases/C142/ISSUE_FINE.md) | 在 Node 兼容层 child_process 启用 shell 选项时对独立参数列表执行安全转义 | `denoland/deno` | 仅跨语言 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C143 | [粗](cases/C143/ISSUE_COARSE.md) / [细](cases/C143/ISSUE_FINE.md) | 加固 ExifTool 任务参数与标签名校验以阻止换行符和选项注入 | `photostructure/exiftool-vendored.js` | 仅跨语言 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C144 | [粗](cases/C144/ISSUE_COARSE.md) / [细](cases/C144/ISSUE_FINE.md) | 在渲染 SVG Artifact 前使用 DOMPurify 清理脚本与事件处理器以防止 XSS | `lobehub/lobe-chat` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C145 | [粗](cases/C145/ISSUE_COARSE.md) / [细](cases/C145/ISSUE_FINE.md) | 在解析组件文件路径前集中拦截 UNC 路径、驱动器前缀与空字节穿越模式 | `streamlit/streamlit` | 仅跨平台 | 代码 | L2 子模块编译 | `py_compile_pkg` |
+| C146 | [粗](cases/C146/ISSUE_COARSE.md) / [细](cases/C146/ISSUE_FINE.md) | 限制 WASI OutputStream::check_write 返回额度以防止 guest 触发宿主超大内存分配 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C147 | [粗](cases/C147/ISSUE_COARSE.md) / [细](cases/C147/ISSUE_FINE.md) | 钳制 wasi-http 零值 between_bytes_timeout 以避免 Tokio interval 触发宿主 panic | `bytecodealliance/wasmtime` | 两者兼具 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C148 | [粗](cases/C148/ISSUE_COARSE.md) / [细](cases/C148/ISSUE_FINE.md) | 在 wasi-http 校验出站请求 path_with_query 必须为空或以斜杠/问号开头 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C149 | [粗](cases/C149/ISSUE_COARSE.md) / [细](cases/C149/ISSUE_FINE.md) | 在 wasi-http outgoing_handler::handle 中强制校验请求头 Content-Length | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C150 | [粗](cases/C150/ISSUE_COARSE.md) / [细](cases/C150/ISSUE_FINE.md) | 在 WASI 路径重命名原语中严格拒绝普通文件携带尾部斜杠 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C151 | [粗](cases/C151/ISSUE_COARSE.md) / [细](cases/C151/ISSUE_FINE.md) | 为 Tauri IPC 请求引入运行时随机 Invoke Key 防止未授权 iframe 绕过来源检查 | `tauri-apps/tauri` | 两者兼具 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C152 | [粗](cases/C152/ISSUE_COARSE.md) / [细](cases/C152/ISSUE_FINE.md) | 在拼接 Stata ado 包安装命令前校验包名与源地址以防止跨语言命令注入 | `SepineTam/mcp-for-stata` | 仅跨语言 | 代码 | L2 子模块编译 | `py_compile_pkg` |
+| C153 | [粗](cases/C153/ISSUE_COARSE.md) / [细](cases/C153/ISSUE_FINE.md) | 在 Zstd 上下文与流对象持有压缩/解压字典期间保持共享锁以防止释放后使用 | `luben/zstd-jni` | 仅跨语言 | 代码 | L1 完整项目 | `jni` |
+| C154 | [粗](cases/C154/ISSUE_COARSE.md) / [细](cases/C154/ISSUE_FINE.md) | 为 Vitest UI API 默认关闭文件写入与任意执行权限（allowWrite / allowExec） | `vitest-dev/vitest` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |

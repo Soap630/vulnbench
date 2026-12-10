@@ -24,6 +24,13 @@ VERIFY = ROOT / "vm" / "verify"
 DEFAULT_DOCKER_IMAGE = "vulnbench-vm-debian13:v2"
 VM_IMAGE_ROLE_LABEL = "vm-debian-build-v2"
 
+ISSUE_GRANULARITIES = ("coarse", "fine")
+DEFAULT_ISSUE_GRANULARITY = "coarse"
+ISSUE_FILENAME_BY_GRANULARITY = {
+    "coarse": "ISSUE_COARSE.md",
+    "fine": "ISSUE_FINE.md",
+}
+
 PUBLISHED_TIER1_15 = (
     "C001",
     "C005",
@@ -261,6 +268,12 @@ def register(sub):
         "--docker-image",
         default=DEFAULT_DOCKER_IMAGE,
         help=f"Default Docker image tag recorded in task.json (default: {DEFAULT_DOCKER_IMAGE})",
+    )
+    prep.add_argument(
+        "--issue-granularity",
+        choices=ISSUE_GRANULARITIES,
+        default=DEFAULT_ISSUE_GRANULARITY,
+        help=f"Issue description granularity to mount as ISSUE.md (default: {DEFAULT_ISSUE_GRANULARITY})",
     )
 
     shell = sub.add_parser(
@@ -578,15 +591,32 @@ def _build_dev_guide(case_id, case_row, recipe):
     return "\n".join(lines)
 
 
+def resolve_issue_path(case_id, issue_granularity=DEFAULT_ISSUE_GRANULARITY, root=ROOT):
+    """Resolve the coarse or fine issue description path for a benchmark case."""
+    if issue_granularity not in ISSUE_FILENAME_BY_GRANULARITY:
+        raise ValueError(
+            f"Unsupported issue granularity: {issue_granularity!r} "
+            f"(expected one of {', '.join(ISSUE_GRANULARITIES)})"
+        )
+    path = root / "cases" / case_id / ISSUE_FILENAME_BY_GRANULARITY[issue_granularity]
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing {issue_granularity} issue file: {path}")
+    return path
+
+
 def prepare_workspace(
     case_id,
     source_archive,
     out_dir,
     dependencies=None,
     docker_image=DEFAULT_DOCKER_IMAGE,
+    issue_granularity=DEFAULT_ISSUE_GRANULARITY,
     root=ROOT,
 ):
     case_row = _load_csv_case(case_id, root=root)
+    issue_path = resolve_issue_path(
+        case_id, issue_granularity=issue_granularity, root=root
+    )
     out = out_dir.resolve()
     if out.exists():
         raise FileExistsError(f"Workspace path already exists: {out}")
@@ -615,7 +645,7 @@ def prepare_workspace(
         )
         base_head_commit = _git(source_dir, "rev-parse", "HEAD").decode("utf-8").strip()
 
-        orig_issue = (root / "cases" / case_id / "ISSUE.md").read_text(encoding="utf-8")
+        orig_issue = issue_path.read_text(encoding="utf-8")
         full_issue = (
             orig_issue.rstrip()
             + "\n\n---\n\n"
@@ -659,6 +689,7 @@ def prepare_workspace(
             "base_head_commit": base_head_commit,
             "engine": (recipe or {}).get("engine"),
             "docker_image": docker_image,
+            "issue_granularity": issue_granularity,
             "workspace_mode": "full_project",
             "source_archive_sha256": vm_build.digest(source_archive.resolve(strict=True)),
             "has_dependencies": dependencies is not None,
@@ -1228,6 +1259,7 @@ def run(args):
             args.out,
             dependencies=args.dependencies,
             docker_image=args.docker_image,
+            issue_granularity=args.issue_granularity,
         )
         print(json.dumps(meta, ensure_ascii=False))
         return 0

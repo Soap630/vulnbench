@@ -229,6 +229,12 @@ def audit(root=ROOT):
 
         if (root / "cases" / case_id / "source").exists():
             errors.append(f"{case_id}: legacy snippet directory cases/{case_id}/source must not exist")
+        if (root / "cases" / case_id / "ISSUE.md").exists():
+            errors.append(f"{case_id}: legacy single-file cases/{case_id}/ISSUE.md must not exist")
+        for issue_name in ("ISSUE_COARSE.md", "ISSUE_FINE.md"):
+            issue_file = root / "cases" / case_id / issue_name
+            if not issue_file.is_file() or not issue_file.read_text(encoding="utf-8").strip():
+                errors.append(f"{case_id}: missing or empty cases/{case_id}/{issue_name}")
 
         if (root / "vm" / "verify" / f"{case_id}.sh").is_file():
             verifiable_cases.append(case_id)

@@ -69,7 +69,20 @@ class AuditAndMetadataTests(unittest.TestCase):
                 (ROOT / "cases" / cid / "source").exists(),
                 f"Legacy snippet directory cases/{cid}/source should not exist",
             )
-            self.assertTrue((ROOT / "cases" / cid / "ISSUE.md").is_file())
+            self.assertFalse(
+                (ROOT / "cases" / cid / "ISSUE.md").exists(),
+                f"Legacy single-file cases/{cid}/ISSUE.md should not exist",
+            )
+            for fname in ("ISSUE_COARSE.md", "ISSUE_FINE.md"):
+                issue_path = ROOT / "cases" / cid / fname
+                self.assertTrue(issue_path.is_file(), f"Missing {issue_path}")
+                text = issue_path.read_text(encoding="utf-8")
+                self.assertTrue(text.strip(), f"Empty {issue_path}")
+                self.assertNotRegex(
+                    text,
+                    r"\b(?:CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4})\b",
+                    f"Identifier leak in {issue_path}",
+                )
             self.assertTrue((ROOT / "cases" / cid / "vm" / "manifest.json").is_file())
 
     def test_os_tier_classification_highlights_platform_mismatches(self):
@@ -605,6 +618,44 @@ class DockerWorkspaceAndSuiteTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 vm_eval.collect_patch(ws, root / "out.patch")
+
+    def test_vm_prepare_and_suite_cli_support_coarse_and_fine_issue_granularity(self):
+        from tools import run_vm_suite
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src_tar = root / "base.tar.gz"
+            make_tar_gz(src_tar, {"repo-abc/pom.xml": "<project/>\n"})
+
+            ws_coarse = root / "ws-coarse"
+            meta_coarse = vm_eval.prepare_workspace(
+                "C001", src_tar, ws_coarse, issue_granularity="coarse", root=ROOT
+            )
+            self.assertEqual(meta_coarse["issue_granularity"], "coarse")
+            coarse_src = (ROOT / "cases" / "C001" / "ISSUE_COARSE.md").read_text(encoding="utf-8").strip()
+            self.assertIn(coarse_src, (ws_coarse / "ISSUE.md").read_text(encoding="utf-8"))
+
+            ws_fine = root / "ws-fine"
+            meta_fine = vm_eval.prepare_workspace(
+                "C001", src_tar, ws_fine, issue_granularity="fine", root=ROOT
+            )
+            self.assertEqual(meta_fine["issue_granularity"], "fine")
+            fine_src = (ROOT / "cases" / "C001" / "ISSUE_FINE.md").read_text(encoding="utf-8").strip()
+            self.assertIn(fine_src, (ws_fine / "ISSUE.md").read_text(encoding="utf-8"))
+            self.assertNotEqual(coarse_src, fine_src)
+
+            with self.assertRaises(ValueError):
+                vm_eval.prepare_workspace(
+                    "C001", src_tar, root / "ws-bad", issue_granularity="invalid", root=ROOT
+                )
+
+            parser = run_vm_suite.build_parser()
+            default_args = parser.parse_args(["--out", str(root / "out-default")])
+            self.assertEqual(default_args.issue_granularity, vm_eval.DEFAULT_ISSUE_GRANULARITY)
+            fine_args = parser.parse_args(
+                ["--issue-granularity", "fine", "--out", str(root / "out-fine")]
+            )
+            self.assertEqual(fine_args.issue_granularity, "fine")
 
     def test_published_suites_have_release_assets_checksums_and_verifiers(self):
         from tools import fetch_vm_build, run_vm_suite
