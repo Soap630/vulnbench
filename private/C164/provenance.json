@@ -1,0 +1,76 @@
+{
+  "case_id": "C164",
+  "group": 305,
+  "title": "在 rustls-ffi 创建客户端连接时复制 server_name 消除跨语言 FFI 释放后使用",
+  "description": "`rustls-ffi` 的 `rustls_client_connection_new` 与 `rustls_client_connection_new_alpn` 未复制调用方传入的 C 字符串 `server_name`，而是以 `'static` 借用存入连接对象，导致调用方在连接创建后释放或覆写该缓冲区时产生 UAF 与损坏的 TLS SNI。",
+  "repo": "rustls/rustls-ffi",
+  "upstream_repo": "rustls/rustls-ffi",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "C 调用方内存生命周期与 Rust FFI 静态库边界",
+  "verification_scope": "完整离线编译 `rustls-ffi` Rust 静态库（L1），编写真实 C 测试程序链接 `librustls.a` 并在调用 `rustls_client_connection_new` 后立即覆写并 `free()` 传入的 `server_name` 缓冲区，验证修前 ClientHello 中 SNI 被破坏（UAF）、修后保持完整原始主机名且正常无效主机名校验不变。",
+  "identifiers": [
+    "GHSA-rc3f-4j82-cmrg"
+  ],
+  "sources": [
+    "https://github.com/rustls/rustls-ffi/releases/tag/v/0.15.7",
+    "https://github.com/rustls/rustls-ffi/commit/8749768d6ecebfd8ea0aed5b0f38769922699938"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "420824dff105d8a8c71fda3b87d3b915f7b2d1bb",
+  "fixed_commit": "8749768d6ecebfd8ea0aed5b0f38769922699938",
+  "upstream_commit_subject": "Address UaF in `rustls_client_connection_new{,_alpn}`",
+  "files": {
+    "base": {
+      "librustls/src/client.rs": {
+        "git_blob": "c6951c2c87b071fa4bf5e369ddbf6c422720d273",
+        "sha256": "3bb3cd6b2e0cca2ef3e6de27cfc265493c8eae87fb67c26b3b1460685d73b86b"
+      },
+      "librustls/src/rustls.h": {
+        "git_blob": "0817587014173adb261068555895fa6f7dd3b9aa",
+        "sha256": "aec4babc3aff72a1c391471e13daa273646b8bbbbe4ebf553027b65ef3ed11e5"
+      }
+    },
+    "fixed": {
+      "librustls/src/client.rs": {
+        "git_blob": "06559cdf3eedc172ca62803c358bdb8c5f33ae15",
+        "sha256": "99e745d23f29231b750c1dc799da14bf3d8d5a45075d3802af8ffb79319dc9a9"
+      },
+      "librustls/src/rustls.h": {
+        "git_blob": "61625c49888376b4ed956e2d6542db3e5459661e",
+        "sha256": "c55ecd5a174ca055b0ac08250919e08b9e5cfa5d51a0fa62ca0824c7ad290495"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "LICENSE-APACHE",
+    "LICENSE-ISC",
+    "LICENSE-MIT"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "d0158865d5b9941474d1953ea079cee1110e6b00",
+      "sha256": "7b4f6a2d2aa313287f721a872cf53feb98204e9642c29b2d6ec91165a867de67"
+    },
+    "LICENSE-APACHE": {
+      "path": "LICENSE-APACHE",
+      "base_git_blob": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "LICENSE-ISC": {
+      "path": "LICENSE-ISC",
+      "base_git_blob": "a9ff9e43a54900bea244990ef79f13ef323dd267",
+      "sha256": "1e561fc930c3175f6d8ab212f7c77bf8a1475ca4823e2c290754ddfc29b2c9c7"
+    },
+    "LICENSE-MIT": {
+      "path": "LICENSE-MIT",
+      "base_git_blob": "955718a703ac127586074cfb304a98db366d76f9",
+      "sha256": "66cdf7d6eff49a5a2810e2f7130dd3d1b8b52c3ae7e453073ec7dcea427da994"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

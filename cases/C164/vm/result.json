@@ -1,0 +1,19 @@
+{
+  "case_id": "C164",
+  "fixed_commit": "8749768d6ecebfd8ea0aed5b0f38769922699938",
+  "scope": "Offline Rust 1.100 Cargo compilation of rustls-ffi C static library and C-caller server_name UAF verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "04c7e30503a120614987e5f5c011d9f2b2b6016c442ee516c09895cb4371e260",
+  "dependencies_sha256": "96da24a6a12151f97e7831de0757c36af3a9fb847cca3ec7bba008812384d64c",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "e97daabad6565c41410c1b1d635b5c4d38074d62e45257c9b77878468b46aa2d"
+}

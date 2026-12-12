@@ -1,0 +1,50 @@
+{
+  "case_id": "C157",
+  "group": 151,
+  "title": "在 esbuild 本地开发服务器中拒绝包含反斜杠的请求路径",
+  "description": "esbuild 内置本地开发服务器在处理 HTTP 请求路径时未禁止反斜杠字符 `\\`，在路径规范化与目录映射差异下可能导致访问静态目录之外的任意文件。",
+  "repo": "evanw/esbuild",
+  "upstream_repo": "evanw/esbuild",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "HTTP 请求路径与本地文件系统服务边界",
+  "verification_scope": "离线编译 `esbuild` Go `pkg/api` 包并在真实 HTTP 服务请求中验证正常静态路径访问与 404 处理不变，同时包含反斜杠 `\\`（含原始与 URL 编码还原后）的请求被直接以 `400 Bad Request` 拒绝。",
+  "identifiers": [
+    "GHSA-g7r4-m6w7-qqqr"
+  ],
+  "sources": [
+    "https://github.com/evanw/esbuild/security/advisories/GHSA-g7r4-m6w7-qqqr",
+    "https://github.com/evanw/esbuild/commit/e2a1a7132058ee067fe736eac15f695861b8654e"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "83a2cbfc35809f4fd5152da59572d7bed7739d78",
+  "fixed_commit": "e2a1a7132058ee067fe736eac15f695861b8654e",
+  "upstream_commit_subject": "security: forbid `\\\\` in local dev server requests",
+  "files": {
+    "base": {
+      "pkg/api/serve_other.go": {
+        "git_blob": "41af94dd38030cef527c1f0619a72e09331a10ac",
+        "sha256": "b2fe03c582e8cddfe741401881fbaca5782029bdaaaec6bf7c072ddc161eba41"
+      }
+    },
+    "fixed": {
+      "pkg/api/serve_other.go": {
+        "git_blob": "b8aefe53604a81cfa19f74af7a053c734aee18f3",
+        "sha256": "935acd794a53562aed32b7a647f33450f307bcd7a2c8b0f97b122f41f9453cb4"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "2027e8dcf3787f5aac9fcd835e2b80cb75a39211",
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C165",
+  "fixed_commit": "cf1fa119b5701f185d066eaf3bd677044a9a1d35",
+  "scope": "Offline TypeScript transpilation of Legcord src/common modules and real Linux filesystem/config safety verification",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "a38d275a940933ad4c7253bcd6745b04e863dbbc5efb4cff0dc417c44ba7a280",
+  "dependencies_sha256": "f295a8f8f169c46282d82852ee6dc2d52a53f330049cc7de910da30431190bc3",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "fc356f2145eb50c5123b7b4c87817e431dbeae19c38aa79548f2e9c0b268f400"
+}

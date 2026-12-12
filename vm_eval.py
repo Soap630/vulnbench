@@ -212,6 +212,38 @@ PUBLISHED_TIER1_L2_60 = tuple(
 
 PUBLISHED_TIER1_LINUX_100 = tuple(sorted(PUBLISHED_TIER1_L1_40 + PUBLISHED_TIER1_L2_60))
 
+PUBLISHED_TIER1_L1_44 = tuple(
+    sorted(
+        PUBLISHED_TIER1_L1_40
+        + (
+            # v9 Wave 4 L1 (4)
+            "C155",
+            "C156",
+            "C160",
+            "C164",
+        )
+    )
+)
+
+PUBLISHED_TIER1_L2_68 = tuple(
+    sorted(
+        PUBLISHED_TIER1_L2_60
+        + (
+            # v9 Wave 4 L2 (8)
+            "C157",
+            "C158",
+            "C159",
+            "C161",
+            "C162",
+            "C163",
+            "C165",
+            "C166",
+        )
+    )
+)
+
+PUBLISHED_TIER1_LINUX_112 = tuple(sorted(PUBLISHED_TIER1_L1_44 + PUBLISHED_TIER1_L2_68))
+
 RESERVED_INPUT_NAMES = {
     "project.tar.gz",
     "build.sh",
@@ -1031,7 +1063,7 @@ def grade_case(args, root=ROOT):
     touched_files = []
     if args.patch is not None:
         patch_path = args.patch.resolve(strict=True)
-        patch_text = patch_path.read_text(encoding="utf-8")
+        patch_text = patch_path.read_bytes().decode("utf-8")
         touched_files = validate_patch_text(patch_text)
         if patch_text.strip():
             patch_sha256 = hashlib.sha256(patch_text.encode("utf-8")).hexdigest()
@@ -1106,7 +1138,7 @@ def grade_case(args, root=ROOT):
         shutil.copyfile(build_dir / (recipe["engine"] + ".sh"), seed / "build.sh")
         shutil.copyfile(verify_script, seed / "verify.sh")
         if patch_text.strip():
-            (seed / "candidate.patch").write_text(patch_text, encoding="utf-8")
+            (seed / "candidate.patch").write_bytes(patch_text.encode("utf-8"))
 
         project = seed / "project.tar.gz"
         _repack_root_tar(source_archive, project)

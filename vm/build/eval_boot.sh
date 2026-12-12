@@ -59,7 +59,7 @@ if test -s /build/candidate.patch; then
         if command -v patch >/dev/null 2>&1; then
             setpriv --reuid 65534 --regid 65534 --clear-groups --no-new-privs \
                 env -i HOME=/build/home PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 \
-                patch --batch --forward -p1 --no-backup-if-mismatch -i /build/candidate.patch || patch_status=$?
+                patch --binary --batch --forward -p1 --no-backup-if-mismatch -i /build/candidate.patch || patch_status=$?
         else
             setpriv --reuid 65534 --regid 65534 --clear-groups --no-new-privs \
                 env -i HOME=/build/home PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 \

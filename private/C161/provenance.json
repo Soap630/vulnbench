@@ -1,0 +1,74 @@
+{
+  "case_id": "C161",
+  "group": 307,
+  "title": "在 aws-lambda-nodejs 本地打包中改用参数数组直接执行以消除命令注入",
+  "description": "`aws-cdk-lib/aws-lambda-nodejs` 的本地打包流程将入口文件路径、外部依赖名、loader/define 与 `tsconfig` 编译选项拼接为单条 Shell 字符串后经由系统 Shell 执行，包含元字符的参数可触发 OS 命令注入。",
+  "repo": "aws/aws-cdk",
+  "upstream_repo": "aws/aws-cdk",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "TypeScript CDK 打包逻辑与操作系统子进程执行边界",
+  "verification_scope": "离线转译 `packages/aws-cdk-lib/aws-lambda-nodejs/lib/` 模块并在真实 Linux Node.js 运行时调用本地打包 `tryBundle` 与 `PackageManager.runBinCommand`，验证正常入口文件成功构建且含 `$(touch ...)` / `; touch ...` 的恶意入口路径或选项不会通过 Shell 触发命令执行。",
+  "identifiers": [
+    "CVE-2026-11417",
+    "GHSA-999r-qq7v-r334"
+  ],
+  "sources": [
+    "https://github.com/aws/aws-cdk/security/advisories/GHSA-999r-qq7v-r334",
+    "https://github.com/aws/aws-cdk/blob/776e79dc2e9b2c300d46c099c07d25764f745b57/packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts#L429",
+    "https://github.com/aws/aws-cdk/commit/9bf4263ea631cae7c0cfff8872ec4fb3a3164cc1"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "c0849ea241c8f8707b26f07239aa1078b196bf1c",
+  "fixed_commit": "9bf4263ea631cae7c0cfff8872ec4fb3a3164cc1",
+  "upstream_commit_subject": "fix(lambda-nodejs): use direct spawn for local bundling (#37292)",
+  "files": {
+    "base": {
+      "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts": {
+        "git_blob": "6735988e6ee89becbc4327f6918076d3b30a5763",
+        "sha256": "28c6c8400055f7e70ed56ef8899f41227fd1ea8580b16877bc3c967ee442713a"
+      },
+      "packages/aws-cdk-lib/aws-lambda-nodejs/lib/package-manager.ts": {
+        "git_blob": "4e14d5ddc1edc8a8c14b5b008842dee6dab9b4ad",
+        "sha256": "653d99abaf6d1d7cc3a44aa16b712a7c166c2e6d55b52a0fb30378fbf42b8d71"
+      },
+      "packages/aws-cdk-lib/aws-lambda-nodejs/lib/util.ts": {
+        "git_blob": "8e38054de35c4e5cf4e29a87bfe31565611663d4",
+        "sha256": "3c07e1f18fd6d6da899e1514b086da8dc504e69f98e8c219a98bef7aa35500d7"
+      }
+    },
+    "fixed": {
+      "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts": {
+        "git_blob": "3e746af8a120f0c6df00782945e5274e2abd94fd",
+        "sha256": "6bdee281d3f733764555fb0bd6951043647056dca41aa2676b20be5d5050e773"
+      },
+      "packages/aws-cdk-lib/aws-lambda-nodejs/lib/package-manager.ts": {
+        "git_blob": "a69281e564bed1c3e563a2c5bb5a563f923e3955",
+        "sha256": "fe899fdc85837fd94ed8ed4df37491af15396fb7b6758e8a8f8aefd4d1170d80"
+      },
+      "packages/aws-cdk-lib/aws-lambda-nodejs/lib/util.ts": {
+        "git_blob": "a49e57cc44cc75a166342057ef18f3ecc2c8b195",
+        "sha256": "fceec574e59458f00183f516305ac863ec83ba121caf76b824c78f6f05033a62"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "82653a76e2b5dc9962029c7949e88d645d2c2e15",
+      "sha256": "da2d5dc9673a26830119841ffe9a3883eb8cf33e3f01a84a7dc5c7a5a0fbd4a2"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "base_git_blob": "bf61ddbe53e78fe05ac840b14e759c6e607a2001",
+      "sha256": "b9e13e9b7218efeb0c6616b72a0891d9f2020656a5b784aff6f68c23f67332e7"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

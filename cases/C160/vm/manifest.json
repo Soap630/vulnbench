@@ -1,0 +1,22 @@
+{
+  "case_id": "C160",
+  "project": "lvkv/pam-rs",
+  "fixed_commit": "a479b388a34350249094024cf6ac2341420e5372",
+  "base_commit": "3d9318b5b812d9142595928deec23e5843a60995",
+  "source_url": "https://github.com/lvkv/pam-rs/tree/a479b388a34350249094024cf6ac2341420e5372",
+  "dependencies_sha256": "426e9ad70d1b7b1c9b860752710f28e3d6fa8263efd623af1fa540665c2e7129",
+  "scope": "Offline Rust 1.100 release compilation of pam-bindings and real Linux libpam.so.0 FFI verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C160.tar",
+    "sha256": "1faedc68ce4c4662f4a1eec6dbc035e70f02b55017755ff600a3bc3bc06664e3",
+    "size": 35102720
+  }
+}

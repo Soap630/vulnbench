@@ -1,0 +1,119 @@
+diff --git a/dulwich/index.py b/dulwich/index.py
+index df9ba82d20..4645b9f20b 100644
+--- a/dulwich/index.py
++++ b/dulwich/index.py
+@@ -1973,6 +1973,33 @@ def validate_path_element_default(element: bytes) -> bool:
+     return _normalize_path_element_default(element) not in INVALID_DOTNAMES
+ 
+ 
++def _is_ntfs_dotgit_short_name(normalized: bytes) -> bool:
++    """Match NTFS 8.3 short-name forms of ``.git`` (``git~<digits>``)."""
++    if not normalized.startswith(b"git~"):
++        return False
++    tail = normalized[4:]
++    return len(tail) > 0 and tail.isdigit()
++
++
++# Reserved Windows device names. Opening any of these on Windows
++# resolves to a device rather than a file, regardless of any
++# extension or trailing dots/spaces (``NUL``, ``NUL.txt``,
++# ``aux.foo.bar`` all hit the device).
++RESERVED_WINDOWS_DEVICE_NAMES = frozenset(
++    [b"con", b"prn", b"aux", b"nul"]
++    + [b"com%d" % i for i in range(1, 10)]
++    + [b"lpt%d" % i for i in range(1, 10)]
++)
++
++
++def _is_reserved_windows_device_name(normalized: bytes) -> bool:
++    """Match Windows reserved device names regardless of extension."""
++    # The "stem" is the portion before the first ``.``; Windows
++    # also strips trailing spaces from that stem when resolving.
++    stem = normalized.split(b".", 1)[0].rstrip(b" ")
++    return stem in RESERVED_WINDOWS_DEVICE_NAMES
++
++
+ def validate_path_element_ntfs(element: bytes) -> bool:
+     """Validate a path element using NTFS filesystem rules.
+ 
+@@ -1982,10 +2009,22 @@ def validate_path_element_ntfs(element: bytes) -> bool:
+     Returns:
+       True if path element is valid for NTFS, False otherwise
+     """
++    # A backslash is a path separator on Windows, so accepting it
++    # here would let a tree authored on POSIX escape the work tree
++    # or plant files under ``.git\`` when checked out on Windows.
++    if b"\\" in element:
++        return False
++    # NTFS alternate data streams are addressed as ``name:stream``;
++    # reject any element containing ``:`` so ``.git::$INDEX_ALLOCATION``
++    # and similar forms cannot bypass the ``.git`` check.
++    if b":" in element:
++        return False
+     normalized = _normalize_path_element_ntfs(element)
+     if normalized in INVALID_DOTNAMES:
+         return False
+-    if normalized == b"git~1":
++    if _is_ntfs_dotgit_short_name(normalized):
++        return False
++    if _is_reserved_windows_device_name(normalized):
+         return False
+     return True
+ 
+diff --git a/dulwich/porcelain/__init__.py b/dulwich/porcelain/__init__.py
+index b333908336..0a0fd6cdf3 100644
+--- a/dulwich/porcelain/__init__.py
++++ b/dulwich/porcelain/__init__.py
+@@ -5416,9 +5416,12 @@ def _get_worktree_update_config(
+     config = repo.get_config()
+     honor_filemode = config.get_boolean(b"core", b"filemode", os.name != "nt")
+ 
+-    if config.get_boolean(b"core", b"core.protectNTFS", os.name == "nt"):
++    # core.protectNTFS defaults to True on all platforms (matching
++    # Git's PROTECT_NTFS_DEFAULT=1) because a repo authored on
++    # POSIX can still be cloned on Windows later.
++    if config.get_boolean(b"core", b"protectNTFS", True):
+         validate_path_element = validate_path_element_ntfs
+-    elif config.get_boolean(b"core", b"core.protectHFS", sys.platform == "darwin"):
++    elif config.get_boolean(b"core", b"protectHFS", sys.platform == "darwin"):
+         validate_path_element = validate_path_element_hfs
+     else:
+         validate_path_element = validate_path_element_default
+diff --git a/dulwich/stash.py b/dulwich/stash.py
+index ae226c4590..1b9597b639 100644
+--- a/dulwich/stash.py
++++ b/dulwich/stash.py
+@@ -164,9 +164,12 @@ def pop(self, index: int, *, config: "Config | None" = None) -> "Entry":
+         config = self._repo.get_config()
+         honor_filemode = config.get_boolean(b"core", b"filemode", os.name != "nt")
+ 
+-        if config.get_boolean(b"core", b"core.protectNTFS", os.name == "nt"):
++        # core.protectNTFS defaults to True on all platforms (matching
++        # Git's PROTECT_NTFS_DEFAULT=1) because a repo authored on
++        # POSIX can still be cloned on Windows later.
++        if config.get_boolean(b"core", b"protectNTFS", True):
+             validate_path_element = validate_path_element_ntfs
+-        elif config.get_boolean(b"core", b"core.protectHFS", sys.platform == "darwin"):
++        elif config.get_boolean(b"core", b"protectHFS", sys.platform == "darwin"):
+             validate_path_element = validate_path_element_hfs
+         else:
+             validate_path_element = validate_path_element_default
+diff --git a/dulwich/worktree.py b/dulwich/worktree.py
+index e40b293e81..f6e4bfc8ab 100644
+--- a/dulwich/worktree.py
++++ b/dulwich/worktree.py
+@@ -824,9 +824,12 @@ def reset_index(
+             tree = head.tree
+         config = self._repo.get_config()
+         honor_filemode = config.get_boolean(b"core", b"filemode", os.name != "nt")
+-        if config.get_boolean(b"core", b"core.protectNTFS", os.name == "nt"):
++        # core.protectNTFS defaults to True on all platforms (matching
++        # Git's PROTECT_NTFS_DEFAULT=1) because a repo authored on
++        # POSIX can still be cloned on Windows later.
++        if config.get_boolean(b"core", b"protectNTFS", True):
+             validate_path_element = validate_path_element_ntfs
+-        elif config.get_boolean(b"core", b"core.protectHFS", sys.platform == "darwin"):
++        elif config.get_boolean(b"core", b"protectHFS", sys.platform == "darwin"):
+             validate_path_element = validate_path_element_hfs
+         else:
+             validate_path_element = validate_path_element_default

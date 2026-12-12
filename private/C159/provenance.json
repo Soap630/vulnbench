@@ -1,0 +1,75 @@
+{
+  "case_id": "C159",
+  "group": 112,
+  "title": "强化 Dulwich NTFS 路径校验并在全平台默认启用 protectNTFS 防护",
+  "description": "Dulwich 的 `validate_path_element_ntfs` 未拦截反斜杠、冒号（ADS 流）、`git~<digits>` 8.3 短名及 Windows 保留设备名，且 `porcelain`/`stash`/`worktree` 读取配置键错误并仅在 Windows 默认开启，导致跨平台仓库树检出存在越界写风险。",
+  "repo": "jelmer/dulwich",
+  "upstream_repo": "jelmer/dulwich",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Git 树对象路径规范与跨平台 NTFS/POSIX 检出边界",
+  "verification_scope": "完整离线构建并安装 `dulwich` Python 包（L1），验证常规文件路径与工作树检出正常，同时在 Linux 默认配置下 `validate_path_element_ntfs` 与 `build_index_from_tree`/工作树检出均拒绝含 `\\`、`:`、`git~1`、`.git::$INDEX_ALLOCATION` 及 `NUL`/`CON` 等 NTFS 恶意条目名。",
+  "identifiers": [
+    "CVE-2026-42305",
+    "GHSA-897w-fcg9-f6xj"
+  ],
+  "sources": [
+    "https://github.com/jelmer/dulwich/security/advisories/GHSA-897w-fcg9-f6xj",
+    "https://github.com/jelmer/dulwich/commit/57efc4aa1581e038915a0fd79365be53b150f4a9"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "95479e64f95b1f54037fd21ad709090831151dba",
+  "fixed_commit": "57efc4aa1581e038915a0fd79365be53b150f4a9",
+  "upstream_commit_subject": "Merge branch 'advisory-1'",
+  "files": {
+    "base": {
+      "dulwich/index.py": {
+        "git_blob": "df9ba82d208bb5f4a81292f3399aab71863cb736",
+        "sha256": "819c8830925bb667b814c95fd3c8130338e0930b3672d2f99327e4c69a6a0f5e"
+      },
+      "dulwich/porcelain/__init__.py": {
+        "git_blob": "b333908336fd2b848f049a9b2be94fdc2b5100a2",
+        "sha256": "6bfea454387b5113fd4c5cb299e70e202b8f9e14651c1d691539a04c27b5c29c"
+      },
+      "dulwich/stash.py": {
+        "git_blob": "ae226c45902d872a1cd7458666edcb7137b348fa",
+        "sha256": "b85e2a2510c12e07b3b2d308eec4b30f60c0cb95d360c21611d3db3e2100c211"
+      },
+      "dulwich/worktree.py": {
+        "git_blob": "e40b293e81b6c4e544639bbe40f5893455f8fc1e",
+        "sha256": "67ccb0854695340415795a693aa1eef044f2e252326ee9ec8cdc8b13998ed2d5"
+      }
+    },
+    "fixed": {
+      "dulwich/index.py": {
+        "git_blob": "4645b9f20b2303e646694b5f66aaa8b43b32a620",
+        "sha256": "3db4165f7f8167c9a1f047c1e82630f7db645b32079b1d730525ffd38a9d104b"
+      },
+      "dulwich/porcelain/__init__.py": {
+        "git_blob": "0a0fd6cdf36ade5476a683485f586ad6e28f7212",
+        "sha256": "fcbdbcd2361fd63e689909e100ed54b6f82db61223879985616d06a3cebea279"
+      },
+      "dulwich/stash.py": {
+        "git_blob": "1b9597b63909be0bfa6a80c8a52c030f5365ab59",
+        "sha256": "042cdee87709977a1b55a517dfcef3f58188ce0391de043ad0650455628e8d7d"
+      },
+      "dulwich/worktree.py": {
+        "git_blob": "f6e4bfc8abb254242efafe0268b2602a06db9ff2",
+        "sha256": "451c11a1d1b2a8552ca25e2074e0d1131854463d5a933b3fae9181d71221a0ba"
+      }
+    }
+  },
+  "licenses": [
+    "COPYING"
+  ],
+  "license_sources": {
+    "COPYING": {
+      "path": "COPYING",
+      "base_git_blob": "940f19cf53f74372e2876617a3a497219706d352",
+      "sha256": "e17db6e0f06d3a70a9a6a6e4e1b85c6dfaa2c7d0154147c798435e333f4b366d"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C163",
+  "project": "OpenIdentityPlatform/OpenAM",
+  "fixed_commit": "5c843cc7d5d89d908a2222bf3693754f94811599",
+  "base_commit": "7993f6d2121c915a473415302b4c939e34b2842f",
+  "source_url": "https://github.com/OpenIdentityPlatform/OpenAM/tree/5c843cc7d5d89d908a2222bf3693754f94811599",
+  "dependencies_sha256": "7c7755cf4d851918f924463554aa4feeb865a4a75ffaaf964517d181dd20048b",
+  "scope": "Offline javac compilation of OpenAM GroovySandboxValueFilter with real Groovy sandbox runtime and process execution blocking verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C163.tar",
+    "sha256": "8bb469f79e0745e31110422d76b8ada1d002beb9e94dc726aa315b9afc38ca9a",
+    "size": 5550080
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "C155",
+  "group": 205,
+  "title": "在 Zstd JNI 直接缓冲区字典训练前校验样本长度非负与总大小上限",
+  "description": "在 Zstd JNI 字典训练原生入口中，调用方传入的样本长度数组未校验负值及累加总大小是否超出样本直接缓冲区容量，可能导致底层 C 函数越界读取内存。",
+  "repo": "luben/zstd-jni",
+  "upstream_repo": "luben/zstd-jni",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Java DirectByteBuffer 与 JNI C 原生内存边界",
+  "verification_scope": "完整离线编译 `zstd-jni` 原生 C 共享库与 Java JAR（JNI L1），验证正常样本集可成功训练压缩字典，同时传入含负样本长度或样本总长度超出 `samples` 直接缓冲区容量的参数时安全返回错误码而不越界读取。",
+  "identifiers": [
+    "CVE-2026-87824",
+    "GHSA-257p-3h6w-pg7h"
+  ],
+  "sources": [
+    "https://github.com/luben/zstd-jni/security/advisories/GHSA-257p-3h6w-pg7h",
+    "https://github.com/luben/zstd-jni/commit/bba6cfca2c0897f1fa004f4193247479f10da853"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "393d7311766abbc285b149302c0fe1f94b16d555",
+  "fixed_commit": "bba6cfca2c0897f1fa004f4193247479f10da853",
+  "upstream_commit_subject": "Guard agains wront samplesSizes in the dict builder",
+  "files": {
+    "base": {
+      "src/main/native/jni_zdict.c": {
+        "git_blob": "a5368bc7becaf13f79e7aa154248445c0a7682cb",
+        "sha256": "0d7756e7b5df26b429c4cf3174caa8895d98a8383a89b5d6c888445904c86f1b"
+      }
+    },
+    "fixed": {
+      "src/main/native/jni_zdict.c": {
+        "git_blob": "3f1d444774427b20514c4d2b31cc5fde0b0d49dc",
+        "sha256": "56cbbe1b5e3c55be75cf319410ca26a11c89f0632f395443ebce1392ef9d9656"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "27e0944f3930e3eb380644299a7378820b45b35b",
+      "sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

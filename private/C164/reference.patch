@@ -1,0 +1,56 @@
+diff --git a/librustls/src/client.rs b/librustls/src/client.rs
+index c6951c2c..06559cdf 100644
+--- a/librustls/src/client.rs
++++ b/librustls/src/client.rs
+@@ -810,6 +810,8 @@ impl rustls_client_config {
+     /// point at a valid `rustls_connection`. The caller now owns the `rustls_connection`
+     /// and must call `rustls_connection_free` when done with it.
+     ///
++    /// This function copies the contents of `server_name`.
++    ///
+     /// Uses the `rustls_client_config` to determine ALPN protocol support. Prefer
+     /// `rustls_client_connection_new_alpn` to customize this per-connection.
+     ///
+@@ -845,6 +847,8 @@ impl rustls_client_config {
+     /// point at a valid `rustls_connection`. The caller now owns the `rustls_connection`
+     /// and must call `rustls_connection_free` when done with it.
+     ///
++    /// This function copies the contents of `server_name`.
++    ///
+     /// If this returns an error code, the memory pointed to by `conn_out` remains
+     /// unchanged.
+     ///
+@@ -897,9 +901,10 @@ impl rustls_client_config {
+         let Ok(server_name) = server_name.to_str() else {
+             return rustls_result::InvalidDnsNameError;
+         };
+-        let Ok(server_name) = server_name.try_into() else {
++        let Ok(server_name) = ServerName::try_from(server_name) else {
+             return rustls_result::InvalidDnsNameError;
+         };
++        let server_name = server_name.to_owned();
+ 
+         set_boxed_mut_ptr(
+             try_mut_from_ptr_ptr!(conn_out),
+diff --git a/librustls/src/rustls.h b/librustls/src/rustls.h
+index 08175870..61625c49 100644
+--- a/librustls/src/rustls.h
++++ b/librustls/src/rustls.h
+@@ -1652,6 +1652,8 @@ void rustls_client_config_free(const struct rustls_client_config *config);
+  * point at a valid `rustls_connection`. The caller now owns the `rustls_connection`
+  * and must call `rustls_connection_free` when done with it.
+  *
++ * This function copies the contents of `server_name`.
++ *
+  * Uses the `rustls_client_config` to determine ALPN protocol support. Prefer
+  * `rustls_client_connection_new_alpn` to customize this per-connection.
+  *
+@@ -1677,6 +1679,8 @@ rustls_result rustls_client_connection_new(const struct rustls_client_config *co
+  * point at a valid `rustls_connection`. The caller now owns the `rustls_connection`
+  * and must call `rustls_connection_free` when done with it.
+  *
++ * This function copies the contents of `server_name`.
++ *
+  * If this returns an error code, the memory pointed to by `conn_out` remains
+  * unchanged.
+  *

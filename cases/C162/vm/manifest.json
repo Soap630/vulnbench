@@ -1,0 +1,22 @@
+{
+  "case_id": "C162",
+  "project": "jupyterlab/jupyterlab-desktop",
+  "fixed_commit": "7f8f64ae796efae77d106612c95f0edd6c5dc273",
+  "base_commit": "f2ddcb07b515fc93c637c35a69a170f886a7f7bc",
+  "source_url": "https://github.com/jupyterlab/jupyterlab-desktop/tree/7f8f64ae796efae77d106612c95f0edd6c5dc273",
+  "dependencies_sha256": "b894c3b04b27018d84d6008f44a905687c9ba88b69e9ab9e9464ddcc9953160c",
+  "scope": "Offline TypeScript transpilation of jupyterlab-desktop main IPC/navigation modules and server token origin verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C162.tar",
+    "sha256": "75fface0a6851c53abf53d41d43642d80f550bd5305e1d43e9c82c5e21292057",
+    "size": 4259840
+  }
+}

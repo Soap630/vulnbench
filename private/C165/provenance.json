@@ -1,0 +1,114 @@
+{
+  "case_id": "C165",
+  "group": 266,
+  "title": "加固 Legcord 主题管理路径边界校验与附加启动参数/配置键白名单过滤",
+  "description": "Legcord 的主题卸载与读取接口直接拼接主题 ID 进入文件系统操作，且配置写入接口未过滤危险的 Chromium 启动开关及未知/受保护配置键，导致渲染层经由 IPC 可删除目录外文件或注入 `--gpu-launcher`/`--no-sandbox` 等危险启动参数。",
+  "repo": "Legcord/Legcord",
+  "upstream_repo": "Legcord/Legcord",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 渲染层 IPC 参数与本地文件系统/Chromium 进程启动边界",
+  "verification_scope": "离线转译 `src/common/{sanitization,config,themes}.ts` 等核心模块并在真实 Linux Node.js 运行时验证合法主题卸载与常规配置读写正常，同时 `../` 主题路径穿越无法删除目录外文件、危险 Chromium 开关被 `setConfig` 剥离且未知配置键被 `setConfigBulk` 过滤。",
+  "identifiers": [
+    "CVE-2026-105293"
+  ],
+  "sources": [
+    "https://github.com/Legcord/Legcord/issues/1163",
+    "https://github.com/Legcord/Legcord/commit/cf1fa119b5701f185d066eaf3bd677044a9a1d35"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "fd5599532a329a59a5c783a3d289154d83b90ec4",
+  "fixed_commit": "cf1fa119b5701f185d066eaf3bd677044a9a1d35",
+  "upstream_commit_subject": "fix: validate ipc parameters",
+  "files": {
+    "base": {
+      "src/@types/settings.d.ts": {
+        "git_blob": "557ff046d56db793a2697639c1034b8bb444e185",
+        "sha256": "607c9c63e273a3de3a5a16c88ddf4bbf51f91762761c4659773bb68e80514c4e"
+      },
+      "src/common/backup.ts": {
+        "git_blob": "5880ef8bbb94976c2955a9a24a6351149b32d8ed",
+        "sha256": "685b199da536a2ac964f032827022766dfaaa975a5ac4376ad5e85bb3b72bb4b"
+      },
+      "src/common/config.ts": {
+        "git_blob": "5bac3cc79ee05c59bd476553a0524d8ccb7035d6",
+        "sha256": "17ca2e3a6722565de022643aa9cb53a0c0b7c9ca20eea7e7c35cc12cb5780c20"
+      },
+      "src/common/dom.ts": {
+        "git_blob": "880cb872939a5cca5fdcbb9486b64c28079bd441",
+        "sha256": "4bf434ce01fcfb8e57d4e0e6bf799758de4a994474a09ce766aa1e1bff000cca"
+      },
+      "src/common/sanitization.ts": {
+        "git_blob": "a5c69a1fa997acaadb0caa0eae152622991b5f9f",
+        "sha256": "a3b59260030f7adff670265c5eb80141f3eb611255f0c69042bb81565bda8d7e"
+      },
+      "src/common/themes.ts": {
+        "git_blob": "5d01caec69441a3033d4a39786d611768fbb46cc",
+        "sha256": "6d7c95a498a0e36d925cc56d8f21ec65e28605002ddc404f18ccf97013faeeef"
+      },
+      "src/discord/ipc.ts": {
+        "git_blob": "74fc16681dbbf3aa728030d153fa3bf02fca9809",
+        "sha256": "44e72dda2315ef96508bed12a515a1fc0cc4cce839ef70384a4354bdc26849ff"
+      },
+      "src/discord/preload/themes.ts": {
+        "git_blob": "b5c7ad54c138b99798eb031fe9649d7d4b57e573",
+        "sha256": "de0db63b771433741d824827a5f2448e2a553b69d23f4faf2d72b3675ce014ad"
+      },
+      "src/main.ts": {
+        "git_blob": "b3a73016074e41ac100ea6a1c3a5767684cb3501",
+        "sha256": "ed17271900e007949daa8bb72bbebc9749798a85d7865de2599fb7ef4f2df28a"
+      }
+    },
+    "fixed": {
+      "src/@types/settings.d.ts": {
+        "git_blob": "7c18ae94e6e915d295022702463ce1ec76b7b93d",
+        "sha256": "4f6eb551e3681753bc78d6ee02f65466af46f1be7dfc1a7cde2a5354fce6ae38"
+      },
+      "src/common/backup.ts": {
+        "git_blob": "74697ab87a7c6377ff3c91f6ba0881eee17f9090",
+        "sha256": "44bd87f7f47e84e2777b32769fd5415226d0103971dec8799976df9292987d91"
+      },
+      "src/common/config.ts": {
+        "git_blob": "e98ca6486fd195f2001a381a485a98456433a303",
+        "sha256": "34aa15b62a5211e4feb9f387c50b77231254cc7da7ae513d0bca344681fcf8dd"
+      },
+      "src/common/dom.ts": {
+        "git_blob": "bb1bdaed0ba9f9f8535c1cfd224aa2be0f3a4163",
+        "sha256": "a059811e32b07ca9f7713c266c25400d96850fa5dc6e82d394aa10cc884cc162"
+      },
+      "src/common/sanitization.ts": {
+        "git_blob": "6f4ebee759c7b6273e71544cf2f4808b62789c36",
+        "sha256": "5041bd23de405efe56da657f7347fc90056119261365e56a5570665be12aba36"
+      },
+      "src/common/themes.ts": {
+        "git_blob": "ef4dc7314c5717d31183c174456b99114164f3cd",
+        "sha256": "632e0cc7f4f884162a517b348167305c2ee53c5c5af734adc18902771c3ebb3e"
+      },
+      "src/discord/ipc.ts": {
+        "git_blob": "817009abe844d80c0d8957c39e30e7ff43e70dce",
+        "sha256": "071c299c1a362a95c6fbd47561752a7592aebbba23c256816aee9699b8f8f778"
+      },
+      "src/discord/preload/themes.ts": {
+        "git_blob": "501e1199af8974406b4c44b804c2872df1a89442",
+        "sha256": "23c1f06df2bbb62f35b9933c1cfb4e524a3bcfb126fe93432777a12d520d6c46"
+      },
+      "src/main.ts": {
+        "git_blob": "214971d2ae84b833792b400c7159a55b987c1443",
+        "sha256": "8a3ff442eab2e322847d9f9918b573ca1ca00ffd9f214938cb968b91a6848d88"
+      }
+    }
+  },
+  "licenses": [
+    "license.txt"
+  ],
+  "license_sources": {
+    "license.txt": {
+      "path": "license.txt",
+      "base_git_blob": "e8efbde8fde4ffa87d8e6a151c08d6ff203fa2e0",
+      "sha256": "c2cba32542cf3a65813e83fdbd259020d6d62b6833aa18f38aec983837dc9e4d"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

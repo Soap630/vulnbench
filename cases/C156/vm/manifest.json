@@ -1,0 +1,22 @@
+{
+  "case_id": "C156",
+  "project": "xerial/snappy-java",
+  "fixed_commit": "943c6043a292568575e8347af4507d015e802c75",
+  "base_commit": "b68e18dd4dda3264ba5a77eff8a895092a6e4b88",
+  "source_url": "https://github.com/xerial/snappy-java/tree/943c6043a292568575e8347af4507d015e802c75",
+  "dependencies_sha256": "37cd125e9a9d5a4e2219e7c365a5705f06d60f7f74966c941c3d9a3f84501499",
+  "scope": "Offline javac compilation of snappy-java with native Linux libsnappyjava.so and full buffer bounds / framed stream verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C156.tar",
+    "sha256": "b50067298e743e589dc2810fa371f34825173dbd28ada8519481d65771ed92fd",
+    "size": 317440
+  }
+}

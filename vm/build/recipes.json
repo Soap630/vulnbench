@@ -499,5 +499,66 @@
     "engine": "ts_transpile",
     "target": "packages/vitest/src/api/setup.ts packages/vitest/src/node/config/resolveConfig.ts",
     "scope": "Offline TypeScript transpilation of vitest API setup and allowWrite/allowExec guard verification on Debian amd64"
+  },
+  "C155": {
+    "engine": "jni",
+    "scope": "Linux amd64 JNI JAR from the upstream CMake shared library and Java sources, with trainFromBufferDirect sampleSizes bounds verification"
+  },
+  "C156": {
+    "engine": "javac_jar",
+    "module": "src/main/java",
+    "target": "snappy-java",
+    "scope": "Offline javac compilation of snappy-java with native Linux libsnappyjava.so and full buffer bounds / framed stream verification on Debian amd64"
+  },
+  "C157": {
+    "engine": "go_pkg",
+    "target": "./pkg/api",
+    "scope": "Offline Go compilation of esbuild pkg/api and local dev server backslash request rejection verification on Debian amd64"
+  },
+  "C158": {
+    "engine": "ts_transpile",
+    "target": "src/npmRunner.ts",
+    "scope": "Offline TypeScript transpilation of src/npmRunner.ts and real Linux Node.js subprocess execution safety verification"
+  },
+  "C159": {
+    "engine": "py_compile_pkg",
+    "target": "dulwich/index.py dulwich/porcelain/__init__.py dulwich/stash.py dulwich/worktree.py",
+    "scope": "Offline Python compilation of dulwich worktree/index modules and real Linux NTFS path validation / default protectNTFS verification on Debian amd64"
+  },
+  "C160": {
+    "engine": "cargo_pkg",
+    "target": "--manifest-path pam/Cargo.toml --release",
+    "scope": "Offline Rust 1.100 release compilation of pam-bindings and real Linux libpam.so.0 FFI verification on Debian amd64"
+  },
+  "C161": {
+    "engine": "ts_transpile",
+    "target": "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts packages/aws-cdk-lib/aws-lambda-nodejs/lib/package-manager.ts packages/aws-cdk-lib/aws-lambda-nodejs/lib/util.ts packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts packages/aws-cdk-lib/aws-lambda-nodejs/lib/package-installation.ts",
+    "scope": "Offline TypeScript transpilation of aws-cdk aws-lambda-nodejs bundling modules and direct spawn command-injection verification on Debian amd64"
+  },
+  "C162": {
+    "engine": "ts_transpile",
+    "target": "src/main/utils.ts src/main/labview/labview.ts src/main/app.ts",
+    "scope": "Offline TypeScript transpilation of jupyterlab-desktop main IPC/navigation modules and server token origin verification on Debian amd64"
+  },
+  "C163": {
+    "engine": "javac_jar",
+    "module": "openam-scripting/src/main/java/org/forgerock/openam/scripting/sandbox/GroovySandboxValueFilter.java",
+    "target": "openam-groovy-sandbox",
+    "scope": "Offline javac compilation of OpenAM GroovySandboxValueFilter with real Groovy sandbox runtime and process execution blocking verification on Debian amd64"
+  },
+  "C164": {
+    "engine": "cargo_pkg",
+    "target": "-p rustls-ffi",
+    "scope": "Offline Rust 1.100 Cargo compilation of rustls-ffi C static library and C-caller server_name UAF verification on Debian amd64"
+  },
+  "C165": {
+    "engine": "ts_transpile",
+    "target": "src/common",
+    "scope": "Offline TypeScript transpilation of Legcord src/common modules and real Linux filesystem/config safety verification"
+  },
+  "C166": {
+    "engine": "cargo_pkg",
+    "target": "-p tauri --no-default-features --features test",
+    "scope": "Offline Rust 1.100 Cargo compilation of tauri v2 and remote-origin custom command ACL enforcement verification on Debian amd64"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "case_id": "C162",
+  "fixed_commit": "7f8f64ae796efae77d106612c95f0edd6c5dc273",
+  "scope": "Offline TypeScript transpilation of jupyterlab-desktop main IPC/navigation modules and server token origin verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "9ce290ec38688cb5fdf3b02cf105bf3b348e24fede45e77be94cafafaa6b63c6",
+  "dependencies_sha256": "b894c3b04b27018d84d6008f44a905687c9ba88b69e9ab9e9464ddcc9953160c",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "1abf8bc66131ed7b325cf787f02114c515dcbc1908ef9fad3d45dc9c2e57b951"
+}

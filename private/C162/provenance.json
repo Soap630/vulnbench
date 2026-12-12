@@ -1,0 +1,67 @@
+{
+  "case_id": "C162",
+  "group": 201,
+  "title": "校验 JupyterLab Desktop 服务器信息 IPC 请求来源并限制 LabView 跨源导航",
+  "description": "JupyterLab Desktop 仅凭 `webContents` 对象身份向渲染进程返回包含认证令牌的服务器信息，且未阻止 LabView 顶层帧导航到外部不可信源，导致外部页面可通过同一预加载 IPC 通道窃取本地 Jupyter 认证令牌。",
+  "repo": "jupyterlab/jupyterlab-desktop",
+  "upstream_repo": "jupyterlab/jupyterlab-desktop",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 主进程 IPC、WebContents 导航与远程网页边界",
+  "verification_scope": "离线转译 `jupyterlab-desktop` 的 `utils.ts`、`labview.ts` 与 `app.ts` 并在真实 Node.js 运行时验证同源请求正常获取服务器信息、标题栏请求正常放行，同时跨源及 `data:`/`about:blank` 等不透明来源调用 `get-server-info` 被拒绝且 LabView 跨源顶层导航被拦截。",
+  "identifiers": [
+    "CVE-2026-86044",
+    "GHSA-2mr8-962v-wc67"
+  ],
+  "sources": [
+    "https://github.com/jupyterlab/jupyterlab-desktop/security/advisories/GHSA-2mr8-962v-wc67",
+    "https://github.com/jupyterlab/jupyterlab-desktop/commit/7f8f64ae796efae77d106612c95f0edd6c5dc273"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "f2ddcb07b515fc93c637c35a69a170f886a7f7bc",
+  "fixed_commit": "7f8f64ae796efae77d106612c95f0edd6c5dc273",
+  "upstream_commit_subject": "Merge commit from fork",
+  "files": {
+    "base": {
+      "src/main/app.ts": {
+        "git_blob": "8a4b8ebf3ff46a834673177e06f1b19ce7877ff5",
+        "sha256": "0a1e0bd6802470f92703bb6411fb4963badfe03559b0dd92a9ab92a10d99f058"
+      },
+      "src/main/labview/labview.ts": {
+        "git_blob": "4471b4ae6491c53310b37ffd9ff894f75e21aee3",
+        "sha256": "7d183524411c70204c57844bc29d05e4284305fa37bbc3930e0330b38b0b75d3"
+      },
+      "src/main/utils.ts": {
+        "git_blob": "7893bb4f4432fe79454970255cb1107801847c2e",
+        "sha256": "f0d19dda2b9263ac9587b3a813371ed388ddbe132c38eaa3df5a6639674218ab"
+      }
+    },
+    "fixed": {
+      "src/main/app.ts": {
+        "git_blob": "0b8f06fd0b52ecb76e8e658d31409f2964f42ea5",
+        "sha256": "d7adbc02adc3c416c9494382d844312439de980e29aaff702bfdce225232fa91"
+      },
+      "src/main/labview/labview.ts": {
+        "git_blob": "a4817493009309d1681f5471b80e9e1f0770c112",
+        "sha256": "e7717fa0550792a501c1f258271644da0379a5353b32a852281d54c1596ac176"
+      },
+      "src/main/utils.ts": {
+        "git_blob": "27f170235c57157e752b54084d5cf570b4acf6bb",
+        "sha256": "d75b8337179d5e532fcea12d497ed5efa6db2279d1a47596dbd483b928ec1d37"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "ed1ce61c396f26a98ef116b46e4cda2c6952f8be",
+      "sha256": "8e5bf5f4e96a3e071f163a46ef8b85dc9c28beca0c1313f02a97680df5c2fefa"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

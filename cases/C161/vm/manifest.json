@@ -1,0 +1,22 @@
+{
+  "case_id": "C161",
+  "project": "aws/aws-cdk",
+  "fixed_commit": "9bf4263ea631cae7c0cfff8872ec4fb3a3164cc1",
+  "base_commit": "c0849ea241c8f8707b26f07239aa1078b196bf1c",
+  "source_url": "https://github.com/aws/aws-cdk/tree/9bf4263ea631cae7c0cfff8872ec4fb3a3164cc1",
+  "dependencies_sha256": "0a44a1fef6dc9a83b950a31ac14435ccc5e65ae6da4a1b300985f0a5a25a5392",
+  "scope": "Offline TypeScript transpilation of aws-cdk aws-lambda-nodejs bundling modules and direct spawn command-injection verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C161.tar",
+    "sha256": "cafb1a678c89e5b74c35c0e7529a30b5cd4a37c3d18dd775b392f1e5e730cd10",
+    "size": 4259840
+  }
+}

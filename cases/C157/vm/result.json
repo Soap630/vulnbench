@@ -1,0 +1,19 @@
+{
+  "case_id": "C157",
+  "fixed_commit": "e2a1a7132058ee067fe736eac15f695861b8654e",
+  "scope": "Offline Go compilation of esbuild pkg/api and local dev server backslash request rejection verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "c3a9be04c4983eef7d5517c8f20771011079fc52c3e0f12968f72d6c586839a7",
+  "dependencies_sha256": "7025f6476771585e46440568920983523b096153ebd67b07c853b1258097f493",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "cb7dd2c8239a5647f752c1a237389d50048a5ed2b4d37aea23f7953eb2e92ceb"
+}

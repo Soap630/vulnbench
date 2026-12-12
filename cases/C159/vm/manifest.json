@@ -1,0 +1,22 @@
+{
+  "case_id": "C159",
+  "project": "jelmer/dulwich",
+  "fixed_commit": "57efc4aa1581e038915a0fd79365be53b150f4a9",
+  "base_commit": "95479e64f95b1f54037fd21ad709090831151dba",
+  "source_url": "https://github.com/jelmer/dulwich/tree/57efc4aa1581e038915a0fd79365be53b150f4a9",
+  "dependencies_sha256": "50874e2b287e504f0f443f6e80ac16d33410c39ce63eb73d8222340d37345415",
+  "scope": "Offline Python compilation of dulwich worktree/index modules and real Linux NTFS path validation / default protectNTFS verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C159.tar",
+    "sha256": "022d941e07ed93c6578480e2678459c32540e48fa7d9b02cf84b57137268eb03",
+    "size": 3194880
+  }
+}

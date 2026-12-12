@@ -1,0 +1,19 @@
+{
+  "case_id": "C160",
+  "fixed_commit": "a479b388a34350249094024cf6ac2341420e5372",
+  "scope": "Offline Rust 1.100 release compilation of pam-bindings and real Linux libpam.so.0 FFI verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "53fcf52b0109374cd900e01ff9ab3fa483d2de292807f2fe99065c6530482c12",
+  "dependencies_sha256": "426e9ad70d1b7b1c9b860752710f28e3d6fa8263efd623af1fa540665c2e7129",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "beb803523c3ef2538d730048a577315ccd774c0307180a348ab603971b1132f0"
+}

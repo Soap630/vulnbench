@@ -1,0 +1,19 @@
+{
+  "case_id": "C166",
+  "fixed_commit": "1b26769f92b54b158777a35a7f548f870f4e7901",
+  "scope": "Offline Rust 1.100 Cargo compilation of tauri v2 and remote-origin custom command ACL enforcement verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "a4347c85984f732d3bfa84b324dfd67fcf5d66563016dda755b2b5013ee92c1b",
+  "dependencies_sha256": "3ef4a130e86d920b9e94ade3f185a6df2044ba9a8774a9e147633f03a5904654",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "d9cab4aaa770dc681ded05ef9cf8e639cb72cbf12ea20c799357edbd388be9d4"
+}

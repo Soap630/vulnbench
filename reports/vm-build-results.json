@@ -1,14 +1,14 @@
 {
-  "captured_at_utc": "2026-12-07T03:03:02.014940+00:00",
-  "total_benchmark_cases": 100,
+  "captured_at_utc": "2026-12-12T14:47:57.531957+00:00",
+  "total_benchmark_cases": 112,
   "local_build_status_counts": {
-    "passed": 100
+    "passed": 112
   },
   "os_tier_counts": {
-    "tier1_linux_native": 100
+    "tier1_linux_native": 112
   },
-  "released_case_count": 100,
-  "real_env_verifier_count": 100,
+  "released_case_count": 112,
+  "real_env_verifier_count": 112,
   "cases": [
     {
       "case_id": "C001",
@@ -17,12 +17,12 @@
       "case_platform": "Unix/POSIX 或其他 Unix 系统",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C001/vm/manifest.json",
       "base_commit": "4953d61e5fbf853583a52471d97e52e1ac33d6cd",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C001/vm/manifest.json"
     },
     {
       "case_id": "C002",
@@ -59,12 +59,12 @@
       "case_platform": "未细分",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C005/vm/manifest.json",
       "base_commit": "002dae740e63a225c0bc8ed7bd53ed7ce104ebc8",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C005/vm/manifest.json"
     },
     {
       "case_id": "C007",
@@ -73,12 +73,12 @@
       "case_platform": "Unix/POSIX 或其他 Unix 系统",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C007/vm/manifest.json",
       "base_commit": "c20e36ac61a35c17a83b31048cf1d64b921b87c0",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C007/vm/manifest.json"
     },
     {
       "case_id": "C009",
@@ -97,11 +97,11 @@
     {
       "case_id": "C012",
       "project": "pypa/virtualenv",
-      "base_commit": "f61b6ac872d6f4cd68914abad2b9c769e27ef6c2",
       "fixed_commit": "e5fc2e6e189a877ff559af288919e3525d13e5e0",
       "case_platform": "—",
       "status": "passed",
       "in_release": true,
+      "base_commit": "f61b6ac872d6f4cd68914abad2b9c769e27ef6c2",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
@@ -125,11 +125,11 @@
     {
       "case_id": "C015",
       "project": "yt-dlp/yt-dlp",
-      "base_commit": "3ba1534fa3f55ddb599a891b544ec96e5a15f3cc",
       "fixed_commit": "e578e265f7c6ca94a74b30e0d8d6196a4d19fb6a",
       "case_platform": "Windows、macOS、Linux",
       "status": "passed",
       "in_release": true,
+      "base_commit": "3ba1534fa3f55ddb599a891b544ec96e5a15f3cc",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 Windows、macOS、Linux：Linux 分支可在 Debian 客机原生验证，Windows/macOS 分支需对应客机补测",
@@ -143,12 +143,12 @@
       "case_platform": "—",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C016/vm/manifest.json",
       "base_commit": "2c716119de986cfc68c7071af52a98187e006023",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C016/vm/manifest.json"
     },
     {
       "case_id": "C018",
@@ -157,12 +157,12 @@
       "case_platform": "—",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C018/vm/manifest.json",
       "base_commit": "5a5bd584a60058e64b8abd3cd0987b68d22d6392",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C018/vm/manifest.json"
     },
     {
       "case_id": "C021",
@@ -185,12 +185,12 @@
       "case_platform": "—",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C022/vm/manifest.json",
       "base_commit": "5f39cb391eda689af5c8de5e3a8e758776c9c9dd",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C022/vm/manifest.json"
     },
     {
       "case_id": "C023",
@@ -213,12 +213,12 @@
       "case_platform": "—",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C024/vm/manifest.json",
       "base_commit": "ff385b2f3c6a6911d993871faa077b1e89472509",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C024/vm/manifest.json"
     },
     {
       "case_id": "C026",
@@ -227,12 +227,12 @@
       "case_platform": "未细分",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C026/vm/manifest.json",
       "base_commit": "907116268ad4f48be7472c57f64981918578599a",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C026/vm/manifest.json"
     },
     {
       "case_id": "C027",
@@ -283,12 +283,12 @@
       "case_platform": "—",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C033/vm/manifest.json",
       "base_commit": "ca0a4c9c59ec193630a5cac6f3f753d10dcbb8b5",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C033/vm/manifest.json"
     },
     {
       "case_id": "C037",
@@ -325,21 +325,21 @@
       "case_platform": "桌面文件系统",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C039/vm/manifest.json",
       "base_commit": "173800ddb104f5c74f241da0967b5992af9d45d7",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C039/vm/manifest.json"
     },
     {
       "case_id": "C042",
       "project": "tox-dev/filelock",
-      "base_commit": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
       "fixed_commit": "e1e825b1992f69fb6b346dc395d5ae4893536c0a",
       "case_platform": "Unix",
       "status": "passed",
       "in_release": true,
+      "base_commit": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
@@ -353,12 +353,12 @@
       "case_platform": "桌面操作系统",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C046/vm/manifest.json",
       "base_commit": "474af1f5a94b1b8d53fc2b6defec3a2ce7633b74",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C046/vm/manifest.json"
     },
     {
       "case_id": "C047",
@@ -367,12 +367,12 @@
       "case_platform": "Windows、Linux、macOS",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C047/vm/manifest.json",
       "base_commit": "caa092dd99cb13c3360b94b0a9100b1a919e2a99",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 Windows、Linux、macOS：Linux 分支可在 Debian 客机原生验证，Windows/macOS 分支需对应客机补测",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C047/vm/manifest.json"
     },
     {
       "case_id": "C048",
@@ -423,12 +423,12 @@
       "case_platform": "跨平台",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C052/vm/manifest.json",
       "base_commit": "c7041fc07df2cc397ea46ba516933ee9725af250",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C052/vm/manifest.json"
     },
     {
       "case_id": "C053",
@@ -647,12 +647,12 @@
       "case_platform": "Windows",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C085/vm/manifest.json",
       "base_commit": "e3f972225adb1d84b80dba132f520cc24cb84229",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "以 '/' 开头的根路径越界可在真实 Linux 客机直接复现；'\\' 分支需在 Windows 补充验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C085/vm/manifest.json"
     },
     {
       "case_id": "C086",
@@ -745,21 +745,21 @@
       "case_platform": "— —",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C102/vm/manifest.json",
       "base_commit": "27233687a35e4e41618b6f94ebbf4bc1fe2d846d",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C102/vm/manifest.json"
     },
     {
       "case_id": "C104",
       "project": "yt-dlp/yt-dlp",
-      "base_commit": "bed3d58c5c1ff088584c5dac3c16eea4ff01c7b5",
       "fixed_commit": "b6590aaa1e3808155d69c9a79a797ae484163789",
       "case_platform": "Windows、Linux",
       "status": "passed",
       "in_release": true,
+      "base_commit": "bed3d58c5c1ff088584c5dac3c16eea4ff01c7b5",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "目标平台含 Windows、Linux：Linux 分支可在 Debian 客机原生验证，Windows/macOS 分支需对应客机补测",
@@ -815,12 +815,12 @@
       "case_platform": "— —",
       "status": "passed",
       "in_release": true,
-      "manifest": "cases/C109/vm/manifest.json",
       "base_commit": "612d97e8903cc949377d851d349d321864c7b87b",
       "target_os_tier": "tier1_linux_native",
       "linux_guest_verifiable": true,
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
-      "has_real_env_verifier": true
+      "has_real_env_verifier": true,
+      "manifest": "cases/C109/vm/manifest.json"
     },
     {
       "case_id": "C110",
@@ -1409,6 +1409,174 @@
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
       "has_real_env_verifier": true,
       "manifest": "cases/C154/vm/manifest.json"
+    },
+    {
+      "case_id": "C155",
+      "project": "luben/zstd-jni",
+      "fixed_commit": "bba6cfca2c0897f1fa004f4193247479f10da853",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "393d7311766abbc285b149302c0fe1f94b16d555",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C155/vm/manifest.json"
+    },
+    {
+      "case_id": "C156",
+      "project": "xerial/snappy-java",
+      "fixed_commit": "943c6043a292568575e8347af4507d015e802c75",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "b68e18dd4dda3264ba5a77eff8a895092a6e4b88",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C156/vm/manifest.json"
+    },
+    {
+      "case_id": "C157",
+      "project": "evanw/esbuild",
+      "fixed_commit": "e2a1a7132058ee067fe736eac15f695861b8654e",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "83a2cbfc35809f4fd5152da59572d7bed7739d78",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C157/vm/manifest.json"
+    },
+    {
+      "case_id": "C158",
+      "project": "CycloneDX/cyclonedx-node-npm",
+      "fixed_commit": "15d3beb5bcd2b0b6eccfdf31192f5103b3f12c0f",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "ee61a4416b45410dae2e5e65a97aebff6cac24f5",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C158/vm/manifest.json"
+    },
+    {
+      "case_id": "C159",
+      "project": "jelmer/dulwich",
+      "fixed_commit": "57efc4aa1581e038915a0fd79365be53b150f4a9",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "95479e64f95b1f54037fd21ad709090831151dba",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C159/vm/manifest.json"
+    },
+    {
+      "case_id": "C160",
+      "project": "lvkv/pam-rs",
+      "fixed_commit": "a479b388a34350249094024cf6ac2341420e5372",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "3d9318b5b812d9142595928deec23e5843a60995",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C160/vm/manifest.json"
+    },
+    {
+      "case_id": "C161",
+      "project": "aws/aws-cdk",
+      "fixed_commit": "9bf4263ea631cae7c0cfff8872ec4fb3a3164cc1",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "c0849ea241c8f8707b26f07239aa1078b196bf1c",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C161/vm/manifest.json"
+    },
+    {
+      "case_id": "C162",
+      "project": "jupyterlab/jupyterlab-desktop",
+      "fixed_commit": "7f8f64ae796efae77d106612c95f0edd6c5dc273",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "f2ddcb07b515fc93c637c35a69a170f886a7f7bc",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C162/vm/manifest.json"
+    },
+    {
+      "case_id": "C163",
+      "project": "OpenIdentityPlatform/OpenAM",
+      "fixed_commit": "5c843cc7d5d89d908a2222bf3693754f94811599",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "7993f6d2121c915a473415302b4c939e34b2842f",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C163/vm/manifest.json"
+    },
+    {
+      "case_id": "C164",
+      "project": "rustls/rustls-ffi",
+      "fixed_commit": "8749768d6ecebfd8ea0aed5b0f38769922699938",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "420824dff105d8a8c71fda3b87d3b915f7b2d1bb",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C164/vm/manifest.json"
+    },
+    {
+      "case_id": "C165",
+      "project": "Legcord/Legcord",
+      "fixed_commit": "cf1fa119b5701f185d066eaf3bd677044a9a1d35",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "fd5599532a329a59a5c783a3d289154d83b90ec4",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C165/vm/manifest.json"
+    },
+    {
+      "case_id": "C166",
+      "project": "tauri-apps/tauri",
+      "fixed_commit": "1b26769f92b54b158777a35a7f548f870f4e7901",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "3057eda067b87761644209adeec077f232585c5d",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C166/vm/manifest.json"
     }
   ]
 }

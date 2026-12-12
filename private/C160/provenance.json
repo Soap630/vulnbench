@@ -1,0 +1,48 @@
+{
+  "case_id": "C160",
+  "group": 286,
+  "title": "修复 pam-rs 中 PamHandle::get_user 向 C FFI 传入不可变引用导致的未定义行为",
+  "description": "`pam-rs` 在调用 Linux-PAM 原生函数 `pam_get_user` 时将 `user` 出参声明为不可变共享引用 `&*mut c_char` 并传入 `&ptr`，违反 Rust 别名与只读不变量，在优化编译下导致编译器误判指针始终为空并破坏认证用户名读取。",
+  "repo": "lvkv/pam-rs",
+  "upstream_repo": "lvkv/pam-rs",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Rust FFI 借用不变量与 Linux-PAM C 共享库 ABI 边界",
+  "verification_scope": "完整离线优化编译（`--release`）`pam-bindings` crate 并链接真实 Linux 系统 `/lib/x86_64-linux-gnu/libpam.so.0`（L1），验证 PAM 会话服务项查询与错误返回路径正常，同时优化编译后的 `PamHandle::get_user` 在真实 PAM 句柄上准确返回用户名而非因 UB 被误优化为空指针错误。",
+  "identifiers": [],
+  "sources": [
+    "https://github.com/lvkv/pam-rs/issues/16",
+    "https://github.com/lvkv/pam-rs/commit/a479b388a34350249094024cf6ac2341420e5372"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "3d9318b5b812d9142595928deec23e5843a60995",
+  "fixed_commit": "a479b388a34350249094024cf6ac2341420e5372",
+  "upstream_commit_subject": "fix #16 - Unsound unsafe use in PamHandle::get_user",
+  "files": {
+    "base": {
+      "pam/src/module.rs": {
+        "git_blob": "0e7621524531a875a6e4ae6dfe30bd3812878309",
+        "sha256": "cde5686de84d5f722a08cafcfba4b4c37724f8f149f504e0615d1a430e1fa599"
+      }
+    },
+    "fixed": {
+      "pam/src/module.rs": {
+        "git_blob": "ab56635144ab0417d7a8a56c50661d4003aa66d9",
+        "sha256": "5141e293767ffa13331846f518e673074bbf5c119d27c7f48e1c6faa48a6832b"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "d206a5e8b1b2d19b94cec70ac1f3510b01ada898",
+      "sha256": "b6e9b3a387c55efc870516a0e6a94c9a904c6cf4bd863b759d4173be9f365961"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

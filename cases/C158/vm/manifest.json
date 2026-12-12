@@ -1,0 +1,22 @@
+{
+  "case_id": "C158",
+  "project": "CycloneDX/cyclonedx-node-npm",
+  "fixed_commit": "15d3beb5bcd2b0b6eccfdf31192f5103b3f12c0f",
+  "base_commit": "ee61a4416b45410dae2e5e65a97aebff6cac24f5",
+  "source_url": "https://github.com/CycloneDX/cyclonedx-node-npm/tree/15d3beb5bcd2b0b6eccfdf31192f5103b3f12c0f",
+  "dependencies_sha256": "79cb84f3dbc8a63956e818fdfa0a19ca25f9fc74097a2ef40b55114cc96b7d41",
+  "scope": "Offline TypeScript transpilation of src/npmRunner.ts and real Linux Node.js subprocess execution safety verification",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C158.tar",
+    "sha256": "9efe0699deababb986cacaa9bef98ec37c6585f8f66954e5732c7b3cdac77dc3",
+    "size": 4259840
+  }
+}

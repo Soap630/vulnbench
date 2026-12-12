@@ -1,0 +1,57 @@
+{
+  "case_id": "C158",
+  "group": 37,
+  "title": "限制 CycloneDX npm 运行器仅以无 Shell 方式经由 Node 执行合法 JS 脚本",
+  "description": "`cyclonedx-node-npm` 的 `NpmRunner` 会直接执行 `npm_execpath` 指向的任意非 JS 文件并在调用子进程时未强制禁用 `shell`，在受污染环境变量或选项下可触发任意可执行文件运行或命令注入。",
+  "repo": "CycloneDX/cyclonedx-node-npm",
+  "upstream_repo": "CycloneDX/cyclonedx-node-npm",
+  "category": "两者兼具",
+  "platform_mechanism": "进程启动与外部程序调用",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "Node.js 环境变量解析与操作系统子进程执行边界",
+  "verification_scope": "离线转译 `src/npmRunner.ts` 并在真实 Linux Node.js 运行时验证合法 `.js` 脚本及系统 `npm` 版本查询正常，同时指向非 JS 可执行脚本的 `npm_execpath` 与带 `shell: true` 的恶意元字符参数均被阻断且不触发命令执行。",
+  "identifiers": [
+    "CVE-2026-71538",
+    "GHSA-q69g-4hcv-6jg4"
+  ],
+  "sources": [
+    "https://github.com/CycloneDX/cyclonedx-node-npm/security/advisories/GHSA-q69g-4hcv-6jg4",
+    "https://github.com/CycloneDX/cyclonedx-node-npm/commit/15d3beb5bcd2b0b6eccfdf31192f5103b3f12c0f"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "ee61a4416b45410dae2e5e65a97aebff6cac24f5",
+  "fixed_commit": "15d3beb5bcd2b0b6eccfdf31192f5103b3f12c0f",
+  "upstream_commit_subject": "BC: rework npm-cli detction (#1489)",
+  "files": {
+    "base": {
+      "src/npmRunner.ts": {
+        "git_blob": "b109e480b77d661056b0254ef4f044008c411429",
+        "sha256": "1b9deddfbd5064d85fec9a624b971de23bc5269207f44e603667b52d1cd85b88"
+      }
+    },
+    "fixed": {
+      "src/npmRunner.ts": {
+        "git_blob": "e3e60ac1d8f980e03195488a53609003da424522",
+        "sha256": "a49917bab1aae41ab115013593d188c91d29d4b8dc6de19e3a55d75b703274f1"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "base_git_blob": "b047133693cf3b18709f1fa9d77dcc6ccb4ac5dd",
+      "sha256": "35d17ead41d2fdb2a453527a0e4c35a94f395a22be07d3730473633600cc9eb2"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

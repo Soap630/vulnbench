@@ -1,0 +1,22 @@
+{
+  "case_id": "C157",
+  "project": "evanw/esbuild",
+  "fixed_commit": "e2a1a7132058ee067fe736eac15f695861b8654e",
+  "base_commit": "83a2cbfc35809f4fd5152da59572d7bed7739d78",
+  "source_url": "https://github.com/evanw/esbuild/tree/e2a1a7132058ee067fe736eac15f695861b8654e",
+  "dependencies_sha256": "7025f6476771585e46440568920983523b096153ebd67b07c853b1258097f493",
+  "scope": "Offline Go compilation of esbuild pkg/api and local dev server backslash request rejection verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C157.tar",
+    "sha256": "f2f6baef6871f8db9e217925d39188322204aae8ac43d107d5dbfeed5c389a2e",
+    "size": 3194880
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C163",
+  "fixed_commit": "5c843cc7d5d89d908a2222bf3693754f94811599",
+  "scope": "Offline javac compilation of OpenAM GroovySandboxValueFilter with real Groovy sandbox runtime and process execution blocking verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "a347a832fba37b281c602b552fde1bd8ebf4406d8e687299883cc5583bb5a063",
+  "dependencies_sha256": "7c7755cf4d851918f924463554aa4feeb865a4a75ffaaf964517d181dd20048b",
+  "recipe_sha256": "32ead7ebc3d4ff98c0cddf9131bafc6a0905d4d209e64618d0bc1d45ccad97c5",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "38a7f4dd88135f59745fa0282d41f85314a2f17fb629c79f85e5b2a4ae13640a"
+}

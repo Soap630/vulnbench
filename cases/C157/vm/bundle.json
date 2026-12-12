@@ -1,0 +1,7 @@
+{
+  "case_id": "C157",
+  "fixed_commit": "e2a1a7132058ee067fe736eac15f695861b8654e",
+  "files": {
+    "gomodcache.tar.gz": "0b186db082d06dffbb22b664acd64568c9067f29096e18c10b1ef83f41d74201"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C164",
+  "project": "rustls/rustls-ffi",
+  "fixed_commit": "8749768d6ecebfd8ea0aed5b0f38769922699938",
+  "base_commit": "420824dff105d8a8c71fda3b87d3b915f7b2d1bb",
+  "source_url": "https://github.com/rustls/rustls-ffi/tree/8749768d6ecebfd8ea0aed5b0f38769922699938",
+  "dependencies_sha256": "96da24a6a12151f97e7831de0757c36af3a9fb847cca3ec7bba008812384d64c",
+  "scope": "Offline Rust 1.100 Cargo compilation of rustls-ffi C static library and C-caller server_name UAF verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C164.tar",
+    "sha256": "efbaf479e8be287493c288ea0aaab78e5708dbc3053e2e105953bc1b1a018a5b",
+    "size": 50227200
+  }
+}

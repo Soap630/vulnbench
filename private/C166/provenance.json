@@ -1,0 +1,63 @@
+{
+  "case_id": "C166",
+  "group": 353,
+  "title": "在未配置 AppManifest 时仍对远程来源的 Tauri 自定义 IPC 命令强制执行 ACL 校验",
+  "description": "Tauri v2 在分派自定义应用 IPC 命令时仅当存在插件命令或显式定义了 `AppManifest` ACL 才检查权限，导致未配置 `AppManifest` 的应用在 WebView 加载远程页面时放行远程来源直接调用本地自定义 IPC 命令。",
+  "repo": "tauri-apps/tauri",
+  "upstream_repo": "tauri-apps/tauri",
+  "category": "两者兼具",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "通信与网页原生桥",
+  "platform": "Linux",
+  "interaction": "远程网页 WebView 来源与 Tauri Rust IPC 权限边界",
+  "verification_scope": "离线编译 `tauri` v2 Crate（L2）并在真实 Rust 单元测试中构造无 `AppManifest` 的模拟应用与 WebView，验证本地应用来源正常调用自定义 IPC 命令，同时来自 `https://evil.example` 等远程 URL 的自定义命令请求被 ACL 拦截拒绝。",
+  "identifiers": [
+    "CVE-2026-42184",
+    "GHSA-7gmj-67g7-phm9"
+  ],
+  "sources": [
+    "https://github.com/tauri-apps/tauri/security/advisories/GHSA-7gmj-67g7-phm9",
+    "https://github.com/tauri-apps/tauri/commit/1b26769f92b54b158777a35a7f548f870f4e7901"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "3057eda067b87761644209adeec077f232585c5d",
+  "fixed_commit": "1b26769f92b54b158777a35a7f548f870f4e7901",
+  "upstream_commit_subject": "fix(tauri): enforce ACL for remote origins even without AppManifest (#15266)",
+  "files": {
+    "base": {
+      "crates/tauri/src/webview/mod.rs": {
+        "git_blob": "c30b8f040563a569fc8145a5e3fddeb6cea97f61",
+        "sha256": "69bb387378e6a43e4660d2ded3083a9c9fd99eea93d68b7797bf0350583e5dda"
+      }
+    },
+    "fixed": {
+      "crates/tauri/src/webview/mod.rs": {
+        "git_blob": "f4396d90a269d5959e28c269317cc0c637e94a74",
+        "sha256": "a77947d1f3cc9469f94d15bd2c8cd518febf7cb76eb3cb7f3f5a4410aaf0fd14"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.spdx",
+    "LICENSE_APACHE-2.0",
+    "LICENSE_MIT"
+  ],
+  "license_sources": {
+    "LICENSE.spdx": {
+      "path": "LICENSE.spdx",
+      "base_git_blob": "4080281f12fc44a831babb7bb4f531aeb070078b",
+      "sha256": "5e834fe9788c524210deda859c46a550ffa5aa0cba9ea0572f0d81120e97c008"
+    },
+    "LICENSE_APACHE-2.0": {
+      "path": "LICENSE_APACHE-2.0",
+      "base_git_blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "LICENSE_MIT": {
+      "path": "LICENSE_MIT",
+      "base_git_blob": "b08530d59433b3060f4fad8751ac2610c0b0aff3",
+      "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

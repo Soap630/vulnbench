@@ -1,0 +1,19 @@
+{
+  "case_id": "C159",
+  "fixed_commit": "57efc4aa1581e038915a0fd79365be53b150f4a9",
+  "scope": "Offline Python compilation of dulwich worktree/index modules and real Linux NTFS path validation / default protectNTFS verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "6093f82ebcb9761480d7186998cef577262f9803d2b43dc4eba2ab6c8fd50905",
+  "dependencies_sha256": "50874e2b287e504f0f443f6e80ac16d33410c39ce63eb73d8222340d37345415",
+  "recipe_sha256": "4d29e2d69a474420bea51f7fe4fc9d84d10848888655e39874a1455164de2e75",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "ea5a0ddd1df0b09742ed80b36ab0e5675d7f92d5a4e9f034f5c4896f65267966"
+}

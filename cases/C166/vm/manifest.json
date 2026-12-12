@@ -1,0 +1,22 @@
+{
+  "case_id": "C166",
+  "project": "tauri-apps/tauri",
+  "fixed_commit": "1b26769f92b54b158777a35a7f548f870f4e7901",
+  "base_commit": "3057eda067b87761644209adeec077f232585c5d",
+  "source_url": "https://github.com/tauri-apps/tauri/tree/1b26769f92b54b158777a35a7f548f870f4e7901",
+  "dependencies_sha256": "3ef4a130e86d920b9e94ade3f185a6df2044ba9a8774a9e147633f03a5904654",
+  "scope": "Offline Rust 1.100 Cargo compilation of tauri v2 and remote-origin custom command ACL enforcement verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C166.tar",
+    "sha256": "d3f2823c574d54cf273ebe2af98e198b7bb447c94e0a143183ed4a80d79f2a49",
+    "size": 160839680
+  }
+}

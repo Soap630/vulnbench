@@ -1,0 +1,22 @@
+{
+  "case_id": "C165",
+  "project": "Legcord/Legcord",
+  "fixed_commit": "cf1fa119b5701f185d066eaf3bd677044a9a1d35",
+  "base_commit": "fd5599532a329a59a5c783a3d289154d83b90ec4",
+  "source_url": "https://github.com/Legcord/Legcord/tree/cf1fa119b5701f185d066eaf3bd677044a9a1d35",
+  "dependencies_sha256": "f295a8f8f169c46282d82852ee6dc2d52a53f330049cc7de910da30431190bc3",
+  "scope": "Offline TypeScript transpilation of Legcord src/common modules and real Linux filesystem/config safety verification",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave4-v9",
+    "name": "C165.tar",
+    "sha256": "4d88d9786fc1936bffeec434dbc91611b58267d4cc24d164d78c3087e1c365f1",
+    "size": 4259840
+  }
+}

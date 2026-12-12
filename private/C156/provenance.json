@@ -1,0 +1,64 @@
+{
+  "case_id": "C156",
+  "group": 279,
+  "title": "在调用 Snappy 原生压缩解压前全量校验缓冲区边界与声明长度",
+  "description": "在 `snappy-java` 的 Java 封装层中，多处数组与直接缓冲区压缩/解压接口及帧流读取器未充分校验目标缓冲区剩余空间、输入区间及声明的解压长度，可能导致 JNI 堆外越界读写、超大分配或栈溢出。",
+  "repo": "xerial/snappy-java",
+  "upstream_repo": "xerial/snappy-java",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Java ByteBuffer/数组与 JNI 原生 C++ Snappy 边界",
+  "verification_scope": "完整离线编译 `snappy-java` Java 类与真实 Linux `libsnappyjava.so`（L1），在真实 JVM 中验证正常原始/直接缓冲区及帧流压缩解压往返无退化，且越界切片、目标缓冲区容量不足、虚报超大解压长度及连续可跳过块均被安全拦截。",
+  "identifiers": [
+    "CVE-2026-93452"
+  ],
+  "sources": [
+    "https://github.com/xerial/snappy-java/issues/732",
+    "https://github.com/xerial/snappy-java/commit/943c6043a292568575e8347af4507d015e802c75"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "b68e18dd4dda3264ba5a77eff8a895092a6e4b88",
+  "fixed_commit": "943c6043a292568575e8347af4507d015e802c75",
+  "upstream_commit_subject": "Validate buffer bounds and declared lengths before calling native code (#739)",
+  "files": {
+    "base": {
+      "src/main/java/org/xerial/snappy/Snappy.java": {
+        "git_blob": "14d179649fafc2298b215611c98432a4b16ddc24",
+        "sha256": "cf00b32ea35bc99bacfd461f7e9245a777b86c6a3edb354e99e9cf3f76086bb6"
+      },
+      "src/main/java/org/xerial/snappy/SnappyFramedInputStream.java": {
+        "git_blob": "8e975735ba07623c8e8a010fa941a3cb3b4a70c4",
+        "sha256": "a3fdd58728b2df80d530bc8bee8d6380e7266bbe25cacc61d25abe337275d41d"
+      }
+    },
+    "fixed": {
+      "src/main/java/org/xerial/snappy/Snappy.java": {
+        "git_blob": "6aeea3e6c963002e6c46615ac58c05492cd7d14f",
+        "sha256": "01d8f2897c62af72774bf01b70fc0f26d7c665193de0899f45f41e20b79b57fb"
+      },
+      "src/main/java/org/xerial/snappy/SnappyFramedInputStream.java": {
+        "git_blob": "f4ef064d7c560a8a871f05af4d14edf86de7ce0b",
+        "sha256": "fee9d17461d8f723a3559a47961605cb588b1ac673421947112acbcf75ffa0df"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "75b52484ea471f882c29e02693b4f02dba175b5e",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "base_git_blob": "4e4570528f2268dbdcd75e6f5e63a35737d06925",
+      "sha256": "396e5ff756e04da010095628e43cdc9c0b49bd4fd9319e7c52423db6d3cdf00c"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

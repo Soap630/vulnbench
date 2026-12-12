@@ -35,15 +35,15 @@ def make_tar_gz(path, files):
             archive.addfile(info, io.BytesIO(raw))
 
 
-EXPECTED_LINUX_VERIFIERS = list(vm_eval.PUBLISHED_TIER1_LINUX_100)
+EXPECTED_LINUX_VERIFIERS = list(vm_eval.PUBLISHED_TIER1_LINUX_112)
 
 
 class AuditAndMetadataTests(unittest.TestCase):
     def test_audit_covers_all_benchmark_cases_without_errors(self):
         report = audit_vm_builds.audit(ROOT)
-        self.assertEqual(report["total_benchmark_cases"], 100)
-        self.assertEqual(report["snapshot_case_count"], 100)
-        self.assertEqual(report["released_build_count"], 100)
+        self.assertEqual(report["total_benchmark_cases"], 112)
+        self.assertEqual(report["snapshot_case_count"], 112)
+        self.assertEqual(report["released_build_count"], 112)
         self.assertEqual(report["linux_mismatched_released_count"], 0)
         self.assertEqual(report["errors"], [])
         self.assertEqual(
@@ -699,19 +699,28 @@ class DockerWorkspaceAndSuiteTests(unittest.TestCase):
         self.assertTrue(set(cases_l1_40).isdisjoint(set(cases_l2_60)))
         self.assertEqual(set(cases_l1_40) | set(cases_l2_60), set(cases_100))
         self.assertTrue(set(cases_84).issubset(set(cases_100)))
+        cases_l1_44 = run_vm_suite.resolve_case_list("l1-44", None)
+        cases_l2_68 = run_vm_suite.resolve_case_list("l2-68", None)
+        cases_112 = run_vm_suite.resolve_case_list("tier1-linux-112", None)
+        self.assertEqual(len(cases_l1_44), 44)
+        self.assertEqual(len(cases_l2_68), 68)
+        self.assertEqual(len(cases_112), 112)
+        self.assertTrue(set(cases_l1_44).isdisjoint(set(cases_l2_68)))
+        self.assertEqual(set(cases_l1_44) | set(cases_l2_68), set(cases_112))
+        self.assertTrue(set(cases_100).issubset(set(cases_112)))
         self.assertIn("C064", fetch_base_source.SUBMODULE_REQUIRED_CASES)
         self.assertTrue((ROOT / "vm" / "build" / "cargo_pkg.sh").is_file())
 
         assets = json.loads((ROOT / "vm" / "build" / "release.json").read_text(encoding="utf-8"))
         recipes = json.loads((ROOT / "vm" / "build" / "recipes.json").read_text(encoding="utf-8"))
-        for cid in cases_100:
+        for cid in cases_112:
             manifest = json.loads((ROOT / "cases" / cid / "vm" / "manifest.json").read_text(encoding="utf-8"))
             bundle_sha = hashlib.sha256((ROOT / "cases" / cid / "vm" / "bundle.json").read_bytes()).hexdigest()
             asset = manifest.get("dual_release_asset") or manifest.get("release_asset")
             self.assertTrue(asset, f"{cid} missing release_asset")
             rel = fetch_vm_build.resolve_release(assets, asset.get("tag"))
             self.assertTrue(rel.get("asset_commit"), f"{cid} unresolved release tag")
-            expected_fid = "L1_full_project" if cid in cases_l1_40 else "L2_subsystem_compile"
+            expected_fid = "L1_full_project" if cid in cases_l1_44 else "L2_subsystem_compile"
             self.assertEqual(manifest.get("vm_fidelity"), expected_fid, f"{cid} fidelity mismatch")
             if not manifest.get("dual_release_asset"):
                 self.assertEqual(manifest.get("dependencies_sha256"), bundle_sha, f"{cid} bundle sha mismatch")

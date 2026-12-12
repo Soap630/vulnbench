@@ -1,0 +1,652 @@
+diff --git a/src/@types/settings.d.ts b/src/@types/settings.d.ts
+index 557ff046..7c18ae94 100644
+--- a/src/@types/settings.d.ts
++++ b/src/@types/settings.d.ts
+@@ -82,6 +82,11 @@ export interface Settings {
+     quickCss: boolean;
+     autoScroll: boolean;
+     additionalArguments: string;
++    /**
++     * When true, skip denylisting dangerous Chromium switches in additionalArguments.
++     * settings.json only — not exposed in the settings UI or writable via renderer IPC.
++     */
++    disableDangerousSwitchBlocking: boolean;
+     /** How Legcord resolves HTTP(S) proxies (Chromium + main-process fetch). */
+     proxyMode: ProxyMode;
+     /** Fixed proxy rules, e.g. `http://127.0.0.1:8080` or `socks5://host:1080`. */
+diff --git a/src/common/backup.ts b/src/common/backup.ts
+index 5880ef8b..74697ab8 100644
+--- a/src/common/backup.ts
++++ b/src/common/backup.ts
+@@ -4,6 +4,7 @@ import AdmZip from "adm-zip";
+ import { app } from "electron";
+ import type { Settings } from "../@types/settings.js";
+ import { setConfigBulk } from "./config.js";
++import { resolvePathUnderBaseDir } from "./sanitization.js";
+ 
+ export const LEGCORD_BACKUP_VERSION = 1;
+ export const MANIFEST_ENTRY = "manifest.json";
+@@ -137,20 +138,6 @@ function writeFileEnsuringDirs(filePath: string, data: Buffer): void {
+     writeFileSync(filePath, data);
+ }
+ 
+-/**
+- * Resolve a path relative to baseDir, rejecting traversal outside baseDir (zip slip).
+- * `relativePath` uses forward slashes as stored in the archive.
+- */
+-function resolvePathUnderBaseDir(baseDir: string, relativePath: string): string | null {
+-    const base = path.resolve(baseDir);
+-    const resolved = path.resolve(base, relativePath);
+-    const rel = path.relative(base, resolved);
+-    if (rel.startsWith("..") || path.isAbsolute(rel)) {
+-        return null;
+-    }
+-    return resolved;
+-}
+-
+ /** Apply extracted zip entries to disk. Returns client mod blob for the renderer. */
+ export function applyBackupFromMap(
+     map: Map<string, Buffer>,
+diff --git a/src/common/config.ts b/src/common/config.ts
+index 5bac3cc7..e98ca648 100644
+--- a/src/common/config.ts
++++ b/src/common/config.ts
+@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
+ import { app, dialog } from "electron";
+ import type { Settings } from "../@types/settings.js";
+ import { getLang } from "./lang.js";
++import { sanitizeAdditionalArguments } from "./sanitization.js";
+ import { getWindowStateLocation } from "./windowState.js";
+ export let firstRun: boolean;
+ 
+@@ -70,6 +71,7 @@ const defaults: Settings = {
+     noBundleUpdates: [],
+     automaticUpdates: false,
+     additionalArguments: "",
++    disableDangerousSwitchBlocking: false,
+     proxyMode: "system",
+     proxyRules: "",
+     proxyBypassRules: "<local>",
+@@ -85,6 +87,21 @@ const defaults: Settings = {
+     pluginStates: {},
+ };
+ 
++/** Known Settings keys (from defaults). Used to reject arbitrary IPC config writes. */
++export const SETTINGS_KEYS = new Set<string>(Object.keys(defaults));
++
++/** Keys that exist in Settings but must not be writable from renderer IPC. */
++const IPC_BLOCKED_SETTINGS_KEYS = new Set<keyof Settings>(["disableDangerousSwitchBlocking"]);
++
++export function isValidSettingsKey(key: unknown): key is keyof Settings {
++    return typeof key === "string" && SETTINGS_KEYS.has(key);
++}
++
++/** True when renderer IPC is allowed to write this settings key. */
++export function isIpcWritableSettingsKey(key: unknown): key is keyof Settings {
++    return isValidSettingsKey(key) && !IPC_BLOCKED_SETTINGS_KEYS.has(key);
++}
++
+ const safeMode: Settings = {
+     ...defaults,
+     mods: [],
+@@ -95,6 +112,7 @@ const safeMode: Settings = {
+     disableHttpCache: true,
+     vaapi: false,
+     additionalArguments: "",
++    disableDangerousSwitchBlocking: false,
+     extendedPluginAbilities: false,
+     showExperimentalPluginMenu: false,
+     quickCss: false,
+@@ -149,15 +167,31 @@ function migrateStartMinimized(settingsObject: Record<string, unknown>): boolean
+     }
+     return false;
+ }
++function sanitizeSettingsValue<K extends keyof Settings>(key: K, value: Settings[K]): Settings[K] {
++    if (key === "additionalArguments" && typeof value === "string") {
++        if (ensureConfigCache().disableDangerousSwitchBlocking) return value;
++        return sanitizeAdditionalArguments(value) as Settings[K];
++    }
++    return value;
++}
++
+ export function setConfig<K extends keyof Settings>(object: K, toSet: Settings[K]): void {
+     const parsed = ensureConfigCache();
+-    parsed[object] = toSet;
++    parsed[object] = sanitizeSettingsValue(object, toSet);
+     const toSave = JSON.stringify(parsed, null, 4);
+     writeFileSync(getConfigLocation(), toSave, "utf-8");
+ }
+ export function setConfigBulk(object: Settings): void {
+     const existingData = configCache ?? ({} as Settings);
+-    const mergedData = { ...existingData, ...object };
++    const sanitizedEntries = Object.fromEntries(
++        Object.entries(object)
++            .filter(([key]) => isValidSettingsKey(key))
++            .map(([key, value]) => [
++                key,
++                sanitizeSettingsValue(key as keyof Settings, value as Settings[keyof Settings]),
++            ]),
++    ) as Partial<Settings>;
++    const mergedData = { ...existingData, ...sanitizedEntries };
+     configCache = mergedData as Settings;
+     const toSave = JSON.stringify(mergedData, null, 4);
+     writeFileSync(getConfigLocation(), toSave, "utf-8");
+diff --git a/src/common/dom.ts b/src/common/dom.ts
+index 880cb872..bb1bdaed 100644
+--- a/src/common/dom.ts
++++ b/src/common/dom.ts
+@@ -13,12 +13,25 @@ export function addStyle(styleUrl: string): void {
+     document.head.append(style);
+ }
+ 
++function themeDomId(id: string): string {
++    return `legcord-theme-${id.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
++}
++
+ export function addTheme(id: string, styleString: string): void {
+-    if (document.getElementById(id)) return;
+-    const style = document.createElement("style");
+-    style.textContent = styleString;
+-    style.id = id;
+-    document.head.append(style);
++    const domId = themeDomId(id);
++    let style = document.getElementById(domId) as HTMLStyleElement | null;
++    if (!style) {
++        style = document.createElement("style");
++        style.id = domId;
++        document.head.append(style);
++    }
++    if (style.textContent !== styleString) {
++        style.textContent = styleString;
++    }
++}
++
++export function removeTheme(id: string): void {
++    document.getElementById(themeDomId(id))?.remove();
+ }
+ 
+ export function addScript(scriptString: string): void {
+diff --git a/src/common/sanitization.ts b/src/common/sanitization.ts
+index a5c69a1f..6f4ebee7 100644
+--- a/src/common/sanitization.ts
++++ b/src/common/sanitization.ts
+@@ -1,3 +1,68 @@
++import path from "node:path";
++
++/**
++ * Resolve a path relative to baseDir, rejecting traversal outside baseDir.
++ * Returns null when `relativePath` escapes `baseDir` (or resolves to baseDir itself
++ * when `allowBase` is false).
++ */
++export function resolvePathUnderBaseDir(
++    baseDir: string,
++    relativePath: string,
++    options: { allowBase?: boolean } = {},
++): string | null {
++    if (typeof relativePath !== "string" || relativePath.includes("\0")) return null;
++    const base = path.resolve(baseDir);
++    const resolved = path.resolve(base, relativePath);
++    const rel = path.relative(base, resolved);
++    if (rel.startsWith("..") || path.isAbsolute(rel)) return null;
++    if (!options.allowBase && (rel === "" || rel === ".")) return null;
++    return resolved;
++}
++
++/** Chromium/Electron switches that must not be injectable via additionalArguments. */
++export const DANGEROUS_CHROMIUM_SWITCHES = new Set([
++    "proxy-server",
++    "proxy-pac-url",
++    "proxy-auto-detect",
++    "proxy-bypass-list",
++    "ignore-certificate-errors",
++    "ignore-certificate-errors-spki-list",
++    "ignore-urlfetcher-cert-requests",
++    "allow-insecure-localhost",
++    "disable-web-security",
++    "host-rules",
++    "host-resolver-rules",
++    "user-data-dir",
++    "data-path",
++    "disk-cache-dir",
++    "load-extension",
++    "disable-extensions-except",
++    "remote-debugging-port",
++    "remote-debugging-pipe",
++    "inspect",
++    "inspect-brk",
++    "js-flags",
++    "renderer-cmd-prefix",
++    "utility-cmd-prefix",
++    "gpu-launcher",
++    "no-sandbox",
++    "disable-setuid-sandbox",
++]);
++
++/** Strip dangerous Chromium switches from a space-separated additionalArguments string. */
++export function sanitizeAdditionalArguments(raw: string): string {
++    if (typeof raw !== "string" || raw.length === 0) return "";
++    return raw
++        .split(/\s+/)
++        .filter((arg) => {
++            if (!arg.startsWith("--")) return false;
++            const key = arg.slice(2).split("=")[0]?.toLowerCase();
++            if (!key) return false;
++            return !DANGEROUS_CHROMIUM_SWITCHES.has(key);
++        })
++        .join(" ");
++}
++
+ /** True when hostname is exactly `domain` or a subdomain of it (case-insensitive). */
+ export function hostnameMatches(hostname: string, domain: string): boolean {
+     const host = hostname.toLowerCase();
+diff --git a/src/common/themes.ts b/src/common/themes.ts
+index 5d01caec..ef4dc731 100644
+--- a/src/common/themes.ts
++++ b/src/common/themes.ts
+@@ -4,6 +4,7 @@ import { app, type BrowserWindow } from "electron";
+ import type { ThemeManifest } from "../@types/themeManifest.js";
+ import { mainWindows } from "../discord/window.js";
+ import { getConfig } from "./config.js";
++import { resolvePathUnderBaseDir } from "./sanitization.js";
+ 
+ const themeManifestCache = new Map<string, { manifest: ThemeManifest; mtime: number }>();
+ const themeCssCache = new Map<string, string>();
+@@ -17,6 +18,20 @@ void app.whenReady().then(() => {
+     themesFolder = path.join(userDataPath, "/themes/");
+ });
+ 
++/** Resolve a theme directory under themesFolder; null if id escapes the themes dir. */
++export function resolveThemeDir(themeId: string): string | null {
++    if (typeof themeId !== "string" || themeId.length === 0 || themeId.length > 255) return null;
++    return resolvePathUnderBaseDir(themesFolder, themeId);
++}
++
++/** Resolve a file inside a theme directory; null if it escapes the theme dir. */
++export function resolveThemeFile(themeId: string, relativeFile: string): string | null {
++    const themeDir = resolveThemeDir(themeId);
++    if (!themeDir) return null;
++    if (typeof relativeFile !== "string" || relativeFile.length === 0) return null;
++    return resolvePathUnderBaseDir(themeDir, relativeFile);
++}
++
+ function parseBDManifest(content: string) {
+     const metaReg = /@([^ ]*) (.*)/g;
+     if (!content.startsWith("/**")) {
+@@ -92,7 +107,8 @@ function parseBDManifest(content: string) {
+ }
+ // Performance optimization: Get theme manifest with caching
+ function getThemeManifest(themeId: string): ThemeManifest | null {
+-    const themePath = path.join(themesFolder, themeId);
++    const themePath = resolveThemeDir(themeId);
++    if (!themePath) return null;
+     const manifestPath = path.join(themePath, "manifest.json");
+ 
+     if (!fs.existsSync(manifestPath)) {
+@@ -235,15 +251,12 @@ function buildThemeCssCache(): void {
+                 if (!themeFile) continue;
+ 
+                 if (themeFile.enabled === undefined) {
+-                    const disabledPath = `${userDataPath}/disabled.txt`;
+-                    if (fs.existsSync(disabledPath) && fs.readFileSync(disabledPath).toString().includes(file)) {
+-                        themeFile.enabled = false;
+-                    } else {
+-                        themeFile.enabled = true;
+-                    }
++                    themeFile.enabled = false;
+                 }
+-                if (themeFile.enabled) {
+-                    themeCssCache.set(file, fs.readFileSync(`${themePath}/${themeFile.theme}`, "utf-8"));
++                if (themeFile.enabled === true) {
++                    const cssPath = resolveThemeFile(file, themeFile.theme);
++                    if (!cssPath || !fs.existsSync(cssPath)) continue;
++                    themeCssCache.set(file, fs.readFileSync(cssPath, "utf-8"));
+                 }
+             } catch (err) {
+                 console.error(err);
+@@ -260,50 +273,70 @@ export function injectThemesMain(browserWindow: BrowserWindow): void {
+     }
+     buildThemeCssCache();
+     browserWindow.webContents.on("did-finish-load", () => {
++        buildThemeCssCache();
+         if (getConfig("quickCss")) initQuickCss(browserWindow);
+         for (const [id, css] of themeCssCache) {
+-            browserWindow.webContents.send("addTheme", id, css);
++            if (!browserWindow.isDestroyed()) {
++                browserWindow.webContents.send("addTheme", id, css);
++            }
+         }
+     });
+ }
+ 
+ export function uninstallTheme(id: string) {
+-    const themePath = path.join(themesFolder, id);
+-    if (fs.existsSync(themePath)) {
++    const themePath = resolveThemeDir(id);
++    const bdPath = resolveThemeDir(`${id}-BD`);
++    if (themePath && fs.existsSync(themePath)) {
+         fs.rmSync(themePath, { recursive: true });
+         console.log(`Removed ${id} folder`);
+-    } else if (fs.existsSync(path.join(themesFolder, `${id}-BD`))) {
+-        fs.rmSync(path.join(themesFolder, `${id}-BD`), { recursive: true });
++    } else if (bdPath && fs.existsSync(bdPath)) {
++        fs.rmSync(bdPath, { recursive: true });
+         console.log(`Removed ${id} folder`);
+     }
++    for (const win of mainWindows) {
++        if (!win.isDestroyed()) win.webContents.send("removeTheme", id);
++    }
+     themeCssCache.delete(id);
+     themeManifestCache.delete(id);
+     invalidateThemeListCache();
+ }
+ 
+ export function setThemeEnabled(id: string, enabled: boolean) {
++    const themePath = resolveThemeDir(id);
++    if (!themePath) {
++        console.warn(`[Theme Manager] Rejected unsafe theme id: ${id}`);
++        return;
++    }
++
+     let manifest = getThemeManifest(id);
+     if (!manifest) {
+-        manifest = JSON.parse(fs.readFileSync(path.join(themesFolder, id, "/manifest.json"), "utf8")) as ThemeManifest;
++        const manifestPath = path.join(themePath, "manifest.json");
++        if (!fs.existsSync(manifestPath)) return;
++        manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as ThemeManifest;
+     }
+ 
+     if (enabled !== manifest.enabled) {
+-        mainWindows.every((passedWindow) => {
++        for (const passedWindow of mainWindows) {
+             if (enabled) {
+-                const css = fs.readFileSync(path.join(themesFolder, id, manifest.theme), "utf-8");
++                const cssPath = resolveThemeFile(id, manifest.theme);
++                if (!cssPath || !fs.existsSync(cssPath)) continue;
++                const css = fs.readFileSync(cssPath, "utf-8");
+                 themeCssCache.set(id, css);
+-                passedWindow.webContents.send("addTheme", id, css);
++                if (!passedWindow.isDestroyed()) {
++                    passedWindow.webContents.send("addTheme", id, css);
++                }
+                 console.log(`[Theme Manager] Loaded ${manifest.name} made by ${manifest.author}`);
+             } else {
+                 themeCssCache.delete(id);
+-                passedWindow.webContents.send("removeTheme", id);
++                if (!passedWindow.isDestroyed()) {
++                    passedWindow.webContents.send("removeTheme", id);
++                }
+                 console.log(`[Theme Manager] Removing ${manifest.name} made by ${manifest.author}`);
+             }
+-            return true;
+-        });
++        }
+     }
+     manifest.enabled = enabled;
+-    fs.writeFileSync(`${themesFolder}/${id}/manifest.json`, JSON.stringify(manifest));
++    fs.writeFileSync(path.join(themePath, "manifest.json"), JSON.stringify(manifest));
+ 
+     themeManifestCache.delete(id);
+     invalidateThemeListCache();
+@@ -311,7 +344,13 @@ export function setThemeEnabled(id: string, enabled: boolean) {
+ 
+ function installThemeFromCode(code: string, linkOrPath?: string): void {
+     const manifest = parseBDManifest(code);
+-    const themePath = path.join(themesFolder, `${manifest.name?.replace(" ", "-")}-BD`);
++    const rawName = typeof manifest.name === "string" ? manifest.name.replaceAll(" ", "-") : "theme";
++    const dirName = `${rawName}-BD`;
++    const themePath = resolvePathUnderBaseDir(themesFolder, dirName);
++    if (!themePath) {
++        console.warn(`[Theme Manager] Rejected unsafe theme install name: ${manifest.name}`);
++        return;
++    }
+     if (!fs.existsSync(themePath)) {
+         fs.mkdirSync(themePath);
+         console.log(`Created ${manifest.name} folder`);
+@@ -323,18 +362,20 @@ function installThemeFromCode(code: string, linkOrPath?: string): void {
+     else manifest.supportsLegcordTitlebar = false;
+     fs.writeFileSync(path.join(themePath, "manifest.json"), JSON.stringify(manifest));
+     fs.writeFileSync(path.join(themePath, "src.css"), code);
+-    themeCssCache.clear();
+     invalidateThemeListCache();
+ }
+ 
+-export async function installTheme(linkOrPath: string) {
++export async function installTheme(linkOrPath: string, options: { allowLocalPath?: boolean } = {}) {
+     let code = "";
+     let isLinkImport = false;
+     if (linkOrPath.startsWith("https://") || linkOrPath.startsWith("http://")) {
+         code = await (await fetch(linkOrPath)).text();
+         isLinkImport = true;
+-    } else {
++    } else if (options.allowLocalPath) {
+         code = fs.readFileSync(linkOrPath, "utf8");
++    } else {
++        console.warn("[Theme Manager] Rejected non-HTTP theme install from untrusted source");
++        return;
+     }
+     installThemeFromCode(code, isLinkImport ? linkOrPath : undefined);
+ }
+@@ -346,32 +387,31 @@ export function initQuickCss(browserWindow: BrowserWindow) {
+     if (!fs.existsSync(quickCssPath)) {
+         fs.writeFileSync(quickCssPath, "");
+     }
+-    browserWindow.webContents.send("addTheme", "legcord-quick-css", fs.readFileSync(quickCssPath, "utf-8"));
++    if (!browserWindow.isDestroyed()) {
++        browserWindow.webContents.send("addTheme", "legcord-quick-css", fs.readFileSync(quickCssPath, "utf-8"));
++    }
+     console.log("[Theme Manager] Loaded Quick CSS");
+ 
+-    // Performance optimization: Use fs.watch instead of fs.watchFile for better performance
+-    // Clean up existing watcher if any
+     if (quickCssWatcher) {
+         quickCssWatcher.close();
+     }
+ 
+-    // Performance optimization: Debounce file changes to avoid excessive updates
+     let updateTimeout: NodeJS.Timeout | null = null;
+     quickCssWatcher = fs.watch(quickCssPath, (eventType) => {
+         if (eventType === "change") {
+-            // Debounce: wait 300ms before updating to batch rapid changes
+             if (updateTimeout) {
+                 clearTimeout(updateTimeout);
+             }
+             updateTimeout = setTimeout(() => {
+                 try {
+                     console.log("[Theme Manager] Quick CSS updated.");
+-                    browserWindow.webContents.send("removeTheme", "legcord-quick-css");
+-                    browserWindow.webContents.send(
+-                        "addTheme",
+-                        "legcord-quick-css",
+-                        fs.readFileSync(quickCssPath, "utf-8"),
+-                    );
++                    if (!browserWindow.isDestroyed()) {
++                        browserWindow.webContents.send(
++                            "addTheme",
++                            "legcord-quick-css",
++                            fs.readFileSync(quickCssPath, "utf-8"),
++                        );
++                    }
+                 } catch (err) {
+                     console.error("[Theme Manager] Error updating Quick CSS:", err);
+                 }
+@@ -379,7 +419,6 @@ export function initQuickCss(browserWindow: BrowserWindow) {
+         }
+     });
+ 
+-    // Clean up watcher when window is closed
+     browserWindow.on("closed", () => {
+         if (quickCssWatcher) {
+             quickCssWatcher.close();
+@@ -392,10 +431,11 @@ export function initQuickCss(browserWindow: BrowserWindow) {
+ }
+ 
+ export function disableQuickCss(browserWindow: BrowserWindow) {
+-    // Clean up existing watcher if any
+     if (quickCssWatcher) {
+         quickCssWatcher.close();
+         quickCssWatcher = null;
+     }
+-    browserWindow.webContents.send("removeTheme", "legcord-quick-css");
++    if (!browserWindow.isDestroyed()) {
++        browserWindow.webContents.send("removeTheme", "legcord-quick-css");
++    }
+ }
+diff --git a/src/discord/ipc.ts b/src/discord/ipc.ts
+index 74fc1668..817009ab 100644
+--- a/src/discord/ipc.ts
++++ b/src/discord/ipc.ts
+@@ -18,7 +18,14 @@ import {
+     unblacklistGame as blacklistGameRemove,
+     getBlacklist,
+ } from "../common/blacklistGame.js";
+-import { getConfig, getConfigLocation, getEntireConfig, setConfig, setConfigBulk } from "../common/config.js";
++import {
++    getConfig,
++    getConfigLocation,
++    getEntireConfig,
++    isIpcWritableSettingsKey,
++    setConfig,
++    setConfigBulk,
++} from "../common/config.js";
+ import { addDetectable, getDetectables, removeDetectable } from "../common/detectables.js";
+ import { getLang, getLangName, getRawLang, setLang } from "../common/lang.js";
+ import {
+@@ -27,6 +34,8 @@ import {
+     initQuickCss,
+     installTheme,
+     invalidateThemeListCache,
++    resolveThemeDir,
++    resolveThemeFile,
+     setThemeEnabled,
+     startThemeWatcher,
+     uninstallTheme,
+@@ -179,7 +188,7 @@ export function registerIpc(passedWindow: BrowserWindow): void {
+             .then((result) => {
+                 if (result.canceled) return;
+                 for (const file of result.filePaths) {
+-                    installTheme(file);
++                    void installTheme(file, { allowLocalPath: true });
+                 }
+             })
+             .catch((err) => {
+@@ -187,25 +196,35 @@ export function registerIpc(passedWindow: BrowserWindow): void {
+             });
+     });
+     ipcMain.on("setThemeEnabled", (_event, name: string, enabled: boolean) => {
+-        console.log(name, enabled);
+-        setThemeEnabled(name, enabled);
++        if (typeof name !== "string" || !resolveThemeDir(name)) return;
++        setThemeEnabled(name, Boolean(enabled));
+     });
+     ipcMain.on("editTheme", (_event, id: string) => {
+-        const manifest = JSON.parse(readFileSync(`${themesPath}/${id}/manifest.json`, "utf8")) as ThemeManifest;
++        const themeDir = resolveThemeDir(id);
++        if (!themeDir) return;
++        const manifestPath = path.join(themeDir, "manifest.json");
++        if (!existsSync(manifestPath)) return;
++        const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as ThemeManifest;
++        const themeFile = resolveThemeFile(id, manifest.theme);
++        if (!themeFile) return;
+         if (getConfig("useSystemCssEditor")) {
+-            void shell.openPath(`${themesPath}/${id}/${manifest.theme}`);
++            void shell.openPath(themeFile);
+         } else {
+-            openCssEditor(`${themesPath}/${id}/${manifest.theme}`);
++            openCssEditor(themeFile);
+         }
+     });
+     ipcMain.on("openThemeFolder", (_event, id: string) => {
+-        void shell.openPath(path.join(themesPath, id));
++        const themeDir = resolveThemeDir(id);
++        if (!themeDir) return;
++        void shell.openPath(themeDir);
+     });
+     ipcMain.on("uninstallTheme", (_event, id: string) => {
++        if (!resolveThemeDir(id) && !resolveThemeDir(`${id}-BD`)) return;
+         uninstallTheme(id);
+     });
+ 
+     ipcMain.handle("installBDTheme", async (_event, link: string) => {
++        if (typeof link !== "string" || (!link.startsWith("https://") && !link.startsWith("http://"))) return;
+         await installTheme(link);
+     });
+ 
+@@ -294,6 +313,11 @@ export function registerIpc(passedWindow: BrowserWindow): void {
+         event.returnValue = flags;
+     });
+     ipcMain.on("setConfig", (event, key: keyof Settings, value: Settings[keyof Settings]) => {
++        if (!isIpcWritableSettingsKey(key)) {
++            console.warn(`[IPC] Rejected setConfig for key: ${String(key)}`);
++            event.returnValue = undefined;
++            return;
++        }
+         setConfig(key, value);
+         event.returnValue = undefined;
+     });
+@@ -340,8 +364,12 @@ export function registerIpc(passedWindow: BrowserWindow): void {
+         event.returnValue = getConfig(arg);
+     });
+     ipcMain.on("saveSettings", (_event, args: Settings) => {
+-        console.log(args);
+-        setConfigBulk(args);
++        if (!args || typeof args !== "object") return;
++        const writable = Object.fromEntries(
++            Object.entries(args).filter(([key]) => isIpcWritableSettingsKey(key)),
++        ) as Settings;
++        console.log(writable);
++        setConfigBulk(writable);
+     });
+     ipcMain.on("openStorageFolder", () => {
+         shell.showItemInFolder(storagePath);
+diff --git a/src/discord/preload/themes.ts b/src/discord/preload/themes.ts
+index b5c7ad54..501e1199 100644
+--- a/src/discord/preload/themes.ts
++++ b/src/discord/preload/themes.ts
+@@ -1,11 +1,13 @@
+-import { addTheme } from "../../common/dom.js";
++import { addTheme, removeTheme } from "../../common/dom.js";
+ 
+ const { ipcRenderer } = require("electron");
+ 
+ ipcRenderer.on("addTheme", (_event: unknown, name: string, css: string) => {
+-    if (document.getElementById(name)) return;
++    if (typeof name !== "string" || typeof css !== "string") return;
+     addTheme(name, css);
+ });
++
+ ipcRenderer.on("removeTheme", (_event: unknown, name: string) => {
+-    document.getElementById(name)!.remove();
++    if (typeof name !== "string") return;
++    removeTheme(name);
+ });
+diff --git a/src/main.ts b/src/main.ts
+index b3a73016..214971d2 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -20,6 +20,7 @@ import {
+ import { getPreset } from "./common/flags.js";
+ import { setLang } from "./common/lang.js";
+ import { applyProxyCommandLineSwitches, applySessionProxy, configureNodeProxyEnv } from "./common/proxy.js";
++import { DANGEROUS_CHROMIUM_SWITCHES, sanitizeAdditionalArguments } from "./common/sanitization.js";
+ import { revealWindow } from "./common/windowVisibility.js";
+ import { setupGlobalShortcuts, startDbusService } from "./dbus.js";
+ 
+@@ -277,10 +278,17 @@ if (!app.requestSingleInstanceLock() && getConfig("multiInstance") === false) {
+         }
+     }
+     if (getConfig("additionalArguments") !== undefined) {
+-        for (const arg of getConfig("additionalArguments").split(" ")) {
++        const allowDangerous = getConfig("disableDangerousSwitchBlocking") === true;
++        const rawArgs = getConfig("additionalArguments");
++        const argsToApply = allowDangerous ? rawArgs : sanitizeAdditionalArguments(rawArgs);
++        for (const arg of argsToApply.split(" ")) {
+             if (arg.startsWith("--")) {
+                 const [key, ...rest] = arg.substring(2).split("=");
+                 const val = rest.length > 0 ? rest.join("=") : undefined;
++                if (!key || (!allowDangerous && DANGEROUS_CHROMIUM_SWITCHES.has(key.toLowerCase()))) {
++                    console.warn(`[Flags] Blocked dangerous Chromium switch: --${key}`);
++                    continue;
++                }
+                 if (val === undefined) {
+                     app.commandLine.appendSwitch(key);
+                     trackSwitch(key);

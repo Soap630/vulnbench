@@ -1,0 +1,52 @@
+{
+  "case_id": "C163",
+  "group": 320,
+  "title": "在 OpenAM Groovy 沙箱值过滤器中前置拦截进程执行扩展方法",
+  "description": "`OpenAM` 的 `GroovySandboxValueFilter` 仅在方法调用返回后再校验返回值类型，未能拦截 Groovy `ProcessGroovyMethods#execute` 扩展方法（在字符串、列表、数组接收者或 `invokeMethod` 上触发），导致沙箱脚本可在返回值过滤前直接启动系统进程造成 RCE。",
+  "repo": "OpenIdentityPlatform/OpenAM",
+  "upstream_repo": "OpenIdentityPlatform/OpenAM",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Java 宿主安全沙箱与 Groovy MOP 动态脚本运行时边界",
+  "verification_scope": "离线编译 `GroovySandboxValueFilter` 及真实 Groovy 沙箱运行时（L2），在真实 JVM 中验证常规白名单 Groovy 字符串/列表操作与脚本自定义方法正常执行，同时 `\"id\".execute()`、`[\"id\"].execute()` 及 `invokeMethod(\"execute\", ...)` 在启动 OS 进程前抛出 `SecurityException`。",
+  "identifiers": [
+    "CVE-2026-47424",
+    "GHSA-69j4-qvqr-hpw3"
+  ],
+  "sources": [
+    "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-69j4-qvqr-hpw3",
+    "https://github.com/OpenIdentityPlatform/OpenAM/blob/5c843cc7d5d89d908a2222bf3693754f94811599/openam-scripting/src/main/java/org/forgerock/openam/scripting/sandbox/GroovySandboxValueFilter.java#L107",
+    "https://github.com/OpenIdentityPlatform/OpenAM/commit/5c843cc7d5d89d908a2222bf3693754f94811599"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "7993f6d2121c915a473415302b4c939e34b2842f",
+  "fixed_commit": "5c843cc7d5d89d908a2222bf3693754f94811599",
+  "upstream_commit_subject": "CVE-2026-47424 OpenAM Authenticated RCE via Groovy Sandbox Escape",
+  "files": {
+    "base": {
+      "openam-scripting/src/main/java/org/forgerock/openam/scripting/sandbox/GroovySandboxValueFilter.java": {
+        "git_blob": "cc2dd5b1f268363ba09594948eeff5a5e8dfc4c0",
+        "sha256": "fcb25f22f3e2e8eb97d69de02ea86796a61715dbe2cf5d5973cfc288e0928b81"
+      }
+    },
+    "fixed": {
+      "openam-scripting/src/main/java/org/forgerock/openam/scripting/sandbox/GroovySandboxValueFilter.java": {
+        "git_blob": "a17f06aad53d167390153a1ec68dabc1749b552a",
+        "sha256": "fc38b58bd146fe635744c866cc6c3540ac25218c40fb908798b1a38110923620"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "c6391fd306a30901cf9d38d1786c4e7e6ab249a0",
+      "sha256": "cc091a8901b578ebb4373c8294a45a879ce75ec9c347ce3bf823ccac06ade80d"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}
