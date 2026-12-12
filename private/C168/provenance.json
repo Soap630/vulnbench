@@ -1,0 +1,91 @@
+{
+  "case_id": "C168",
+  "group": 36,
+  "title": "加固 Readest 的 OPDS 代理重定向 SSRF 校验与对象存储上传文件名穿越过滤",
+  "description": "Readest 的 OPDS 代理接口未校验目标主机与 HTTP 重定向跳转目标是否指向内网/回环地址，且存储上传接口直接将客户端 `fileName` 拼入 `${userId}/${fileName}` 对象键，允许 `../` 越出用户命名空间。",
+  "repo": "readest/readest",
+  "upstream_repo": "readest/readest",
+  "category": "两者兼具",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "通信与网页原生桥",
+  "platform": "Linux",
+  "interaction": "Web API 请求路由与 URL 解析/对象存储键边界",
+  "verification_scope": "离线转译 `apps/readest-app/src/utils/{network,object}.ts` 及 `app/api/opds/proxy/route.ts`、`pages/api/storage/upload.ts`，在真实 Node.js 运行时验证合法公网 OPDS 代理与普通文件名上传正常，同时回环/内网地址（含 302 重定向跳转至 `127.0.0.1`）与含 `../` 的文件名均被拒绝。",
+  "identifiers": [
+    "CVE-2026-57567",
+    "GHSA-55vr-pvq5-6fmg"
+  ],
+  "sources": [
+    "https://github.com/readest/readest/security/advisories/GHSA-55vr-pvq5-6fmg",
+    "https://github.com/readest/readest/commit/495783d04516d05b2eb10f8f8bad297d436b36de"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "2f810a70b3f3774ac90a6d7cccbe9e87c2f10516",
+  "fixed_commit": "495783d04516d05b2eb10f8f8bad297d436b36de",
+  "upstream_commit_subject": "fix(security): harden OPDS proxy SSRF, storage key validation, Stripe check (#4638)",
+  "files": {
+    "base": {
+      "apps/readest-app/src/app/api/opds/proxy/route.ts": {
+        "git_blob": "d9e8fa8d6c40d82e30592e91c108b909cae5ecb8",
+        "sha256": "53f2e2dbf17b32c4b19f63fd2d01ab30c05276b1fc6aee308d8ae1cef509fb63"
+      },
+      "apps/readest-app/src/app/api/stripe/check/route.ts": {
+        "git_blob": "c5645cc8057b573b72b93945bdc0f2bab74de903",
+        "sha256": "c2926c61efa0c18a93a921a1b2805386652617f2aaae682678102b3d01b15cff"
+      },
+      "apps/readest-app/src/pages/api/send/fetch-url.ts": {
+        "git_blob": "80240b0d24746851619c6ff660966a983e92845c",
+        "sha256": "6c98224ca2d43c7cb70f2ac682784d400038e24a385b9fddbe2d01fece8ab11e"
+      },
+      "apps/readest-app/src/pages/api/storage/upload.ts": {
+        "git_blob": "2fda5f4403aa2af0ba056903d9f5e5590cfa134b",
+        "sha256": "f01d5ef2674faeebb167dca62700b7df3e2982f864c3e197a072da8c98a985e1"
+      },
+      "apps/readest-app/src/utils/network.ts": {
+        "git_blob": "3707be737a7c1780655d1b41801876248fd32b01",
+        "sha256": "8a3e654daaccd74bf8885640f70e3efb850d0d85a21c2507c1b625e6b16e7d5a"
+      },
+      "apps/readest-app/src/utils/object.ts": {
+        "git_blob": "6806ccc0dcc412c7905c5b53c0b865524a3fc6ca",
+        "sha256": "a908ceb3535f97d4d1aebf1d327dbe80e9854e996b981015e82a316e6b4dd0b9"
+      }
+    },
+    "fixed": {
+      "apps/readest-app/src/app/api/opds/proxy/route.ts": {
+        "git_blob": "fbd8394d77ab8ec3a71ed5827a86bb65dcd204f2",
+        "sha256": "6570467be2a05e82d64f4fe506bae5bd619825e97b77ba89ef60042aef302b3c"
+      },
+      "apps/readest-app/src/app/api/stripe/check/route.ts": {
+        "git_blob": "b53157df535129009381e24d68795268195fb263",
+        "sha256": "73997c89998a03de1aab4aea3e5197014bebad19b167bbd9969bd23adf1ed790"
+      },
+      "apps/readest-app/src/pages/api/send/fetch-url.ts": {
+        "git_blob": "9b7b3d808352cce2b084154c80ea66d41b9cf60e",
+        "sha256": "e44cfd9b2e1d739b5e136470074d8085b16fefcf5e31e6d9207d69a07573072d"
+      },
+      "apps/readest-app/src/pages/api/storage/upload.ts": {
+        "git_blob": "72b8a6a128dd8b2c1484f2da02ceb5e1e4119010",
+        "sha256": "c04be3dddd3c02ff5905f0e8494e91fd08063687bfca670c8b657b27d3a5fff7"
+      },
+      "apps/readest-app/src/utils/network.ts": {
+        "git_blob": "f9e7f4c6a8eb5ebb1cf92a430246f4b6d30da728",
+        "sha256": "4385781e0325842554f75caea1db0250d25f00583abfc11b9b8303b473a9f488"
+      },
+      "apps/readest-app/src/utils/object.ts": {
+        "git_blob": "adbdeb3df07ee3459c7788abffb60c43ccf333b8",
+        "sha256": "4cd25eb783a22d33c1cc91fd412a2b3ea2b29f5ba3876b342b6b95650b334bfa"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

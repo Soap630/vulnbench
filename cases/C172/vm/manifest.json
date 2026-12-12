@@ -1,0 +1,22 @@
+{
+  "case_id": "C172",
+  "project": "ArcadeData/arcadedb",
+  "fixed_commit": "8ca396c07e471a0b97fee075eeb956b5e24a23be",
+  "base_commit": "f621b008732d0008bd68590ee47c6e4de208680f",
+  "source_url": "https://github.com/ArcadeData/arcadedb/tree/8ca396c07e471a0b97fee075eeb956b5e24a23be",
+  "dependencies_sha256": "2f76104a17affb059dcee0fe25af08affc5da3175b2dbd9845fe34667cb2e7bb",
+  "scope": "Offline Java compilation of ArcadeDB GraalPolyglotEngine/PolyglotQueryEngine and GraalJS reflection sandbox verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave5-v10",
+    "name": "C172.tar",
+    "sha256": "e9266f5a5346a6a91cffad74b9db1acf50f680fd4cac25e477c0dedb6b65d93d",
+    "size": 32634880
+  }
+}

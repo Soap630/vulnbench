@@ -1,0 +1,22 @@
+{
+  "case_id": "C168",
+  "project": "readest/readest",
+  "fixed_commit": "495783d04516d05b2eb10f8f8bad297d436b36de",
+  "base_commit": "2f810a70b3f3774ac90a6d7cccbe9e87c2f10516",
+  "source_url": "https://github.com/readest/readest/tree/495783d04516d05b2eb10f8f8bad297d436b36de",
+  "dependencies_sha256": "2d4a7366fc83604e3ff5ee1eb0f1942a7ed59d12e017174160479deca7cd8aad",
+  "scope": "Offline TypeScript transpilation of Readest SSRF/storage key guards and real Node.js route verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave5-v10",
+    "name": "C168.tar",
+    "sha256": "0aa842fbef024f0d5b2ccf5cb800d8a737e5a9f48992d4d87bcd816629335a48",
+    "size": 4259840
+  }
+}

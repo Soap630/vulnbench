@@ -560,5 +560,47 @@
     "engine": "cargo_pkg",
     "target": "-p tauri --no-default-features --features test",
     "scope": "Offline Rust 1.100 Cargo compilation of tauri v2 and remote-origin custom command ACL enforcement verification on Debian amd64"
+  },
+  "C167": {
+    "engine": "ts_transpile",
+    "target": "src/main/remoteserverselectdialog/remoteserverselectdialog.ts",
+    "scope": "Offline TypeScript transpilation of JupyterLab Desktop RemoteServerSelectDialog and EJS HTML-escaping verification on Debian amd64"
+  },
+  "C168": {
+    "engine": "ts_transpile",
+    "target": "apps/readest-app/src/utils/network.ts apps/readest-app/src/utils/object.ts apps/readest-app/src/app/api/opds/proxy/route.ts apps/readest-app/src/pages/api/storage/upload.ts",
+    "scope": "Offline TypeScript transpilation of Readest SSRF/storage key guards and real Node.js route verification on Debian amd64"
+  },
+  "C169": {
+    "engine": "node",
+    "target": "subdir:apps/desktop",
+    "scope": "Offline Node.js ESM packaging and real Linux desktop security-boundary verification of EdgeEver on Debian amd64"
+  },
+  "C170": {
+    "engine": "ts_transpile",
+    "target": "packages/app-desktop/bridge.ts packages/app-desktop/utils",
+    "scope": "Offline TypeScript transpilation of Joplin desktop bridge and attachment-open safety guard verification on Debian amd64"
+  },
+  "C171": {
+    "engine": "ts_transpile",
+    "target": "app/src/protyle/render/mermaidRender.ts",
+    "scope": "Offline TypeScript transpilation of SiYuan mermaidRender.ts and SVG sanitization verification on Debian amd64"
+  },
+  "C172": {
+    "engine": "javac_jar",
+    "module": "engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java engine/src/main/java/com/arcadedb/query/polyglot/PolyglotQueryEngine.java",
+    "target": "arcadedb-polyglot",
+    "scope": "Offline Java compilation of ArcadeDB GraalPolyglotEngine/PolyglotQueryEngine and GraalJS reflection sandbox verification on Debian amd64"
+  },
+  "C173": {
+    "engine": "javac_jar",
+    "module": "src/main/java/io/github/hectorvent/floci/config/EmulatorConfig.java src/main/java/io/github/hectorvent/floci/core/common/vtl/VtlUtilFunctions.java src/main/java/io/github/hectorvent/floci/services/apigateway/VtlTemplateEngine.java",
+    "target": "floci-vtl",
+    "scope": "Offline Java compilation of Floci VtlTemplateEngine and Apache Velocity SecureUberspector RCE sandbox verification on Debian amd64"
+  },
+  "C174": {
+    "engine": "cargo_pkg",
+    "target": "-p quiche --features ffi",
+    "scope": "Offline Rust 1.100 compilation of cloudflare/quiche with FFI enabled and C FFI ConnectionIdIter UAF verification on Debian amd64"
   }
 }

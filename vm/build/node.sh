@@ -13,5 +13,8 @@ if test -f /build/npm-cache.tar.gz; then
 fi
 if test "$target" = ts; then npm run build; fi
 if test "$target" = prepare; then npm run prepare; fi
+case "$target" in
+    subdir:*) cd "${target#subdir:}" ;;
+esac
 npm pack --ignore-scripts --pack-destination /build/output
 test -n "$(ls /build/output/*.tgz)"

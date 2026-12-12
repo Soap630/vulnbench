@@ -1,0 +1,19 @@
+{
+  "case_id": "C169",
+  "fixed_commit": "6b5027e8b4becbee0c0de7cd1a3d04af78ca87ca",
+  "scope": "Offline Node.js ESM packaging and real Linux desktop security-boundary verification of EdgeEver on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "af13324b3c4660b78be8bb84c6584064260e232ba299f82d5459de5cd0f42604",
+  "dependencies_sha256": "ddfd30533d942f1cec16397814f55e8a5672a5219bcdda12573a143fc2b0662c",
+  "recipe_sha256": "8220a17bcc4bc840461681ca2c7ecc9b7b27b1a02c73f546a3a97d0721ac4ba5",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "5154bc517f20eaff9c98e081f6b3e849706f25eb3ad2fc91b1ffb3cb2a78a911"
+}

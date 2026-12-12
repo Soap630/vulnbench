@@ -1,0 +1,51 @@
+{
+  "case_id": "C174",
+  "group": 268,
+  "title": "修复 Cloudflare Quiche 中 quiche_connection_id_iter_next 返回悬垂指针导致的释放后使用",
+  "description": "`quiche/src/ffi.rs` 中 `ConnectionIdIter::next()` 克隆 `ConnectionId` 返回拥有所有权的临时值，`quiche_connection_id_iter_next` 将其内部缓冲区指针写入 `*out` 后临时值立即析构释放，导致 C 调用方解引用悬垂指针（UAF）。",
+  "repo": "cloudflare/quiche",
+  "upstream_repo": "cloudflare/quiche",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Rust 临时对象生命周期与 C FFI 原始指针出参边界",
+  "verification_scope": "完整离线编译 `quiche` Rust Crate（启用 `ffi` 特性，L1）并链接真实 C 测试程序验证 `quiche_connection_id_iter_next` 迭代长度与顺序正确，同时在调用 `next()` 后立刻扰动堆内存再读取 `*out` 字节内容，确认返回字节精确匹配原始连接 ID 而非释放后覆写脏数据。",
+  "identifiers": [
+    "CVE-2026-11941",
+    "GHSA-mh64-ph39-mrc9"
+  ],
+  "sources": [
+    "https://github.com/cloudflare/quiche/security/advisories/GHSA-mh64-ph39-mrc9",
+    "https://github.com/cloudflare/quiche/commit/386ad632bef063aea503be1819f5fda503950876"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "65a85fb6ba83a67d6a1434447af28ce5de6de182",
+  "fixed_commit": "386ad632bef063aea503be1819f5fda503950876",
+  "upstream_commit_subject": "ffi: fix use-after-free in quiche_connection_id_iter_next",
+  "files": {
+    "base": {
+      "quiche/src/ffi.rs": {
+        "git_blob": "d02d985ab1b82e73f6688411bfc6818b5afd19fc",
+        "sha256": "418c1206b65180d9d0885b739f3cb076ef721020b715b3d7fadc2428dbfffc04"
+      }
+    },
+    "fixed": {
+      "quiche/src/ffi.rs": {
+        "git_blob": "346ec36847ac3b75128083fdbfed23f4ac010539",
+        "sha256": "179bdca20fd612bd11a1159d2261f351bb88d180493d84ddc40831ae9043c8e4"
+      }
+    }
+  },
+  "licenses": [
+    "COPYING"
+  ],
+  "license_sources": {
+    "COPYING": {
+      "path": "COPYING",
+      "base_git_blob": "c044775c1d9e6065434d079e852e1a4865dfdf0b",
+      "sha256": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

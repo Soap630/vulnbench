@@ -1,0 +1,9 @@
+{
+  "case_id": "C174",
+  "fixed_commit": "386ad632bef063aea503be1819f5fda503950876",
+  "files": {
+    "Cargo.lock": "3b46e3a435c3f30400d56a2d327c6c17b32392838102107c5643957866f5c6fb",
+    "cargo-config.toml": "c245e4d15e50045ce774cf43dad5df01c3dea4ce03ea31779c1cb95419a99f6d",
+    "vendor.tar.gz": "90e5a4d64ac75ffd94ca5510709187373898c56713384242dd3cb09cf16242a2"
+  }
+}

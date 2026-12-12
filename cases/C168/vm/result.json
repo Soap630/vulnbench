@@ -1,0 +1,19 @@
+{
+  "case_id": "C168",
+  "fixed_commit": "495783d04516d05b2eb10f8f8bad297d436b36de",
+  "scope": "Offline TypeScript transpilation of Readest SSRF/storage key guards and real Node.js route verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "395590e74dacc7f579127c157bded0455ac3021a0382d5c6298f3de720af929f",
+  "dependencies_sha256": "2d4a7366fc83604e3ff5ee1eb0f1942a7ed59d12e017174160479deca7cd8aad",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "f1c792d55d988b746fc59a52f8586bfe476d0a74b1fd347e7b074cdd8e0cdab3"
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C173",
+  "fixed_commit": "144b90e6fa861a5ac882e99a090d503da01945c4",
+  "scope": "Offline Java compilation of Floci VtlTemplateEngine and Apache Velocity SecureUberspector RCE sandbox verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "adc575454dba503ec6635fe2fc56863796a22acb3ad3cd8c6a10ae2161e9e624",
+  "dependencies_sha256": "2b70f308f8aab46184c5b282541a29e10e78a10eda72c298a1a7e1d3584a93cc",
+  "recipe_sha256": "dcae482791de11d29be9b4d73840612cc742366d16b021dc3688717596953389",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "fd4673a4d07bcf2ea0334cd9a38a586522d2b47e63383f5e867a02bf42ab0735"
+}

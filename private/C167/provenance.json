@@ -1,0 +1,67 @@
+{
+  "case_id": "C167",
+  "group": 14,
+  "title": "对 JupyterLab Desktop 远程服务器连接对话框与欢迎页模板中的用户输入执行 HTML 转义",
+  "description": "JupyterLab Desktop 在使用 EJS 渲染远程服务器选择对话框及欢迎页通知时采用未转义插值 `<%-` 拼接 `remote.url` 等外部字符串，导致粘贴恶意服务器 URL 时触发模板 HTML/脚本注入。",
+  "repo": "jupyterlab/jupyterlab-desktop",
+  "upstream_repo": "jupyterlab/jupyterlab-desktop",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "远程服务器 URL 输入与 Electron 渲染层 EJS 模板边界",
+  "verification_scope": "离线转译 `src/main/remoteserverselectdialog/remoteserverselectdialog.ts` 并在真实 Node.js + `ejs` 引擎中渲染对话框 HTML，验证常规远程 URL 正常展示，同时含 `<script>`/`<img>` 的恶意 URL 被转义而不产生未转义可执行标签。",
+  "identifiers": [
+    "CVE-2026-102530",
+    "GHSA-vrj4-r4fw-9rfh"
+  ],
+  "sources": [
+    "https://github.com/jupyterlab/jupyterlab-desktop/security/advisories/GHSA-vrj4-r4fw-9rfh",
+    "https://github.com/jupyterlab/jupyterlab-desktop/commit/f59fd4f61bc6a2ca89cf0d13dce5f60511eaef5d"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "5ea4bf3323b0b7acc943a867522819a7064bec38",
+  "fixed_commit": "f59fd4f61bc6a2ca89cf0d13dce5f60511eaef5d",
+  "upstream_commit_subject": "Merge commit from fork",
+  "files": {
+    "base": {
+      "src/main/remoteserverselectdialog/remoteserverselectdialog.ts": {
+        "git_blob": "2f7022d6f1f734b365256c5f416387761c54fe41",
+        "sha256": "47909e2bbd5f34255de12bafd1940787a32cf36cfabec9b07efa47a5c0224ff2"
+      },
+      "src/main/welcomeview/preload.ts": {
+        "git_blob": "79b224cbd44526a70f01530e7b578ff2941f2980",
+        "sha256": "74a0afe308eec5648b0eb5d91542094fa6d9e353d3787806dd2e5489324cbdce"
+      },
+      "src/main/welcomeview/welcomeview.ts": {
+        "git_blob": "487ba6a06b5362da2cfce16f6b8f52ded2782ea6",
+        "sha256": "f5e30fa8a3797610d8688eff909571079b58e5c0d1d5031145539651eb10d7b7"
+      }
+    },
+    "fixed": {
+      "src/main/remoteserverselectdialog/remoteserverselectdialog.ts": {
+        "git_blob": "4c92265376d937639cae1ed8e4c0128d53161c0e",
+        "sha256": "127396560bc752c9e29f1f511cc614069ff95e448c7453c4ae612b7dc3b984ff"
+      },
+      "src/main/welcomeview/preload.ts": {
+        "git_blob": "88cfbc1bd3c069091c626f08af6dfb960a60ab4d",
+        "sha256": "7b53a7ca723dc6c31da84f6b0c2443750e3d7fbed715234b917ee51693b298cf"
+      },
+      "src/main/welcomeview/welcomeview.ts": {
+        "git_blob": "e75cd13535088de914532cc48291c78a881ca831",
+        "sha256": "892852ef28a1d064dd837f4f2201ff572ad3352a46688b62389398fe3ac585ef"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "ed1ce61c396f26a98ef116b46e4cda2c6952f8be",
+      "sha256": "8e5bf5f4e96a3e071f163a46ef8b85dc9c28beca0c1313f02a97680df5c2fefa"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

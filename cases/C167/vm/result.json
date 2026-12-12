@@ -1,0 +1,19 @@
+{
+  "case_id": "C167",
+  "fixed_commit": "f59fd4f61bc6a2ca89cf0d13dce5f60511eaef5d",
+  "scope": "Offline TypeScript transpilation of JupyterLab Desktop RemoteServerSelectDialog and EJS HTML-escaping verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "c9643f74f90d8914cac994760aae82a225153ddd86a644389733fabe25a6a13d",
+  "dependencies_sha256": "a5117aee5f995aa196f6c15e01b3b58839ea3575eaa2b4da9db80cbcaf88bffa",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "7a4776c65f3ee13e34cac428f7ffab0ba66d492ae4544e9e6532d14084334e65"
+}

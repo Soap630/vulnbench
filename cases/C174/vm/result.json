@@ -1,0 +1,19 @@
+{
+  "case_id": "C174",
+  "fixed_commit": "386ad632bef063aea503be1819f5fda503950876",
+  "scope": "Offline Rust 1.100 compilation of cloudflare/quiche with FFI enabled and C FFI ConnectionIdIter UAF verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "2feefed8950dfaf26fa5fcfa1f602eed910a5f79012ac4ffae3c3f2eaf1ab685",
+  "dependencies_sha256": "42bdbd4952e08c38aec3e5bb5a081919ef56685bd090143c165efd0db76182b7",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "e5e781ee98c80319390b8889b2489844b8c3b7f85b5effcd53cc010c60e690b8"
+}

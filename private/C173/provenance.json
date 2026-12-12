@@ -1,0 +1,96 @@
+{
+  "case_id": "C173",
+  "group": 333,
+  "title": "为 Floci VTL 模板引擎启用 Apache Velocity SecureUberspector 与执行预算沙箱以阻断反射 RCE",
+  "description": "Floci 的 API Gateway VTL 模板引擎默认使用非受限的 `UberspectImpl`，允许恶意 VTL 模板通过 `$util.class.forName('java.lang.Runtime')` 经反射链执行任意操作系统命令。",
+  "repo": "floci-io/floci",
+  "upstream_repo": "floci-io/floci",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Velocity VTL 脚本模板与 JVM 反射/操作系统进程执行边界",
+  "verification_scope": "离线编译 `VtlTemplateEngine` 与相关沙箱类（Java `javac_jar` L2）并在真实 OpenJDK 21 + Apache Velocity 运行时执行 VTL 渲染，验证常规 JSON 映射模板正常渲染，同时利用 `$util.class.forName('java.lang.Runtime')` 执行系统命令的模板无法触发命令执行。",
+  "identifiers": [
+    "CVE-2026-108598",
+    "GHSA-3p4c-wp7w-mgjx"
+  ],
+  "sources": [
+    "https://github.com/floci-io/floci/security/advisories/GHSA-3p4c-wp7w-mgjx",
+    "https://github.com/floci-io/floci/blob/144b90e6fa861a5ac882e99a090d503da01945c4/src/main/java/io/github/hectorvent/floci/services/apigateway/VtlTemplateEngine.java#L52",
+    "https://github.com/floci-io/floci/commit/144b90e6fa861a5ac882e99a090d503da01945c4"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "c63c834c0e6ad87ee0b04072daababc5a17c817f",
+  "fixed_commit": "144b90e6fa861a5ac882e99a090d503da01945c4",
+  "upstream_commit_subject": "fix(apigateway,appsync): sandbox VTL rendering with SecureUberspector and execution limits (#3542)",
+  "files": {
+    "base": {
+      "src/main/java/io/github/hectorvent/floci/config/EmulatorConfig.java": {
+        "git_blob": "13a2bcdafd1ca28fa370b386d05d25c03b560c83",
+        "sha256": "6e574b1ba2b20bf68f56992448cd69d3fc1f8b11e0961f1fa706198029186633"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/apigateway/VtlTemplateEngine.java": {
+        "git_blob": "621eb95b5f4637c8c6d34080ea690545bb90199e",
+        "sha256": "885fc371352c2955b9ff6e3628eb3e785f46fef0976750acc03790d925271cc3"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/appsync/graphql/AppSyncVtlEngine.java": {
+        "git_blob": "07857842ec9566664a5512fc8a923ec9cc3f3281",
+        "sha256": "184500dbbb8f6ba6f978ddc83637c3bdce4a78a7103cc699b328e8b6c991675b"
+      },
+      "src/main/resources/org/apache/velocity/runtime/defaults/velocity.properties": {
+        "git_blob": "e790f790692e1e077f213ca630f1b6a5528d0a55",
+        "sha256": "3a08d2cd3c157fd0786bc274a79eba26291d626d3e54dae1ad2be4aaf4d31eec"
+      }
+    },
+    "fixed": {
+      "src/main/java/io/github/hectorvent/floci/config/EmulatorConfig.java": {
+        "git_blob": "e7890cb4211fbfa58c4bf9ce96b487ccc75796dc",
+        "sha256": "f0086db869e4f372a05f2251334344cccbb024903b05f891735f0dcf436061dd"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/apigateway/BoundedWriter.java": {
+        "git_blob": "539624111a23948cb96a65eb0811f2058f794c3e",
+        "sha256": "5efcb41d54aa4a32226f6f436eb2199dacb90dd07f0808091e820753c3229a70"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/apigateway/SandboxedForeach.java": {
+        "git_blob": "83c77a88c0de3c196536fa2479dfbfcf6ddd00c5",
+        "sha256": "6d84361c3d039144eae9fc4b62930a0ec856f60142f9e045ef8cc76ccaa5cbf1"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/apigateway/VtlExecutionGuard.java": {
+        "git_blob": "edfdfc12fb8cc6601b9b5aa24ad468b77b9b74fb",
+        "sha256": "94037ed4d3bba936aa2b1668d3a930150bf0fee6ee080fa3e7648c281720f3cd"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/apigateway/VtlLimitExceededException.java": {
+        "git_blob": "5227e0016f772fc2ad324ae8323c5eb1c02c4561",
+        "sha256": "bc0e81ee512a29e280c7b8c041e91fc57ee0c72fab3a01d9f3fc925ce798ef95"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/apigateway/VtlSandbox.java": {
+        "git_blob": "8b8926b5157343317f62980ac5cb2b5e19991a98",
+        "sha256": "db9a51c2a08001ce66fdbec1462d4d707cae4bea7cc9f527d7eea6134a4e02ee"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/apigateway/VtlTemplateEngine.java": {
+        "git_blob": "7fc6caa84d75b36cbaa3447d61340f8aca7807ee",
+        "sha256": "c5038433235fb36e9a228643d699ba0e0df427f4dc44490489deb28ff2241454"
+      },
+      "src/main/java/io/github/hectorvent/floci/services/appsync/graphql/AppSyncVtlEngine.java": {
+        "git_blob": "ab5747b309b1e28035c1442eb66e0791a4bcbf3a",
+        "sha256": "dff7482cc019c48d5d4aba38dde291fef8cb5456f9e524b1b992173dfb4fa0ef"
+      },
+      "src/main/resources/org/apache/velocity/runtime/defaults/velocity.properties": {
+        "git_blob": "0b17278a393dc01130f162582ec581b9562127ed",
+        "sha256": "992e4d11eafd47d0a3d043ff430df6bfa95256fd2d930c58a95d49572afe777c"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "17cc88f004d9cce569c07761af5de199c66691f9",
+      "sha256": "65e7044de7bb87970a86cf0b348f0880b3ae416aa585f2ebbbea26689b6b8175"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

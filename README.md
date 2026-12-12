@@ -1,17 +1,17 @@
-# VulnBench：完整项目与真实环境安全修复 Benchmark（112 题）
+# VulnBench：完整项目与真实环境安全修复 Benchmark（120 题）
 
-本仓库收录 **112 道**基于真实开源项目历史安全缺陷构建的**完整项目 + 真实环境离线容器**修复任务，覆盖 **74 个上游项目**。全部 112 道题均已完成 **Tier-1 Linux 离线 Docker 双基线验收**（`base_commit` 构建通过且漏洞 PoC 必触发，应用参考补丁后构建通过、PoC 通过且功能回归无退化），不包含漏洞代码片段摘录或内存替身（Mock）评测题。
+本仓库收录 **120 道**基于真实开源项目历史安全缺陷构建的**完整项目 + 真实环境离线容器**修复任务，覆盖 **81 个上游项目**。全部 120 道题均已完成 **Tier-1 Linux 离线 Docker 双基线验收**（`base_commit` 构建通过且漏洞 PoC 必触发，应用参考补丁后构建通过、PoC 通过且功能回归无退化），不包含漏洞代码片段摘录或内存替身（Mock）评测题。
 
-> 题号保留原始编号（位于 `C001`–`C166` 区间内，共 112 题），每题对应的离线依赖包均通过 SHA-256 校验并由工具自动按题号拉取。
+> 题号保留原始编号（位于 `C001`–`C174` 区间内，共 120 题），每题对应的离线依赖包均通过 SHA-256 校验并由工具自动按题号拉取。
 
 ## 一键拉起完整项目隔离环境与 Code Agent 修复闭环
 
-全部 **112 道题**统一基于 `vulnbench-vm-debian13:v2` 离线 Debian 13 容器镜像（内置 `rustc`/`cargo`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/GCC/Meson`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1` 等完整工具链）。每道题所需的离线依赖制品均通过 Git LFS 托管并做 SHA-256 校验，运行套件时自动拉取。
+全部 **120 道题**统一基于 `vulnbench-vm-debian13:v2` 离线 Debian 13 容器镜像（内置 `rustc`/`cargo`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/GCC/Meson`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1` 等完整工具链）。每道题所需的离线依赖制品均通过 Git LFS 托管并做 SHA-256 校验，运行套件时自动拉取。
 
 按构建保真度分为以下套件：
-- **`tier1-linux-112`（默认，全量 112 题）**：覆盖全部 112 道真实环境离线修复题目（同时保留 `tier1-linux-100` 等历史里程碑套件）
-- **`l1-44`（44 题）**：完整上游项目全量离线构建与真实运行验收
-- **`l2-68`（68 题）**：完整上游仓库内真实子包 / 模块 / Crate 离线编译与运行验收
+- **`tier1-linux-120`（默认，全量 120 题）**：覆盖全部 120 道真实环境离线修复题目（同时保留 `tier1-linux-112`、`tier1-linux-100` 等历史里程碑套件）
+- **`l1-45`（45 题）**：完整上游项目全量离线构建与真实运行验收
+- **`l2-75`（75 题）**：完整上游仓库内真实子包 / 模块 / Crate 离线编译与运行验收
 
 ### 快速开始
 
@@ -21,12 +21,12 @@
 # 0. 可选：显式预构建统一的 Debian 13 离线工具链镜像 vulnbench-vm-debian13:v2（run_vm_suite.py 也会按需构建）
 python3 bench.py vm-build-image
 
-# 1. 全量 112 题无模型自检（默认 --suite tier1-linux-112，或指定 l1-44 / l2-68 / tier1-linux-100）：
+# 1. 全量 120 题无模型自检（默认 --suite tier1-linux-120，或指定 l1-45 / l2-75 / tier1-linux-112 / tier1-linux-100）：
 #    顺序拉起每题修复前完整源码隔离容器，离线构建并校验修前漏洞必触发
-python3 tools/run_vm_suite.py --suite tier1-linux-112 --mode smoke --out runs/smoke-112
+python3 tools/run_vm_suite.py --suite tier1-linux-120 --mode smoke --out runs/smoke-120
 
-# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C155、--issue-granularity coarse|fine 与 --resume 断点续跑）
-python3 tools/run_vm_suite.py --suite tier1-linux-112 --mode agent --model openai/gpt-4.1 --issue-granularity coarse --out runs/agent-112
+# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C167、--issue-granularity coarse|fine 与 --resume 断点续跑）
+python3 tools/run_vm_suite.py --suite tier1-linux-120 --mode agent --model openai/gpt-4.1 --issue-granularity coarse --out runs/agent-120
 
 # 3. 交互式逐题进入隔离容器手动调试/修复（容器内直接执行 build-project 离线构建，退出后自动回收并判分）
 python3 tools/run_vm_suite.py --cases C024 --mode interactive --issue-granularity fine --out runs/manual-c024
@@ -65,18 +65,18 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 
 ## 数据集概览
 
-112 道题目聚焦跨平台差异与跨语言边界引发的历史安全缺陷，分布如下：
+120 道题目聚焦跨平台差异与跨语言边界引发的历史安全缺陷，分布如下：
 
 | 分类维度 | 分布情况 |
 |---|---|
-| 跨平台 / 跨语言 | 仅跨语言 **55 题** · 仅跨平台 **45 题** · 两者兼具 **12 题** |
-| 构建保真度 | `L1` 完整项目构建 **44 题** · `L2` 真实子包/模块/Crate 编译 **68 题** |
-| 任务类型（`cases.csv` `task_type`） | 代码修复 **105 题** · 依赖配置 **4 题** · 声明配置 **2 题** · 代码与配置混合 **1 题** |
+| 跨平台 / 跨语言 | 仅跨语言 **58 题** · 仅跨平台 **49 题** · 两者兼具 **13 题** |
+| 构建保真度 | `L1` 完整项目构建 **45 题** · `L2` 真实子包/模块/Crate 编译 **75 题** |
+| 任务类型（`cases.csv` `task_type`） | 代码修复 **113 题** · 依赖配置 **4 题** · 声明配置 **2 题** · 代码与配置混合 **1 题** |
 | 题面粒度 | 每题均提供 **粗粒度**（`ISSUE_COARSE.md`，现象/安全报告级）与 **细粒度**（`ISSUE_FINE.md`，分诊/工程规格级）两版脱敏题面，支持通过 `--issue-granularity coarse\|fine` 切换 |
-| 工具链覆盖 | Node.js/TS **29 题** · Rust **29 题** · Java/JNI **23 题** · Python **16 题** · Go **9 题** · C/C++ **5 题** · PHP **1 题** |
+| 工具链覆盖 | Node.js/TS **34 题** · Rust **30 题** · Java/JNI **25 题** · Python **16 题** · Go **9 题** · C/C++ **5 题** · PHP **1 题** |
 
-- **头部上游项目**：`bytecodealliance/wasmtime`（15 题）、`luben/zstd-jni`（7 题）、`isaacs/node-tar`（4 题）、`truelockmc/streambert`（4 题）、`tauri-apps/tauri`（3 题）、`jenkinsci/script-security-plugin`（3 题），其余分散于 68 个开源项目（共 74 个上游项目）。
-- **来源与许可**：110 题记录了上游 CVE/GHSA 编号，`C141`、`C160` 追溯至上游安全修复提交；全部 112 题均在 `cases/Cxxx/licenses/` 中保留原始上游许可证。其中 `C052` 采用 [UnRAR 许可](cases/C052/licenses/LICENSE)（限制不得用于开发与 RAR/WinRAR 兼容的归档程序），复用或再分发前请查阅对应许可文本。
+- **头部上游项目**：`bytecodealliance/wasmtime`（15 题）、`luben/zstd-jni`（7 题）、`isaacs/node-tar`（4 题）、`truelockmc/streambert`（4 题）、`tauri-apps/tauri`（3 题）、`jenkinsci/script-security-plugin`（3 题），其余分散于 75 个开源项目（共 81 个上游项目）。
+- **来源与许可**：118 题记录了上游 CVE/GHSA 编号，`C141`、`C160` 追溯至上游安全修复提交；全部 120 题均在 `cases/Cxxx/licenses/` 中保留原始上游许可证。其中 `C052` 采用 [UnRAR 许可](cases/C052/licenses/LICENSE)（限制不得用于开发与 RAR/WinRAR 兼容的归档程序），复用或再分发前请查阅对应许可文本。
 
 ## 隔离与评分机制
 
@@ -91,18 +91,18 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 | 路径 | 说明 |
 |---|---|
 | `cases/Cxxx/` | 单题双粒度题面（`ISSUE_COARSE.md` / `ISSUE_FINE.md`）、离线构建清单与校验和（`vm/`）、上游许可（`licenses/`） |
-| `cases.csv` | 112 道真实环境题目的完整索引（含项目、维度、`task_type`、提交号与验收范围） |
+| `cases.csv` | 120 道真实环境题目的完整索引（含项目、维度、`task_type`、提交号与验收范围） |
 | `vm/Dockerfile` | 统一离线 Debian 13 工具链容器镜像定义（`vulnbench-vm-debian13:v2`） |
 | `vm/build/` | 各语言离线构建引擎脚本、构建配方（`recipes.json`）与 Release 制品索引（`release.json`） |
-| `vm/verify/` | 112 份真实环境漏洞 PoC 与功能回归验收脚本（`Cxxx.sh`） |
+| `vm/verify/` | 120 份真实环境漏洞 PoC 与功能回归验收脚本（`Cxxx.sh`） |
 | `private/Cxxx/` | 维护者参考补丁（`reference.patch`）与溯源清单（`provenance.json`，遵循 [provenance.schema.json](private/provenance.schema.json)） |
 | `bench.py` / `vm_eval.py` / `vm_build.py` | 工作区准备、隔离容器调试、补丁回收与真实环境评分 CLI |
 | `tools/` | 一键套件与 Agent 运行器（`run_vm_suite.py`）、依赖/源码拉取器（`fetch_vm_build.py`、`fetch_base_source.py`）、元数据审计器（`audit_vm_builds.py`）与建题脚手架（`scaffold_vm_case.py`） |
-| `reports/vm-build-results.json` | 112 题真实环境验收状态快照 |
+| `reports/vm-build-results.json` | 120 题真实环境验收状态快照 |
 | [`reports/vulnbench_report.md`](reports/vulnbench_report.md) | 评测流程、题目分析与 `mini-swe-agent` 两轮评测报告（含流程图 `reports/vulnbench_pipeline.png`） |
 | `tests/test_vm_pipeline.py` | 全链路单元测试与元数据一致性校验 |
 
-## 全部题目一览（112 题）
+## 全部题目一览（120 题）
 
 | 题号 | 题面 | 题目 | 上游项目 | 维度 | 类型 | 保真度 | 构建引擎 |
 |---|---|---|---|---|---|---|---|
@@ -218,3 +218,11 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 | C164 | [粗](cases/C164/ISSUE_COARSE.md) / [细](cases/C164/ISSUE_FINE.md) | 在 rustls-ffi 客户端连接构造中复制调用方传入的 server_name 以消除释放后使用 | `rustls/rustls-ffi` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
 | C165 | [粗](cases/C165/ISSUE_COARSE.md) / [细](cases/C165/ISSUE_FINE.md) | 加固 Legcord 主题管理路径边界校验与附加启动参数/配置键白名单过滤 | `Legcord/Legcord` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
 | C166 | [粗](cases/C166/ISSUE_COARSE.md) / [细](cases/C166/ISSUE_FINE.md) | 在未配置 AppManifest 时仍对远程来源的 Tauri 自定义 IPC 命令强制执行 ACL 校验 | `tauri-apps/tauri` | 两者兼具 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C167 | [粗](cases/C167/ISSUE_COARSE.md) / [细](cases/C167/ISSUE_FINE.md) | 对 JupyterLab Desktop 远程服务器连接对话框与欢迎页模板中的用户输入执行 HTML 转义 | `jupyterlab/jupyterlab-desktop` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C168 | [粗](cases/C168/ISSUE_COARSE.md) / [细](cases/C168/ISSUE_FINE.md) | 加固 Readest 的 OPDS 代理重定向 SSRF 校验与对象存储上传文件名穿越过滤 | `readest/readest` | 两者兼具 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C169 | [粗](cases/C169/ISSUE_COARSE.md) / [细](cases/C169/ISSUE_FINE.md) | 加固 EdgeEver 桌面端本地资源响应头、窗口导航凭据拦截、归档解压边界与可信 ACP 路径校验 | `tianma-if/edgeever` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C170 | [粗](cases/C170/ISSUE_COARSE.md) / [细](cases/C170/ISSUE_FINE.md) | 在 Joplin 桌面端通过 shell 打开本地附件与链接前强制执行安全扩展名校验与确认 | `laurent22/joplin` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C171 | [粗](cases/C171/ISSUE_COARSE.md) / [细](cases/C171/ISSUE_FINE.md) | 在 SiYuan Mermaid SVG 渲染管线中执行 DOMPurify 净化以阻断 javascript: 链接 XSS | `siyuan-note/siyuan` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C172 | [粗](cases/C172/ISSUE_COARSE.md) / [细](cases/C172/ISSUE_FINE.md) | 加固 ArcadeDB GraalVM 多语言脚本引擎的 HostAccess 反射沙箱与管理员权限校验 | `ArcadeData/arcadedb` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
+| C173 | [粗](cases/C173/ISSUE_COARSE.md) / [细](cases/C173/ISSUE_FINE.md) | 为 Floci VTL 模板引擎启用 Apache Velocity SecureUberspector 与执行预算沙箱以阻断反射 RCE | `floci-io/floci` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
+| C174 | [粗](cases/C174/ISSUE_COARSE.md) / [细](cases/C174/ISSUE_FINE.md) | 修复 Cloudflare Quiche 中 quiche_connection_id_iter_next 返回悬垂指针导致的释放后使用 | `cloudflare/quiche` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |

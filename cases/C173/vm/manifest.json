@@ -1,0 +1,22 @@
+{
+  "case_id": "C173",
+  "project": "floci-io/floci",
+  "fixed_commit": "144b90e6fa861a5ac882e99a090d503da01945c4",
+  "base_commit": "c63c834c0e6ad87ee0b04072daababc5a17c817f",
+  "source_url": "https://github.com/floci-io/floci/tree/144b90e6fa861a5ac882e99a090d503da01945c4",
+  "dependencies_sha256": "2b70f308f8aab46184c5b282541a29e10e78a10eda72c298a1a7e1d3584a93cc",
+  "scope": "Offline Java compilation of Floci VtlTemplateEngine and Apache Velocity SecureUberspector RCE sandbox verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave5-v10",
+    "name": "C173.tar",
+    "sha256": "2270d6fa5f222ed841b7019618d49af796ccc3df008ffeda1ebf58576332768e",
+    "size": 4218880
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C172",
+  "fixed_commit": "8ca396c07e471a0b97fee075eeb956b5e24a23be",
+  "scope": "Offline Java compilation of ArcadeDB GraalPolyglotEngine/PolyglotQueryEngine and GraalJS reflection sandbox verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "e8a73e9fba39e3521b91488c7fc2dfced91aaa61b524c168c3752ba8e32bebc5",
+  "dependencies_sha256": "2f76104a17affb059dcee0fe25af08affc5da3175b2dbd9845fe34667cb2e7bb",
+  "recipe_sha256": "dcae482791de11d29be9b4d73840612cc742366d16b021dc3688717596953389",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "0c0f1a1b08b4fabe1ab9629e251b23f5be9ae993c1384cc63d740a016ab92d3f"
+}

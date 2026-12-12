@@ -1,0 +1,65 @@
+{
+  "case_id": "C172",
+  "group": 129,
+  "title": "加固 ArcadeDB GraalVM 多语言脚本引擎的 HostAccess 反射沙箱与管理员权限校验",
+  "description": "ArcadeDB 的 `GraalPolyglotEngine` 使用 `HostAccess.ALL`，允许脚本经由已绑定对象 `database.getClass().getClassLoader().loadClass(...)` 绕过 `allowedPackages` 白名单加载任意 Java 类；同时 `PolyglotQueryEngine` 未要求数据库管理员权限即可执行脚本。",
+  "repo": "ArcadeData/arcadedb",
+  "upstream_repo": "ArcadeData/arcadedb",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "GraalVM JavaScript 多语言脚本与 JVM 反射/宿主对象访问边界",
+  "verification_scope": "离线编译 `GraalPolyglotEngine.java` 与 `PolyglotQueryEngine.java`（Java `javac_jar` L2）并在真实 OpenJDK 21 + GraalJS 引擎中运行脚本，验证普通 JS 算术与已绑定宿主对象公开方法调用正常，同时通过 `database.getClass().getClassLoader().loadClass('java.lang.Runtime')` 绕过包白名单的反射链被拦截。",
+  "identifiers": [
+    "CVE-2026-65831",
+    "GHSA-48qw-824m-86pr"
+  ],
+  "sources": [
+    "https://github.com/ArcadeData/arcadedb/security/advisories/GHSA-48qw-824m-86pr",
+    "https://github.com/ArcadeData/arcadedb/commit/8ca396c07e471a0b97fee075eeb956b5e24a23be"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "f621b008732d0008bd68590ee47c6e4de208680f",
+  "fixed_commit": "8ca396c07e471a0b97fee075eeb956b5e24a23be",
+  "upstream_commit_subject": "fix(GHSA-48qw-824m-86pr): require admin privileges for polyglot scripting and harden the sandbox",
+  "files": {
+    "base": {
+      "engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java": {
+        "git_blob": "bf68b797601fe349b6aed25fa21c650c4c878b23",
+        "sha256": "ad62b2dbbaefc5eae6cdd8f9cc26a0ab847b610b194a86556b11f469641f64cc"
+      },
+      "engine/src/main/java/com/arcadedb/query/polyglot/PolyglotQueryEngine.java": {
+        "git_blob": "6db1439efa66494a8d466f83e58f8ca5331fc4d7",
+        "sha256": "37a95d06cc8648748b7c3362cf109efc7e4d2d34578c7fa4296662b8778be026"
+      }
+    },
+    "fixed": {
+      "engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java": {
+        "git_blob": "2f2d079483fbf7b4e86cf56a8e32701b1560bab6",
+        "sha256": "9f1b9441ee741e261c110db7d9ef820da4f84bb5804ee13b1cb02b009d0e27ac"
+      },
+      "engine/src/main/java/com/arcadedb/query/polyglot/PolyglotQueryEngine.java": {
+        "git_blob": "49d70dd496607413659f86d20a8789cc9952cdca",
+        "sha256": "93317e7d173e98fe5f3a26f40632c3bbef20bc03946215671e6eec2b0544d946"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "9fc149e56196a584f13605b2cf2f655a45d8d43b",
+      "sha256": "44d5597727c20ffc1a4361698c1b3b3c3d17c909d02379394d3ba5c3444fdcc2"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "base_git_blob": "e86c06819adfc206941eaeffd2d8376501d64ea4",
+      "sha256": "274eca3569fb9ecc9ebfe4c3bf1097c80a37c3b338fc16f36da46f6a65d32aaf"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

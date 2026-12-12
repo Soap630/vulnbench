@@ -1,0 +1,22 @@
+{
+  "case_id": "C167",
+  "project": "jupyterlab/jupyterlab-desktop",
+  "fixed_commit": "f59fd4f61bc6a2ca89cf0d13dce5f60511eaef5d",
+  "base_commit": "5ea4bf3323b0b7acc943a867522819a7064bec38",
+  "source_url": "https://github.com/jupyterlab/jupyterlab-desktop/tree/f59fd4f61bc6a2ca89cf0d13dce5f60511eaef5d",
+  "dependencies_sha256": "a5117aee5f995aa196f6c15e01b3b58839ea3575eaa2b4da9db80cbcaf88bffa",
+  "scope": "Offline TypeScript transpilation of JupyterLab Desktop RemoteServerSelectDialog and EJS HTML-escaping verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave5-v10",
+    "name": "C167.tar",
+    "sha256": "fdc805e3b2c95d989d38bb83edb6fd50497c3b6672396dacbeaccb1909284ea1",
+    "size": 4526080
+  }
+}

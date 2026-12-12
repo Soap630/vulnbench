@@ -1,0 +1,403 @@
+diff --git a/apps/readest-app/src/app/api/opds/proxy/route.ts b/apps/readest-app/src/app/api/opds/proxy/route.ts
+index d9e8fa8d6c..fbd8394d77 100644
+--- a/apps/readest-app/src/app/api/opds/proxy/route.ts
++++ b/apps/readest-app/src/app/api/opds/proxy/route.ts
+@@ -1,6 +1,42 @@
+ import { READEST_OPDS_USER_AGENT } from '@/services/constants';
+ import { NextRequest, NextResponse } from 'next/server';
+ import { deserializeOPDSCustomHeaders } from '@/app/opds/utils/customHeaders';
++import { isBlockedHost } from '@/utils/network';
++
++// Cap redirect hops so the SSRF host check below can re-run on every one.
++const MAX_REDIRECTS = 5;
++
++/**
++ * Fetch the target while running the SSRF host check on every redirect hop.
++ * `fetch`'s default `redirect: 'follow'` would let a public URL 302 to an
++ * internal address (e.g. the cloud metadata endpoint) after our initial host
++ * check passed, so we follow redirects manually and re-validate each hop.
++ * Throws `SsrfBlockedError` when a hop targets a blocked host or scheme.
++ */
++class SsrfBlockedError extends Error {}
++
++async function fetchFollowingRedirects(
++  startUrl: string,
++  init: { method: 'GET' | 'HEAD'; headers: Headers; signal: AbortSignal },
++): Promise<Response> {
++  let currentUrl = startUrl;
++  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
++    const parsed = new URL(currentUrl);
++    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
++      throw new SsrfBlockedError('Only http(s) URLs are supported');
++    }
++    if (isBlockedHost(parsed.hostname)) {
++      throw new SsrfBlockedError('This URL is not allowed');
++    }
++    const response = await fetch(currentUrl, { ...init, redirect: 'manual' });
++    if (response.status >= 300 && response.status < 400 && response.headers.has('location')) {
++      currentUrl = new URL(response.headers.get('location')!, currentUrl).toString();
++      continue;
++    }
++    return response;
++  }
++  throw new SsrfBlockedError('Too many redirects');
++}
+ 
+ async function handleRequest(request: NextRequest, method: 'GET' | 'HEAD') {
+   // Cloudflare Workers incorrectly decodes %26 to & in the url parameter value,
+@@ -30,12 +66,23 @@ async function handleRequest(request: NextRequest, method: 'GET' | 'HEAD') {
+     );
+   }
+ 
++  let parsedUrl: URL;
+   try {
+-    new URL(url);
++    parsedUrl = new URL(url);
+   } catch {
+     return NextResponse.json({ error: 'Invalid URL format' }, { status: 400 });
+   }
+ 
++  // SSRF guard: this proxy fetches an arbitrary client-supplied URL server-side,
++  // so reject non-http(s) schemes and internal/loopback/link-local targets
++  // before making any request (the redirect loop re-checks every hop).
++  if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
++    return NextResponse.json({ error: 'Only http(s) URLs are supported' }, { status: 400 });
++  }
++  if (isBlockedHost(parsedUrl.hostname)) {
++    return NextResponse.json({ error: 'This URL is not allowed' }, { status: 400 });
++  }
++
+   try {
+     console.log(`[OPDS Proxy] ${method}: ${url}`);
+ 
+@@ -54,7 +101,7 @@ async function handleRequest(request: NextRequest, method: 'GET' | 'HEAD') {
+       headers.set('Authorization', auth);
+     }
+ 
+-    const response = await fetch(url, {
++    const response = await fetchFollowingRedirects(url, {
+       method,
+       headers,
+       signal: controller.signal,
+@@ -200,6 +247,10 @@ async function handleRequest(request: NextRequest, method: 'GET' | 'HEAD') {
+   } catch (error) {
+     console.error('[OPDS Proxy] Error:', error);
+ 
++    if (error instanceof SsrfBlockedError) {
++      return NextResponse.json({ error: error.message }, { status: 400 });
++    }
++
+     if (error instanceof Error) {
+       if (error.name === 'AbortError') {
+         return NextResponse.json(
+diff --git a/apps/readest-app/src/app/api/stripe/check/route.ts b/apps/readest-app/src/app/api/stripe/check/route.ts
+index c5645cc805..b53157df53 100644
+--- a/apps/readest-app/src/app/api/stripe/check/route.ts
++++ b/apps/readest-app/src/app/api/stripe/check/route.ts
+@@ -19,6 +19,15 @@ export async function POST(request: Request) {
+     const stripe = getStripe();
+     const session = await stripe.checkout.sessions.retrieve(sessionId);
+ 
++    // Bind the entitlement to the session's owner, not the caller. `sessionId`
++    // is client-supplied and Stripe sessions share a global id space, so without
++    // this check any authenticated user could replay one paid session id to
++    // upgrade their own (or many) accounts (GHSA-pv88-3727-j7v8). The checkout
++    // route stamps `metadata.userId`; the webhook relies on the same field.
++    if (session.metadata?.['userId'] !== user.id) {
++      return NextResponse.json({ error: 'Session does not belong to user' }, { status: 403 });
++    }
++
+     const customerId = session.customer as string;
+     if (session.payment_status === 'paid' && session.subscription) {
+       await createOrUpdateSubscription(user.id, customerId, session.subscription as string);
+diff --git a/apps/readest-app/src/pages/api/send/fetch-url.ts b/apps/readest-app/src/pages/api/send/fetch-url.ts
+index 80240b0d24..9b7b3d8083 100644
+--- a/apps/readest-app/src/pages/api/send/fetch-url.ts
++++ b/apps/readest-app/src/pages/api/send/fetch-url.ts
+@@ -1,73 +1,16 @@
+ import type { NextApiRequest, NextApiResponse } from 'next';
+ import { corsAllMethods, runMiddleware } from '@/utils/cors';
+ import { validateUserAndToken } from '@/utils/access';
++import { isBlockedHost } from '@/utils/network';
+ 
+ const FETCH_TIMEOUT_MS = 10_000;
+ const MAX_HTML_BYTES = 5 * 1024 * 1024;
+ const MAX_REDIRECTS = 3;
+ 
+-/** Whether a dotted-decimal IPv4 address falls in a private / reserved range. */
+-function isBlockedV4(a: number, b: number, c: number, _d: number): boolean {
+-  if (a === 0 || a === 10 || a === 127) return true; // this-network, private, loopback
+-  if (a === 169 && b === 254) return true; // link-local
+-  if (a === 172 && b >= 16 && b <= 31) return true; // private
+-  if (a === 192 && b === 168) return true; // private
+-  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+-  if (a === 192 && b === 0 && c === 0) return true; // IETF protocol assignments
+-  if (a === 198 && (b === 18 || b === 19)) return true; // benchmarking
+-  if (a >= 224) return true; // multicast + reserved
+-  return false;
+-}
+-
+-/**
+- * Block obviously-internal hosts. A browser cannot fetch arbitrary cross-origin
+- * pages (CORS), so the web `/send` page routes article URLs through this proxy
+- * — which means the server makes the request, so an SSRF guard is mandatory.
+- * The Tauri apps fetch directly and never hit this route.
+- *
+- * Note: this is a string check on the URL host. A hostname that DNS-resolves to
+- * a private address (DNS rebinding) is a documented residual risk — the web
+- * build runs on the Cloudflare Workers edge, which has no reachable internal
+- * network or metadata endpoint.
+- */
+-export function isBlockedHost(hostname: string): boolean {
+-  const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
+-  if (!h) return true;
+-  if (h === 'localhost' || h.endsWith('.localhost')) return true;
+-  if (h.endsWith('.local') || h.endsWith('.internal') || h.endsWith('.lan')) return true;
+-  // Bare single-label hostnames (e.g. `intranet`, `metadata`) — never public.
+-  if (!h.includes('.') && !h.includes(':')) return true;
+-
+-  // IPv4 — the WHATWG URL parser already normalized decimal/hex/octal forms.
+-  const v4 = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+-  if (v4) {
+-    return isBlockedV4(Number(v4[1]), Number(v4[2]), Number(v4[3]), Number(v4[4]));
+-  }
+-
+-  // IPv6, including IPv4-mapped / -compatible forms.
+-  if (h.includes(':')) {
+-    if (h === '::' || h === '::1') return true; // unspecified, loopback
+-    if (/^(fc|fd)/.test(h)) return true; // unique-local
+-    if (/^fe[89ab]/.test(h)) return true; // link-local
+-    const mapped = h.match(/(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+-    if (mapped) {
+-      return isBlockedV4(
+-        Number(mapped[1]),
+-        Number(mapped[2]),
+-        Number(mapped[3]),
+-        Number(mapped[4]),
+-      );
+-    }
+-    const hexMapped = h.match(/::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+-    if (hexMapped) {
+-      const hi = parseInt(hexMapped[1] ?? '0', 16);
+-      const lo = parseInt(hexMapped[2] ?? '0', 16);
+-      return isBlockedV4((hi >> 8) & 0xff, hi & 0xff, (lo >> 8) & 0xff, lo & 0xff);
+-    }
+-    return false;
+-  }
+-  return false;
+-}
++// `isBlockedHost` now lives in the shared network helper so every URL-fetching
++// route (this `/send` proxy, `/api/opds/proxy`, `/api/kosync`) uses one
++// canonical SSRF blocklist. Re-exported here for existing importers/tests.
++export { isBlockedHost };
+ 
+ /** GET ?url=... — fetch a remote page's HTML for client-side article extraction. */
+ export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+diff --git a/apps/readest-app/src/pages/api/storage/upload.ts b/apps/readest-app/src/pages/api/storage/upload.ts
+index 2fda5f4403..72b8a6a128 100644
+--- a/apps/readest-app/src/pages/api/storage/upload.ts
++++ b/apps/readest-app/src/pages/api/storage/upload.ts
+@@ -6,7 +6,7 @@ import {
+   validateUserAndToken,
+   STORAGE_QUOTA_GRACE_BYTES,
+ } from '@/utils/access';
+-import { getDownloadSignedUrl, getUploadSignedUrl } from '@/utils/object';
++import { getDownloadSignedUrl, getUploadSignedUrl, isSafeObjectKeyName } from '@/utils/object';
+ import { READEST_PUBLIC_STORAGE_BASE_URL } from '@/services/constants';
+ 
+ export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+@@ -22,6 +22,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
+   }
+ 
+   const { fileName, fileSize, bookHash, replicaKind, replicaId, temp = false } = req.body;
++
++  // Reject object-key path traversal before building any key. `fileName` is
++  // fully client-controlled and is interpolated into `${user.id}/${fileName}`;
++  // without this an attacker escapes their own prefix into another user's
++  // namespace (GHSA-mfmj-2frf-vhgw).
++  if (!isSafeObjectKeyName(fileName)) {
++    return res.status(400).json({ error: 'Invalid fileName' });
++  }
++
+   if (temp) {
+     try {
+       const datetime = new Date();
+diff --git a/apps/readest-app/src/utils/network.ts b/apps/readest-app/src/utils/network.ts
+index 3707be737a..f9e7f4c6a8 100644
+--- a/apps/readest-app/src/utils/network.ts
++++ b/apps/readest-app/src/utils/network.ts
+@@ -20,62 +20,81 @@ export const isMetered = (): boolean => {
+   return connection.type === 'cellular' || connection.saveData === true;
+ };
+ 
+-export const isLanAddress = (url: string) => {
+-  try {
+-    const urlObj = new URL(url);
+-    const hostname = urlObj.hostname;
+-
+-    if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '0.0.0.0') {
+-      return true;
+-    }
+-
+-    // Check for IPv4 private ranges
+-    const ipv4Regex = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+-    const match = hostname.match(ipv4Regex);
+-
+-    if (match) {
+-      const [, a, b, c, d] = match.map(Number);
+-      if (a === undefined || b === undefined || c === undefined || d === undefined) {
+-        return false;
+-      }
++/** Whether a dotted-decimal IPv4 address falls in a private / reserved range. */
++function isBlockedV4(a: number, b: number, c: number, _d: number): boolean {
++  if (a === 0 || a === 10 || a === 127) return true; // this-network, private, loopback
++  if (a === 169 && b === 254) return true; // link-local
++  if (a === 172 && b >= 16 && b <= 31) return true; // private
++  if (a === 192 && b === 168) return true; // private
++  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT / Tailscale
++  if (a === 192 && b === 0 && c === 0) return true; // IETF protocol assignments
++  if (a === 198 && (b === 18 || b === 19)) return true; // benchmarking
++  if (a >= 224) return true; // multicast + reserved
++  return false;
++}
+ 
+-      // Validate IP format
+-      if (a > 255 || b > 255 || c > 255 || d > 255) {
+-        return false;
+-      }
+-
+-      // Check private IP ranges:
+-      // 10.0.0.0/8 (10.0.0.0 to 10.255.255.255)
+-      if (a === 10) return true;
+-
+-      // 172.16.0.0/12 (172.16.0.0 to 172.31.255.255)
+-      if (a === 172 && b >= 16 && b <= 31) return true;
+-
+-      // 192.168.0.0/16 (192.168.0.0 to 192.168.255.255)
+-      if (a === 192 && b === 168) return true;
++/**
++ * Canonical SSRF host blocklist, shared by every server route that fetches a
++ * client-supplied URL (`/api/opds/proxy`, `/api/kosync`, `/api/send/fetch-url`).
++ * Returns true for hosts that must never be reached: loopback, private,
++ * link-local, CGNAT, benchmarking, multicast, internal hostname suffixes, and
++ * bare single-label names.
++ *
++ * Input is a hostname as the WHATWG URL parser serializes it (decimal/hex/octal
++ * IPv4 already normalized to dotted-quad). This is a string check — a hostname
++ * that DNS-resolves to a private address (DNS rebinding) is a documented
++ * residual risk; the hosted web build runs on the Cloudflare Workers edge,
++ * which has no reachable internal network or metadata endpoint.
++ */
++export function isBlockedHost(hostname: string): boolean {
++  const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
++  if (!h) return true;
++  if (h === 'localhost' || h.endsWith('.localhost')) return true;
++  if (h.endsWith('.local') || h.endsWith('.internal') || h.endsWith('.lan')) return true;
++  // Bare single-label hostnames (e.g. `intranet`, `metadata`) — never public.
++  if (!h.includes('.') && !h.includes(':')) return true;
+ 
+-      // 169.254.0.0/16 (link-local addresses)
+-      if (a === 169 && b === 254) return true;
++  // IPv4 — the WHATWG URL parser already normalized decimal/hex/octal forms.
++  const v4 = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
++  if (v4) {
++    return isBlockedV4(Number(v4[1]), Number(v4[2]), Number(v4[3]), Number(v4[4]));
++  }
+ 
+-      // Tailscale IPv4 range: 100.64.0.0/10 (100.64.0.0 to 100.127.255.255)
+-      if (a === 100 && b >= 64 && b <= 127) return true;
++  // IPv6, including IPv4-mapped / -compatible forms.
++  if (h.includes(':')) {
++    if (h === '::' || h === '::1') return true; // unspecified, loopback
++    if (/^(fc|fd)/.test(h)) return true; // unique-local
++    if (/^fe[89ab]/.test(h)) return true; // link-local
++    const mapped = h.match(/(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
++    if (mapped) {
++      return isBlockedV4(
++        Number(mapped[1]),
++        Number(mapped[2]),
++        Number(mapped[3]),
++        Number(mapped[4]),
++      );
+     }
+-
+-    // Check for IPv6 private addresses
+-    // URL.hostname wraps IPv6 in brackets, e.g. '[::1]' — strip them
+-    const ipv6 = hostname.startsWith('[') ? hostname.slice(1, -1) : hostname;
+-    if (ipv6.includes(':')) {
+-      if (
+-        ipv6 === '::1' ||
+-        ipv6.startsWith('fe80:') ||
+-        ipv6.startsWith('fc00:') ||
+-        ipv6.startsWith('fd00:')
+-      ) {
+-        return true;
+-      }
++    const hexMapped = h.match(/::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
++    if (hexMapped) {
++      const hi = parseInt(hexMapped[1] ?? '0', 16);
++      const lo = parseInt(hexMapped[2] ?? '0', 16);
++      return isBlockedV4((hi >> 8) & 0xff, hi & 0xff, (lo >> 8) & 0xff, lo & 0xff);
+     }
+-
+     return false;
++  }
++  return false;
++}
++
++/**
++ * Whether a URL points at a LAN / internal address. Delegates to the canonical
++ * {@link isBlockedHost} so the proxy SSRF guard and the LAN-detection callers
++ * (KOSync direct-vs-proxy routing, OPDS catalog warnings) stay in sync.
++ * Returns false for unparseable URLs (matching the previous best-effort
++ * behavior — an invalid host can't be reached anyway).
++ */
++export const isLanAddress = (url: string): boolean => {
++  try {
++    return isBlockedHost(new URL(url).hostname);
+   } catch {
+     return false;
+   }
+diff --git a/apps/readest-app/src/utils/object.ts b/apps/readest-app/src/utils/object.ts
+index 6806ccc0dc..adbdeb3df0 100644
+--- a/apps/readest-app/src/utils/object.ts
++++ b/apps/readest-app/src/utils/object.ts
+@@ -2,6 +2,38 @@ import { s3Storage } from './s3';
+ import { r2Storage } from './r2';
+ import { getStorageType } from './storage';
+ 
++/**
++ * Whether a client-supplied `fileName` is safe to interpolate into a storage
++ * object key (`${userId}/${fileName}`). The R2 signer builds the key into
++ * `new Request(url)`, whose WHATWG URL parser collapses `../` segments before
++ * the request is signed — so an unsanitized name can escape the caller's
++ * `${userId}/` prefix and write into another tenant's namespace
++ * (GHSA-mfmj-2frf-vhgw).
++ *
++ * Legitimate names DO contain `/` (e.g. `Readest/Books/<hash>.epub`,
++ * `Readest/Replicas/<kind>/<id>/<file>`), so we reject traversal rather than
++ * separators: no `.`/`..`/empty path segments, no leading slash (absolute), no
++ * backslash or NUL, checked on both the raw and percent-decoded forms.
++ */
++export const isSafeObjectKeyName = (fileName: string): boolean => {
++  if (typeof fileName !== 'string' || fileName.length === 0) return false;
++
++  const forms = [fileName];
++  try {
++    const decoded = decodeURIComponent(fileName);
++    if (decoded !== fileName) forms.push(decoded);
++  } catch {
++    return false; // malformed percent-encoding
++  }
++
++  for (const form of forms) {
++    if (form.includes('\\') || form.includes('\0')) return false;
++    if (form.startsWith('/')) return false;
++    if (form.split('/').some((seg) => seg === '' || seg === '.' || seg === '..')) return false;
++  }
++  return true;
++};
++
+ export const getDownloadSignedUrl = async (
+   fileKey: string,
+   expiresIn: number,

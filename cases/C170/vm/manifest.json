@@ -1,0 +1,22 @@
+{
+  "case_id": "C170",
+  "project": "laurent22/joplin",
+  "fixed_commit": "8dc75efc4c93f8c1072f0af59580b4be77212b0e",
+  "base_commit": "7caed19a32f2e7ea3f0640dee0520877de8a05b2",
+  "source_url": "https://github.com/laurent22/joplin/tree/8dc75efc4c93f8c1072f0af59580b4be77212b0e",
+  "dependencies_sha256": "85d09888bdf2c42be8af8ae271465acc2094e979753d968b7c716fa6a468aba9",
+  "scope": "Offline TypeScript transpilation of Joplin desktop bridge and attachment-open safety guard verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave5-v10",
+    "name": "C170.tar",
+    "sha256": "69a49f73c5881f736de023ca286f438206048c6b63ce2847482b9dc1cd16cdbb",
+    "size": 4259840
+  }
+}

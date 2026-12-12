@@ -1,0 +1,7 @@
+{
+  "case_id": "C168",
+  "fixed_commit": "495783d04516d05b2eb10f8f8bad297d436b36de",
+  "files": {
+    "typescript.tgz": "72e75dbeb92c2e6eb9a34cb59d74fab5c2ee6f32a0324a89405f6165d5a08374"
+  }
+}

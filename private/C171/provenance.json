@@ -1,0 +1,59 @@
+{
+  "case_id": "C171",
+  "group": 274,
+  "title": "在 SiYuan Mermaid SVG 渲染管线中执行 DOMPurify 净化以阻断 javascript: 链接 XSS",
+  "description": "SiYuan 渲染 Mermaid 图表返回的 SVG 字符串时仅通过简单正则替换反斜杠属性，未经过 DOMPurify SVG 净化与危险协议过滤，导致恶意 Mermaid 图表中的 `javascript:` 链接或事件属性触发存储型 XSS。",
+  "repo": "siyuan-note/siyuan",
+  "upstream_repo": "siyuan-note/siyuan",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Markdown/Mermaid 图表渲染与 Electron/DOM SVG 安全边界",
+  "verification_scope": "离线转译 `app/src/protyle/render/mermaidRender.ts` 并在真实 Node.js 运行时注入可观测的 DOM/Mermaid/DOMPurify 环境，验证正常 Mermaid SVG 正常渲染入 DOM，同时包含 `javascript:` 链接或 `<script>`/`onerror` 的恶意 Mermaid SVG 经过净化后被剥离。",
+  "identifiers": [
+    "CVE-2026-40322",
+    "GHSA-x63q-3rcj-hhp5"
+  ],
+  "sources": [
+    "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x63q-3rcj-hhp5",
+    "https://github.com/siyuan-note/siyuan/commit/bb326aa992b26096eedea64b69b182c3d2449681"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "068fd226fa4c9787189247afa116f2139e3af1b8",
+  "fixed_commit": "bb326aa992b26096eedea64b69b182c3d2449681",
+  "upstream_commit_subject": ":lock: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x63q-3rcj-hhp5",
+  "files": {
+    "base": {
+      "app/src/protyle/render/mermaidRender.ts": {
+        "git_blob": "1ff7c81c2c7560e0ebd501ef0cec025a23616020",
+        "sha256": "2c794dd53b123104f614e0f136df6559a4f915ecad0b9e00487b598897aefe0f"
+      },
+      "app/src/types/index.d.ts": {
+        "git_blob": "9224c9cf054d23617f6f529feadb4b4c743e7be3",
+        "sha256": "3f719e4196700a79cd06010f1dd51008355c13d06a27aeb5644403afb8a057f2"
+      }
+    },
+    "fixed": {
+      "app/src/protyle/render/mermaidRender.ts": {
+        "git_blob": "6f2cbf73b8575e831d25cd346515cf7f58b3650d",
+        "sha256": "d91a1641f000b85bdf713a5ec619329c52bdf1008473195168f2a11387256a55"
+      },
+      "app/src/types/index.d.ts": {
+        "git_blob": "05f2e180929a33f2bdd304b0e603ded36e27f1e2",
+        "sha256": "d8fbbaef819a2f684a304c9335f7395e1250a85ddc458b2596d430d2cc630af4"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "bae94e189e62df1b8d5bd11435d954b25bee9d7b",
+      "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

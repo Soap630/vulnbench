@@ -1,0 +1,16 @@
+{
+  "case_id": "C169",
+  "group": 220,
+  "upstream_repo": "tianma-if/edgeever",
+  "base_commit": "f6ade70423ba366077653dbb8ac43a677933c776",
+  "fixed_commit": "6b5027e8b4becbee0c0de7cd1a3d04af78ca87ca",
+  "identifiers": "CVE-2026-109556",
+  "sources": "https://github.com/tianma-if/edgeever/issues/532",
+  "license": "AGPL-3.0",
+  "code_files": [
+    "apps/desktop/src/main/acp-path-store.mjs",
+    "apps/desktop/src/main/resource-url.mjs",
+    "apps/desktop/src/main/wechat-chat-archive.mjs",
+    "apps/desktop/src/main/window-open-policy.mjs"
+  ]
+}

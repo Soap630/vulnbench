@@ -1,0 +1,22 @@
+{
+  "case_id": "C169",
+  "project": "tianma-if/edgeever",
+  "fixed_commit": "6b5027e8b4becbee0c0de7cd1a3d04af78ca87ca",
+  "base_commit": "f6ade70423ba366077653dbb8ac43a677933c776",
+  "source_url": "https://github.com/tianma-if/edgeever/tree/6b5027e8b4becbee0c0de7cd1a3d04af78ca87ca",
+  "dependencies_sha256": "ddfd30533d942f1cec16397814f55e8a5672a5219bcdda12573a143fc2b0662c",
+  "scope": "Offline Node.js ESM packaging and real Linux desktop security-boundary verification of EdgeEver on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave5-v10",
+    "name": "C169.tar",
+    "sha256": "80c1adb7e25e90380306288af6dd70317aa7ae929a12733bf6a8f5e26b86c578",
+    "size": 10240
+  }
+}

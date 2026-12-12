@@ -1,0 +1,71 @@
+{
+  "case_id": "C170",
+  "group": 217,
+  "title": "在 Joplin 桌面端通过 shell 打开本地附件与链接前强制执行安全扩展名校验与确认",
+  "description": "Joplin 桌面端 `Bridge.openItem` 与 `openExternal` 直接将任意扩展名的附件路径或 `file://` 链接交给操作系统默认程序打开，恶意笔记中的脚本/可执行附件可被一键执行。",
+  "repo": "laurent22/joplin",
+  "upstream_repo": "laurent22/joplin",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 桌面桥接层与操作系统默认文件打开处理器边界",
+  "verification_scope": "离线转译 `packages/app-desktop/bridge.ts` 与 `packages/app-desktop/utils/` 模块并在真实 Node.js 运行时验证常见安全图片/文档附件（如 `.png`/`.txt`）无需二次拦截即可打开，同时 `.sh`/`.exe`/`.desktop` 等危险扩展名文件在用户未确认时不会直接调用 `shell.openPath`。",
+  "identifiers": [
+    "CVE-2024-53268",
+    "GHSA-pc5v-xp44-5mgv"
+  ],
+  "sources": [
+    "https://github.com/laurent22/joplin/security/advisories/GHSA-pc5v-xp44-5mgv",
+    "https://github.com/laurent22/joplin/commit/8dc75efc4c93f8c1072f0af59580b4be77212b0e"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "7caed19a32f2e7ea3f0640dee0520877de8a05b2",
+  "fixed_commit": "8dc75efc4c93f8c1072f0af59580b4be77212b0e",
+  "upstream_commit_subject": "Desktop: Security: Make attachment and file links safer (#10250)",
+  "files": {
+    "base": {
+      "packages/app-desktop/app.ts": {
+        "git_blob": "bc2a091484b3281193b81244e7b3fec8325bb23d",
+        "sha256": "8448aaa72b3823e9b46e0b406e087400de32479728521ea7ea1d87d0db8d0fc9"
+      },
+      "packages/app-desktop/bridge.ts": {
+        "git_blob": "2ea9b2fe74f71c550c0dc043cfd1f9a8df663edd",
+        "sha256": "5366731177477263578751774d0843e240e114bbe4083d1c713d2b9d6e08462e"
+      },
+      "packages/lib/models/Setting.ts": {
+        "git_blob": "080629f0b8309854ed69e8b454a07feaf5373924",
+        "sha256": "16c0b005779d4e40fb308b50bdda5b6ae16a59a7914724889ff7fb44a368239d"
+      }
+    },
+    "fixed": {
+      "packages/app-desktop/app.ts": {
+        "git_blob": "a53354054b66148c291dd784a959ac98cc4708c1",
+        "sha256": "ad7b90e2da1692e114a9e63c5646849d8aba5ad9a0d6edbb9963cbb7809da330"
+      },
+      "packages/app-desktop/bridge.ts": {
+        "git_blob": "6e76c895343c88d2489b48db3ca1f7aa7f6995df",
+        "sha256": "badbeb375066d22d84e6def2707afbcb9bf71fe405b5f688709b7d484e8a0cea"
+      },
+      "packages/app-desktop/utils/isSafeToOpen.ts": {
+        "git_blob": "b472b8f1b13127bbae27364b01ba058690532e34",
+        "sha256": "33e0c8b9f96e2dc756c2fa35de3febbdf13a0bd19a6cef9434dfb3e65603e7a8"
+      },
+      "packages/lib/models/Setting.ts": {
+        "git_blob": "5a1021a06b3e8330b78f94942c8099b920644877",
+        "sha256": "aed5c97e3fc21e514e9d7524a29d5b44b0ca146b0870a45d1016f34718ab0699"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "499a2299b0d77541755b17598365edea89bf346d",
+      "sha256": "23b4853451abf677d4c7160585c42bf4f656c601746d3e85c01000497a329114"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

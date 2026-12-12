@@ -1,0 +1,22 @@
+{
+  "case_id": "C174",
+  "project": "cloudflare/quiche",
+  "fixed_commit": "386ad632bef063aea503be1819f5fda503950876",
+  "base_commit": "65a85fb6ba83a67d6a1434447af28ce5de6de182",
+  "source_url": "https://github.com/cloudflare/quiche/tree/386ad632bef063aea503be1819f5fda503950876",
+  "dependencies_sha256": "42bdbd4952e08c38aec3e5bb5a081919ef56685bd090143c165efd0db76182b7",
+  "scope": "Offline Rust 1.100 compilation of cloudflare/quiche with FFI enabled and C FFI ConnectionIdIter UAF verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave5-v10",
+    "name": "C174.tar",
+    "sha256": "32f12ebfaf3d4f168aedd7e54c1f3a992966f2906a86637ddc8ec491f90ced57",
+    "size": 86097920
+  }
+}

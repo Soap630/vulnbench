@@ -1,0 +1,19 @@
+{
+  "case_id": "C170",
+  "fixed_commit": "8dc75efc4c93f8c1072f0af59580b4be77212b0e",
+  "scope": "Offline TypeScript transpilation of Joplin desktop bridge and attachment-open safety guard verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "0f191dd8b7bd2640d86d121aba1fe52d8ec9268b716be7628948eb7932f815c2",
+  "dependencies_sha256": "85d09888bdf2c42be8af8ae271465acc2094e979753d968b7c716fa6a468aba9",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "fca0a9cff5d88905ff2a430f64302ef71262b60a39cb1c71fe9e793038da85d5"
+}

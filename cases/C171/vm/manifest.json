@@ -1,0 +1,22 @@
+{
+  "case_id": "C171",
+  "project": "siyuan-note/siyuan",
+  "fixed_commit": "bb326aa992b26096eedea64b69b182c3d2449681",
+  "base_commit": "068fd226fa4c9787189247afa116f2139e3af1b8",
+  "source_url": "https://github.com/siyuan-note/siyuan/tree/bb326aa992b26096eedea64b69b182c3d2449681",
+  "dependencies_sha256": "e57197821c82d53e612653fd9c39146a5704de0f99cd4525a940ff432e41f5cd",
+  "scope": "Offline TypeScript transpilation of SiYuan mermaidRender.ts and SVG sanitization verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave5-v10",
+    "name": "C171.tar",
+    "sha256": "27b4f9238d09afc1f58ab5c40bd3694218270cbfbb60a042b4d033e7bdb0a7ac",
+    "size": 7229440
+  }
+}

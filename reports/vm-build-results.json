@@ -1,14 +1,14 @@
 {
-  "captured_at_utc": "2026-12-12T14:47:57.531957+00:00",
-  "total_benchmark_cases": 112,
+  "captured_at_utc": "2026-12-12T15:06:09.833703+00:00",
+  "total_benchmark_cases": 120,
   "local_build_status_counts": {
-    "passed": 112
+    "passed": 120
   },
   "os_tier_counts": {
-    "tier1_linux_native": 112
+    "tier1_linux_native": 120
   },
-  "released_case_count": 112,
-  "real_env_verifier_count": 112,
+  "released_case_count": 120,
+  "real_env_verifier_count": 120,
   "cases": [
     {
       "case_id": "C001",
@@ -1577,6 +1577,118 @@
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
       "has_real_env_verifier": true,
       "manifest": "cases/C166/vm/manifest.json"
+    },
+    {
+      "case_id": "C167",
+      "project": "jupyterlab/jupyterlab-desktop",
+      "fixed_commit": "f59fd4f61bc6a2ca89cf0d13dce5f60511eaef5d",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "5ea4bf3323b0b7acc943a867522819a7064bec38",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C167/vm/manifest.json"
+    },
+    {
+      "case_id": "C168",
+      "project": "readest/readest",
+      "fixed_commit": "495783d04516d05b2eb10f8f8bad297d436b36de",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "2f810a70b3f3774ac90a6d7cccbe9e87c2f10516",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C168/vm/manifest.json"
+    },
+    {
+      "case_id": "C169",
+      "project": "tianma-if/edgeever",
+      "fixed_commit": "6b5027e8b4becbee0c0de7cd1a3d04af78ca87ca",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "f6ade70423ba366077653dbb8ac43a677933c776",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C169/vm/manifest.json"
+    },
+    {
+      "case_id": "C170",
+      "project": "laurent22/joplin",
+      "fixed_commit": "8dc75efc4c93f8c1072f0af59580b4be77212b0e",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "7caed19a32f2e7ea3f0640dee0520877de8a05b2",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C170/vm/manifest.json"
+    },
+    {
+      "case_id": "C171",
+      "project": "siyuan-note/siyuan",
+      "fixed_commit": "bb326aa992b26096eedea64b69b182c3d2449681",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "068fd226fa4c9787189247afa116f2139e3af1b8",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C171/vm/manifest.json"
+    },
+    {
+      "case_id": "C172",
+      "project": "ArcadeData/arcadedb",
+      "fixed_commit": "8ca396c07e471a0b97fee075eeb956b5e24a23be",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "f621b008732d0008bd68590ee47c6e4de208680f",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C172/vm/manifest.json"
+    },
+    {
+      "case_id": "C173",
+      "project": "floci-io/floci",
+      "fixed_commit": "144b90e6fa861a5ac882e99a090d503da01945c4",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "c63c834c0e6ad87ee0b04072daababc5a17c817f",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C173/vm/manifest.json"
+    },
+    {
+      "case_id": "C174",
+      "project": "cloudflare/quiche",
+      "fixed_commit": "386ad632bef063aea503be1819f5fda503950876",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "65a85fb6ba83a67d6a1434447af28ce5de6de182",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C174/vm/manifest.json"
     }
   ]
 }

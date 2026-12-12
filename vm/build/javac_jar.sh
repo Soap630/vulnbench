@@ -88,17 +88,30 @@ PY
 done
 find /build/gen-src -name '*.java' | sort >> /build/java-sources
 test -s /build/java-sources
+SP_ARGS=""
+if test -d src/main/java; then
+    SP_ARGS="-sourcepath src/main/java"
+fi
 CP=$(find /build/libs -type f -name '*.jar' | sort | paste -sd: -)
 if test -n "$CP"; then
-    javac -proc:none -encoding UTF-8 -cp "$CP" -d /build/classes @/build/java-sources
+    # shellcheck disable=SC2086
+    javac -proc:none -encoding UTF-8 $SP_ARGS -cp "$CP" -d /build/classes @/build/java-sources
 else
-    javac -proc:none -encoding UTF-8 -d /build/classes @/build/java-sources
+    # shellcheck disable=SC2086
+    javac -proc:none -encoding UTF-8 $SP_ARGS -d /build/classes @/build/java-sources
 fi
+copied_main_res=false
 for src_item in $src_roots; do
     if test -d "$src_item"; then
         res_root="${src_item%/java}/resources"
         if test -d "$res_root"; then
             cp -R "$res_root/." /build/classes/
+            copied_main_res=true
+        fi
+    elif test -f "$src_item" && case "$src_item" in src/main/java/*) true ;; *) false ;; esac; then
+        if test "$copied_main_res" = false && test -d src/main/resources; then
+            cp -R src/main/resources/. /build/classes/
+            copied_main_res=true
         fi
     fi
 done
