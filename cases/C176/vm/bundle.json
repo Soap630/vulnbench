@@ -1,0 +1,7 @@
+{
+  "case_id": "C176",
+  "fixed_commit": "e785ee9726ba63269478a9414436fa6b9f3948bf",
+  "files": {
+    "gomodcache.tar.gz": "d0ed2e3554f7519d29b8397645748b037900f91c6395c48836c6d29f4ec07662"
+  }
+}

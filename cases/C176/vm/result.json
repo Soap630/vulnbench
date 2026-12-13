@@ -1,0 +1,19 @@
+{
+  "case_id": "C176",
+  "fixed_commit": "e785ee9726ba63269478a9414436fa6b9f3948bf",
+  "scope": "Offline Go 1.24 full build of app-builder and real Linux zipx symlink-escape / O_NOFOLLOW verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "931101712225724b0d7e01f618a071805af5f9778ea74c7051c194260faeaec3",
+  "dependencies_sha256": "08546f7ec36ca4dc9988d5855d0e402a500ba006ed2a7da3ea4240e0b7d4db14",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "47b5fd310df3fac0e9a5de66e9321cbd100789bdaa223b832baf058b56a70342"
+}

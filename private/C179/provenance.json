@@ -1,0 +1,51 @@
+{
+  "case_id": "C179",
+  "group": 115,
+  "title": "校验 mcp-for-stata 执行 do 文件时的 log_file_name 以阻断 Stata 命令注入与路径穿越",
+  "description": "`StataDo.execute_dofile` 未校验用户传入的 `log_file_name`，直接拼接至 Stata 的 `log using \"...\"` 批处理命令中，允许通过引号闭合与换行注入任意 Stata/OS 命令或通过 `../` 实现日志路径穿越。",
+  "repo": "SepineTam/mcp-for-stata",
+  "upstream_repo": "SepineTam/mcp-for-stata",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "生成代码或命令并解释",
+  "platform": "Linux",
+  "interaction": "Python MCP 工具到 Stata 批处理解释器的跨语言命令生成边界",
+  "verification_scope": "离线字节码编译 `src/stata_mcp/stata/stata_do/do.py`，在真实 Linux Python 3.13 运行时配合记录型 Stata CLI 可执行脚本调用 `StataDo.execute_dofile`，验证合法字母数字日志名（如 `analysis_01`）可正常生成并执行，同时含引号/换行 Stata 命令注入或 `../` 路径穿越的 `log_file_name` 被 `ValueError` 拒绝且不执行注入命令。",
+  "identifiers": [
+    "CVE-2026-47708",
+    "GHSA-4p62-hqp5-g644"
+  ],
+  "sources": [
+    "https://github.com/SepineTam/mcp-for-stata/security/advisories/GHSA-4p62-hqp5-g644",
+    "https://github.com/SepineTam/mcp-for-stata/commit/e6f945941ae0c7cf5e74a428e0b3dc82b396382f"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "3553a42677855f99514392eaf3a90d56d27a2037",
+  "fixed_commit": "e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+  "upstream_commit_subject": "fix: validate log_file_name to prevent Stata command injection",
+  "files": {
+    "base": {
+      "src/stata_mcp/stata/stata_do/do.py": {
+        "git_blob": "8b9b25f05a584b522e67b000e46bc8afada58515",
+        "sha256": "6eac754a0a7352d94bcfc3bfcdcb416cc672bdb90c7ab799000591fa670a8dd2"
+      }
+    },
+    "fixed": {
+      "src/stata_mcp/stata/stata_do/do.py": {
+        "git_blob": "c7eedbb4f8193d59fa055256bce25afe6f26241c",
+        "sha256": "0e59e31a6f963e993572ef8a418db2b75499db737c7e08bba9c376077c2d94de"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

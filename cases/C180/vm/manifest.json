@@ -1,0 +1,22 @@
+{
+  "case_id": "C180",
+  "project": "Eugeny/tabby",
+  "fixed_commit": "3a4a41431a61d41dd51d4119e60cad9bf13c3399",
+  "base_commit": "1d42d772ddb8254a591410e2ee13e652287ab5e3",
+  "source_url": "https://github.com/Eugeny/tabby/tree/3a4a41431a61d41dd51d4119e60cad9bf13c3399",
+  "dependencies_sha256": "7b7b164b57945e67dfa49be7fbcd5abb4fcda5ad65b261602d29a8c8a1b20143",
+  "scope": "Offline TypeScript transpilation of Tabby Electron SFTP download/edit handlers and real Linux filesystem traversal verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave6-v11",
+    "name": "C180.tar",
+    "sha256": "49c1c0d6cb5b2a8f7070ccaf56a7144a80f7bb1593c4cd0c36d140ce8525b714",
+    "size": 4259840
+  }
+}

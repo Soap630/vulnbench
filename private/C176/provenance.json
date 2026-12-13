@@ -1,0 +1,66 @@
+{
+  "case_id": "C176",
+  "group": 259,
+  "title": "阻断 app-builder ZIP 解压中的符号链接目标越界与经由符号链接写文件",
+  "description": "app-builder 的 `zipx` 解压器在创建归档内的符号链接时未校验目标是否逃逸输出目录，且 `pkg/fs` 创建文件时未设置 `O_NOFOLLOW`，攻击者可通过恶意 ZIP 先创建指向目录外的符号链接再经由该链接向任意位置写文件。",
+  "repo": "develar/app-builder",
+  "upstream_repo": "develar/app-builder",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "跨平台归档解压与操作系统文件打开标志（O_NOFOLLOW）边界",
+  "verification_scope": "在离线 Debian amd64 环境中完整编译 `develar/app-builder` 主可执行文件，并在真实 Linux 文件系统上验证普通文件与目录内相对符号链接 ZIP 可正常解压，同时验证包含目录外符号链接及经由符号链接越界写文件的恶意 ZIP 被拒绝且外部目标文件未被创建或篡改。",
+  "identifiers": [
+    "CVE-2026-13723"
+  ],
+  "sources": [
+    "https://github.com/develar/app-builder/pull/163",
+    "https://github.com/develar/app-builder/commit/e785ee9726ba63269478a9414436fa6b9f3948bf"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "7004925f95d8f034fc88d7e782c9aa7583debb8e",
+  "fixed_commit": "e785ee9726ba63269478a9414436fa6b9f3948bf",
+  "upstream_commit_subject": "Merge 39853c69a14a927e5e96f97c7a3e7a05ad1b73e1 into 7004925f95d8f034fc88d7e782c9aa7583debb8e",
+  "files": {
+    "base": {
+      "pkg/archive/zipx/unzip.go": {
+        "git_blob": "a777f7652024a1081797cca613a0efeecee8ab29",
+        "sha256": "10347a084adc92a87794e835dada00aedb5620280321fcced35cfcfbe4d04ee2"
+      },
+      "pkg/fs/file.go": {
+        "git_blob": "198532d5dd3582edc9bb703e106fab924da1806b",
+        "sha256": "b6deef1cc1616133eaf74e0ca7d33dadbf6874aafd362171e297c90602db6f36"
+      }
+    },
+    "fixed": {
+      "pkg/archive/zipx/unzip.go": {
+        "git_blob": "60fd1fbb2a3c08670653f2629c53b4e7c43ed690",
+        "sha256": "7bf802b2d448907ab616a3f9578de57149014dd4fa8afc508cf7a065a5847f04"
+      },
+      "pkg/fs/file.go": {
+        "git_blob": "d4d2adcbb0639b1b09259cf9ecbff333536c37a0",
+        "sha256": "0cd6e627df3122fa9aa877889cdddcaea3e790a01ba7887f6d0e7f6b4b59c145"
+      },
+      "pkg/fs/openflag_unix.go": {
+        "git_blob": "7c21add9a77ead6befb55e9fef80d51c55470802",
+        "sha256": "f0ff8d68ac90c25ef9dc2791e2653647c336a23cd993040ff364c90edac57c46"
+      },
+      "pkg/fs/openflag_windows.go": {
+        "git_blob": "e979bfe70ab7e03570b1a8cc3668838f3850d203",
+        "sha256": "76c348a59711c9eca1ffe94f0e8941258c364997c5694d91ce9a2a10699d4239"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "6475198ef6e382a1c017db2cbdd275ea09c48e1d",
+      "sha256": "bd662a6ff7b68e2d89e92ab5d02c0ff04eef249b8a02fc424cf970fb3feb525f"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

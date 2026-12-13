@@ -1,0 +1,19 @@
+{
+  "case_id": "C177",
+  "fixed_commit": "211e1eb9797adfe5f18b887fbd163dccc976a34a",
+  "scope": "Offline Rust 1.100 Cargo full build and Tauri v2 remote IPC origin capability restriction verification of Pake on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "ffeded95cab8d3b8339c3a3a8402fa412276c040b976e4da5a54cc8a5531dcbf",
+  "dependencies_sha256": "1983dabad5c62314d6a98566023eef94684a2ed4e9d99c179dc81023bf7a26c8",
+  "recipe_sha256": "501dfa0a07567badd5fc60f85d7e6c89d402eef4f5d51309ef16c04823a2f2f0",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "9660cf3c98b0afdcc0f62291593b7deef4072bf689f8f13f5984b45ef6f25059"
+}

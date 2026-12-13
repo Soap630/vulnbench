@@ -1,0 +1,65 @@
+{
+  "case_id": "C182",
+  "group": 239,
+  "title": "移除 ArcadeDB 触发器脚本的 java.lang.* 宿主包放行并禁用 GraalJS 引擎 I/O 与跨语言访问",
+  "description": "`ScriptTriggerExecutor` 默认将 `java.lang.*` 加入 GraalJS `allowedPackages`，且 `GraalPolyglotEngine` 开启了 `IOAccess.ALL` 与 `PolyglotAccess.ALL`，使触发器 JavaScript 脚本可通过 `Java.type(\"java.lang.Runtime\").getRuntime().exec(...)` 或内置 `load()` 直接执行宿主系统命令与读写文件。",
+  "repo": "ArcadeData/arcadedb",
+  "upstream_repo": "ArcadeData/arcadedb",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "JVM 宿主与嵌入式 GraalJS 触发器脚本沙箱隔离边界",
+  "verification_scope": "离线编译 ArcadeDB `ScriptTriggerExecutor`、`GraalPolyglotEngine` 与 `PolyglotEngineManager` 并在真实 Linux OpenJDK 21 + GraalJS 运行时执行触发器脚本，验证常规 JS 触发器逻辑（含 `java.util.*`/`java.time.*` 合法访问与布尔返回控制）正常执行，同时验证通过 `Java.type(\"java.lang.Runtime\").getRuntime().exec(...)` 执行系统命令与 `load('/etc/passwd')` 文件读取均被沙箱拦截。",
+  "identifiers": [
+    "CVE-2026-67340",
+    "GHSA-x9f9-r4m8-9xc2"
+  ],
+  "sources": [
+    "https://github.com/ArcadeData/arcadedb/security/advisories/GHSA-x9f9-r4m8-9xc2",
+    "https://github.com/ArcadeData/arcadedb/commit/7059e543a612de85151195dae556d849561f17c5"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "7ff3b63d429707795ba3bef32117ccba2785de52",
+  "fixed_commit": "7059e543a612de85151195dae556d849561f17c5",
+  "upstream_commit_subject": "Security fxes (#5161)",
+  "files": {
+    "base": {
+      "engine/src/main/java/com/arcadedb/schema/trigger/ScriptTriggerExecutor.java": {
+        "git_blob": "535b7e47260a4cb37cf7fd167148455ced74cb60",
+        "sha256": "04e57b050ac56077d8aa5d365dcb8b849f2a99aabf9383421e857f0f15c214b5"
+      },
+      "engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java": {
+        "git_blob": "2f2d079483fbf7b4e86cf56a8e32701b1560bab6",
+        "sha256": "9f1b9441ee741e261c110db7d9ef820da4f84bb5804ee13b1cb02b009d0e27ac"
+      }
+    },
+    "fixed": {
+      "engine/src/main/java/com/arcadedb/schema/trigger/ScriptTriggerExecutor.java": {
+        "git_blob": "2fda14060388cd60a37b2e839651c759ac1f7a9a",
+        "sha256": "3152c6391b2d6bb1f16d9de7199415d6b2a7b246df63779a92471dc22b489196"
+      },
+      "engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java": {
+        "git_blob": "dda71b1a038d6b9ac3ae0a8d7a13cd59d3b38311",
+        "sha256": "de9315c8110d1ea491609b85187be0d4f2aa303b8c216e102fdd50084d12bb5f"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "9fc149e56196a584f13605b2cf2f655a45d8d43b",
+      "sha256": "44d5597727c20ffc1a4361698c1b3b3c3d17c909d02379394d3ba5c3444fdcc2"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "base_git_blob": "e86c06819adfc206941eaeffd2d8376501d64ea4",
+      "sha256": "274eca3569fb9ecc9ebfe4c3bf1097c80a37c3b338fc16f36da46f6a65d32aaf"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

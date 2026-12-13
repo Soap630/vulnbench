@@ -602,5 +602,47 @@
     "engine": "cargo_pkg",
     "target": "-p quiche --features ffi",
     "scope": "Offline Rust 1.100 compilation of cloudflare/quiche with FFI enabled and C FFI ConnectionIdIter UAF verification on Debian amd64"
+  },
+  "C175": {
+    "engine": "node",
+    "target": "prepare",
+    "scope": "Offline TypeScript/Node.js full build (tshy) and Unicode case-folding PathReservations serialization verification of node-tar on Debian amd64"
+  },
+  "C176": {
+    "engine": "go_pkg",
+    "target": ".",
+    "scope": "Offline Go 1.24 full build of app-builder and real Linux zipx symlink-escape / O_NOFOLLOW verification on Debian amd64"
+  },
+  "C177": {
+    "engine": "cargo_pkg",
+    "target": "--manifest-path src-tauri/Cargo.toml",
+    "scope": "Offline Rust 1.100 Cargo full build and Tauri v2 remote IPC origin capability restriction verification of Pake on Debian amd64"
+  },
+  "C178": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Offline Node.js packaging and Cordova HTTP bridge cross-origin redirect credential/header stripping verification on Debian amd64"
+  },
+  "C179": {
+    "engine": "py_compile_pkg",
+    "target": "src/stata_mcp/stata/stata_do/do.py",
+    "scope": "Offline Python 3.13 bytecode compilation of mcp-for-stata StataDo and log_file_name command-injection verification on Debian amd64"
+  },
+  "C180": {
+    "engine": "ts_transpile",
+    "target": "tabby-electron/src/services/platform.service.ts tabby-electron/src/sftpContextMenu.ts",
+    "scope": "Offline TypeScript transpilation of Tabby Electron SFTP download/edit handlers and real Linux filesystem traversal verification on Debian amd64"
+  },
+  "C181": {
+    "engine": "javac_jar",
+    "module": "src/main/java",
+    "target": "snappy-java",
+    "scope": "Offline javac compilation of snappy-java with native Linux libsnappyjava.so and Snappy.uncompress destination bounds verification on Debian amd64"
+  },
+  "C182": {
+    "engine": "javac_jar",
+    "module": "engine/src/main/java/com/arcadedb/schema/trigger/ScriptTriggerExecutor.java engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java engine/src/main/java/com/arcadedb/query/polyglot/PolyglotEngineManager.java",
+    "target": "arcadedb-trigger-sandbox",
+    "scope": "Offline Java compilation of ArcadeDB ScriptTriggerExecutor and GraalPolyglotEngine with GraalJS trigger sandbox verification on Debian amd64"
   }
 }

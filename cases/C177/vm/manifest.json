@@ -1,0 +1,22 @@
+{
+  "case_id": "C177",
+  "project": "tw93/pake",
+  "fixed_commit": "211e1eb9797adfe5f18b887fbd163dccc976a34a",
+  "base_commit": "9c674e48bc16d7f0bc872dabfa67d0f17c377c68",
+  "source_url": "https://github.com/tw93/pake/tree/211e1eb9797adfe5f18b887fbd163dccc976a34a",
+  "dependencies_sha256": "1983dabad5c62314d6a98566023eef94684a2ed4e9d99c179dc81023bf7a26c8",
+  "scope": "Offline Rust 1.100 Cargo full build and Tauri v2 remote IPC origin capability restriction verification of Pake on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave6-v11",
+    "name": "C177.tar",
+    "sha256": "01fa56d7b4c0e9e7da4933e0973ec589bb35b3050949d8a2a28b5183ff1f698d",
+    "size": 96839680
+  }
+}

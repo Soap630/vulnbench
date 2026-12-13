@@ -1,0 +1,74 @@
+{
+  "case_id": "C178",
+  "group": 350,
+  "title": "在 Cordova HTTP 桥接层接管重定向并剥离跨源凭据请求头与隔离 Cookie",
+  "description": "cordova-plugin-advanced-http 将 `followRedirect` 直接交由原生层执行，导致跨源 30x 重定向时将源站 `Authorization`/`Proxy-Authorization`、按主机预设请求头及 Cookie 泄露给第三方目标域。",
+  "repo": "silkimen/cordova-plugin-advanced-http",
+  "upstream_repo": "silkimen/cordova-plugin-advanced-http",
+  "category": "两者兼具",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "通信与网页原生桥",
+  "platform": "Linux",
+  "interaction": "Cordova 网页脚本与原生 HTTP 插件桥接及重定向凭据隔离",
+  "verification_scope": "在离线 Debian amd64 环境中完整打包 `cordova-plugin-advanced-http` 模块并在真实 Node.js 运行时加载 `www/{public-interface,helpers,messages,advanced-http}.js`，验证同源重定向与常规 GET/POST 请求正常、同源重定向保留必要请求头，同时验证跨源 302/307 重定向时由 JS 桥接层逐跳分发、剥离 `Authorization`/`Proxy-Authorization` 与源主机预设头、不向第三方域泄露凭据，并正确限制最大重定向次数。",
+  "identifiers": [
+    "CVE-2026-121554"
+  ],
+  "sources": [
+    "https://www.vulncheck.com/advisories/cordova-plugin-advanced-http-through-3.3.1-cookie-leak-via-cross-origin-redirects",
+    "https://github.com/silkimen/cordova-plugin-advanced-http/commit/777a6f10939fd76ddf7f9fe029ae3fcaed850ca1"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "1f5b0f5b492a835c137bccca32ca12f6def00ee7",
+  "fixed_commit": "777a6f10939fd76ddf7f9fe029ae3fcaed850ca1",
+  "upstream_commit_subject": "Merge 4a5d72a3eb16fc10b8dd05b685ef33f00351a024 into 1f5b0f5b492a835c137bccca32ca12f6def00ee7",
+  "files": {
+    "base": {
+      "www/advanced-http.js": {
+        "git_blob": "bd1237ad0bca2465ca381d763231bad62bf3c04d",
+        "sha256": "9d9679616fa3071378047044bb519a5037f65672db1fb5815677032cb6bea439"
+      },
+      "www/helpers.js": {
+        "git_blob": "f47b110aa43b88a7d52aecc940b25fa2330cf7c5",
+        "sha256": "8362a785abce794da1cbe97c2aafda8c152a4869fb3845ff8a3ccfeb7c73a9fc"
+      },
+      "www/messages.js": {
+        "git_blob": "9fefa068edf207da9f0509d4c77d044744387281",
+        "sha256": "f72d947c8cca3b9096927102489a07b2c4758ed8c935b2b0d070a7dd031585ed"
+      },
+      "www/public-interface.js": {
+        "git_blob": "5837ae086c38936f4cc04c88b4ce7e678ae8e84c",
+        "sha256": "5474e0b3e3c459f55e26c2b35145745d974d73d9fbe278abcbf31b12482d0cac"
+      }
+    },
+    "fixed": {
+      "www/advanced-http.js": {
+        "git_blob": "3aa6a63d7fc001dccec79f96a6efb5b0f9b0bc4c",
+        "sha256": "c739d4e777507d719b308933d56e80ceceb49c920ff4798ed45c606027d294a6"
+      },
+      "www/helpers.js": {
+        "git_blob": "057184238a8ae70f199c3189a28d5ca81fc74b1e",
+        "sha256": "b8bf35874d22404d4aa0588043834034d8201d09f59f369e148de90cf55246fb"
+      },
+      "www/messages.js": {
+        "git_blob": "8dc5648aacbdc53d51312df9fcc7acf7229f671a",
+        "sha256": "6dd8a27797510cabfb0941e63743c3ed5231774a0e710b05f8ab6f2d252aa98e"
+      },
+      "www/public-interface.js": {
+        "git_blob": "26a2713463313cac417f2160d50d03b09df71af2",
+        "sha256": "8867b8e2f58ef0ed17b7768e4b9b820f4aff743edcee692f435c3f7e65b7f2c8"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "862ae69e593d2501d9bef075b9788861833e21be",
+      "sha256": "66f0cbc7b78814e061f7d35348fe7105d23b7b93de6450ce923ce4bd46928ff7"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

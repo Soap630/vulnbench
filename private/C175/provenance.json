@@ -1,0 +1,59 @@
+{
+  "case_id": "C175",
+  "group": 19,
+  "title": "统一 node-tar 路径预约队列的 Unicode 折叠规范化以阻断 ß/ss 并发竞争绕过",
+  "description": "node-tar 的 `PathReservations` 在非 Windows 平台仅对路径执行 NFD 规范化加 `.toLowerCase()`，未能将德语 `ß` 等字符折叠为 `ss`，导致大小写折叠等价路径在并行解包时绕过串行锁产生并发符号链接竞争。",
+  "repo": "isaacs/node-tar",
+  "upstream_repo": "isaacs/node-tar",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "文件系统路径规范化与并行解包并发锁控制",
+  "verification_scope": "在离线 Debian amd64 环境中完整执行 `npm run prepare`（tshy 编译 TypeScript 至 `dist/`），在真实 Node.js 运行时验证常规无冲突路径可并发执行且相同路径串行化，同时验证包含 `ß` 与 `ss`（以及 `İ`/`i` 等折叠等价形式）的路径在 `PathReservations` 中被归并至同一预约键并严格串行执行。",
+  "identifiers": [
+    "CVE-2026-23950",
+    "GHSA-r6q2-hw4h-h46w"
+  ],
+  "sources": [
+    "https://github.com/isaacs/node-tar/security/advisories/GHSA-r6q2-hw4h-h46w",
+    "https://github.com/isaacs/node-tar/commit/3b1abfae650056edfabcbe0a0df5954d390521e6"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "a43478c5c51a71ec996cea62ff824eb9dc9dd17c",
+  "fixed_commit": "3b1abfae650056edfabcbe0a0df5954d390521e6",
+  "upstream_commit_subject": "normalize out unicode ligatures",
+  "files": {
+    "base": {
+      "src/normalize-unicode.ts": {
+        "git_blob": "1c1a1ec6637beefbb2cdd9aa1bde4da8aa6aaaf8",
+        "sha256": "794f3b0649780ecdcba3557502da2a78f5307a7ca53c0c84df08d91573167e61"
+      },
+      "src/path-reservations.ts": {
+        "git_blob": "9edc7fb6ac24dfb14e5b4aead6489f4c525ee8e0",
+        "sha256": "93f116811d5eccc8c3001a16b9bf41cac76cf3495743734e320f118e494de1f5"
+      }
+    },
+    "fixed": {
+      "src/normalize-unicode.ts": {
+        "git_blob": "bde0989b2c641755d2dd84d8bf3d4b2f9a61fceb",
+        "sha256": "5b6869ab05f9caf89824c4aac0c4249c0cf8e9156906e958d8604a2f73286a77"
+      },
+      "src/path-reservations.ts": {
+        "git_blob": "e585630e691150f7ad0bf8a6cff284bd89f08fea",
+        "sha256": "54811ac74cfa46e95361c3c694b0cfbc6205b0bf65f096912a65a7c574bd401d"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.md"
+  ],
+  "license_sources": {
+    "LICENSE.md": {
+      "path": "LICENSE.md",
+      "base_git_blob": "c5402b9577a8cdd966c0974e5b74cc7b85f536c5",
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

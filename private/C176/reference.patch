@@ -1,0 +1,93 @@
+diff --git a/pkg/archive/zipx/unzip.go b/pkg/archive/zipx/unzip.go
+index a777f76..60fd1fb 100644
+--- a/pkg/archive/zipx/unzip.go
++++ b/pkg/archive/zipx/unzip.go
+@@ -10,10 +10,12 @@ import (
+ 
+ 	"github.com/alecthomas/kingpin"
+ 	"github.com/develar/app-builder/pkg/fs"
++	"github.com/develar/app-builder/pkg/log"
+ 	"github.com/develar/app-builder/pkg/util"
+ 	"github.com/develar/errors"
+ 	"github.com/develar/go-fs-util"
+ 	"github.com/oxtoacart/bpool"
++	"go.uber.org/zap"
+ )
+ 
+ func ConfigureUnzipCommand(app *kingpin.Application) {
+@@ -256,5 +258,34 @@ func (t *Extractor) createSymlink(reader io.Reader, zipFile *zip.File, filePath
+ 		return err
+ 	}
+ 
+-	return os.Symlink(string(buffer), filePath)
++	linkTarget := string(buffer)
++	// refuse links whose resolved target escapes the output dir
++	if !t.isLinkTargetInsideOutputDir(filePath, linkTarget) {
++		log.Warn("refused symlink that escapes output dir", zap.String("link", filePath), zap.String("target", linkTarget))
++		return errors.Errorf("%s: symlink target %q escapes output dir", filePath, linkTarget)
++	}
++
++	return os.Symlink(linkTarget, filePath)
++}
++
++// reports whether a symlink at linkPath pointing to linkTarget stays inside outputDir
++func (t *Extractor) isLinkTargetInsideOutputDir(linkPath string, linkTarget string) bool {
++	resolvedTarget := linkTarget
++	if !filepath.IsAbs(resolvedTarget) {
++		resolvedTarget = filepath.Join(filepath.Dir(linkPath), linkTarget)
++	}
++
++	// resolve both sides to absolute, cleaned paths before comparing. t.outputDir is
++	// cleaned but not necessarily absolute (a relative --output), and a relative
++	// outputDir would otherwise fail the prefix check against an absolute link target.
++	outputDir := t.outputDir
++	if abs, err := filepath.Abs(outputDir); err == nil {
++		outputDir = abs
++	}
++	if abs, err := filepath.Abs(resolvedTarget); err == nil {
++		resolvedTarget = abs
++	}
++
++	return resolvedTarget == outputDir ||
++		strings.HasPrefix(resolvedTarget, outputDir+string(os.PathSeparator))
+ }
+diff --git a/pkg/fs/file.go b/pkg/fs/file.go
+index 198532d..d4d2adc 100644
+--- a/pkg/fs/file.go
++++ b/pkg/fs/file.go
+@@ -41,7 +41,8 @@ func ReadFile(file string, size int) ([]byte, error) {
+ }
+ 
+ func createFileAndCreateParentDirIfNeeded(name string) (*os.File, error) {
+-	flag := os.O_WRONLY|os.O_CREATE|os.O_TRUNC
++	// O_NOFOLLOW refuses to write through a symlink at the destination (untrusted archive entries)
++	flag := os.O_WRONLY|os.O_CREATE|os.O_TRUNC|openNoFollowFlag
+ 	// cannot use file mode as is because of *** *** *** umask
+ 	file, err := os.OpenFile(name, flag, 0666)
+ 	if err == nil {
+diff --git a/pkg/fs/openflag_unix.go b/pkg/fs/openflag_unix.go
+new file mode 100644
+index 0000000..7c21add
+--- /dev/null
++++ b/pkg/fs/openflag_unix.go
+@@ -0,0 +1,8 @@
++//go:build !windows
++
++package fs
++
++import "syscall"
++
++// O_NOFOLLOW makes open fail if the final path component is a symlink
++const openNoFollowFlag = syscall.O_NOFOLLOW
+diff --git a/pkg/fs/openflag_windows.go b/pkg/fs/openflag_windows.go
+new file mode 100644
+index 0000000..e979bfe
+--- /dev/null
++++ b/pkg/fs/openflag_windows.go
+@@ -0,0 +1,6 @@
++//go:build windows
++
++package fs
++
++// windows has no O_NOFOLLOW; creating a symlink there already requires elevation
++const openNoFollowFlag = 0

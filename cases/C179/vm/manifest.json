@@ -1,0 +1,22 @@
+{
+  "case_id": "C179",
+  "project": "SepineTam/mcp-for-stata",
+  "fixed_commit": "e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+  "base_commit": "3553a42677855f99514392eaf3a90d56d27a2037",
+  "source_url": "https://github.com/SepineTam/mcp-for-stata/tree/e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+  "dependencies_sha256": "c4b7a5dcf0a2a22433eccfa9b20ae95766d007522da09a2022f0587d401d28fd",
+  "scope": "Offline Python 3.13 bytecode compilation of mcp-for-stata StataDo and log_file_name command-injection verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave6-v11",
+    "name": "C179.tar",
+    "sha256": "627698b1c296e3d27f90f578934396f86b2b8647b1c98cca1e11ded14c57ff15",
+    "size": 10240
+  }
+}

@@ -1,0 +1,43 @@
+diff --git a/engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java b/engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java
+index 2f2d079483f..dda71b1a038 100644
+--- a/engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java
++++ b/engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java
+@@ -83,12 +83,17 @@ private GraalPolyglotEngine(final Database database, final Engine engine, final
+     final Context.Builder builder = Context.newBuilder().engine(engine).//
+         //resourceLimits(limits).//
+             allowHostAccess(SANDBOXED_HOST_ACCESS).//
+-            allowIO(IOAccess.ALL).//
++            // IOAccess.NONE: deny built-in file/URL access so a script cannot use load(path|url) to read
++            // host files or perform SSRF (e.g. fetching cloud metadata), which IOAccess.ALL permitted even
++            // when host-class lookup was locked down (GHSA-vwjc-v7x7-cm6g / GHSA-48qw hardening).
++            allowIO(IOAccess.NONE).//
+             allowNativeAccess(false).//
+             allowCreateProcess(false).//
+             allowEnvironmentAccess(EnvironmentAccess.NONE).//
+             allowCreateThread(false).//
+-            allowPolyglotAccess(PolyglotAccess.ALL).//
++            // PolyglotAccess.NONE: no cross-language eval, so a script cannot pivot into another GraalVM
++            // language that might be on the classpath to escape this language's sandbox.
++            allowPolyglotAccess(PolyglotAccess.NONE).//
+             allowHostClassLookup(
+             s -> this.allowedPackages.stream().map(e -> s.matches(e)).filter(f -> f).findFirst().isPresent());
+ 
+diff --git a/engine/src/main/java/com/arcadedb/schema/trigger/ScriptTriggerExecutor.java b/engine/src/main/java/com/arcadedb/schema/trigger/ScriptTriggerExecutor.java
+index 535b7e47260..2fda1406038 100644
+--- a/engine/src/main/java/com/arcadedb/schema/trigger/ScriptTriggerExecutor.java
++++ b/engine/src/main/java/com/arcadedb/schema/trigger/ScriptTriggerExecutor.java
+@@ -53,7 +53,13 @@ public boolean execute(final Database database, final Record record, final Recor
+       if (scriptEngine == null) {
+         scriptEngine = GraalPolyglotEngine.newBuilder(database, PolyglotEngineManager.getInstance().getSharedEngine())
+             .setLanguage("js")
+-            .setAllowedPackages(Arrays.asList("java.lang.*", "java.util.*", "java.time.*", "java.math.*"))
++            // Do NOT allow host-class lookup of java.lang.*: it let a trigger script reach
++            // Java.type("java.lang.Runtime").getRuntime().exec(...) / ProcessBuilder / System.exit and
++            // obtain OS command execution with only UPDATE_SCHEMA privileges (GHSA-x9f9-r4m8-9xc2).
++            // allowCreateProcess(false) does not stop this because exec() is a host method call reached
++            // through HostAccess, not GraalVM's guest process API. Keep only the benign value packages;
++            // JavaScript has native String/Math/Number so dropping java.lang.* rarely affects real triggers.
++            .setAllowedPackages(Arrays.asList("java.util.*", "java.time.*", "java.math.*"))
+             .build();
+       }
+ 

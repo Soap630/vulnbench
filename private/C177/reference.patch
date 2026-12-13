@@ -1,0 +1,573 @@
+diff --git a/src-tauri/build.rs b/src-tauri/build.rs
+index 70cec8cf8..2f464a680 100644
+--- a/src-tauri/build.rs
++++ b/src-tauri/build.rs
+@@ -1,5 +1,18 @@
+ fn main() {
+     println!("cargo:rerun-if-changed=.pake/pake.json");
+     println!("cargo:rerun-if-changed=.pake/tauri.conf.json");
+-    tauri_build::build()
++    tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
++        tauri_build::AppManifest::new().commands(&[
++            "download_file",
++            "send_notification",
++            "increment_dock_badge",
++            "set_dock_badge",
++            "set_dock_badge_label",
++            "clear_dock_badge",
++            "update_theme_mode",
++            "set_zoom",
++            "webview_navigate",
++        ]),
++    ))
++    .expect("Failed to build Pake permissions")
+ }
+diff --git a/src-tauri/capabilities/default.json b/src-tauri/capabilities/default.json
+index cc9913bb4..ef9b2f991 100644
+--- a/src-tauri/capabilities/default.json
++++ b/src-tauri/capabilities/default.json
+@@ -3,10 +3,16 @@
+   "identifier": "pake-capability",
+   "description": "Capability for the pake app.",
+   "webviews": ["pake", "pake-*"],
+-  "remote": {
+-    "urls": ["https://*.*"]
+-  },
+   "permissions": [
++    "allow-download-file",
++    "allow-send-notification",
++    "allow-increment-dock-badge",
++    "allow-set-dock-badge",
++    "allow-set-dock-badge-label",
++    "allow-clear-dock-badge",
++    "allow-update-theme-mode",
++    "allow-set-zoom",
++    "allow-webview-navigate",
+     "shell:allow-open",
+     "core:window:allow-theme",
+     "core:window:allow-start-dragging",
+diff --git a/src-tauri/src/app/config.rs b/src-tauri/src/app/config.rs
+index b82b6db06..fa69ab0ef 100644
+--- a/src-tauri/src/app/config.rs
++++ b/src-tauri/src/app/config.rs
+@@ -1,4 +1,8 @@
+ use serde::{Deserialize, Serialize};
++use tauri::ipc::RuntimeCapability;
++use tauri::utils::acl::capability::{Capability, CapabilityFile, CapabilityRemote};
++use tauri::utils::acl::RemoteUrlPattern;
++use tauri::Url;
+ 
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+ pub struct WindowConfig {
+@@ -100,4 +104,245 @@ impl PakeConfig {
+     pub fn show_system_tray(&self) -> bool {
+         self.system_tray.copied()
+     }
++
++    pub fn remote_capability(
++        &self,
++    ) -> Result<Option<RemoteCapability>, Box<dyn std::error::Error>> {
++        let mut origins = Vec::new();
++        for window in self
++            .windows
++            .iter()
++            .filter(|window| window.url_type == "web")
++        {
++            let url = Url::parse(&window.url)?;
++            let host = url.host_str().ok_or("Remote IPC requires a hostname")?;
++            // URLPattern metacharacters in a host must never turn a configured
++            // literal origin into a wildcard or regular expression grant.
++            if !matches!(url.scheme(), "http" | "https")
++                || host.contains(['*', '?', '(', ')', '{', '}', '\\'])
++            {
++                return Err("Remote IPC requires a literal HTTP or HTTPS origin".into());
++            }
++            // Colons inside an IPv6 literal are URLPattern name delimiters
++            // unless escaped. Keep the actual port delimiter unescaped.
++            let port = url
++                .port()
++                .map(|port| format!(":{port}"))
++                .unwrap_or_default();
++            let origin = format!("{}://{}{}/*", url.scheme(), host.replace(':', "\\:"), port);
++            origin.parse::<RemoteUrlPattern>()?;
++            if !origins.contains(&origin) {
++                origins.push(origin);
++            }
++        }
++        if origins.is_empty() {
++            return Ok(None);
++        }
++
++        // Reuse the local permission set, including scopes, without keeping a
++        // second list that can drift or widening grants after navigation.
++        let mut capability: Capability =
++            serde_json::from_str(include_str!("../../capabilities/default.json"))?;
++        capability.identifier = "pake-configured-origins".into();
++        capability.local = false;
++        capability.remote = Some(CapabilityRemote { urls: origins });
++        Ok(Some(RemoteCapability(capability)))
++    }
++}
++
++pub struct RemoteCapability(Capability);
++
++impl RuntimeCapability for RemoteCapability {
++    fn build(self) -> CapabilityFile {
++        CapabilityFile::Capability(self.0)
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::collections::BTreeMap;
++    use tauri::utils::acl::{manifest::Manifest, resolved::Resolved, ExecutionContext};
++
++    fn config_for(url: &str) -> PakeConfig {
++        let mut config: PakeConfig = serde_json::from_str(include_str!("../../pake.json")).unwrap();
++        config.windows[0].url = url.into();
++        config.windows[0].url_type = "web".into();
++        config
++    }
++
++    fn resolve(config: &PakeConfig) -> Resolved {
++        let manifest: BTreeMap<String, Manifest> = serde_json::from_str(include_str!(concat!(
++            env!("OUT_DIR"),
++            "/acl-manifests.json"
++        )))
++        .unwrap();
++        let local: Capability =
++            serde_json::from_str(include_str!("../../capabilities/default.json")).unwrap();
++        let mut capabilities = BTreeMap::from([(local.identifier.clone(), local)]);
++        if let Some(remote) = config.remote_capability().unwrap() {
++            capabilities.insert(remote.0.identifier.clone(), remote.0);
++        }
++        Resolved::resolve(
++            &manifest,
++            capabilities,
++            tauri::utils::platform::Target::current(),
++        )
++        .unwrap()
++    }
++
++    fn allows(acl: &Resolved, command: &str, label: &str, url: Option<&str>) -> bool {
++        acl.allowed_commands.get(command).is_some_and(|grants| {
++            grants.iter().any(|grant| {
++                let context_matches = match (&grant.context, url) {
++                    (ExecutionContext::Local, None) => true,
++                    (ExecutionContext::Remote { url: pattern }, Some(url)) => {
++                        pattern.test(&Url::parse(url).unwrap())
++                    }
++                    _ => false,
++                };
++                context_matches && grant.webviews.iter().any(|pattern| pattern.matches(label))
++            })
++        })
++    }
++
++    #[test]
++    fn remote_ipc_requires_the_configured_scheme_host_and_port() {
++        let acl = resolve(&config_for("https://example.com/app?next=https://evil.com"));
++        assert!(acl.has_app_acl);
++        for command in ["download_file", "set_zoom", "plugin:window|is_fullscreen"] {
++            for label in ["pake", "pake-1"] {
++                assert!(allows(
++                    &acl,
++                    command,
++                    label,
++                    Some("https://example.com/other?q=1#x")
++                ));
++                for url in [
++                    "https://evil.com/",
++                    "https://sub.example.com/",
++                    "https://example.com.evil.com/",
++                    "http://example.com/",
++                    "https://example.com:8443/",
++                    "https://evil.com/?next=https://example.com/",
++                ] {
++                    assert!(
++                        !allows(&acl, command, label, Some(url)),
++                        "allowed {command} on {url}"
++                    );
++                }
++            }
++            assert!(!allows(
++                &acl,
++                command,
++                "unrelated",
++                Some("https://example.com/")
++            ));
++        }
++    }
++
++    #[test]
++    fn local_pages_keep_permissions_without_any_remote_grant() {
++        let mut config = config_for("index.html");
++        config.windows[0].url_type = "local".into();
++        assert!(config.remote_capability().unwrap().is_none());
++        let acl = resolve(&config);
++        assert!(acl.has_app_acl);
++        assert!(allows(&acl, "download_file", "pake", None));
++        assert!(!allows(
++            &acl,
++            "download_file",
++            "pake",
++            Some("https://example.com/")
++        ));
++    }
++
++    #[test]
++    fn remote_ipc_handles_loopback_ipv6_and_international_domains_literally() {
++        for url in [
++            "http://127.0.0.1:8123/app",
++            "http://[::1]:8123/app",
++            "https://例子.测试/app",
++        ] {
++            let acl = resolve(&config_for(url));
++            assert!(
++                allows(&acl, "download_file", "pake", Some(url)),
++                "denied {url}"
++            );
++            assert!(!allows(
++                &acl,
++                "download_file",
++                "pake",
++                Some("https://evil.com/")
++            ));
++        }
++    }
++
++    #[test]
++    fn remote_ipc_deduplicates_origins_and_ignores_local_entries() {
++        let mut config = config_for("https://example.com/one");
++        let mut second = config.windows[0].clone();
++        second.url = "https://example.com/two".into();
++        config.windows.push(second);
++        let mut local = config.windows[0].clone();
++        local.url = "index.html".into();
++        local.url_type = "local".into();
++        config.windows.push(local);
++        let remote = config.remote_capability().unwrap().unwrap();
++        assert_eq!(remote.0.remote.unwrap().urls, vec!["https://example.com/*"]);
++        assert!(!remote.0.local);
++    }
++
++    #[test]
++    fn remote_ipc_rejects_pattern_hosts_and_non_web_schemes() {
++        for url in [
++            "https://*.example.com/",
++            "https://(evil).com/",
++            "file:///tmp/index.html",
++            "data:text/html,hello",
++        ] {
++            assert!(
++                config_for(url).remote_capability().is_err(),
++                "accepted {url}"
++            );
++        }
++    }
++
++    #[test]
++    fn every_registered_app_command_is_gated_and_remains_available_on_the_entry_origin() {
++        let acl = resolve(&config_for("https://example.com/"));
++        assert!(acl.has_app_acl);
++        let source = include_str!("../lib.rs");
++        let registered = source
++            .split("tauri::generate_handler![")
++            .nth(1)
++            .unwrap()
++            .split(']')
++            .next()
++            .unwrap();
++        for command in registered
++            .split(',')
++            .map(str::trim)
++            .filter(|name| !name.is_empty())
++        {
++            assert!(
++                allows(&acl, command, "pake", None),
++                "missing local permission for {command}"
++            );
++            assert!(
++                allows(&acl, command, "pake", Some("https://example.com/")),
++                "missing remote permission for {command}"
++            );
++            assert!(
++                !allows(&acl, command, "pake", Some("https://evil.com/")),
++                "ungated {command}"
++            );
++        }
++        assert!(!allows(
++            &acl,
++            "unregistered_command",
++            "pake",
++            Some("https://example.com/")
++        ));
++    }
+ }
+diff --git a/src-tauri/src/inject/event.js b/src-tauri/src/inject/event.js
+index ae7646b87..1f54c6f20 100644
+--- a/src-tauri/src/inject/event.js
++++ b/src-tauri/src/inject/event.js
+@@ -689,12 +689,14 @@ document.addEventListener("DOMContentLoaded", () => {
+   // on_download handler then writes the file to the Downloads folder. This is
+   // used for blob:/data: URLs because routing their bytes through the Tauri
+   // IPC fails on strict-CSP sites (e.g. Gemini), whose connect-src blocks the
+-  // IPC origin. The native download path is independent of the page CSP.
++  // IPC origin. It also handles attachments when remote IPC is denied.
++  const nativeDownloadAnchors = new WeakSet();
+   function triggerNativeDownload(url, filename) {
+     const anchor = document.createElement("a");
+     anchor.href = url;
+     anchor.download = filename || "";
+     anchor.style.display = "none";
++    nativeDownloadAnchors.add(anchor);
+     document.body.appendChild(anchor);
+     anchor.click();
+     document.body.removeChild(anchor);
+@@ -724,6 +726,21 @@ document.addEventListener("DOMContentLoaded", () => {
+     });
+   };
+ 
++  function downloadFile(url, filename) {
++    return invoke("download_file", {
++      params: { url, filename, language: getUserLanguage() },
++    }).catch((error) => {
++      // Debug and release builds have different ACL rejection messages.
++      // Let the browser handle attachments without granting remote IPC.
++      if (/^(?:Command )?download_file not allowed\b/.test(String(error))) {
++        triggerNativeDownload(url, filename);
++        return;
++      }
++      console.error("Failed to download file:", filename, error);
++      showDownloadError(filename);
++    });
++  }
++
+   const isInternalUrl = (url) => matchesInternalUrl(url, window.location.href);
+ 
+   const detectAnchorElementClick = (e) => {
+@@ -733,6 +750,8 @@ document.addEventListener("DOMContentLoaded", () => {
+     }
+     const anchorElement = e.target.closest("a");
+ 
++    if (anchorElement && nativeDownloadAnchors.has(anchorElement)) return;
++
+     if (anchorElement && anchorElement.href) {
+       const rawHref = anchorElement.getAttribute("href") || "";
+       if (shouldBypassPakeLinkHandling(rawHref)) {
+@@ -826,10 +845,7 @@ document.addEventListener("DOMContentLoaded", () => {
+         }
+         e.preventDefault();
+         e.stopImmediatePropagation();
+-        const userLanguage = getUserLanguage();
+-        invoke("download_file", {
+-          params: { url: absoluteUrl, filename, language: userLanguage },
+-        });
++        downloadFile(absoluteUrl, filename);
+         return;
+       }
+ 
+@@ -1139,17 +1155,7 @@ document.addEventListener("DOMContentLoaded", () => {
+       triggerNativeDownload(imageUrl, filename);
+     } else {
+       // Regular HTTP(S) image
+-      const userLanguage = getUserLanguage();
+-      invoke("download_file", {
+-        params: {
+-          url: imageUrl,
+-          filename: filename,
+-          language: userLanguage,
+-        },
+-      }).catch((error) => {
+-        console.error("Failed to download image:", filename, error);
+-        showDownloadError(filename);
+-      });
++      downloadFile(imageUrl, filename);
+     }
+   }
+ 
+@@ -1196,7 +1202,6 @@ document.addEventListener("DOMContentLoaded", () => {
+ 
+   // Simplified menu builder
+   function buildMenuItems(type, data) {
+-    const userLanguage = getUserLanguage();
+     const items = [];
+ 
+     switch (type) {
+@@ -1221,12 +1226,7 @@ document.addEventListener("DOMContentLoaded", () => {
+           items.push(
+             createMenuItem(menuTexts.downloadFile, () => {
+               const filename = getFilenameFromUrl(data.url);
+-              invoke("download_file", {
+-                params: { url: data.url, filename, language: userLanguage },
+-              }).catch((error) => {
+-                console.error("Failed to download file:", filename, error);
+-                showDownloadError(filename);
+-              });
++              downloadFile(data.url, filename);
+             }),
+           );
+         }
+diff --git a/src-tauri/src/inject/fullscreen.js b/src-tauri/src/inject/fullscreen.js
+index 807eae5cc..fb6375991 100644
+--- a/src-tauri/src/inject/fullscreen.js
++++ b/src-tauri/src/inject/fullscreen.js
+@@ -80,44 +80,46 @@
+     }
+ 
+     function enterFullscreen(element) {
+-      fullscreenElement = element;
+-      // Preserve the requested subtree. Extracting a video from a document
+-      // fullscreen request separates it from its controls and overlays.
+-      const targetElement = element;
+-      actualFullscreenElement = element;
+-
+-      originalStyles = {
+-        position: targetElement.style.position,
+-        top: targetElement.style.top,
+-        left: targetElement.style.left,
+-        width: targetElement.style.width,
+-        height: targetElement.style.height,
+-        maxWidth: targetElement.style.maxWidth,
+-        maxHeight: targetElement.style.maxHeight,
+-        margin: targetElement.style.margin,
+-        padding: targetElement.style.padding,
+-        zIndex: targetElement.style.zIndex,
+-        background: targetElement.style.background,
+-        objectFit: targetElement.style.objectFit,
+-      };
+-
+-      wasInBody =
+-        targetElement === document.documentElement ||
+-        targetElement === document.body ||
+-        targetElement.parentNode === document.body;
+-      if (!wasInBody) {
+-        originalParent = targetElement.parentNode;
+-        originalNextSibling = targetElement.nextSibling;
+-      }
++      // Commit DOM changes only after native fullscreen succeeds. An ACL
++      // rejection must leave the original player and its controls untouched.
++      return appWindow.setFullscreen(true).then(() => {
++        fullscreenElement = element;
++        // Preserve the requested subtree. Extracting a video from a document
++        // fullscreen request separates it from its controls and overlays.
++        const targetElement = element;
++        actualFullscreenElement = element;
++
++        originalStyles = {
++          position: targetElement.style.position,
++          top: targetElement.style.top,
++          left: targetElement.style.left,
++          width: targetElement.style.width,
++          height: targetElement.style.height,
++          maxWidth: targetElement.style.maxWidth,
++          maxHeight: targetElement.style.maxHeight,
++          margin: targetElement.style.margin,
++          padding: targetElement.style.padding,
++          zIndex: targetElement.style.zIndex,
++          background: targetElement.style.background,
++          objectFit: targetElement.style.objectFit,
++        };
++
++        wasInBody =
++          targetElement === document.documentElement ||
++          targetElement === document.body ||
++          targetElement.parentNode === document.body;
++        if (!wasInBody) {
++          originalParent = targetElement.parentNode;
++          originalNextSibling = targetElement.nextSibling;
++        }
+ 
+-      targetElement.classList.add("pake-fullscreen-element");
+-      document.body.classList.add("pake-fullscreen-active");
++        targetElement.classList.add("pake-fullscreen-element");
++        document.body.classList.add("pake-fullscreen-active");
+ 
+-      if (!wasInBody) {
+-        document.body.appendChild(targetElement);
+-      }
++        if (!wasInBody) {
++          document.body.appendChild(targetElement);
++        }
+ 
+-      appWindow.setFullscreen(true).then(() => {
+         startFullscreenMonitor();
+         const event = new Event("fullscreenchange", { bubbles: true });
+         document.dispatchEvent(event);
+@@ -129,8 +131,6 @@
+         document.dispatchEvent(webkitEvent);
+         element.dispatchEvent(webkitEvent);
+       });
+-
+-      return Promise.resolve();
+     }
+ 
+     function exitFullscreen() {
+diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
+index e1d0b3364..9da1d13a2 100644
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -397,6 +397,11 @@ pub fn run_app() {
+             webview_navigate,
+         ])
+         .setup(move |app| {
++            // Grant remote IPC only to the immutable, packaged entry origins,
++            // before any webview can start loading untrusted content.
++            if let Some(capability) = pake_config.remote_capability()? {
++                app.add_capability(capability)?;
++            }
+             app.manage(MultiWindowState::new(
+                 pake_config.clone(),
+                 tauri_config.clone(),
+diff --git a/src-tauri/src/util.rs b/src-tauri/src/util.rs
+index 61def01f4..da78e3be2 100644
+--- a/src-tauri/src/util.rs
++++ b/src-tauri/src/util.rs
+@@ -193,7 +193,12 @@ pub fn sanitize_download_filename(filename: &str) -> String {
+         return "download".to_string();
+     };
+ 
+-    if candidate == "." || candidate == ".." {
++    // A colon can retain a Windows drive prefix or alternate data stream even
++    // after separators have been removed. Colons are ordinary names on Unix.
++    if candidate == "."
++        || candidate == ".."
++        || (cfg!(target_os = "windows") && candidate.contains(':'))
++    {
+         "download".to_string()
+     } else {
+         candidate.to_string()
+@@ -415,6 +420,32 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(target_os = "windows")]
++    #[test]
++    fn sanitize_download_filename_rejects_windows_drive_prefixes_and_streams() {
++        for filename in [
++            "C:payload.txt",
++            "C:",
++            "report.txt:payload",
++            "..\\D:payload.txt",
++        ] {
++            assert_eq!(
++                sanitize_download_filename(filename),
++                "download",
++                "{filename}"
++            );
++        }
++    }
++
++    #[cfg(not(target_os = "windows"))]
++    #[test]
++    fn sanitize_download_filename_preserves_colons_on_unix() {
++        assert_eq!(
++            sanitize_download_filename("report-14:30.txt"),
++            "report-14:30.txt"
++        );
++    }
++
+     #[test]
+     fn download_message_falls_back_to_english_for_unknown_locale() {
+         let msg = get_download_message_with_lang(MessageType::Start, Some("fr-FR".to_string()));

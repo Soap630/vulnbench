@@ -1,0 +1,19 @@
+{
+  "case_id": "C181",
+  "fixed_commit": "9b58271da2aa73a77fa9642e55e50e3f23fdf2b4",
+  "scope": "Offline javac compilation of snappy-java with native Linux libsnappyjava.so and Snappy.uncompress destination bounds verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "7f9cafd4a14ccf1312ff76fccb0b055c9b41824e0846a72a176b49e77608f0b0",
+  "dependencies_sha256": "0504da52dab02ed49f7d15acaf01f53a3e23b69e8cabebb22cd5dcc15233b675",
+  "recipe_sha256": "dcae482791de11d29be9b4d73840612cc742366d16b021dc3688717596953389",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "a831250b46cbcf453a4fb85c3066235ab01bdbe10da692084855044fc7130cc2"
+}

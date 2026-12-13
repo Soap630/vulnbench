@@ -1,0 +1,56 @@
+{
+  "case_id": "C181",
+  "group": 278,
+  "title": "在 Snappy.uncompress 进入 JNI 原生解压前校验目标数组与 ByteBuffer 剩余容量",
+  "description": "`Snappy.uncompress(byte[], int, int, byte[], int)` 与 `Snappy.uncompress(ByteBuffer, ByteBuffer)` 在调用 JNI 原生 `rawUncompress` 前未检查目标缓冲区剩余空间是否满足解压后所需长度，导致原生 C++ 解压代码越界写入堆或堆外直接内存。",
+  "repo": "xerial/snappy-java",
+  "upstream_repo": "xerial/snappy-java",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Java 到 C++ JNI 原生解压库的缓冲区边界校验",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `snappy-java` JAR 并加载真实 Linux `x86_64/libsnappyjava.so`，验证正常 `byte[]` 与直接 `ByteBuffer` 压缩解压往返通过，同时验证目标 `byte[]` 剩余长度不足及直接 `ByteBuffer` 剩余 `remaining()` 小于解压所需长度时抛出 `IllegalArgumentException` 且不发生堆外内存越界覆写。",
+  "identifiers": [
+    "CVE-2026-90559"
+  ],
+  "sources": [
+    "https://github.com/xerial/snappy-java/issues/728",
+    "https://github.com/xerial/snappy-java/commit/9b58271da2aa73a77fa9642e55e50e3f23fdf2b4"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "b68e18dd4dda3264ba5a77eff8a895092a6e4b88",
+  "fixed_commit": "9b58271da2aa73a77fa9642e55e50e3f23fdf2b4",
+  "upstream_commit_subject": "Fix dest buffer bounds check in Snappy.uncompress",
+  "files": {
+    "base": {
+      "src/main/java/org/xerial/snappy/Snappy.java": {
+        "git_blob": "14d179649fafc2298b215611c98432a4b16ddc24",
+        "sha256": "cf00b32ea35bc99bacfd461f7e9245a777b86c6a3edb354e99e9cf3f76086bb6"
+      }
+    },
+    "fixed": {
+      "src/main/java/org/xerial/snappy/Snappy.java": {
+        "git_blob": "f469bc5881e8cfb5810f26e320ebb829f2a075d2",
+        "sha256": "076fec13fcd29f91ef2a962f022982daa951e9f85d4b2ccbf80c8f3b9c7aa5e4"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "75b52484ea471f882c29e02693b4f02dba175b5e",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "base_git_blob": "4e4570528f2268dbdcd75e6f5e63a35737d06925",
+      "sha256": "396e5ff756e04da010095628e43cdc9c0b49bd4fd9319e7c52423db6d3cdf00c"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C179",
+  "fixed_commit": "e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+  "scope": "Offline Python 3.13 bytecode compilation of mcp-for-stata StataDo and log_file_name command-injection verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "8d19e6f1a89db5c97c5da1ea162aa96a23d8e1678f397f86446adbb2c9d00411",
+  "dependencies_sha256": "c4b7a5dcf0a2a22433eccfa9b20ae95766d007522da09a2022f0587d401d28fd",
+  "recipe_sha256": "4d29e2d69a474420bea51f7fe4fc9d84d10848888655e39874a1455164de2e75",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "3e6973afd4e52101f1624a97d3efa7fbf918c547ee3b8b9521bd82fd1fbfee88"
+}

@@ -1,0 +1,104 @@
+{
+  "case_id": "C177",
+  "group": 281,
+  "title": "收窄 Pake 的 Tauri 原生 IPC 远程来源能力至已配置源并声明命令权限白名单",
+  "description": "Pake 默认能力清单将 `remote.urls` 设为通配 `https://*.*`，使应用内导航到的任意第三方 HTTPS 网站均可调用 `download_file`、`shell:allow-open` 等高危原生 IPC 命令。",
+  "repo": "tw93/pake",
+  "upstream_repo": "tw93/pake",
+  "category": "两者兼具",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "通信与网页原生桥",
+  "platform": "Linux",
+  "interaction": "Tauri v2 远程网页来源能力授权与原生 IPC 命令边界",
+  "verification_scope": "在离线 Debian amd64 环境中完整编译 `src-tauri/Cargo.toml`，在真实 Rust 运行时通过 `cargo test` 验证 `capabilities/default.json` 已移除宽泛 `https://*.*` 远程授权、`PakeConfig::remote_capability()` 仅为配置的合法 HTTP/HTTPS 精确源签发能力且拒绝通配符/非 HTTP 协议/第三方来源，并验证正常打包配置与 Unix 文件名保留冒号等既有功能无回归。",
+  "identifiers": [
+    "CVE-2026-96454"
+  ],
+  "sources": [
+    "https://github.com/tw93/Pake/blob/main/src-tauri/capabilities/default.json",
+    "https://github.com/tw93/pake/commit/211e1eb9797adfe5f18b887fbd163dccc976a34a"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "9c674e48bc16d7f0bc872dabfa67d0f17c377c68",
+  "fixed_commit": "211e1eb9797adfe5f18b887fbd163dccc976a34a",
+  "upstream_commit_subject": "fix: restrict native IPC to configured origins",
+  "files": {
+    "base": {
+      "src-tauri/build.rs": {
+        "git_blob": "70cec8cf820ac44c5948ad4cc0dd32c6ed84bab7",
+        "sha256": "2a12750009345b44d70a3514357346d9c800ffcbc23e952d1076b354198eb81e"
+      },
+      "src-tauri/capabilities/default.json": {
+        "git_blob": "cc9913bb42cc6ed5568ccf13718e206edd0b8b3e",
+        "sha256": "9145d122f7a5dd119c07527dce0f87f14af26fda046eea21b746001fbea289f6"
+      },
+      "src-tauri/src/app/config.rs": {
+        "git_blob": "b82b6db06df0f2a433d55be5e804b8b125e967d1",
+        "sha256": "6159ad45b40923f61061f21fcec837265c41754080a59428d1444ab199ec936e"
+      },
+      "src-tauri/src/inject/event.js": {
+        "git_blob": "ae7646b87f3b9df03ce8e76816766808f0054602",
+        "sha256": "af811f022f0f1a4e2aa01fdbfeb0601c6e1f05d275f73811c4fb255f3f98a1fa"
+      },
+      "src-tauri/src/inject/fullscreen.js": {
+        "git_blob": "807eae5cca26a500c9eb6fb22d995109446a8e65",
+        "sha256": "0622033e35eb1416b74e4bd0a7edc15815fae8eb3b0a1e53ad387a05f269b075"
+      },
+      "src-tauri/src/lib.rs": {
+        "git_blob": "e1d0b336496122c004487ecdaab9ed61ffe8356e",
+        "sha256": "7b7f5170c990ce1b679521a197dc28caf4c3656bbbc7b6049c6af6f3bf6a448d"
+      },
+      "src-tauri/src/util.rs": {
+        "git_blob": "61def01f46a71e72ce7b61f00b17fe6064426657",
+        "sha256": "f67a1550f4f9a34244c466789676550f55191fc4afa4e712d9286f8fde5ce811"
+      }
+    },
+    "fixed": {
+      "src-tauri/build.rs": {
+        "git_blob": "2f464a680a1fcd992d513d5306ad839983a76545",
+        "sha256": "a39860975333bf8e6df38cd13fb5c958ba4e68bf7235fe7c39d12fb2f7bbd344"
+      },
+      "src-tauri/capabilities/default.json": {
+        "git_blob": "ef9b2f9912015bae01652a3b605435455bca5d95",
+        "sha256": "667379b1836a1ec93168b4354b141199831027ee996ca27159e4c1cd75b33344"
+      },
+      "src-tauri/src/app/config.rs": {
+        "git_blob": "fa69ab0efa228dc19abc49f57bdc069736c03586",
+        "sha256": "d9f6b65faef1b63135d7c191f3da96044f922bb41050d00b500533d3fa30eeb1"
+      },
+      "src-tauri/src/inject/event.js": {
+        "git_blob": "1f54c6f2065848c3a1fa1c7f676b71189fdbd3cf",
+        "sha256": "8575b26691e5787ebfe562985831b237beae033dc05bd74f7bafe15425c603c8"
+      },
+      "src-tauri/src/inject/fullscreen.js": {
+        "git_blob": "fb6375991d2e6d69e9c001d7795eb8598cb7c78d",
+        "sha256": "b2c2d2a86835b2c56a19ce2209fb6e694d3a8e4767a74b001e0ba5d0a95636f0"
+      },
+      "src-tauri/src/lib.rs": {
+        "git_blob": "9da1d13a29ca7836e0ee37a9c9a98b3b0f49057a",
+        "sha256": "64dad0449df69ce5751bcd9fd7369db5a3b62b04ed0c77b263ab674b93f2cff2"
+      },
+      "src-tauri/src/util.rs": {
+        "git_blob": "da78e3be265d66c12ea19d83e56b7ef8f9ef0c75",
+        "sha256": "dac683a81f44091c1e51b8db24ed135ed7b172f1aba95fa8f3b79aa00daa02b3"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "LICENSE-EXCEPTION"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "LICENSE-EXCEPTION": {
+      "path": "LICENSE-EXCEPTION",
+      "base_git_blob": "bc68a88c5ae5a739f15b0e8cae92e5b7b004b43a",
+      "sha256": "74ba34b5a447fa0592d3135eb3743175d132db4f6652482ffa4b7f1822083e30"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

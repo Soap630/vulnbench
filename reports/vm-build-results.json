@@ -1,14 +1,14 @@
 {
-  "captured_at_utc": "2026-12-12T15:06:09.833703+00:00",
-  "total_benchmark_cases": 120,
+  "captured_at_utc": "2026-12-13T15:04:04.922051+00:00",
+  "total_benchmark_cases": 128,
   "local_build_status_counts": {
-    "passed": 120
+    "passed": 128
   },
   "os_tier_counts": {
-    "tier1_linux_native": 120
+    "tier1_linux_native": 128
   },
-  "released_case_count": 120,
-  "real_env_verifier_count": 120,
+  "released_case_count": 128,
+  "real_env_verifier_count": 128,
   "cases": [
     {
       "case_id": "C001",
@@ -1689,6 +1689,118 @@
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
       "has_real_env_verifier": true,
       "manifest": "cases/C174/vm/manifest.json"
+    },
+    {
+      "case_id": "C175",
+      "project": "isaacs/node-tar",
+      "fixed_commit": "3b1abfae650056edfabcbe0a0df5954d390521e6",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "a43478c5c51a71ec996cea62ff824eb9dc9dd17c",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C175/vm/manifest.json"
+    },
+    {
+      "case_id": "C176",
+      "project": "develar/app-builder",
+      "fixed_commit": "e785ee9726ba63269478a9414436fa6b9f3948bf",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "7004925f95d8f034fc88d7e782c9aa7583debb8e",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C176/vm/manifest.json"
+    },
+    {
+      "case_id": "C177",
+      "project": "tw93/pake",
+      "fixed_commit": "211e1eb9797adfe5f18b887fbd163dccc976a34a",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "9c674e48bc16d7f0bc872dabfa67d0f17c377c68",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C177/vm/manifest.json"
+    },
+    {
+      "case_id": "C178",
+      "project": "silkimen/cordova-plugin-advanced-http",
+      "fixed_commit": "777a6f10939fd76ddf7f9fe029ae3fcaed850ca1",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "1f5b0f5b492a835c137bccca32ca12f6def00ee7",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C178/vm/manifest.json"
+    },
+    {
+      "case_id": "C179",
+      "project": "SepineTam/mcp-for-stata",
+      "fixed_commit": "e6f945941ae0c7cf5e74a428e0b3dc82b396382f",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "3553a42677855f99514392eaf3a90d56d27a2037",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C179/vm/manifest.json"
+    },
+    {
+      "case_id": "C180",
+      "project": "Eugeny/tabby",
+      "fixed_commit": "3a4a41431a61d41dd51d4119e60cad9bf13c3399",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "1d42d772ddb8254a591410e2ee13e652287ab5e3",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C180/vm/manifest.json"
+    },
+    {
+      "case_id": "C181",
+      "project": "xerial/snappy-java",
+      "fixed_commit": "9b58271da2aa73a77fa9642e55e50e3f23fdf2b4",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "b68e18dd4dda3264ba5a77eff8a895092a6e4b88",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C181/vm/manifest.json"
+    },
+    {
+      "case_id": "C182",
+      "project": "ArcadeData/arcadedb",
+      "fixed_commit": "7059e543a612de85151195dae556d849561f17c5",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "7ff3b63d429707795ba3bef32117ccba2785de52",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C182/vm/manifest.json"
     }
   ]
 }

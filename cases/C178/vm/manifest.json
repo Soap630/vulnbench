@@ -1,0 +1,22 @@
+{
+  "case_id": "C178",
+  "project": "silkimen/cordova-plugin-advanced-http",
+  "fixed_commit": "777a6f10939fd76ddf7f9fe029ae3fcaed850ca1",
+  "base_commit": "1f5b0f5b492a835c137bccca32ca12f6def00ee7",
+  "source_url": "https://github.com/silkimen/cordova-plugin-advanced-http/tree/777a6f10939fd76ddf7f9fe029ae3fcaed850ca1",
+  "dependencies_sha256": "c24d7333a2984cd8cdf16c3c3dbe3caf3b4bd7d255b74279b6e9317141ff1425",
+  "scope": "Offline Node.js packaging and Cordova HTTP bridge cross-origin redirect credential/header stripping verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave6-v11",
+    "name": "C178.tar",
+    "sha256": "58eca96d927c6aeef9203e098e9ea8ee31518bf4a6577e46c5e38cb27b8f74c2",
+    "size": 10240
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C175",
+  "project": "isaacs/node-tar",
+  "fixed_commit": "3b1abfae650056edfabcbe0a0df5954d390521e6",
+  "base_commit": "a43478c5c51a71ec996cea62ff824eb9dc9dd17c",
+  "source_url": "https://github.com/isaacs/node-tar/tree/3b1abfae650056edfabcbe0a0df5954d390521e6",
+  "dependencies_sha256": "2a5545f755556089f2f32a0126d559f374072e08f5e8b28226d0858b9511310b",
+  "scope": "Offline TypeScript/Node.js full build (tshy) and Unicode case-folding PathReservations serialization verification of node-tar on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave6-v11",
+    "name": "C175.tar",
+    "sha256": "7b6cbdf69e0805b3505bc1caa5497a6c795c7b36ab5d330ed999de45f418eb3c",
+    "size": 18237440
+  }
+}

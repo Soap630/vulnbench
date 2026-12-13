@@ -1,0 +1,19 @@
+{
+  "case_id": "C175",
+  "fixed_commit": "3b1abfae650056edfabcbe0a0df5954d390521e6",
+  "scope": "Offline TypeScript/Node.js full build (tshy) and Unicode case-folding PathReservations serialization verification of node-tar on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "10a15bb5ce4522bdf5c0facc8841ef810561e6233af7b1f2efe5635ca8aa1721",
+  "dependencies_sha256": "2a5545f755556089f2f32a0126d559f374072e08f5e8b28226d0858b9511310b",
+  "recipe_sha256": "8220a17bcc4bc840461681ca2c7ecc9b7b27b1a02c73f546a3a97d0721ac4ba5",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "6f5612f977b40e9e931171195661188f78bff7f55288956f3bded96a64d78847"
+}

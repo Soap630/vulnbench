@@ -1,0 +1,22 @@
+{
+  "case_id": "C176",
+  "project": "develar/app-builder",
+  "fixed_commit": "e785ee9726ba63269478a9414436fa6b9f3948bf",
+  "base_commit": "7004925f95d8f034fc88d7e782c9aa7583debb8e",
+  "source_url": "https://github.com/develar/app-builder/tree/e785ee9726ba63269478a9414436fa6b9f3948bf",
+  "dependencies_sha256": "08546f7ec36ca4dc9988d5855d0e402a500ba006ed2a7da3ea4240e0b7d4db14",
+  "scope": "Offline Go 1.24 full build of app-builder and real Linux zipx symlink-escape / O_NOFOLLOW verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave6-v11",
+    "name": "C176.tar",
+    "sha256": "e46e7593ca5cb2ee8984ad175c352b03f90a8ff009fad8319aaadc94d8b2dd63",
+    "size": 114862080
+  }
+}

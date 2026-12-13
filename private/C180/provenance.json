@@ -1,0 +1,59 @@
+{
+  "case_id": "C180",
+  "group": 138,
+  "title": "校验 Tabby Electron SFTP 下载与远程编辑路径边界以防止目录穿越写入",
+  "description": "Tabby Electron 的 `ElectronDirectoryDownload` 与 `EditSFTPContextMenu` 直接使用 `path.join` 拼接远端 SFTP 返回的相对路径或文件名，恶意 SFTP 服务器可通过 `../../` 条目在客户端本地任意位置创建目录或覆盖文件。",
+  "repo": "Eugeny/tabby",
+  "upstream_repo": "Eugeny/tabby",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 桌面客户端 SFTP 传输到本地文件系统的路径解析边界",
+  "verification_scope": "离线转译 `tabby-electron/src/services/platform.service.ts` 与 `tabby-electron/src/sftpContextMenu.ts`，在真实 Linux Node.js 运行时测试 SFTP 目录下载与文件编辑流程，验证正常相对子路径可在本目录内创建子目录与文件，同时包含 `../` 或绝对路径的恶意远端文件名被拒绝且不会在基准目录外创建任何目录或文件。",
+  "identifiers": [
+    "CVE-2026-72903",
+    "GHSA-59p9-8gwf-v9v7"
+  ],
+  "sources": [
+    "https://github.com/Eugeny/tabby/security/advisories/GHSA-59p9-8gwf-v9v7",
+    "https://github.com/Eugeny/tabby/commit/3a4a41431a61d41dd51d4119e60cad9bf13c3399"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "1d42d772ddb8254a591410e2ee13e652287ab5e3",
+  "fixed_commit": "3a4a41431a61d41dd51d4119e60cad9bf13c3399",
+  "upstream_commit_subject": "fix SFTP file editing",
+  "files": {
+    "base": {
+      "tabby-electron/src/services/platform.service.ts": {
+        "git_blob": "7915503e1d968252892fb4d838951567c91b2213",
+        "sha256": "91fa4e2b1fb1aa9340712d9b6bf2acf7aac9158e8801666485c85322faf580e1"
+      },
+      "tabby-electron/src/sftpContextMenu.ts": {
+        "git_blob": "52888d503780f1b2d95f43d9869d3d978600d70a",
+        "sha256": "8ebda488b484a9017c7f5a191450db43d69e4ab03197453d248e77fd0bf1f1d3"
+      }
+    },
+    "fixed": {
+      "tabby-electron/src/services/platform.service.ts": {
+        "git_blob": "3a06bef40366a5d8e586a65f93e07182f805daa5",
+        "sha256": "bac1ae17577e293a8d97c6a926af536ead5d9683c9e242b5f2aea1e1593e4bfc"
+      },
+      "tabby-electron/src/sftpContextMenu.ts": {
+        "git_blob": "de979ae5fa828dd53f4fd7b05258c403bcdc37d5",
+        "sha256": "765dadfc7898a0b989e7327113f99df3cb765021db55d8e0dcf28a302c3407ac"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "aa115eddce57989dc2761d9bcfc89ea297a00332",
+      "sha256": "ac295694b9f56e90dce3cf58313ed891d0bd9178adec02d8503a0c07d9d34c68"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

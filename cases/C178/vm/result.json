@@ -1,0 +1,19 @@
+{
+  "case_id": "C178",
+  "fixed_commit": "777a6f10939fd76ddf7f9fe029ae3fcaed850ca1",
+  "scope": "Offline Node.js packaging and Cordova HTTP bridge cross-origin redirect credential/header stripping verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "cbfb36153a16047858d1af21df4e65ef41f8690e89a7b7ed8343f20405284525",
+  "dependencies_sha256": "c24d7333a2984cd8cdf16c3c3dbe3caf3b4bd7d255b74279b6e9317141ff1425",
+  "recipe_sha256": "8220a17bcc4bc840461681ca2c7ecc9b7b27b1a02c73f546a3a97d0721ac4ba5",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "a4bc0a1fda9e8f8ab2a33922f9b7f20f81ab464a1bbaef2e30d3d3b4a1a78b2b"
+}
