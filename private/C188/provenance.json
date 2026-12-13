@@ -1,0 +1,59 @@
+{
+  "case_id": "C188",
+  "group": 189,
+  "title": "修复 Wasmtime 组件模型字符串转码跳板在 32 位字节长度左移时缺少边界校验导致的越界写入",
+  "description": "Wasmtime `wasmtime-environ` 的组件模型 FACT 跳板生成器在将源 UTF-16 字符串转码至目标编码时，未对源字符串代码单元长度执行溢出与字节长度边界校验即左移计算字节数，导致恶意大长度字符串在运行时发生整数溢出并触发越界写或崩溃。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "WebAssembly 组件模型跨实例字符串转码跳板（FACT）内存边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `wasmtime-environ`（启用 `component-model` 特性），在真实 Rust 运行时调用 `wasmtime-environ` FACT 跳板编译器及 `wasmtime-environ` 单元测试：验证常规 UTF-8/UTF-16 字符串转码适配器正常生成合法 Wasm 字节码，同时验证 `utf16 -> utf8` / `utf16 -> latin1+utf16` 等跨编码转码生成的 Wasm 跳板在计算源字节长度前包含无符号边界检查与溢出陷阱保护，避免 32 位左移截断溢出。",
+  "identifiers": [
+    "CVE-2026-35195",
+    "GHSA-394w-hwhg-8vgm"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-394w-hwhg-8vgm",
+    "https://github.com/bytecodealliance/wasmtime/commit/96dde3aa67a5c456e4091ed60a9e3e774f0efd85"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "be23469ece57c0be64904f12111c8d808b0ce4ac",
+  "fixed_commit": "96dde3aa67a5c456e4091ed60a9e3e774f0efd85",
+  "upstream_commit_subject": "[43.0.x] Combined backports for a 43.0.1 release (#13005)",
+  "files": {
+    "base": {
+      "crates/environ/src/fact/trampoline.rs": {
+        "git_blob": "8757bcb26aefaad5aa5dbba960575c0a818a5fac",
+        "sha256": "8686e96cb4584153e673204bb7b1ab4693ebfa9b2b2bea70bccdc89a1ae0d19e"
+      },
+      "crates/environ/src/string_pool.rs": {
+        "git_blob": "241de57986b934540d3e03be92d60fbe14fd5138",
+        "sha256": "9987a49c4efdea4464dc965fffe3cc4174cbd104c49f61e672cd1304e004831c"
+      }
+    },
+    "fixed": {
+      "crates/environ/src/fact/trampoline.rs": {
+        "git_blob": "637209133beaa30178c5edda54977b66698842b1",
+        "sha256": "f7f715e5f2455fcc8b5ed4d7da56fcde51520aa2649f461ef9cc8636d16183e1"
+      },
+      "crates/environ/src/string_pool.rs": {
+        "git_blob": "e50b1578c1402ea577308fb9620f1559bcc8008d",
+        "sha256": "084429cbe042712807064d002cc33a361ad7ffda6e2abc9210db4426bc390295"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

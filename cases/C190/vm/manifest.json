@@ -1,0 +1,22 @@
+{
+  "case_id": "C190",
+  "project": "time-rs/time",
+  "fixed_commit": "f153a1ca5fdfec979f16c49619e6034cc67e186d",
+  "base_commit": "c4619ea95031f3c6eb0dfa1cf03c0036d8d0609d",
+  "source_url": "https://github.com/time-rs/time/tree/f153a1ca5fdfec979f16c49619e6034cc67e186d",
+  "dependencies_sha256": "480d2a4bb6f74ea29419cb670e4961dd3839ef31209b314e4cd244b46df089c9",
+  "scope": "Offline Rust 1.100 Cargo full build and Unix localtime_r FFI soundness verification of time-rs/time on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave7-v12",
+    "name": "C190.tar",
+    "sha256": "1f48a812ad9ccb6a019b43347ea19fb1790b70134f4f37b5c4a5e78254f55875",
+    "size": 11878400
+  }
+}

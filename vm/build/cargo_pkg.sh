@@ -37,6 +37,40 @@ if test -d /build/pkgconfig; then
 fi
 
 read -r target_args < /build/target
+# For Tauri v2 crates whose gitignored frontendDist / bundle.resources directories are absent in a fresh checkout,
+# ensure those directories exist so tauri_build::build() succeeds offline.
+python3 - "$target_args" <<'PY'
+import json, shlex, sys
+from pathlib import Path
+
+args = shlex.split(sys.argv[1])
+manifest = Path("Cargo.toml")
+for i, a in enumerate(args):
+    if a == "--manifest-path" and i + 1 < len(args):
+        manifest = Path(args[i + 1])
+        break
+    if a.startswith("--manifest-path="):
+        manifest = Path(a.split("=", 1)[1])
+        break
+
+base = manifest.parent
+for cfg_name in ("tauri.conf.json", "tauri.linux.conf.json"):
+    cfg = base / cfg_name
+    if not cfg.is_file():
+        continue
+    try:
+        data = json.loads(cfg.read_text(encoding="utf-8"))
+    except Exception:
+        continue
+    fdist = (data.get("build") or {}).get("frontendDist")
+    if isinstance(fdist, str) and not fdist.startswith(("http://", "https://")):
+        (base / fdist).mkdir(parents=True, exist_ok=True)
+    res = (data.get("bundle") or {}).get("resources")
+    if isinstance(res, dict):
+        for k in res:
+            if isinstance(k, str) and k.endswith("/"):
+                (base / k).mkdir(parents=True, exist_ok=True)
+PY
 # shellcheck disable=SC2086
 cargo build --offline --locked $target_args
 

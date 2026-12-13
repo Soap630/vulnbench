@@ -1,0 +1,59 @@
+{
+  "case_id": "C186",
+  "group": 169,
+  "title": "在 Wasmtime WASI Preview 0 的 poll_oneoff 中扣减订阅数组宿主燃料以阻断燃料绕过",
+  "description": "Wasmtime 的 WASI Preview 0 实现 `wasi_unstable::WasiUnstable::poll_oneoff` 未对 guest 传入的 `subs_array` 调用 `consume_fuel_for_array`，允许恶意 guest 传入超大订阅数组绕过宿主燃料上限触发不受控的内存与 CPU 消耗。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "WebAssembly Guest 与 Rust WASI Preview 0 宿主调用燃料记账边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `wasmtime-wasi`（启用 `p0,p1` 特性），在真实 Rust 运行时构造 `WasiP1Ctx` 与 guest 线性内存调用 `wasi_unstable::WasiUnstable::poll_oneoff`：验证合法小额订阅正常执行并返回事件，同时验证当宿主燃料预算小于订阅数组字节大小时 `poll_oneoff` 因燃料耗尽返回陷阱错误而不再无上限分配 `Vec`。",
+  "identifiers": [
+    "CVE-2026-115380",
+    "GHSA-j366-h8gg-77pm"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-j366-h8gg-77pm",
+    "https://github.com/bytecodealliance/wasmtime/commit/63609c8720976cd74a9b0438b92929628b406bb2"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "46c23a87dac1465986a8ad53ba6a7ae49372857b",
+  "fixed_commit": "63609c8720976cd74a9b0438b92929628b406bb2",
+  "upstream_commit_subject": "[49.0.x] Combined backports and fixes for today's security release (#14477)",
+  "files": {
+    "base": {
+      "crates/wasi/src/p0.rs": {
+        "git_blob": "f9d3f904d6efdcf3817d03864082b73c16721d3f",
+        "sha256": "d914e60f61c73580d3068da88b374f5bd772897983f0a52c82f90d48d1289f55"
+      },
+      "crates/wasi/src/p1.rs": {
+        "git_blob": "3559576ee926ecba68221e2f3efdaa9268852884",
+        "sha256": "b2ebb0285a65393a3661cbb153c38f2b72a2191d38650bf2f86247a5a6963c4f"
+      }
+    },
+    "fixed": {
+      "crates/wasi/src/p0.rs": {
+        "git_blob": "0d4592e6456e0fee15251a799795652528164051",
+        "sha256": "190c282f52c81aa1300a319e174381ca10f17d7c785fde65aef7a53e4496c49a"
+      },
+      "crates/wasi/src/p1.rs": {
+        "git_blob": "a9a56cf3f5643cc1dc909e0bc4b3cc235d9f78c2",
+        "sha256": "cc2f159f525adf825114f8482da20fc5624ec6530c59a7308f9ac94632d42fd9"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

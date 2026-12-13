@@ -1,0 +1,91 @@
+{
+  "case_id": "C187",
+  "group": 181,
+  "title": "加固 Wasmtime wasi-http p3 响应体 Content-Length 帧校验与禁止尾部头过滤",
+  "description": "Wasmtime `wasi-http` p3 在处理拼接/转发的宿主响应体时未强制校验 `Content-Length` 与实际字节数一致，也未拒绝重复 `Content-Length` 头及过滤转发 trailers 中的禁止头，导致 guest 可构造畸形帧长度实施请求/响应走私或绕过 `is_forbidden_header` 策略。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "WebAssembly Guest 与 Rust WASI HTTP p3 宿主协议帧与头部安全边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `wasmtime-wasi-http`（启用 `p3` 特性），在真实 Rust 运行时运行 `wasmtime-wasi-http` 单元测试及自定义验证程序：验证单个合法 `Content-Length` 解析与正常 `FieldMap` 写入正常，同时验证重复 `Content-Length` 头被拒绝、`Response::into_http` 对声明长度与实际不符的宿主响应体触发错误，且转发的 trailers 会按 `is_forbidden_header` 剥离禁止头。",
+  "identifiers": [
+    "CVE-2026-121439",
+    "GHSA-9prg-84vf-g5fc"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-9prg-84vf-g5fc",
+    "https://github.com/bytecodealliance/wasmtime/commit/994549891c8a706cb4f2809f9d17b9f67b31e618"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "9fcbdeda819d0745a2d682fb0f8bc7c826a30e6e",
+  "fixed_commit": "994549891c8a706cb4f2809f9d17b9f67b31e618",
+  "upstream_commit_subject": "Security Fixes for release 49.0.4 (#14820)",
+  "files": {
+    "base": {
+      "crates/wasi-http/src/ctx.rs": {
+        "git_blob": "2d58c1e771d82dc171276ef9d8bea70fbf6172c7",
+        "sha256": "a47862c9d2e3f2a99dda78631d9d62ead1d79d1403d514fc5aaab2ab2a3ab2a1"
+      },
+      "crates/wasi-http/src/field_map.rs": {
+        "git_blob": "de33d8ffb9d001c38a2e3ca181fb3d77687871d6",
+        "sha256": "9031a91c8e0bb588c9fc59b8f817678f6d7cbfea1968d1b73920478efe090699"
+      },
+      "crates/wasi-http/src/lib.rs": {
+        "git_blob": "a0cd5dc842280f13a3e5e8e8f5f7efb63e76ea04",
+        "sha256": "e0e7d3872ac7b3178cb001a94aac736014afaae7f4143afaa2f6fd150fabebab"
+      },
+      "crates/wasi-http/src/p3/body.rs": {
+        "git_blob": "89b43380f128b48984af2e16d5121f6615d44a94",
+        "sha256": "36f0fc3831700a7ce24efd15cc2fe92d2c724b1058289da75c8876820a8bf12f"
+      },
+      "crates/wasi-http/src/p3/request.rs": {
+        "git_blob": "11b5dde76dd09c79c0bb20fb3723a4c5d0c69fb8",
+        "sha256": "9635ffd849abc74950225e7248c98925717eee9556278abd590e566b2c08aec4"
+      },
+      "crates/wasi-http/src/p3/response.rs": {
+        "git_blob": "7b41974f0cac03fa46558fb79fe329c0ebbd8bc9",
+        "sha256": "de6c36344ec28cc1ebf642147160a189220a44134cf200bff1498c2d8cc0b807"
+      }
+    },
+    "fixed": {
+      "crates/wasi-http/src/ctx.rs": {
+        "git_blob": "10a359ad53556f4819f0a87d022a85ddb3d16a89",
+        "sha256": "915cc010ba9e870c10c5b6bc71a18e85fcecd321a55cef2044a4bfc4afc50cb6"
+      },
+      "crates/wasi-http/src/field_map.rs": {
+        "git_blob": "02f617642ad4db4d6d5969c1917ce1b26b770912",
+        "sha256": "3b02b4cc4eb529a413447f3b4956f99ee87cb7046c901c39b61623ee7892e514"
+      },
+      "crates/wasi-http/src/lib.rs": {
+        "git_blob": "e9ab6b77f5fe045878d92d9a43f5650a3252cc10",
+        "sha256": "5bbdc2ab2ac00eeb03fc8fb18c97d83585698c3d7b9f785d442802817fce266f"
+      },
+      "crates/wasi-http/src/p3/body.rs": {
+        "git_blob": "8b52a09ae409810e22b6fd51dab2b44802ecaf17",
+        "sha256": "21a94c2bbd2a58865a70ef1513c45d7f660e07c5484571241ad4a18f022515ba"
+      },
+      "crates/wasi-http/src/p3/request.rs": {
+        "git_blob": "ac62536251ffc47c910d327692e853d39bd96e1b",
+        "sha256": "10d0b4f67ef44f16a3827ad48b54bdb4b507b0b208f77bcaa090f4c3e3f00604"
+      },
+      "crates/wasi-http/src/p3/response.rs": {
+        "git_blob": "a20a6a168b8aa77ebb4b829c673648c9db3913b8",
+        "sha256": "25eaa27c7feb4984d278815b58d7461d4be0d2e1f8f8330b3e2ceed785272634"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

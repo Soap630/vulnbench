@@ -1,0 +1,22 @@
+{
+  "case_id": "C183",
+  "project": "jgraph/drawio-desktop",
+  "fixed_commit": "9c933514b8bcc90a91d88c685525a8885de4027e",
+  "base_commit": "d1fa65d804e8ddaeb4919080aff90c307c15f609",
+  "source_url": "https://github.com/jgraph/drawio-desktop/tree/9c933514b8bcc90a91d88c685525a8885de4027e",
+  "dependencies_sha256": "d354599c06c16d202ca331114792200cf0d1b8a2df9dbc4c7aaa3d2bb74bbfe0",
+  "scope": "Offline Node.js packaging and Electron read-side IPC blessed-path authorization verification of drawio-desktop on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave7-v12",
+    "name": "C183.tar",
+    "sha256": "9fd1bbaefbddd545d467222715ca4c6f73c020240711ff2a881617dc8b7332ae",
+    "size": 10240
+  }
+}

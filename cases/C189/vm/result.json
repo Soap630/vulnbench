@@ -1,0 +1,19 @@
+{
+  "case_id": "C189",
+  "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
+  "scope": "Offline Rust 1.100 Cargo full build and Tauri v2 overlay window capability/IPC isolation verification of FH6-HorizonTuner on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "4a9df9cd471832c5f75a3ea4c7a78df32476433821c0c90bf991bd6e05c14c12",
+  "dependencies_sha256": "1cd330818b0e5ad5c520bba1c6bb996856fd7c7493983410da9ac066c65b8a42",
+  "recipe_sha256": "aee491e1ae744a5c4fcf6cc145c90f3a67469922e72af0540502f2722de47f2b",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "245bda3ad2f3a9ab6215a18e6c989e6a04ed3cbb64749d4bb3f63fd697f4bc63"
+}

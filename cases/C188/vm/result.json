@@ -1,0 +1,19 @@
+{
+  "case_id": "C188",
+  "fixed_commit": "96dde3aa67a5c456e4091ed60a9e3e774f0efd85",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-environ (component-model) and FACT string transcoding bounds verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "3f58be774c34f095e25b329dd0a74b0a9f4970232e14e77e13a09bbd6b61acaa",
+  "dependencies_sha256": "a0f554c9c3979af4885a29d9b0667943a559e154074ebcb03311a1fcb521f2fc",
+  "recipe_sha256": "aee491e1ae744a5c4fcf6cc145c90f3a67469922e72af0540502f2722de47f2b",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "c90f7a21a2be01519687de9e622da83591bda2b062d5b93f1b646353d84b9a46"
+}

@@ -1,0 +1,98 @@
+{
+  "case_id": "C190",
+  "group": 306,
+  "title": "禁用 time crate 在 Unix 平台调用非线程安全 libc::localtime_r/tzset 以消除跨语言 FFI 数据竞争崩溃",
+  "description": "Rust `time` 0.2.x 在 Unix 平台通过 FFI 调用 `tzset()` 与 `libc::localtime_r()` 获取本地时区偏移；由于 POSIX 规范下其他线程调用 `setenv`/`putenv` 会与读取环境变量的 `localtime_r` 构成未定义行为与悬垂指针段错误，修复版本在 Unix 平台停用不安全的本地偏移 FFI 查询并返回 `IndeterminateOffset` 错误。",
+  "repo": "time-rs/time",
+  "upstream_repo": "time-rs/time",
+  "category": "两者兼具",
+  "platform_mechanism": "原生数据结构与资源管理",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Rust 标准库与 POSIX/C `libc::localtime_r`/`tzset` 多线程环境 FFI 安全边界",
+  "verification_scope": "在离线 Debian amd64 环境中完整编译 `time` crate，并在真实 Linux Rust 运行时运行常规日期时间解析/格式化/UTC 偏移运算测试（验证功能无回归），同时调用 `UtcOffset::try_current_local_offset()` 与 `UtcOffset::try_local_offset_at(...)` 验证在 Unix 平台不再执行不安全的 `localtime_r`/`tzset` FFI 调用而是安全返回 `Err(IndeterminateOffset)`。",
+  "identifiers": [
+    "CVE-2020-26235",
+    "GHSA-wcg3-cvx6-7396"
+  ],
+  "sources": [
+    "https://github.com/time-rs/time/security/advisories/GHSA-wcg3-cvx6-7396",
+    "https://github.com/time-rs/time/blob/f153a1ca5fdfec979f16c49619e6034cc67e186d/src/utc_offset.rs#L360",
+    "https://github.com/time-rs/time/commit/f153a1ca5fdfec979f16c49619e6034cc67e186d"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "c4619ea95031f3c6eb0dfa1cf03c0036d8d0609d",
+  "fixed_commit": "f153a1ca5fdfec979f16c49619e6034cc67e186d",
+  "upstream_commit_subject": "v0.3 backports",
+  "files": {
+    "base": {
+      "src/utc_offset.rs": {
+        "git_blob": "a7eb50e51a7c12a350c5292c04143fe57b1f11f0",
+        "sha256": "7a49f8aeb3cc02a5f3474f1b5f40c57a594fae38e77c4fa27bafc4ef844f9fff"
+      },
+      "src/offset_date_time.rs": {
+        "git_blob": "f73b10db32666140fb42e09a7d8f9fd57877098d",
+        "sha256": "8e86ed60a0a7f161dcd5d985872f1c7ec12fe285d313e4f2e180514ee9ec7578"
+      },
+      "src/primitive_date_time.rs": {
+        "git_blob": "a28a78b3e7e8f642929096e82bd64c2a01b9bf99",
+        "sha256": "e3133b0a5b11ecde8e8667439c4825e4752cff324a61c78fedfb045d083c2830"
+      },
+      "src/lib.rs": {
+        "git_blob": "fed4ee2d86449c7977958c48a0f4f674dbdf8690",
+        "sha256": "867d703237c7d11a5fc53c0ebd99a32f93308bf44d31464d28a58df039fa3c7e"
+      },
+      "src/format/format.rs": {
+        "git_blob": "3c36bdb716b4ab28ac6a5de6493c1357b6a1f30b",
+        "sha256": "ebf2b078795dde449a029e9698f10125f6b8496e192617393892dc3d5e8a1958"
+      },
+      "src/serde/timestamp.rs": {
+        "git_blob": "9427122ee02b535b2f6e6c2588e8d2a6417c1b74",
+        "sha256": "90be44d2420ca8b025782365f26431decae080bc6c6e54bd62cb1a0c68100818"
+      }
+    },
+    "fixed": {
+      "src/utc_offset.rs": {
+        "git_blob": "547f5cc88cc669566faa65378f20a3c95c5e16e7",
+        "sha256": "eabdb64e1a81ec691e76c32471003b3e913b985df252158645897e142160dca2"
+      },
+      "src/offset_date_time.rs": {
+        "git_blob": "d7856d298c41a785815c60903fbffd3885844b6b",
+        "sha256": "15510989fb208530fe65e19a53b05aaac7aa81e3ff5798fcfa5d6bda1139de89"
+      },
+      "src/primitive_date_time.rs": {
+        "git_blob": "2e967a3103f49962d792e8375154afe626ea5746",
+        "sha256": "5075c84fea01d0776d6c12d6eb441a8800fc90e62e27c121a3773355e980436f"
+      },
+      "src/lib.rs": {
+        "git_blob": "d945198377216afc4220f1e206e0e55cb8e44143",
+        "sha256": "f9b73e7e400849a4a9ed12982850cda7286aa8adae578617bdcbe227f6754b71"
+      },
+      "src/format/format.rs": {
+        "git_blob": "fa023146468c6ac7bbefe9ee4f757addd5393e2e",
+        "sha256": "f3b1a15b2c1af0c358adfe363a264bc1c74b70240e79c7161ede283ae59b33f8"
+      },
+      "src/serde/timestamp.rs": {
+        "git_blob": "89d1339381714ae0d560cf94025b53bfd4280382",
+        "sha256": "cd52e25a3dd40f5b388aae62fe9627f49cdde8ac29f2205c49700163dde88533"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE-Apache",
+    "LICENSE-MIT"
+  ],
+  "license_sources": {
+    "LICENSE-Apache": {
+      "path": "LICENSE-Apache",
+      "base_git_blob": "3d2fb46da526ce8a4fd1fdb45464f9de7c569e57",
+      "sha256": "364c8b93d9b2a63f3f4ec80113ee1c34040c64d52a2b0d15b6e5914856b3a6cc"
+    },
+    "LICENSE-MIT": {
+      "path": "LICENSE-MIT",
+      "base_git_blob": "1ddffb95f58f99c8b390ee9c87d0b3f61905191f",
+      "sha256": "9310169274280e4fbab685f5d1d31d81d603e462f15baeabd4f4a471b80d3b3a"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

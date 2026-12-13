@@ -1,0 +1,472 @@
+diff --git a/crates/wasi-http/src/ctx.rs b/crates/wasi-http/src/ctx.rs
+index 2d58c1e771d8..10a359ad5355 100644
+--- a/crates/wasi-http/src/ctx.rs
++++ b/crates/wasi-http/src/ctx.rs
+@@ -6,6 +6,7 @@ use crate::{DEFAULT_FORBIDDEN_HEADERS, Error, RequestOptions, Result};
+ use bytes::Bytes;
+ use http::{HeaderName, uri::Scheme};
+ use http_body_util::combinators::UnsyncBoxBody;
++use std::sync::Arc;
+ use wasmtime::component::{HasData, ResourceTable};
+ 
+ /// A helper struct which implements [`HasData`] for the `wasi:http` APIs.
+@@ -154,6 +155,11 @@ impl Default for WasiHttpCtx {
+ /// Convenience type definition for the bodies used in this crate.
+ pub type WasiBody = UnsyncBoxBody<Bytes, Error>;
+ 
++/// A cloneable predicate deciding whether a header name is forbidden. This
++/// predicate needs to be executed in tasks which do not have access to the
++/// store.
++pub type ForbiddenHeaderFilter = Arc<dyn Fn(&HeaderName) -> bool + Send + Sync>;
++
+ /// A trait which provides hooks into internal WASI HTTP operations.
+ ///
+ /// Note that when using this type if state is needed to implement the methods
+@@ -205,7 +211,15 @@ pub type WasiBody = UnsyncBoxBody<Bytes, Error>;
+ pub trait WasiHttpHooks: Send {
+     /// Whether a given header should be considered forbidden and not allowed.
+     fn is_forbidden_header(&mut self, name: &HeaderName) -> bool {
+-        DEFAULT_FORBIDDEN_HEADERS.contains(name)
++        (self.forbidden_header_filter())(name)
++    }
++
++    /// `Self::is_forbidden_header`, but as an Arc closure. This method exists
++    /// as an alternative to is_forbidden_header in order to patch
++    /// GHSA-jxcf-8qw5-5c33, backported to an existing release as a non-breaking
++    /// change
++    fn forbidden_header_filter(&mut self) -> ForbiddenHeaderFilter {
++        Arc::new(|name| DEFAULT_FORBIDDEN_HEADERS.contains(name))
+     }
+ 
+     /// Whether a given scheme should be considered supported.
+diff --git a/crates/wasi-http/src/field_map.rs b/crates/wasi-http/src/field_map.rs
+index de33d8ffb9d0..02f617642ad4 100644
+--- a/crates/wasi-http/src/field_map.rs
++++ b/crates/wasi-http/src/field_map.rs
+@@ -53,16 +53,7 @@ impl FieldMap {
+     pub fn new_immutable(hooks: &mut dyn WasiHttpHooks, mut map: HeaderMap) -> Self {
+         // Strip out all forbidden headers from `map` to ensure they're never
+         // able to enter into a WASI guest.
+-        let forbidden_keys = Vec::from_iter(map.keys().filter_map(|name| {
+-            if hooks.is_forbidden_header(name) {
+-                Some(name.clone())
+-            } else {
+-                None
+-            }
+-        }));
+-        for name in forbidden_keys {
+-            map.remove(&name);
+-        }
++        remove_forbidden(&mut map, |name| hooks.is_forbidden_header(name));
+ 
+         let size = Self::content_size(&map);
+         Self {
+@@ -116,6 +107,10 @@ impl FieldMap {
+         }
+         let (map, limit, size) = self.mutable()?;
+         let key_size = header_name_size(&key);
++        // `Content-Length` may only have a single value, see `append`.
++        if key == http::header::CONTENT_LENGTH && values.len() > 1 {
++            return Err(FieldMapError::InvalidHeaderValue);
++        }
+         let values = values
+             .into_iter()
+             .map(|v| parse_header_value(&key, v))
+@@ -202,6 +197,12 @@ impl FieldMap {
+             return Err(FieldMapError::Forbidden);
+         }
+         let value = parse_header_value(&key, value)?;
++        // Multiple `Content-Length` values make message framing ambiguous, as
++        // different parties may disagree on which one to use, so only a single
++        // value is permitted.
++        if key == http::header::CONTENT_LENGTH && self.contains_key(&key) {
++            return Err(FieldMapError::InvalidHeaderValue);
++        }
+         self.append_raw(key, value)
+     }
+ 
+@@ -461,4 +462,54 @@ mod tests {
+         // other header names are unaffected
+         assert!(parse_header_value(&CONTENT_TYPE, b"text/plain".to_vec()).is_ok());
+     }
++
++    #[test]
++    fn content_length_rejects_multiple_values() {
++        let hooks = default_hooks();
++        let cl = || CONTENT_LENGTH.as_str().to_owned();
++
++        let mut map = FieldMap::new_mutable(2000);
++        map.append(hooks, cl(), b"5".to_vec()).unwrap();
++        assert_eq!(
++            map.append(hooks, cl(), b"6".to_vec()),
++            Err(FieldMapError::InvalidHeaderValue)
++        );
++        assert_eq!(
++            map.append(hooks, cl(), b"5".to_vec()),
++            Err(FieldMapError::InvalidHeaderValue)
++        );
++        assert_eq!(
++            map.append(hooks, "Content-Length".to_owned(), b"6".to_vec()),
++            Err(FieldMapError::InvalidHeaderValue)
++        );
++        assert_eq!(map.get_all(CONTENT_LENGTH).iter().count(), 1);
++        assert_eq!(map.size, FieldMap::content_size(&map.map));
++
++        assert_eq!(
++            map.set(hooks, cl(), vec![b"5".to_vec(), b"6".to_vec()]),
++            Err(FieldMapError::InvalidHeaderValue)
++        );
++        assert_eq!(
++            map.set(hooks, cl(), vec![b"5".to_vec(), b"5".to_vec()]),
++            Err(FieldMapError::InvalidHeaderValue)
++        );
++        assert_eq!(map[CONTENT_LENGTH], "5");
++
++        // Replacing the single value is still fine.
++        map.set(hooks, cl(), vec![b"6".to_vec()]).unwrap();
++        assert_eq!(map[CONTENT_LENGTH], "6");
++        assert_eq!(map.get_all(CONTENT_LENGTH).iter().count(), 1);
++        assert_eq!(map.size, FieldMap::content_size(&map.map));
++    }
++}
++
++/// Removes all fields from `map` whose name `is_forbidden`.
++pub(crate) fn remove_forbidden(
++    map: &mut HeaderMap,
++    mut is_forbidden: impl FnMut(&HeaderName) -> bool,
++) {
++    let forbidden_keys = Vec::from_iter(map.keys().filter(|name| is_forbidden(name)).cloned());
++    for name in forbidden_keys {
++        map.remove(&name);
++    }
+ }
+diff --git a/crates/wasi-http/src/lib.rs b/crates/wasi-http/src/lib.rs
+index a0cd5dc84228..e9ab6b77f5fe 100644
+--- a/crates/wasi-http/src/lib.rs
++++ b/crates/wasi-http/src/lib.rs
+@@ -42,9 +42,15 @@ pub use request_options::*;
+ /// header.
+ #[cfg(any(feature = "p2", feature = "p3"))]
+ fn get_content_length(headers: &http::HeaderMap) -> wasmtime::Result<Option<u64>> {
+-    let Some(v) = headers.get(header::CONTENT_LENGTH) else {
++    let mut values = headers.get_all(header::CONTENT_LENGTH).iter();
++    let Some(v) = values.next() else {
+         return Ok(None);
+     };
++    // `FieldMap` rejects multiple `Content-Length` values, but double-check
++    // here since the framing of the body depends on there being exactly one.
++    if values.next().is_some() {
++        wasmtime::bail!("multiple `content-length` header values");
++    }
+     let v = v.to_str()?;
+     // RFC 9110 defines `Content-Length` as `1*DIGIT`. `u64`'s `FromStr` is more
+     // lenient and also accepts a leading `+`, so reject anything that isn't a
+@@ -107,6 +113,11 @@ mod content_length_tests {
+         assert!(get_content_length(&headers("-5")).is_err());
+         assert!(get_content_length(&headers(" 5")).is_err());
+         assert!(get_content_length(&headers("")).is_err());
++
++        // Duplicate content-length definition is forbidden
++        let mut map = headers("5");
++        map.append(header::CONTENT_LENGTH, HeaderValue::from_static("5"));
++        assert!(get_content_length(&map).is_err());
+     }
+ }
+ 
+diff --git a/crates/wasi-http/src/p3/body.rs b/crates/wasi-http/src/p3/body.rs
+index 89b43380f128..8b52a09ae409 100644
+--- a/crates/wasi-http/src/p3/body.rs
++++ b/crates/wasi-http/src/p3/body.rs
+@@ -1,6 +1,7 @@
++use crate::field_map::remove_forbidden;
+ use crate::p3::bindings::http::types::{ErrorCode, Trailers};
+ use crate::p3::helpers::FutureReaderExt;
+-use crate::{Error, FieldMap, WasiHttp, WasiHttpCtxView};
++use crate::{Error, FieldMap, ForbiddenHeaderFilter, WasiHttp, WasiHttpCtxView};
+ use bytes::Bytes;
+ use core::iter;
+ use core::num::NonZeroUsize;
+@@ -648,25 +649,75 @@ where
+ 
+     #[inline]
+     fn is_end_stream(&self) -> bool {
+-        self.body.is_end_stream()
++        // Do not report end of stream before `limit` bytes were sent, otherwise
++        // the consumer might stop polling before a short write is detected in
++        // `poll_frame`.
++        self.sent == self.limit && self.body.is_end_stream()
+     }
+ 
+     #[inline]
+     fn size_hint(&self) -> http_body::SizeHint {
+-        let n = self.limit.saturating_sub(self.sent);
+-        let mut hint = self.body.size_hint();
+-        if hint.lower() >= n {
+-            hint.set_exact(n)
+-        } else if let Some(max) = hint.upper() {
+-            hint.set_upper(n.min(max))
+-        } else {
+-            hint.set_upper(n)
++        http_body::SizeHint::with_exact(self.limit.saturating_sub(self.sent))
++    }
++}
++
++/// A wrapper around [http_body::Body], which removes forbidden fields from
++/// trailers
++pub(crate) struct BodyWithFilteredTrailers<T> {
++    body: T,
++    is_forbidden: ForbiddenHeaderFilter,
++}
++
++impl<T> http_body::Body for BodyWithFilteredTrailers<T>
++where
++    T: http_body::Body<Data = Bytes> + Unpin,
++{
++    type Data = T::Data;
++    type Error = T::Error;
++
++    #[inline]
++    fn poll_frame(
++        mut self: Pin<&mut Self>,
++        cx: &mut Context<'_>,
++    ) -> Poll<Option<Result<http_body::Frame<Self::Data>, Self::Error>>> {
++        let frame = match ready!(Pin::new(&mut self.as_mut().body).poll_frame(cx)) {
++            Some(Ok(frame)) => frame,
++            other => return Poll::Ready(other),
++        };
++        match frame.into_trailers() {
++            Ok(mut trailers) => {
++                remove_forbidden(&mut trailers, |name| (self.is_forbidden)(name));
++                Poll::Ready(Some(Ok(http_body::Frame::trailers(trailers))))
++            }
++            Err(frame) => Poll::Ready(Some(Ok(frame))),
+         }
+-        hint
++    }
++
++    #[inline]
++    fn is_end_stream(&self) -> bool {
++        self.body.is_end_stream()
++    }
++
++    #[inline]
++    fn size_hint(&self) -> http_body::SizeHint {
++        self.body.size_hint()
+     }
+ }
+ 
+ pub(crate) trait BodyExt {
++    fn with_filtered_trailers(
++        self,
++        is_forbidden: ForbiddenHeaderFilter,
++    ) -> BodyWithFilteredTrailers<Self>
++    where
++        Self: Sized,
++    {
++        BodyWithFilteredTrailers {
++            body: self,
++            is_forbidden,
++        }
++    }
++
+     fn with_content_length<E>(
+         self,
+         limit: u64,
+@@ -687,3 +738,95 @@ pub(crate) trait BodyExt {
+ }
+ 
+ impl<T> BodyExt for T {}
++
++#[cfg(test)]
++mod tests {
++    use super::BodyExt as _;
++    use crate::Error;
++    use bytes::Bytes;
++    use core::pin::pin;
++    use core::task::{Context, Poll, Waker};
++    use http_body::Body as _;
++    use http_body_util::{BodyExt as _, Full};
++    use tokio::sync::oneshot;
++
++    /// A body shorter than its `Content-Length` must not report end of stream
++    /// or a size hint based on its actual length, otherwise a consumer like
++    /// `hyper` frames the message by the wrong length without ever observing
++    /// the short write.
++    #[test]
++    fn content_length_short_body() {
++        let (error_tx, mut error_rx) = oneshot::channel();
++        let body = Full::new(Bytes::from_static(b"hello"))
++            .map_err(|never| match never {})
++            .with_content_length(10, error_tx, Error::HttpResponseBodySize);
++        let mut body = pin!(body);
++        assert!(!body.is_end_stream());
++        assert_eq!(body.size_hint().exact(), Some(10));
++
++        let mut cx = Context::from_waker(Waker::noop());
++        match body.as_mut().poll_frame(&mut cx) {
++            Poll::Ready(Some(Ok(frame))) => assert_eq!(frame.into_data().unwrap(), "hello"),
++            other => panic!("unexpected poll result: {other:?}"),
++        }
++        assert!(!body.is_end_stream());
++        assert_eq!(body.size_hint().exact(), Some(5));
++
++        match body.as_mut().poll_frame(&mut cx) {
++            Poll::Ready(Some(Err(Error::HttpResponseBodySize(Some(5))))) => {}
++            other => panic!("unexpected poll result: {other:?}"),
++        }
++        assert!(matches!(
++            error_rx.try_recv(),
++            Ok(Error::HttpResponseBodySize(Some(5)))
++        ));
++    }
++
++    /// A body longer than its `Content-Length` must fail before any data
++    /// exceeding the limit is produced.
++    #[test]
++    fn content_length_long_body() {
++        let (error_tx, mut error_rx) = oneshot::channel();
++        let body = Full::new(Bytes::from_static(b"helloworld"))
++            .map_err(|never| match never {})
++            .with_content_length(3, error_tx, Error::HttpResponseBodySize);
++        let mut body = pin!(body);
++        assert!(!body.is_end_stream());
++        assert_eq!(body.size_hint().exact(), Some(3));
++
++        let mut cx = Context::from_waker(Waker::noop());
++        match body.as_mut().poll_frame(&mut cx) {
++            Poll::Ready(Some(Err(Error::HttpResponseBodySize(Some(10))))) => {}
++            other => panic!("unexpected poll result: {other:?}"),
++        }
++        assert!(matches!(
++            error_rx.try_recv(),
++            Ok(Error::HttpResponseBodySize(Some(10)))
++        ));
++    }
++
++    /// A body matching its `Content-Length` is passed through unchanged.
++    #[test]
++    fn content_length_exact_body() {
++        let (error_tx, mut error_rx) = oneshot::channel();
++        let body = Full::new(Bytes::from_static(b"hello"))
++            .map_err(|never| match never {})
++            .with_content_length(5, error_tx, Error::HttpResponseBodySize);
++        let mut body = pin!(body);
++        assert!(!body.is_end_stream());
++        assert_eq!(body.size_hint().exact(), Some(5));
++
++        let mut cx = Context::from_waker(Waker::noop());
++        match body.as_mut().poll_frame(&mut cx) {
++            Poll::Ready(Some(Ok(frame))) => assert_eq!(frame.into_data().unwrap(), "hello"),
++            other => panic!("unexpected poll result: {other:?}"),
++        }
++        assert!(body.is_end_stream());
++        assert_eq!(body.size_hint().exact(), Some(0));
++        assert!(matches!(
++            body.as_mut().poll_frame(&mut cx),
++            Poll::Ready(None)
++        ));
++        assert!(error_rx.try_recv().is_err());
++    }
++}
+diff --git a/crates/wasi-http/src/p3/request.rs b/crates/wasi-http/src/p3/request.rs
+index 11b5dde76dd0..ac62536251ff 100644
+--- a/crates/wasi-http/src/p3/request.rs
++++ b/crates/wasi-http/src/p3/request.rs
+@@ -187,6 +187,10 @@ impl Request {
+             .map_err(HttpError::trap)?
+             .boxed_unsync(),
+             Body::Host { body, result_tx } => {
++                let is_forbidden = getter(store.as_context_mut().data_mut())
++                    .hooks
++                    .forbidden_header_filter();
++                let body = body.with_filtered_trailers(is_forbidden).boxed_unsync();
+                 if let Some(limit) = content_length {
+                     let (http_result_tx, http_result_rx) = oneshot::channel();
+                     _ = result_tx.send(Box::new(async move {
+diff --git a/crates/wasi-http/src/p3/response.rs b/crates/wasi-http/src/p3/response.rs
+index 7b41974f0cac..a20a6a168b8a 100644
+--- a/crates/wasi-http/src/p3/response.rs
++++ b/crates/wasi-http/src/p3/response.rs
+@@ -1,10 +1,11 @@
+ use crate::p3::bindings::http::types::ErrorCode;
+-use crate::p3::body::{Body, GuestBody};
++use crate::p3::body::{Body, BodyExt as _, GuestBody};
+ use crate::{Error, FieldMap, WasiHttpCtxView, WasiHttpHooks, WasiHttpView, get_content_length};
+ use bytes::Bytes;
+ use http::StatusCode;
+ use http_body_util::BodyExt as _;
+ use http_body_util::combinators::UnsyncBoxBody;
++use tokio::sync::oneshot;
+ use wasmtime::AsContextMut;
+ use wasmtime::error::Context as _;
+ 
+@@ -53,36 +54,50 @@ impl Response {
+     /// to a [`WasiHttpCtxView`].
+     pub fn into_http_with_getter<T: 'static>(
+         self,
+-        store: impl AsContextMut<Data = T>,
++        mut store: impl AsContextMut<Data = T>,
+         fut: impl Future<Output = Result<(), Error>> + Send + 'static,
+         getter: fn(&mut T) -> WasiHttpCtxView<'_>,
+     ) -> wasmtime::Result<http::Response<UnsyncBoxBody<Bytes, Error>>> {
+         let res = http::Response::try_from(self)?;
+         let (res, body) = res.into_parts();
++        // `Content-Length` header value is validated in `fields` implementation
++        let content_length =
++            get_content_length(&res.headers).context("failed to parse `content-length`")?;
+         let body = match body {
+             Body::Guest {
+                 contents_rx,
+                 trailers_rx,
+                 result_tx,
+-            } => {
+-                // `Content-Length` header value is validated in `fields` implementation
+-                let content_length =
+-                    get_content_length(&res.headers).context("failed to parse `content-length`")?;
+-                GuestBody::new(
+-                    store,
+-                    contents_rx,
+-                    trailers_rx,
+-                    result_tx,
+-                    fut,
+-                    content_length,
+-                    ErrorCode::HttpResponseBodySize,
+-                    getter,
+-                )?
+-                .boxed_unsync()
+-            }
++            } => GuestBody::new(
++                &mut store,
++                contents_rx,
++                trailers_rx,
++                result_tx,
++                fut,
++                content_length,
++                ErrorCode::HttpResponseBodySize,
++                getter,
++            )?
++            .boxed_unsync(),
+             Body::Host { body, result_tx } => {
+-                _ = result_tx.send(Box::new(fut));
+-                body
++                let is_forbidden = getter(store.as_context_mut().data_mut())
++                    .hooks
++                    .forbidden_header_filter();
++                let body = body.with_filtered_trailers(is_forbidden);
++                if let Some(limit) = content_length {
++                    let (http_result_tx, http_result_rx) = oneshot::channel();
++                    _ = result_tx.send(Box::new(async move {
++                        if let Ok(err) = http_result_rx.await {
++                            return Err(err);
++                        };
++                        fut.await
++                    }));
++                    body.with_content_length(limit, http_result_tx, Error::HttpResponseBodySize)
++                        .boxed_unsync()
++                } else {
++                    _ = result_tx.send(Box::new(fut));
++                    body.boxed_unsync()
++                }
+             }
+         };
+         Ok(http::Response::from_parts(res, body))

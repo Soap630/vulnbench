@@ -1,0 +1,22 @@
+{
+  "case_id": "C188",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "96dde3aa67a5c456e4091ed60a9e3e774f0efd85",
+  "base_commit": "be23469ece57c0be64904f12111c8d808b0ce4ac",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/96dde3aa67a5c456e4091ed60a9e3e774f0efd85",
+  "dependencies_sha256": "a0f554c9c3979af4885a29d9b0667943a559e154074ebcb03311a1fcb521f2fc",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-environ (component-model) and FACT string transcoding bounds verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave7-v12",
+    "name": "C188.tar",
+    "sha256": "1bc76cc6ffe7aa5363e3fb5a6704ecde9c159f6ca6c289d8db7fd5f3665f9108",
+    "size": 123607040
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "case_id": "C184",
+  "group": 233,
+  "title": "对 SiYuan 属性视图名称在前端渲染与内核模板替换中执行 HTML 转义以阻断存储型 XSS",
+  "description": "SiYuan 的属性视图渲染函数 `genTabHeaderHTML` 将 `data.name` 未经 HTML 转义直接插值至 `data-title` 属性，且内核 `getAvNames` / `addAttributeViewBlock` 直接拼接未转义属性视图名，导致恶意名称在 Electron 桌面端触发存储型 XSS 乃至 RCE。",
+  "repo": "siyuan-note/siyuan",
+  "upstream_repo": "siyuan-note/siyuan",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 桌面端 HTML 模板属性渲染与内核推送消息转义边界",
+  "verification_scope": "离线转译 `app/src/protyle/render/av/render.ts` 与 `app/src/protyle/wysiwyg/transaction.ts`，在真实 Node.js 运行时调用 `genTabHeaderHTML` 验证普通属性视图名称正常渲染，同时包含引号与事件处理器（如 `\" onmouseover=\"alert(1)` 与 `<img src=x onerror=alert(1)>`）的恶意名称在 `data-title` 与文本内容中均被严格 HTML 转义，并核对 `kernel/model/attribute_view.go` 已对 `nodeAvName` 与通知消息调用 `util.EscapeHTML`。",
+  "identifiers": [
+    "CVE-2026-44670",
+    "GHSA-2h64-c999-c9r6"
+  ],
+  "sources": [
+    "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-2h64-c999-c9r6",
+    "https://github.com/siyuan-note/siyuan/commit/08f3a81ae2c10086fef0d1dbe6b9b257ce3514a2"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "8626d7f1c3cb6f916d359be9806d37f6eb28ad2e",
+  "fixed_commit": "08f3a81ae2c10086fef0d1dbe6b9b257ce3514a2",
+  "upstream_commit_subject": ":lock: Stored XSS via Attribute View name to Electron renderer RCE in SiYuan https://github.com/siyuan-note/siyuan/security/advisories/GHSA-2h64-c999-c9r6",
+  "files": {
+    "base": {
+      "app/src/protyle/render/av/render.ts": {
+        "git_blob": "8398c471a8f6481ad1bb6c96fa36d0bcdcf9b0e4",
+        "sha256": "83178b006966367c44266d29673ede3ef77a1146b072d06a43d401986fa9cbb5"
+      },
+      "app/src/protyle/wysiwyg/transaction.ts": {
+        "git_blob": "c453f749630891cc0d641a89182be32e07be1e90",
+        "sha256": "1f0f92150c0649276e80cbad120de6cc6f9480a0144581ebcc03462f4e264faa"
+      },
+      "kernel/model/attribute_view.go": {
+        "git_blob": "49dd55fd11ef07f3adb01f577507d6835bddd080",
+        "sha256": "459f01f22a7a7df04efb24b0d2c890197ba5d6b021d42aed31f7a763e205c67a"
+      }
+    },
+    "fixed": {
+      "app/src/protyle/render/av/render.ts": {
+        "git_blob": "caf5d832f996827f0a38b951b9fc20e3c31455d3",
+        "sha256": "1297cc93582455e52ff6acf4a6bfd291fb7463e4dd8c0171252b37183eec5e00"
+      },
+      "app/src/protyle/wysiwyg/transaction.ts": {
+        "git_blob": "69b6b348f7a382df68fe730ef750ada4c4c69c23",
+        "sha256": "05552ad3d19250727fd282b16090c465fbe54a9d257072e22a18811cd587f7c3"
+      },
+      "kernel/model/attribute_view.go": {
+        "git_blob": "4f27dc36313cf58c866b014624336a7f11534d8d",
+        "sha256": "8220a605272d290ebbf7defb777247843b5879726263fe0c666d5762896d2717"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "bae94e189e62df1b8d5bd11435d954b25bee9d7b",
+      "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

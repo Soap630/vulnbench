@@ -1,0 +1,8 @@
+{
+  "case_id": "C190",
+  "fixed_commit": "f153a1ca5fdfec979f16c49619e6034cc67e186d",
+  "files": {
+    "Cargo.lock": "5552fe26d4b28041177fe8775c7caf21b5c421bcc0ab57d40a8651d119c8cf34",
+    "vendor.tar.gz": "1a035b14434add672d10f651b5e756b92134f6495e085ec615413de25ba73bef"
+  }
+}

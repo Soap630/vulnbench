@@ -1,0 +1,19 @@
+{
+  "case_id": "C190",
+  "fixed_commit": "f153a1ca5fdfec979f16c49619e6034cc67e186d",
+  "scope": "Offline Rust 1.100 Cargo full build and Unix localtime_r FFI soundness verification of time-rs/time on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "e60029c1c8ac712446f62a3b971f75bb59d461cf0fdf5935c3a29321e515d858",
+  "dependencies_sha256": "480d2a4bb6f74ea29419cb670e4961dd3839ef31209b314e4cd244b46df089c9",
+  "recipe_sha256": "aee491e1ae744a5c4fcf6cc145c90f3a67469922e72af0540502f2722de47f2b",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "2677ff34a983b0a626264c6da6193e03432dd511159767c2c6901e2c7ab2e9f0"
+}

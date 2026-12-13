@@ -1,0 +1,22 @@
+{
+  "case_id": "C187",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "994549891c8a706cb4f2809f9d17b9f67b31e618",
+  "base_commit": "9fcbdeda819d0745a2d682fb0f8bc7c826a30e6e",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/994549891c8a706cb4f2809f9d17b9f67b31e618",
+  "dependencies_sha256": "bf1a92e4178d280cb6f49b5766866ab476a159f96a719051a0808257e04a3987",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http (p3) and Content-Length / forbidden trailers verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave7-v12",
+    "name": "C187.tar",
+    "sha256": "f99d740b32bb26b38bcc0572ee76497943f7449ea5952a83f6dad3df7068ea09",
+    "size": 120750080
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "C183",
+  "group": 168,
+  "title": "限制 draw.io Desktop 渲染进程只读文件 IPC 仅访问用户授权路径以阻断任意本地文件读取",
+  "description": "draw.io Desktop 的 `src/main/electron.js` 仅对写文件 IPC 实施授权路径校验，而 `readFile`、`checkFileExists`、`watchFile`、`importFile` 等读侧 IPC 处理器未校验路径是否经过用户文件对话框或配置授权，允许渲染进程读取任意本地文件。",
+  "repo": "jgraph/drawio-desktop",
+  "upstream_repo": "jgraph/drawio-desktop",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 渲染进程到主进程文件读写 IPC 授权边界",
+  "verification_scope": "在离线 Debian amd64 环境中打包 `drawio-desktop` 并在真实 Node.js 运行时加载 `src/main/electron.js`（注入轻量 Electron IPC/dialog 宿主桥接），验证经由打开对话框授权的本地图表文件可被 `readFile` 与 `checkFileExists` 正常读取，同时未授权敏感路径（如临时目录外的秘密文件与 `/etc/passwd`）被读侧 IPC 拒绝。",
+  "identifiers": [
+    "CVE-2026-114606",
+    "GHSA-fjgc-8xgj-rvh4"
+  ],
+  "sources": [
+    "https://github.com/jgraph/drawio-desktop/security/advisories/GHSA-fjgc-8xgj-rvh4",
+    "https://github.com/jgraph/drawio-desktop/commit/9c933514b8bcc90a91d88c685525a8885de4027e"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "d1fa65d804e8ddaeb4919080aff90c307c15f609",
+  "fixed_commit": "9c933514b8bcc90a91d88c685525a8885de4027e",
+  "upstream_commit_subject": "Restricts renderer file reads to user-authorised paths [GHSA-fjgc-8xgj-rvh4]",
+  "files": {
+    "base": {
+      "src/main/electron.js": {
+        "git_blob": "2c4bace864c7e8098136ef23017bde80013aadb9",
+        "sha256": "df79487fddc2e979ab6f6625b04b916f2633c4e1183e8aed36fb310b9d20738e"
+      }
+    },
+    "fixed": {
+      "src/main/electron.js": {
+        "git_blob": "9f74de26c034a168a9b76fe4f9f31bf3af6b2ef0",
+        "sha256": "7b7fa8df09acc4bb9abc2a89515b6b39066f63bf666c31e418e046a467248c1e"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C189",
+  "project": "eddie772tw/FH6-HorizonTuner",
+  "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
+  "base_commit": "fd5ce12215f447b86667ee1fe761e733ab48100b",
+  "source_url": "https://github.com/eddie772tw/FH6-HorizonTuner/tree/16444d0a298bbc796ca74eddb54ba63982337d32",
+  "dependencies_sha256": "1cd330818b0e5ad5c520bba1c6bb996856fd7c7493983410da9ac066c65b8a42",
+  "scope": "Offline Rust 1.100 Cargo full build and Tauri v2 overlay window capability/IPC isolation verification of FH6-HorizonTuner on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave7-v12",
+    "name": "C189.tar",
+    "sha256": "ab2d3e69b8be9845d0588fdb3a2693bb20263d43bf449ab37fc6145790b5ec9b",
+    "size": 81848320
+  }
+}

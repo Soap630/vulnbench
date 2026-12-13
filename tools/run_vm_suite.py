@@ -20,6 +20,9 @@ import vm_eval
 from tools import fetch_base_source, fetch_vm_build
 
 SUITES = {
+    "tier1-linux-136": list(vm_eval.PUBLISHED_TIER1_LINUX_136),
+    "l1-53": list(vm_eval.PUBLISHED_TIER1_L1_53),
+    "l2-83": list(vm_eval.PUBLISHED_TIER1_L2_83),
     "tier1-linux-128": list(vm_eval.PUBLISHED_TIER1_LINUX_128),
     "l1-49": list(vm_eval.PUBLISHED_TIER1_L1_49),
     "l2-79": list(vm_eval.PUBLISHED_TIER1_L2_79),
@@ -485,8 +488,8 @@ def build_parser():
     parser.add_argument(
         "--suite",
         choices=sorted(SUITES),
-        default="tier1-linux-128",
-        help="Predefined verified case suite (default: tier1-linux-128; also l1-49, l2-79, tier1-linux-120, l1-45, l2-75, tier1-linux-112, l1-44, l2-68, tier1-linux-100, l1-40, l2-60, tier1-linux-84, l1-36, l2-48, tier1-linux-62, l1-26, l2-36, tier1-l1l2-36, l1-24, l2-12, published-15)",
+        default="tier1-linux-136",
+        help="Predefined verified case suite (default: tier1-linux-136; also l1-53, l2-83, tier1-linux-128, l1-49, l2-79, tier1-linux-120, l1-45, l2-75, tier1-linux-112, l1-44, l2-68, tier1-linux-100, l1-40, l2-60, tier1-linux-84, l1-36, l2-48, tier1-linux-62, l1-26, l2-36, tier1-l1l2-36, l1-24, l2-12, published-15)",
     )
     parser.add_argument(
         "--cases",

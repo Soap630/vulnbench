@@ -1,0 +1,52 @@
+{
+  "case_id": "C185",
+  "group": 330,
+  "title": "在 WAMR uvwasi 的 wasi_path_symlink 入口校验符号链接目标路径以防止沙箱逃逸",
+  "description": "WAMR 的 `libc-uvwasi` 封装函数 `wasi_path_symlink` 直接将 guest 提供的 `old_path` 透传给 `uvwasi_path_symlink`，未先校验 `old_path` 位于预打开目录沙箱内，导致恶意 Wasm 模块可创建指向宿主敏感文件（如 `/etc/passwd` 或 `../../outside`）的符号链接并逃逸文件系统沙箱。",
+  "repo": "bytecodealliance/wasm-micro-runtime",
+  "upstream_repo": "bytecodealliance/wasm-micro-runtime",
+  "category": "两者兼具",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "WebAssembly Guest 与 C 语言 uvwasi 宿主机文件系统符号链接沙箱边界",
+  "verification_scope": "在离线 Debian amd64 环境中通过 CMake/Ninja 启用 `WAMR_BUILD_LIBC_UVWASI=1` 完整构建真实 Linux `iwasm` 可执行文件，运行真实 Wasm 模块调用 WASI `path_symlink`：验证沙箱目录内指向合法文件的相对符号链接创建成功，同时验证指向 `/etc/passwd` 或 `../../outside.txt` 等目录外目标的符号链接被拒绝并返回错误码，且沙箱内未生成越界链接。",
+  "identifiers": [
+    "CVE-2025-43853",
+    "GHSA-8fc8-4g25-c8m7"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasm-micro-runtime/security/advisories/GHSA-8fc8-4g25-c8m7",
+    "https://github.com/bytecodealliance/wasm-micro-runtime/blob/28702edaf739cdeee54e81efe5868bf00724c33c/core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c#L911",
+    "https://github.com/bytecodealliance/wasm-micro-runtime/commit/28702edaf739cdeee54e81efe5868bf00724c33c"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "129dc3a30f21ee4624fab46c410438d0b6366333",
+  "fixed_commit": "28702edaf739cdeee54e81efe5868bf00724c33c",
+  "upstream_commit_subject": "Merge commit from fork",
+  "files": {
+    "base": {
+      "core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c": {
+        "git_blob": "35d091e78dcf1edacdd8c5c4ccb8e999d4646030",
+        "sha256": "6aa9b169c35eef642ba33a1a8df4b12bd65118e093e91a3758333c9ccadb519c"
+      }
+    },
+    "fixed": {
+      "core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c": {
+        "git_blob": "59616daf6f7d7514c7f373c546aeff83691c8445",
+        "sha256": "9fe28bdacdc1372a58831adb39190d14b97f26ce2d4c6d806939480d77e533d7"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "c6bd7e0c590f2f5be25d1e88402601c159c5ef68",
+      "sha256": "0a274df3755e61b169266fba62d842489378bc9a6e9a63fe24f02ee6f5de419f"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

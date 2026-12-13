@@ -644,5 +644,46 @@
     "module": "engine/src/main/java/com/arcadedb/schema/trigger/ScriptTriggerExecutor.java engine/src/main/java/com/arcadedb/query/polyglot/GraalPolyglotEngine.java engine/src/main/java/com/arcadedb/query/polyglot/PolyglotEngineManager.java",
     "target": "arcadedb-trigger-sandbox",
     "scope": "Offline Java compilation of ArcadeDB ScriptTriggerExecutor and GraalPolyglotEngine with GraalJS trigger sandbox verification on Debian amd64"
+  },
+  "C183": {
+    "engine": "node",
+    "target": "package",
+    "scope": "Offline Node.js packaging and Electron read-side IPC blessed-path authorization verification of drawio-desktop on Debian amd64"
+  },
+  "C184": {
+    "engine": "ts_transpile",
+    "target": "app/src/protyle/render/av/render.ts app/src/protyle/wysiwyg/transaction.ts",
+    "scope": "Offline TypeScript transpilation of SiYuan Attribute View renderer and HTML attribute escaping verification on Debian amd64"
+  },
+  "C185": {
+    "engine": "cpp_module",
+    "module": "wamr_uvwasi",
+    "target": "core/iwasm/libraries/libc-uvwasi/libc_uvwasi_wrapper.c",
+    "scope": "Offline CMake/Ninja build of WAMR iwasm with libc-uvwasi and real WASI path_symlink sandbox-escape verification on Debian amd64"
+  },
+  "C186": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi --no-default-features --features p0,p1",
+    "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi (p0,p1) and WASI preview 0 poll_oneoff hostcall fuel enforcement verification on Debian amd64"
+  },
+  "C187": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi-http --no-default-features --features p3",
+    "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi-http (p3) and Content-Length / forbidden trailers verification on Debian amd64"
+  },
+  "C188": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-environ --features component-model",
+    "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-environ (component-model) and FACT string transcoding bounds verification on Debian amd64"
+  },
+  "C189": {
+    "engine": "cargo_pkg",
+    "target": "--manifest-path frontend/src-tauri/Cargo.toml",
+    "scope": "Offline Rust 1.100 Cargo full build and Tauri v2 overlay window capability/IPC isolation verification of FH6-HorizonTuner on Debian amd64"
+  },
+  "C190": {
+    "engine": "cargo_pkg",
+    "target": "--lib",
+    "scope": "Offline Rust 1.100 Cargo full build and Unix localtime_r FFI soundness verification of time-rs/time on Debian amd64"
   }
 }

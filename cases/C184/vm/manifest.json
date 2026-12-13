@@ -1,0 +1,22 @@
+{
+  "case_id": "C184",
+  "project": "siyuan-note/siyuan",
+  "fixed_commit": "08f3a81ae2c10086fef0d1dbe6b9b257ce3514a2",
+  "base_commit": "8626d7f1c3cb6f916d359be9806d37f6eb28ad2e",
+  "source_url": "https://github.com/siyuan-note/siyuan/tree/08f3a81ae2c10086fef0d1dbe6b9b257ce3514a2",
+  "dependencies_sha256": "b31496e6fe68032eefe7f1b333cd77b5744093c35acf2f7d0a33ee85c1533c4c",
+  "scope": "Offline TypeScript transpilation of SiYuan Attribute View renderer and HTML attribute escaping verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave7-v12",
+    "name": "C184.tar",
+    "sha256": "41ebaf3af164bb2d1a31772cea291685fa0d8b3426622af1ddf56ac6af861140",
+    "size": 4259840
+  }
+}

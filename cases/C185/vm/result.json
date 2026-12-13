@@ -1,0 +1,19 @@
+{
+  "case_id": "C185",
+  "fixed_commit": "28702edaf739cdeee54e81efe5868bf00724c33c",
+  "scope": "Offline CMake/Ninja build of WAMR iwasm with libc-uvwasi and real WASI path_symlink sandbox-escape verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "3120c6067b281ebf9f9169b352e0b4bbdf137068768e4052e2a7be12729b0fe4",
+  "dependencies_sha256": "85a90807589e8b572683d186974cedadec8cac01a072dd50261b19d8f98d52bb",
+  "recipe_sha256": "34c4614ce6f8e113f566d7c7768e07937942f14c92e02b6e40951bdca5012e0f",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "b520666911d730ca6697efd66eb91abf6d105fb0551c4942fa631c2bf578c293"
+}

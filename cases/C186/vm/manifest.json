@@ -1,0 +1,22 @@
+{
+  "case_id": "C186",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "63609c8720976cd74a9b0438b92929628b406bb2",
+  "base_commit": "46c23a87dac1465986a8ad53ba6a7ae49372857b",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/63609c8720976cd74a9b0438b92929628b406bb2",
+  "dependencies_sha256": "2b55ac00205b4d668ec5145e44bb8e382dc5ba2ef009c07c0326f041236df146",
+  "scope": "Offline Rust 1.100 Cargo compilation of wasmtime-wasi (p0,p1) and WASI preview 0 poll_oneoff hostcall fuel enforcement verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave7-v12",
+    "name": "C186.tar",
+    "sha256": "b3169b8d6a38ed80cb4ccb4e3ec4fe55edabe41c55fe8b6787be740d55284dd4",
+    "size": 120739840
+  }
+}

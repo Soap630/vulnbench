@@ -1,0 +1,7 @@
+{
+  "case_id": "C188",
+  "fixed_commit": "96dde3aa67a5c456e4091ed60a9e3e774f0efd85",
+  "files": {
+    "vendor.tar.gz": "4210eccc44a0c84f83a245311e2d7a9e10b367c06dd7702634c570900d46f4b6"
+  }
+}

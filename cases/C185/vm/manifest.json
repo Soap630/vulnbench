@@ -1,0 +1,22 @@
+{
+  "case_id": "C185",
+  "project": "bytecodealliance/wasm-micro-runtime",
+  "fixed_commit": "28702edaf739cdeee54e81efe5868bf00724c33c",
+  "base_commit": "129dc3a30f21ee4624fab46c410438d0b6366333",
+  "source_url": "https://github.com/bytecodealliance/wasm-micro-runtime/tree/28702edaf739cdeee54e81efe5868bf00724c33c",
+  "dependencies_sha256": "85a90807589e8b572683d186974cedadec8cac01a072dd50261b19d8f98d52bb",
+  "scope": "Offline CMake/Ninja build of WAMR iwasm with libc-uvwasi and real WASI path_symlink sandbox-escape verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave7-v12",
+    "name": "C185.tar",
+    "sha256": "c59e3ef19b912bde5892d4c7dd7c32a54f9691a2a1677f541a987ad2da7249f5",
+    "size": 1402880
+  }
+}

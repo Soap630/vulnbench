@@ -1,0 +1,56 @@
+{
+  "case_id": "C189",
+  "group": 153,
+  "title": "收紧 FH6-HorizonTuner 桌面端 Tauri 覆盖窗口能力配置并强制特权 IPC 仅限主窗口调用",
+  "description": "FH6-HorizonTuner 的 `tauri.conf.json` 将 `main-capability` 同时授予 `main` 与 `overlay` 窗口并开放 `http://127.0.0.1:*`/`http://localhost:*` 远程来源，且 `lib.rs` 中多个特权 Tauri IPC 命令未校验调用窗口为 `main`，使嵌入式社群 HUD 脚本可越权调用更新器与后端生命周期命令。",
+  "repo": "eddie772tw/FH6-HorizonTuner",
+  "upstream_repo": "eddie772tw/FH6-HorizonTuner",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Tauri v2 多窗口能力隔离与主窗口特权 IPC 鉴权边界",
+  "verification_scope": "在离线 Debian amd64 环境中完整编译 `frontend/src-tauri/Cargo.toml`，通过 `cargo test` 运行真实 Rust 单元测试并解析 `frontend/src-tauri/tauri.conf.json`：验证正常主窗口配置与功能测试通过，同时验证 `main-capability` 仅授权 `[\"main\"]` 窗口、已移除通配 `remote.urls` 授权，且 `frontend/src-tauri/src/lib.rs` 的特权命令入口强制校验调用窗口标签必须为 `main`。",
+  "identifiers": [],
+  "sources": [
+    "https://github.com/eddie772tw/FH6-HorizonTuner/pull/704",
+    "https://github.com/eddie772tw/FH6-HorizonTuner/commit/16444d0a298bbc796ca74eddb54ba63982337d32"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "fd5ce12215f447b86667ee1fe761e733ab48100b",
+  "fixed_commit": "16444d0a298bbc796ca74eddb54ba63982337d32",
+  "upstream_commit_subject": "Merge pull request #704 from eddie772tw/security/sentinel-20261121-tauri-overlay-capability-isolation",
+  "files": {
+    "base": {
+      "frontend/src-tauri/src/lib.rs": {
+        "git_blob": "2c8a75a3eb1438e8ea4bebe238bc38fd49a4c96f",
+        "sha256": "d5b4b3b97873a2cc2acf39f6cf445ca5f07450b2041c1f40b2daae0194095505"
+      },
+      "frontend/src-tauri/tauri.conf.json": {
+        "git_blob": "62f4c5d6cb9fdcf362e59cee8da2d063eca6023f",
+        "sha256": "d4d807f51a7e1a56db60218570e12559d2b239484341247fea9ad56a63d63fa7"
+      }
+    },
+    "fixed": {
+      "frontend/src-tauri/src/lib.rs": {
+        "git_blob": "96c4be215586f76df40ae676a6d4cebe76f10645",
+        "sha256": "86c28d4a07b885e2d4bf0e42390c39c7bb90e3c2768f0dad2c49fe0dd8a3ca13"
+      },
+      "frontend/src-tauri/tauri.conf.json": {
+        "git_blob": "0b48f3684f586b46f4ac38f28aa60268faa2d1ba",
+        "sha256": "17173d4999cfd41a31d797642710f9cadc293e279dc473156d1952ec2c61804d"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "39b06acb592823ad7d273fc78cc47e7134ea4031",
+      "sha256": "3bcc86a940872980139140136bacc607431d8b7b7d9a5476d531a5386fc76a6c"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}
