@@ -1,0 +1,19 @@
+{
+  "case_id": "C199",
+  "fixed_commit": "87a7d96aabbb706d6e84f812b93da5165028d18f",
+  "scope": "Offline Java 21 compilation of Conductor ScriptEvaluator and PythonEvaluator with GraalJS HostAccess RCE verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "c5764b2d50cf2ee1ec979927beb0d52909e572040ed4e1107e2ee1ae566f67c5",
+  "dependencies_sha256": "63cc0382a92326bddea5e51f7b38b196fe30ac6a1c5df26887800972d052adaa",
+  "recipe_sha256": "dcae482791de11d29be9b4d73840612cc742366d16b021dc3688717596953389",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "9fe4b528860d5f1411b02e4d9ace366421ab14abb08bf2c30ca8d0a717fbc69c"
+}

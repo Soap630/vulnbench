@@ -1,0 +1,19 @@
+{
+  "case_id": "C201",
+  "fixed_commit": "15cc006aa9f8683dc5f7e895d011fa7dc751ce35",
+  "scope": "Offline TypeScript transpilation of Vitest mocker utils/interceptorPlugin and browser rpc with real JS code-injection and path-normalization verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "16b720ca8b4c4ee14a20f2af6ac2d1469fce25269ad0634c3bea7d24ffbdbd80",
+  "dependencies_sha256": "07089c5277b6d7021c28de682adfcfe138d7fb417aafc41d110b468d815379ec",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "7e7ebbb0e81586d6c91d0ac32010ef7ddee90909de52ab7fc78c6754117669e1"
+}

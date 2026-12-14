@@ -1,0 +1,22 @@
+{
+  "case_id": "C205",
+  "project": "steveseguin/electroncapture",
+  "fixed_commit": "3837f54e75911bb99fa45cfa138a5e401d16f531",
+  "base_commit": "2f1be92ca6928a909552c3f2440dd17b72de1b87",
+  "source_url": "https://github.com/steveseguin/electroncapture/tree/3837f54e75911bb99fa45cfa138a5e401d16f531",
+  "dependencies_sha256": "289ca3b3adfc86d900c8dbf3ef3c69f37b7c56c2d07a98786725d80afc0a9d6c",
+  "scope": "Offline Node.js packaging of steveseguin/electroncapture and real @electron/fuses afterPackHook binary verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave9-v14",
+    "name": "C205.tar",
+    "sha256": "1bb637372e412f3424e9468dd535fdeffd49d2f0542e1a45c2b0e00f8664fb5b",
+    "size": 122880
+  }
+}

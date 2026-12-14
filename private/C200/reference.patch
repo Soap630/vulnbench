@@ -1,0 +1,26 @@
+diff --git a/mako/lookup.py b/mako/lookup.py
+index 1a431c80..fae03af0 100644
+--- a/mako/lookup.py
++++ b/mako/lookup.py
+@@ -241,7 +241,7 @@ def get_template(self, uri):
+             else:
+                 return self._collection[uri]
+         except KeyError as e:
+-            u = re.sub(r"^\/+", "", uri)
++            u = re.sub(r"^\/+", "", uri.replace("\\", "/"))
+             for dir_ in self.directories:
+                 # make sure the path seperators are posix - os.altsep is empty
+                 # on POSIX and cannot be used.
+diff --git a/mako/template.py b/mako/template.py
+index d8ebc949..d85a7f5e 100644
+--- a/mako/template.py
++++ b/mako/template.py
+@@ -259,7 +259,7 @@ def __init__(
+             self.module_id = "memory:" + hex(id(self))
+             self.uri = self.module_id
+ 
+-        u_norm = self.uri.lstrip("/")
++        u_norm = self.uri.replace("\\", "/").lstrip("/")
+         u_norm = os.path.normpath(u_norm)
+         if u_norm.startswith(".."):
+             raise exceptions.TemplateLookupException(

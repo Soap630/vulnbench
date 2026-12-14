@@ -1,0 +1,22 @@
+{
+  "case_id": "C203",
+  "project": "siyuan-note/siyuan",
+  "fixed_commit": "266fe4636cb5eec27620271ef77432a6e227a8f9",
+  "base_commit": "b1f56970fa95e09074afddc81c1e096ffed60a05",
+  "source_url": "https://github.com/siyuan-note/siyuan/tree/266fe4636cb5eec27620271ef77432a6e227a8f9",
+  "dependencies_sha256": "f158742ac90fbf3f43624de3506d71acd2c9b49a2013b9b89da840d11deb8b2d",
+  "scope": "Offline Go 1.26 build of SiYuan kernel/util and Lute table caption/colgroup XSS sanitization verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave9-v14",
+    "name": "C203.tar",
+    "sha256": "8fb245ba29b8a699a5d4868611ae6505cd9d830f82a8c194033609fc697bc72d",
+    "size": 175923200
+  }
+}

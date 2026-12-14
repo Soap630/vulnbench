@@ -1,0 +1,22 @@
+{
+  "case_id": "C206",
+  "project": "bitbonsai/mcpvault",
+  "fixed_commit": "b9ea91a1c6d6adfec3e9e0483d9d79669e927fa8",
+  "base_commit": "7796c9f5d4c6f1eadd4d6df1c3af8d2d6b2acb05",
+  "source_url": "https://github.com/bitbonsai/mcpvault/tree/b9ea91a1c6d6adfec3e9e0483d9d79669e927fa8",
+  "dependencies_sha256": "f2a6ec7ed1ac33442dbd1e1bd1b96e22bb5dd9cb0ced47baa5b919750571c944",
+  "scope": "Offline TypeScript transpilation of bitbonsai/mcpvault PathFilter and restricted-directory equivalence bypass verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave9-v14",
+    "name": "C206.tar",
+    "sha256": "0af3a90c376ddf29716d8d1a793bce2cc85d9266cc82273dd1c7ee904e45ea0f",
+    "size": 4259840
+  }
+}

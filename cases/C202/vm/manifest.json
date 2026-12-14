@@ -1,0 +1,22 @@
+{
+  "case_id": "C202",
+  "project": "siyuan-note/siyuan",
+  "fixed_commit": "b5e9c9e83ea37d84a242d2126a83b37c5b0c17ea",
+  "base_commit": "43b9f9f8f00a82d788ced6aeefaac4540c6bb4e9",
+  "source_url": "https://github.com/siyuan-note/siyuan/tree/b5e9c9e83ea37d84a242d2126a83b37c5b0c17ea",
+  "dependencies_sha256": "ccc0d8aea16e1f9d40e61e3805e314170ff73d1f2925ff3fb6d296d3d34d1ab9",
+  "scope": "Offline Go 1.26 build of SiYuan kernel/util and kernel/api with bluemonday notification HTML sanitization verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave9-v14",
+    "name": "C202.tar",
+    "sha256": "83bbcd94d9a2e9d397594616e957fe70c12e440f5e2fce5b62ae8da8eaf8fdf3",
+    "size": 458967040
+  }
+}

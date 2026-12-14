@@ -1,0 +1,7 @@
+{
+  "case_id": "C199",
+  "fixed_commit": "87a7d96aabbb706d6e84f812b93da5165028d18f",
+  "files": {
+    "libs.tar.gz": "e8173a370299a0617e88b93d4efef33c0d616922f670c29422120001311c9e8e"
+  }
+}

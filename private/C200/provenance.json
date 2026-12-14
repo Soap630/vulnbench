@@ -1,0 +1,59 @@
+{
+  "case_id": "C200",
+  "group": 113,
+  "title": "在 Mako 模板构造与查找中统一归一化反斜杠 URI 分隔符以阻断跨平台路径穿越",
+  "description": "Mako 模板引擎的 `mako/lookup.py`（`TemplateLookup.get_template`）与 `mako/template.py`（`Template.__init__`）在校验并剥离 URI 前缀斜杠以及执行 `os.path.normpath` 防穿越检查前未将反斜杠 `\\` 转换为 POSIX 正斜杠 `/`，导致包含反斜杠的相对遍历路径（如 `foo\\..\\..\\secrets` 或 `\\..\\..\\outside`）可绕过 `..` 越界校验。",
+  "repo": "sqlalchemy/mako",
+  "upstream_repo": "sqlalchemy/mako",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Python 模板引擎 URI 路径归一化与跨平台目录分隔符防穿越边界",
+  "verification_scope": "在离线 Debian amd64 环境中完整打包并安装 `sqlalchemy/mako` Python 包，在真实 Python 3.13 运行时调用 `TemplateLookup` 与 `Template`，验证正常相对模板路径与子目录模板查找渲染正常，同时包含反斜杠遍历序列的 URI（如 `sub\\..\\..\\outside.txt`、`\\..\\..\\outside.txt`）在 `Template` 构造与 `TemplateLookup.get_template` 中均被拒绝并抛出 `TemplateLookupException`。",
+  "identifiers": [
+    "CVE-2026-44307",
+    "GHSA-2h4p-vjrc-8xpq"
+  ],
+  "sources": [
+    "https://github.com/sqlalchemy/mako/security/advisories/GHSA-2h4p-vjrc-8xpq",
+    "https://github.com/sqlalchemy/mako/commit/72e10c573ca0fbcbddd4455abca8ce92a61780d7"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "4ae11bd1289b2873153f3525a0dd6fffd6ee8ad8",
+  "fixed_commit": "72e10c573ca0fbcbddd4455abca8ce92a61780d7",
+  "upstream_commit_subject": "Fix path traversal via backslash URI on Windows in TemplateLookup",
+  "files": {
+    "base": {
+      "mako/lookup.py": {
+        "git_blob": "1a431c8059bf58680d5d699104c0c5c09ee215b7",
+        "sha256": "e002ce44988bd3021d0ef2b5a245bcadb8eada32f917f4cd0127a40c541250b6"
+      },
+      "mako/template.py": {
+        "git_blob": "d8ebc949cd0d30dffc13106bb7fd2b1ff64083c2",
+        "sha256": "a980357fdf4ca9929ee2c6a376e7411375440d62d6a850b2677e14e8a1e96452"
+      }
+    },
+    "fixed": {
+      "mako/lookup.py": {
+        "git_blob": "fae03af0465cccca97ccba6417e1d7d93d0bdcbd",
+        "sha256": "2c0565a3c6be481da2aa783e1fe0f240709685b34fb8030ed4a2f02abece50f6"
+      },
+      "mako/template.py": {
+        "git_blob": "d85a7f5eaa1d7b4c3b15db8f1078058f5dfa79d6",
+        "sha256": "e50e3bd5d13cdcfde1c2e54220d8ce2a4be68cc59b26f83c35d8dac967d05df6"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "4c18adee3da2a51fb5b2b77567cb408ea4395b50",
+      "sha256": "68d7064e53e3ffa8e9f420a9e604bd2e2059d9c330492fa6ebd4eb3d48111689"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

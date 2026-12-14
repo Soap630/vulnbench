@@ -1,0 +1,19 @@
+{
+  "case_id": "C203",
+  "fixed_commit": "266fe4636cb5eec27620271ef77432a6e227a8f9",
+  "scope": "Offline Go 1.26 build of SiYuan kernel/util and Lute table caption/colgroup XSS sanitization verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "4c387f72115ff08b449f474af5b3ee006e5e316009b42736c21c188454779c35",
+  "dependencies_sha256": "f158742ac90fbf3f43624de3506d71acd2c9b49a2013b9b89da840d11deb8b2d",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "c42e3b5107a726a70d181485bc239a5184ea6b10cca7a93ff92cdf5cebe17de2"
+}

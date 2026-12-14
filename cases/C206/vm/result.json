@@ -1,0 +1,19 @@
+{
+  "case_id": "C206",
+  "fixed_commit": "b9ea91a1c6d6adfec3e9e0483d9d79669e927fa8",
+  "scope": "Offline TypeScript transpilation of bitbonsai/mcpvault PathFilter and restricted-directory equivalence bypass verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "94f28a7ef8f0b31fa6d1e558170ad55afdc50557dde1bd1d7940a6cd3e0c5584",
+  "dependencies_sha256": "f2a6ec7ed1ac33442dbd1e1bd1b96e22bb5dd9cb0ced47baa5b919750571c944",
+  "recipe_sha256": "33e1a84aabdc0dbde6b8f4f7a313b8abc9acb4f05f5b462cc0ab1ba5e3b6dd77",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "eb5a2b29affb9476aaca3dd41e09830b37f452b4377b9626a9a9de5a1ae1b54a"
+}

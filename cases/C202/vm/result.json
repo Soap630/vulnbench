@@ -1,0 +1,19 @@
+{
+  "case_id": "C202",
+  "fixed_commit": "b5e9c9e83ea37d84a242d2126a83b37c5b0c17ea",
+  "scope": "Offline Go 1.26 build of SiYuan kernel/util and kernel/api with bluemonday notification HTML sanitization verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "bc323ff42e470bfb63d7d076aca17405a114447cbdd232dba893719c17a019c6",
+  "dependencies_sha256": "ccc0d8aea16e1f9d40e61e3805e314170ff73d1f2925ff3fb6d296d3d34d1ab9",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "915123ec6f2937f91c577f17ae2ad71ec0c036295fb53e5a6c9ec5e0739f3fe4"
+}

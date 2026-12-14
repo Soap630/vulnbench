@@ -1,0 +1,67 @@
+{
+  "case_id": "C201",
+  "group": 15,
+  "title": "对 Vitest 手动模拟模块源码生成参数执行 JSON.stringify 转义并归一化浏览器 RPC 与拦截器路径",
+  "description": "Vitest 的 `packages/mocker/src/utils.ts` 中 `createManualModuleSource` 直接使用双引号字符串插值拼接 `moduleUrl` 与导出标识符 `name`，未进行安全字面量转义，导致恶意模块路径或导出名可逃逸字符串并向生成的模块代码注入任意 JavaScript；同时 `packages/browser/src/node/rpc.ts` 与 `packages/mocker/src/node/interceptorPlugin.ts` 未在文件访问检查前使用 `slash()` 归一化反斜杠路径。",
+  "repo": "vitest-dev/vitest",
+  "upstream_repo": "vitest-dev/vitest",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "TypeScript 测试框架模拟模块代码生成与浏览器 RPC 跨平台路径归一化安全边界",
+  "verification_scope": "在离线 Debian amd64 环境中通过 TypeScript 离线转译 Vitest 的 `packages/mocker/src/utils.ts`、`packages/mocker/src/node/interceptorPlugin.ts` 与 `packages/browser/src/node/rpc.ts`，在真实 Node.js 运行时调用 `createManualModuleSource` 并实际执行生成的 ESM 模块代码，验证常规模块 URL 与导出名正确绑定返回，同时包含引号逃逸与任意 JS 载荷的 `moduleUrl` / 导出名在修复前触发代码注入而修复后被 `JSON.stringify` 安全转义为字面字符串，且反斜杠路径在 RPC/拦截器中被 `slash()` 归一化。",
+  "identifiers": [
+    "CVE-2026-112950",
+    "GHSA-xp26-3454-mjgp"
+  ],
+  "sources": [
+    "https://github.com/vitest-dev/vitest/security/advisories/GHSA-xp26-3454-mjgp",
+    "https://github.com/vitest-dev/vitest/commit/15cc006aa9f8683dc5f7e895d011fa7dc751ce35"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "5dbebe9e3b8758fe97d233eb9718a3664cd0b9c3",
+  "fixed_commit": "15cc006aa9f8683dc5f7e895d011fa7dc751ce35",
+  "upstream_commit_subject": "fix: don't print an interceptor warning in browser mode (#11377)",
+  "files": {
+    "base": {
+      "packages/browser/src/node/rpc.ts": {
+        "git_blob": "cc69e7814ceb0231b9a4a87c88291525a44e9a29",
+        "sha256": "eee05b74e2e748885fabfb1ea1fd16311fda71bdda2b5d2e787e9354cba0c338"
+      },
+      "packages/mocker/src/node/interceptorPlugin.ts": {
+        "git_blob": "3319823dba019ea177a816c3e7cdbcd01690694a",
+        "sha256": "0d5f9d20ff90dcf43f7af902bbb5791ae6c8f65f3f1ea77c4585e8ed0d6c81cd"
+      },
+      "packages/mocker/src/utils.ts": {
+        "git_blob": "26143ba6f839664382d8c2e79c649b8aa12d3380",
+        "sha256": "e0d3875a88ca2581c2432b92b4c3f981c3b2c92f7db426a1836d0e4b3ea511da"
+      }
+    },
+    "fixed": {
+      "packages/browser/src/node/rpc.ts": {
+        "git_blob": "a252a981917f12b9840a0f86ddca68b57e0b29d3",
+        "sha256": "9ec2e9f3524b351980094489c1bf34de2159b896944a60392732a0c84000403e"
+      },
+      "packages/mocker/src/node/interceptorPlugin.ts": {
+        "git_blob": "65150373fc26441596c553abea833c27c5e99a3b",
+        "sha256": "159d50a248563c454c079ff7f319f48226e997b716da7a57da77867e5df70033"
+      },
+      "packages/mocker/src/utils.ts": {
+        "git_blob": "43bdaa9c17d9f0741adcdceab39f20a4aaf71b06",
+        "sha256": "e11b990c9322c1e24c39de77ab54430be1d32e29064a7cb4342c1ce91d046373"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "0e5771dddf4e96ebc77c349f53fc763b910e63c0",
+      "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

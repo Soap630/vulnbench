@@ -1,14 +1,14 @@
 {
-  "captured_at_utc": "2026-12-14T04:48:48.169556+00:00",
-  "total_benchmark_cases": 144,
+  "captured_at_utc": "2026-12-14T09:15:19.329730+00:00",
+  "total_benchmark_cases": 152,
   "local_build_status_counts": {
-    "passed": 144
+    "passed": 152
   },
   "os_tier_counts": {
-    "tier1_linux_native": 144
+    "tier1_linux_native": 152
   },
-  "released_case_count": 144,
-  "real_env_verifier_count": 144,
+  "released_case_count": 152,
+  "real_env_verifier_count": 152,
   "cases": [
     {
       "case_id": "C001",
@@ -2025,6 +2025,118 @@
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
       "has_real_env_verifier": true,
       "manifest": "cases/C198/vm/manifest.json"
+    },
+    {
+      "case_id": "C199",
+      "project": "conductor-oss/conductor",
+      "fixed_commit": "87a7d96aabbb706d6e84f812b93da5165028d18f",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "e7c9057fb8ac5ee2c26ebf74a59422447a7a0a8d",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C199/vm/manifest.json"
+    },
+    {
+      "case_id": "C200",
+      "project": "sqlalchemy/mako",
+      "fixed_commit": "72e10c573ca0fbcbddd4455abca8ce92a61780d7",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "4ae11bd1289b2873153f3525a0dd6fffd6ee8ad8",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C200/vm/manifest.json"
+    },
+    {
+      "case_id": "C201",
+      "project": "vitest-dev/vitest",
+      "fixed_commit": "15cc006aa9f8683dc5f7e895d011fa7dc751ce35",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "5dbebe9e3b8758fe97d233eb9718a3664cd0b9c3",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C201/vm/manifest.json"
+    },
+    {
+      "case_id": "C202",
+      "project": "siyuan-note/siyuan",
+      "fixed_commit": "b5e9c9e83ea37d84a242d2126a83b37c5b0c17ea",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "43b9f9f8f00a82d788ced6aeefaac4540c6bb4e9",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C202/vm/manifest.json"
+    },
+    {
+      "case_id": "C203",
+      "project": "siyuan-note/siyuan",
+      "fixed_commit": "266fe4636cb5eec27620271ef77432a6e227a8f9",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "b1f56970fa95e09074afddc81c1e096ffed60a05",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C203/vm/manifest.json"
+    },
+    {
+      "case_id": "C204",
+      "project": "mattermost/desktop",
+      "fixed_commit": "e410583fcd5a17eb5fa609f40fd3da7b579e6a2a",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "02704177c03f71e8fe2dc9ff6bf244bbbe72e0a7",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C204/vm/manifest.json"
+    },
+    {
+      "case_id": "C205",
+      "project": "steveseguin/electroncapture",
+      "fixed_commit": "3837f54e75911bb99fa45cfa138a5e401d16f531",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "2f1be92ca6928a909552c3f2440dd17b72de1b87",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C205/vm/manifest.json"
+    },
+    {
+      "case_id": "C206",
+      "project": "bitbonsai/mcpvault",
+      "fixed_commit": "b9ea91a1c6d6adfec3e9e0483d9d79669e927fa8",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "7796c9f5d4c6f1eadd4d6df1c3af8d2d6b2acb05",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C206/vm/manifest.json"
     }
   ]
 }

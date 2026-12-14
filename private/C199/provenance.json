@@ -1,0 +1,64 @@
+{
+  "case_id": "C199",
+  "group": 237,
+  "title": "限制 Conductor GraalJS 脚本评估器宿主类访问并关闭 Python 评估器全权访问以阻断远程代码执行",
+  "description": "Conductor 的 `ScriptEvaluator` 在创建 GraalJS 上下文时配置了无限制的 `HostAccess.ALL`，允许工作流内联脚本通过反射链路（`$.getClass()` → `java.lang.Class.forName` → `java.lang.Runtime` / `ProcessBuilder`）执行任意系统命令；同时 `PythonEvaluator` 配置了 `allowAllAccess(true)`，使嵌入脚本可绕过沙箱访问宿主能力。",
+  "repo": "conductor-oss/conductor",
+  "upstream_repo": "conductor-oss/conductor",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Java 工作流引擎到 GraalVM Polyglot（JavaScript/Python）多语言脚本沙箱宿主访问边界",
+  "verification_scope": "在离线 Debian amd64 环境中以 OpenJDK 21 编译 Conductor 的 `ScriptEvaluator` 与相关评估器类，并在真实 GraalJS 运行时执行验证：常规 JavaScript 表达式求值与输入对象读取正常返回，同时通过反射获取 `java.lang.Runtime` / `ProcessBuilder` 执行宿主机命令的攻击载荷被沙箱拦截且不创建落盘标记文件。",
+  "identifiers": [
+    "CVE-2026-58138"
+  ],
+  "sources": [
+    "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/58xxx/CVE-2026-58138.json",
+    "https://github.com/conductor-oss/conductor/commit/87a7d96aabbb706d6e84f812b93da5165028d18f"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "e7c9057fb8ac5ee2c26ebf74a59422447a7a0a8d",
+  "fixed_commit": "87a7d96aabbb706d6e84f812b93da5165028d18f",
+  "upstream_commit_subject": "Deny access to some classes in js evaluator, deny host access in python evaluator (#1057)",
+  "files": {
+    "base": {
+      "core/src/main/java/com/netflix/conductor/core/events/ScriptEvaluator.java": {
+        "git_blob": "1a5feb7dade54c2bede6fae6963b909d825aab14",
+        "sha256": "4780560f89d4c62087440a305dd35f6ea0b776e4942278aae96b4a5271c7e22b"
+      },
+      "core/src/main/java/com/netflix/conductor/core/execution/evaluators/PythonEvaluator.java": {
+        "git_blob": "1a71ee9b8635a8fd00307ffcc4187d56a6afd21a",
+        "sha256": "ffc2c2c36ccc92314d02a354d9ad3e1861d76e5013c60b986d61ea80eb7d85ec"
+      }
+    },
+    "fixed": {
+      "core/src/main/java/com/netflix/conductor/core/events/ScriptEvaluator.java": {
+        "git_blob": "ecec24cb9f40050d607d8d6b2825beb346928dfd",
+        "sha256": "2173c97be277e2af8f088fde5eb7727a03d1e673b14fe6920a51307459e96c86"
+      },
+      "core/src/main/java/com/netflix/conductor/core/execution/evaluators/PythonEvaluator.java": {
+        "git_blob": "e14e93db73a601b14fb6108146caeff76b655b46",
+        "sha256": "a8ed0441d445ccea63cfb712edf087916791d1502729a2593cd13f315ad27767"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "licenseheader.txt"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "78ae7ea62615a49aab4c8b1a596b2c32d2c446c4",
+      "sha256": "5a09b5eb8064615992192a13ffa6875568225d1e5bef991a48ca9d48ba3c0dc8"
+    },
+    "licenseheader.txt": {
+      "path": "licenseheader.txt",
+      "base_git_blob": "03879c60c0d325f427aa305c589f8488de402ca9",
+      "sha256": "1b28d74b0cabc2904eb9da0fc7e4c21e81fee42df950a92b253438ba38dbae68"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

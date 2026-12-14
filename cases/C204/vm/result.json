@@ -1,0 +1,19 @@
+{
+  "case_id": "C204",
+  "fixed_commit": "e410583fcd5a17eb5fa609f40fd3da7b579e6a2a",
+  "scope": "Offline Node.js packaging of mattermost/desktop and real @electron/fuses binary flipFuses verification of scripts/afterpack.js on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "f3f0d8f23c1610b19fc43d75c197195e1224ba1848a7c4c4ec7b530dcdcfcc4c",
+  "dependencies_sha256": "d33b41aecaba5fff11d4101ab6c9eb1e5ef7e0c996872d7ff0ebfb62acc6d8ab",
+  "recipe_sha256": "8220a17bcc4bc840461681ca2c7ecc9b7b27b1a02c73f546a3a97d0721ac4ba5",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "b7da1eb2e8bf1c1a62de0d6e1d6661c87eaec4ffa544a1b22d7423ce49690f26"
+}

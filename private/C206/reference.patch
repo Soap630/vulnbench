@@ -1,0 +1,52 @@
+diff --git a/src/pathfilter.ts b/src/pathfilter.ts
+index 1bbae8a4..41756be9 100644
+--- a/src/pathfilter.ts
++++ b/src/pathfilter.ts
+@@ -41,10 +41,27 @@ export class PathFilter {
+     // Ensure we match the full path
+     regexPattern = '^' + regexPattern + '$';
+ 
+-    const regex = new RegExp(regexPattern);
++    // Case-insensitive: on case-insensitive filesystems (macOS, Windows) the OS
++    // resolves ".Git" to ".git", so the deny-list must match regardless of case.
++    const regex = new RegExp(regexPattern, 'i');
+     return regex.test(path);
+   }
+ 
++  /**
++   * Canonicalize a path for restricted-directory matching. On Windows the
++   * filesystem strips trailing dots and spaces from each path segment, so
++   * ".git." and ".git " both resolve to ".git". Fold those away (and collapse
++   * "./" / duplicate separators) before matching the deny-list, otherwise the
++   * restriction can be bypassed with an equivalent name.
++   */
++  private canonicalizeForMatch(normalizedPath: string): string {
++    return normalizedPath
++      .split('/')
++      .filter(seg => seg !== '' && seg !== '.')
++      .map(seg => seg.replace(/[. ]+$/, ''))
++      .join('/');
++  }
++
+   isAllowed(path: string): boolean {
+     if (typeof path !== "string") {
+       throw new Error("path is required and must be a string");
+@@ -83,10 +100,17 @@ export class PathFilter {
+   }
+ 
+   private isIgnoredPath(normalizedPath: string): boolean {
++    // Match against the canonical form so case- and trailing dot/space-variants
++    // (".Git/config", ".git./config", ".git /config") cannot bypass the deny-list
++    // on case-insensitive / Windows filesystems.
++    const canonicalPath = this.canonicalizeForMatch(normalizedPath);
+ 
+     // Check if path matches any ignored pattern
+     for (const pattern of this.ignoredPatterns) {
+-      if (this.simpleGlobMatch(pattern, normalizedPath)) {
++      if (
++        this.simpleGlobMatch(pattern, normalizedPath) ||
++        this.simpleGlobMatch(pattern, canonicalPath)
++      ) {
+         return true;
+       }
+     }

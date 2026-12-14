@@ -1,0 +1,57 @@
+{
+  "case_id": "C204",
+  "group": 215,
+  "title": "在 Mattermost Desktop 打包后钩子中禁用 Electron EnableNodeCliInspectArguments 熔丝",
+  "description": "Mattermost Desktop 的 `scripts/afterpack.js` 在打包阶段调用 `@electron/fuses` 的 `flipFuses` 时仅禁用了 `RunAsNode`，遗漏了 `EnableNodeCliInspectArguments`，导致发布后的 Electron 桌面客户端仍允许通过 `--inspect` / `--inspect-brk` 命令行调试参数向应用进程注入并执行任意代码。",
+  "repo": "mattermost/desktop",
+  "upstream_repo": "mattermost/desktop",
+  "category": "仅跨平台",
+  "platform_mechanism": "身份、权限与沙箱",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 打包后钩子与 @electron/fuses 二进制熔丝安全加固边界",
+  "verification_scope": "在离线 Debian amd64 环境中打包 `mattermost/desktop` 并在真实 Node.js 运行时结合真实 `@electron/fuses` 包执行 `scripts/afterpack.js`，对包含真实 Electron V1 熔丝哨兵字节序列的 Linux 目标二进制文件执行翻转并读取落盘熔丝状态：验证 `RunAsNode` 正确关闭且 Linux `chrome-sandbox` 权限处理正常，同时 `EnableNodeCliInspectArguments` 熔丝在修复前仍处于启用状态而修复后被真实翻转为关闭状态。",
+  "identifiers": [
+    "CVE-2024-36287",
+    "GHSA-xgqm-wp7w-mgg2"
+  ],
+  "sources": [
+    "https://github.com/mattermost/desktop",
+    "https://github.com/mattermost/desktop/commit/e410583fcd5a17eb5fa609f40fd3da7b579e6a2a"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "02704177c03f71e8fe2dc9ff6bf244bbbe72e0a7",
+  "fixed_commit": "e410583fcd5a17eb5fa609f40fd3da7b579e6a2a",
+  "upstream_commit_subject": "[MM-57912] Disable --inspect on built application (#3010)",
+  "files": {
+    "base": {
+      "scripts/afterpack.js": {
+        "git_blob": "2f160523c20d377ee2bfbe4a81b794bfe7c98630",
+        "sha256": "eb753ef38a82c0cae3655f745fd1f681abb349be4bea96b16098248170fda6af"
+      }
+    },
+    "fixed": {
+      "scripts/afterpack.js": {
+        "git_blob": "1a83d4958b9d780c07d53c0ecdfc1927fcfb965a",
+        "sha256": "4dbe971afa7a09485ad02d4ca7a396d284f06778fb4b01c9d2c0983f5dd495cc"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt",
+    "NOTICE.txt"
+  ],
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": "LICENSE.txt",
+      "base_git_blob": "89c34523386b434ae588c7c7be445e1cf5c09d71",
+      "sha256": "4d93ac3d52a176c37a82bd8366410c42e4af3e8ebd3f7386fb08c1cfbd926cb1"
+    },
+    "NOTICE.txt": {
+      "path": "NOTICE.txt",
+      "base_git_blob": "721ec2a868489d8bf5601e0c1e3ab8ac9b84e53e",
+      "sha256": "a44fff06ecffb7ab5118aedda679b0567135141c3b9e0f17e6acf02d901511e8"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

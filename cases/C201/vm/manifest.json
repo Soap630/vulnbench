@@ -1,0 +1,22 @@
+{
+  "case_id": "C201",
+  "project": "vitest-dev/vitest",
+  "fixed_commit": "15cc006aa9f8683dc5f7e895d011fa7dc751ce35",
+  "base_commit": "5dbebe9e3b8758fe97d233eb9718a3664cd0b9c3",
+  "source_url": "https://github.com/vitest-dev/vitest/tree/15cc006aa9f8683dc5f7e895d011fa7dc751ce35",
+  "dependencies_sha256": "07089c5277b6d7021c28de682adfcfe138d7fb417aafc41d110b468d815379ec",
+  "scope": "Offline TypeScript transpilation of Vitest mocker utils/interceptorPlugin and browser rpc with real JS code-injection and path-normalization verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave9-v14",
+    "name": "C201.tar",
+    "sha256": "c4c107b7bf85d4b393b3f40807936c52e40e985eda50d39786df6983920e75f5",
+    "size": 4259840
+  }
+}

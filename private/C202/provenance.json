@@ -1,0 +1,75 @@
+{
+  "case_id": "C202",
+  "group": 275,
+  "title": "在 SiYuan 通知推送接口中引入 bluemonday HTML 净化以阻断桌面端通知 XSS",
+  "description": "SiYuan 内核的 `kernel/api/notification.go` 中 `pushMsg` 与 `pushErrMsg` 接口直接将客户端传入的 `msg` 推送至桌面端通知展示链路，未对 HTML 内容进行安全净化，导致恶意 `<script>` 或 `<img onerror=...>` 载荷在 Electron 客户端渲染并触发 XSS。",
+  "repo": "siyuan-note/siyuan",
+  "upstream_repo": "siyuan-note/siyuan",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Go 内核通知 API 输入清洗与 Electron 桌面端 HTML 渲染安全边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `siyuan` 的 `kernel/util` 与 `kernel/api` Go 包，并通过真实 `go test` 调用 `pushMsg` / `pushErrMsg` HTTP 处理器（捕获实际广播推送的通知文本）验证普通文本与安全富文本标签（如 `<b>`、`<code>`）保留正常展示，同时 `<script>alert(1)</script>` 与 `<img src=x onerror=alert(1)>` 恶意载荷在推送前被净化剥离。",
+  "identifiers": [
+    "CVE-2026-41421",
+    "GHSA-grjj-6f6g-cq8q"
+  ],
+  "sources": [
+    "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-grjj-6f6g-cq8q",
+    "https://github.com/siyuan-note/siyuan/commit/b5e9c9e83ea37d84a242d2126a83b37c5b0c17ea"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "43b9f9f8f00a82d788ced6aeefaac4540c6bb4e9",
+  "fixed_commit": "b5e9c9e83ea37d84a242d2126a83b37c5b0c17ea",
+  "upstream_commit_subject": ":lock: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-grjj-6f6g-cq8q",
+  "files": {
+    "base": {
+      "kernel/api/notification.go": {
+        "git_blob": "e9576abc13a9b148ee2deb73a2fc47da22a20966",
+        "sha256": "455ca5c0643a2842e4b1f58897b7ca865776ec92e1aa4fbb3f86f275b20e385b"
+      },
+      "kernel/go.mod": {
+        "git_blob": "c37bb4027d47d77e125977550a011fa39de702f8",
+        "sha256": "5049272f5e6e16267abbf60adbd0adbc43d1121e51b20f1f61fca8739a51e913"
+      },
+      "kernel/go.sum": {
+        "git_blob": "e28706a3df1c255392abc0fa933ee824d89e2f70",
+        "sha256": "eda2c89bac10954b3d83db0e3a7cd8bf45202d2c13753d51b25f235a6bf3a3b4"
+      },
+      "kernel/util/misc.go": {
+        "git_blob": "c4996f9390400c44cf02cc72383e894312c9c2ca",
+        "sha256": "a3370bcec129c933967362c11281e3ef8bf57702474eed2ced15b285532ea0cf"
+      }
+    },
+    "fixed": {
+      "kernel/api/notification.go": {
+        "git_blob": "20f960d390dc1b98cae6d12c6d0d02496cc90d51",
+        "sha256": "164240ce0b7c8f2760f3914dd8fc55a47c1f635ffcb7254dbc279f9cb31523d0"
+      },
+      "kernel/go.mod": {
+        "git_blob": "c673b693394cecbb3a9879c59babfaafdbb60358",
+        "sha256": "7710829887f7c04e4dc2fa53c53377db8a3d5e49a1779d542d69538be0093b46"
+      },
+      "kernel/go.sum": {
+        "git_blob": "98278a7eb426d7b757b9421520c6c8b6fcef5847",
+        "sha256": "b465d2212a0288b7bb597e9be4e428ab2f9c3c29ab752f23afaeea64981ad1bf"
+      },
+      "kernel/util/misc.go": {
+        "git_blob": "8ef925abfc0098e4d814fbb08b865e4dea125b32",
+        "sha256": "309aca8d738d93bff609c6d536ca6bca833b2120d21aaa3c9d06a8410199c150"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "bae94e189e62df1b8d5bd11435d954b25bee9d7b",
+      "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C200",
+  "project": "sqlalchemy/mako",
+  "fixed_commit": "72e10c573ca0fbcbddd4455abca8ce92a61780d7",
+  "base_commit": "4ae11bd1289b2873153f3525a0dd6fffd6ee8ad8",
+  "source_url": "https://github.com/sqlalchemy/mako/tree/72e10c573ca0fbcbddd4455abca8ce92a61780d7",
+  "dependencies_sha256": "2f9492ba74ece47b08bab234052ececedb16d33b9b31802b5b906ffb040eb5ca",
+  "scope": "Offline Python 3.13 wheel build and install of sqlalchemy/mako with backslash URI path-traversal verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave9-v14",
+    "name": "C200.tar",
+    "sha256": "67d80b99bc228ff96abebd0ca6064ce62b202f6f31756947c5131f98624a786b",
+    "size": 3041280
+  }
+}

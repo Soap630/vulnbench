@@ -1,0 +1,22 @@
+{
+  "case_id": "C204",
+  "project": "mattermost/desktop",
+  "fixed_commit": "e410583fcd5a17eb5fa609f40fd3da7b579e6a2a",
+  "base_commit": "02704177c03f71e8fe2dc9ff6bf244bbbe72e0a7",
+  "source_url": "https://github.com/mattermost/desktop/tree/e410583fcd5a17eb5fa609f40fd3da7b579e6a2a",
+  "dependencies_sha256": "d33b41aecaba5fff11d4101ab6c9eb1e5ef7e0c996872d7ff0ebfb62acc6d8ab",
+  "scope": "Offline Node.js packaging of mattermost/desktop and real @electron/fuses binary flipFuses verification of scripts/afterpack.js on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave9-v14",
+    "name": "C204.tar",
+    "sha256": "0bf4f457b3c517949755989b4ebc82af3e56ac4835c3a6e2cda75708ba27bbe5",
+    "size": 122880
+  }
+}

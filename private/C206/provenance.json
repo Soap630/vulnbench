@@ -1,0 +1,51 @@
+{
+  "case_id": "C206",
+  "group": 35,
+  "title": "在 MCPVault PathFilter 中引入路径规范化与大小写不敏感匹配以阻断受限目录黑名单绕过",
+  "description": "MCPVault 的 `src/pathfilter.ts` 在匹配 `.git`、`.obsidian`、`node_modules` 等受限目录黑名单时使用大小写敏感正则且未折叠 `./`、重复斜杠 `//` 或尾随点/空格，导致 `./.git/config`、`.git//config`、`.Git/config`、`.Obsidian/app.json` 与 `.git./config` 等等价路径绕过 `isAllowed` 与 `isAllowedForListing` 访问控制。",
+  "repo": "bitbonsai/mcpvault",
+  "upstream_repo": "bitbonsai/mcpvault",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "TypeScript MCP 服务器跨平台文件系统路径规范化与受限目录黑名单校验边界",
+  "verification_scope": "在离线 Debian amd64 环境中通过 TypeScript 离线转译 `bitbonsai/mcpvault` 的 `src/pathfilter.ts`，在真实 Node.js 运行时实例化 `PathFilter` 调用 `isAllowed` 与 `isAllowedForListing`，验证合法笔记路径（`note.md`、`notes/sub/file.md`、`gitignore-notes/file.md`）与基础小写受限路径（`.git/config`、`.obsidian/app.json`）行为正常，同时 `./.git/config`、`.git//config`、`.Git/config`、`.Obsidian/app.json`、`.git./config` 与 `.git /config` 均被严格拒绝。",
+  "identifiers": [
+    "CVE-2026-57441",
+    "GHSA-j99q-93c9-h869"
+  ],
+  "sources": [
+    "https://github.com/bitbonsai/mcpvault/security/advisories/GHSA-j99q-93c9-h869",
+    "https://github.com/bitbonsai/mcpvault/commit/b9ea91a1c6d6adfec3e9e0483d9d79669e927fa8"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "7796c9f5d4c6f1eadd4d6df1c3af8d2d6b2acb05",
+  "fixed_commit": "b9ea91a1c6d6adfec3e9e0483d9d79669e927fa8",
+  "upstream_commit_subject": "Merge commit from fork",
+  "files": {
+    "base": {
+      "src/pathfilter.ts": {
+        "git_blob": "1bbae8a44b5178c87d27e46423c9b6a0f3964c10",
+        "sha256": "d59b97b2fdae3c383a1091189939d10b8b2fa4d9dd618794ea975e3f03cfc540"
+      }
+    },
+    "fixed": {
+      "src/pathfilter.ts": {
+        "git_blob": "41756be99b368c05b9b5d2ed0c563cb067d2ad13",
+        "sha256": "7d473c0f37a068a363943ba3f6b9c5898a86490e1e970899754ad8b728cdccaf"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "e787de26da7ed4528cb9578e6ab2359e70908db6",
+      "sha256": "aae7f124add3e473fbdc39d3a791941b401ba06ad4859b630a2b1d2ab735de8b"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

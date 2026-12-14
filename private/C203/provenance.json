@@ -1,0 +1,59 @@
+{
+  "case_id": "C203",
+  "group": 273,
+  "title": "升级 SiYuan 内核 Lute Markdown 引擎以净化表格标题与 Kramdown IAL 属性阻断存储型 XSS",
+  "description": "SiYuan 内核 `kernel/go.mod` 锁定的旧版 `github.com/88250/lute` 在将带有 `caption` 或 `colgroup` Kramdown IAL 属性的 Markdown 表格渲染为 `ProtylePreview` 与 `Tree2BlockDOM` HTML 时，未安全转义单重/双重编码的 HTML 实体与属性注入，导致同步或打开恶意笔记时在桌面端触发存储型 XSS。",
+  "repo": "siyuan-note/siyuan",
+  "upstream_repo": "siyuan-note/siyuan",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Go 内核 Lute 渲染引擎表格 IAL 属性转义与桌面端 Protyle DOM 渲染安全边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `siyuan` 的 `kernel/util` Go 包（离线模块缓存同时包含修复前与修复后的 `github.com/88250/lute` 版本），并通过真实 `go test` 调用 `util.NewLute()`、`ProtylePreview` 与 `Tree2BlockDOM` 验证正常纯文本表格标题与列宽属性渲染正常，同时包含 `<img src=x onerror=...>`、`&amp;lt;img...&amp;gt;` 及恶意 `colgroup` 属性注入的表格 IAL 载荷在修复后均不再输出未转义的 `onerror` / `<img` / `<svg` 危险标记。",
+  "identifiers": [
+    "CVE-2026-39846",
+    "GHSA-phhp-9rm9-6gr2"
+  ],
+  "sources": [
+    "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-phhp-9rm9-6gr2",
+    "https://github.com/siyuan-note/siyuan/commit/266fe4636cb5eec27620271ef77432a6e227a8f9"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "b1f56970fa95e09074afddc81c1e096ffed60a05",
+  "fixed_commit": "266fe4636cb5eec27620271ef77432a6e227a8f9",
+  "upstream_commit_subject": ":lock: Sanitize table captions and IAL attributes https://github.com/siyuan-note/siyuan/security/advisories/GHSA-v92g-4rrc-c6wv",
+  "files": {
+    "base": {
+      "kernel/go.mod": {
+        "git_blob": "4ac94c370474fcbe86eb6b633181dda47754fb23",
+        "sha256": "ca3ef4bd9a58c8a4846a2b4a944acaf7e6cfb03651ac27bbeb8c9a7a99dfb152"
+      },
+      "kernel/go.sum": {
+        "git_blob": "f25296a234a764e9f096312b555a1d9dbe8c1f92",
+        "sha256": "dc53c044243cd85da632e2e7df09be5666c88ad487ebc3c1a29a9da8c6cd3296"
+      }
+    },
+    "fixed": {
+      "kernel/go.mod": {
+        "git_blob": "fbe08fbcb736962fabf84bd3e16f8702e094afdd",
+        "sha256": "99c2d6274a409285ce82aefee0f94f10ea958b8a2b2bb3b4a70e95b518f3b951"
+      },
+      "kernel/go.sum": {
+        "git_blob": "54f65711620e200696e839090c4528df7968ea26",
+        "sha256": "cfc954d9743d1d86856f7ce33a34dd83bc2916ca8daf465460ee1df24652b1c0"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "bae94e189e62df1b8d5bd11435d954b25bee9d7b",
+      "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

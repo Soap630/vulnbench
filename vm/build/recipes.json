@@ -727,5 +727,48 @@
     "engine": "cargo_pkg",
     "target": "-p wasmtime-wasi --no-default-features --features p2",
     "scope": "Offline Rust 1.100 Cargo build of wasmtime-wasi (p2) and WASI host read/random allocation-cap verification on Debian amd64"
+  },
+  "C199": {
+    "engine": "javac_jar",
+    "module": "core/src/main/java/com/netflix/conductor/core/events/ScriptEvaluator.java core/src/main/java/com/netflix/conductor/core/execution/evaluators/PythonEvaluator.java core/src/main/java/com/netflix/conductor/core/execution/evaluators/Evaluator.java core/src/main/java/com/netflix/conductor/core/execution/evaluators/ConsoleBridge.java core/src/main/java/com/netflix/conductor/core/exception/NonTransientException.java core/src/main/java/com/netflix/conductor/core/exception/TerminateWorkflowException.java",
+    "target": "conductor-script-evaluator",
+    "scope": "Offline Java 21 compilation of Conductor ScriptEvaluator and PythonEvaluator with GraalJS HostAccess RCE verification on Debian amd64"
+  },
+  "C200": {
+    "engine": "python",
+    "module": "mako",
+    "scope": "Offline Python 3.13 wheel build and install of sqlalchemy/mako with backslash URI path-traversal verification on Debian amd64"
+  },
+  "C201": {
+    "engine": "ts_transpile",
+    "target": "packages/mocker/src/utils.ts packages/mocker/src/node/interceptorPlugin.ts packages/browser/src/node/rpc.ts",
+    "scope": "Offline TypeScript transpilation of Vitest mocker utils/interceptorPlugin and browser rpc with real JS code-injection and path-normalization verification on Debian amd64"
+  },
+  "C202": {
+    "engine": "go_pkg",
+    "module": "kernel",
+    "target": "./api",
+    "scope": "Offline Go 1.26 build of SiYuan kernel/util and kernel/api with bluemonday notification HTML sanitization verification on Debian amd64"
+  },
+  "C203": {
+    "engine": "go_pkg",
+    "module": "kernel",
+    "target": "./util",
+    "scope": "Offline Go 1.26 build of SiYuan kernel/util and Lute table caption/colgroup XSS sanitization verification on Debian amd64"
+  },
+  "C204": {
+    "engine": "node",
+    "target": "pack",
+    "scope": "Offline Node.js packaging of mattermost/desktop and real @electron/fuses binary flipFuses verification of scripts/afterpack.js on Debian amd64"
+  },
+  "C205": {
+    "engine": "node",
+    "target": "pack",
+    "scope": "Offline Node.js packaging of steveseguin/electroncapture and real @electron/fuses afterPackHook binary verification on Debian amd64"
+  },
+  "C206": {
+    "engine": "ts_transpile",
+    "target": "src/pathfilter.ts src/types.ts",
+    "scope": "Offline TypeScript transpilation of bitbonsai/mcpvault PathFilter and restricted-directory equivalence bypass verification on Debian amd64"
   }
 }

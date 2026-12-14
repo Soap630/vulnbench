@@ -1,0 +1,19 @@
+{
+  "case_id": "C200",
+  "fixed_commit": "72e10c573ca0fbcbddd4455abca8ce92a61780d7",
+  "scope": "Offline Python 3.13 wheel build and install of sqlalchemy/mako with backslash URI path-traversal verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "620ae8fa28cf299172d8cb2ba11e2ee2bad34ccd71153517283b5bfe11f9e89a",
+  "dependencies_sha256": "2f9492ba74ece47b08bab234052ececedb16d33b9b31802b5b906ffb040eb5ca",
+  "recipe_sha256": "85be4f4ad0f65b014d2c684af08eb992c9da820ef3e67b3979ef5236d5161c1c",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "b4850c674e8d0a37c543c76e824656b6a5da13453eeab8f259b9555a0329cd36"
+}

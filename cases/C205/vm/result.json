@@ -1,0 +1,19 @@
+{
+  "case_id": "C205",
+  "fixed_commit": "3837f54e75911bb99fa45cfa138a5e401d16f531",
+  "scope": "Offline Node.js packaging of steveseguin/electroncapture and real @electron/fuses afterPackHook binary verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "c1af5c1102e5b69b771981a136590f44fcd50a42aabe72d2799b316cb24ef355",
+  "dependencies_sha256": "289ca3b3adfc86d900c8dbf3ef3c69f37b7c56c2d07a98786725d80afc0a9d6c",
+  "recipe_sha256": "8220a17bcc4bc840461681ca2c7ecc9b7b27b1a02c73f546a3a97d0721ac4ba5",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "7773f67df033aafb1ca27d2265f2a1a69469549e737cd4cf18891c50cff9b814"
+}

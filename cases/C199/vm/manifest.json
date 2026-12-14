@@ -1,0 +1,22 @@
+{
+  "case_id": "C199",
+  "project": "conductor-oss/conductor",
+  "fixed_commit": "87a7d96aabbb706d6e84f812b93da5165028d18f",
+  "base_commit": "e7c9057fb8ac5ee2c26ebf74a59422447a7a0a8d",
+  "source_url": "https://github.com/conductor-oss/conductor/tree/87a7d96aabbb706d6e84f812b93da5165028d18f",
+  "dependencies_sha256": "63cc0382a92326bddea5e51f7b38b196fe30ac6a1c5df26887800972d052adaa",
+  "scope": "Offline Java 21 compilation of Conductor ScriptEvaluator and PythonEvaluator with GraalJS HostAccess RCE verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave9-v14",
+    "name": "C199.tar",
+    "sha256": "170965a6d9ef2acb8ad6d001f1ca448c72e558058cc2e2f7a056ee1c0cdc06be",
+    "size": 28456960
+  }
+}
