@@ -1,0 +1,22 @@
+{
+  "case_id": "C197",
+  "project": "tauri-apps/tauri",
+  "fixed_commit": "4cbdf0fb1c0de5004eab51c36d5843a9816f18af",
+  "base_commit": "f756cd5e7ecc86f178f8d602eded1e1b6ecb51f3",
+  "source_url": "https://github.com/tauri-apps/tauri/tree/4cbdf0fb1c0de5004eab51c36d5843a9816f18af",
+  "dependencies_sha256": "10dcad92d270be86301d28e5a14aefe0e251c4e6dad52c101eb4029a7c4d420c",
+  "scope": "Offline Rust 1.100 Cargo build of tauri core (no-default-features) and FsScope glob-character escaping verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave8-v13",
+    "name": "C197.tar",
+    "sha256": "e11e63927b027951004a26df74c39518ee32bd6de0fccd4e1ba57e9d99722588",
+    "size": 165959680
+  }
+}

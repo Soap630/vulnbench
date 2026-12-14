@@ -1,14 +1,14 @@
 {
-  "captured_at_utc": "2026-12-13T16:26:36.045838+00:00",
-  "total_benchmark_cases": 136,
+  "captured_at_utc": "2026-12-14T04:48:48.169556+00:00",
+  "total_benchmark_cases": 144,
   "local_build_status_counts": {
-    "passed": 136
+    "passed": 144
   },
   "os_tier_counts": {
-    "tier1_linux_native": 136
+    "tier1_linux_native": 144
   },
-  "released_case_count": 136,
-  "real_env_verifier_count": 136,
+  "released_case_count": 144,
+  "real_env_verifier_count": 144,
   "cases": [
     {
       "case_id": "C001",
@@ -1913,6 +1913,118 @@
       "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
       "has_real_env_verifier": true,
       "manifest": "cases/C190/vm/manifest.json"
+    },
+    {
+      "case_id": "C191",
+      "project": "Checkmarx/ast-cli",
+      "fixed_commit": "3146e0b55270562836aa73ae82b13d410068f52d",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "4a8a40d49544735b8ff6f16ee101d48f44563eb3",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C191/vm/manifest.json"
+    },
+    {
+      "case_id": "C192",
+      "project": "siyuan-note/siyuan",
+      "fixed_commit": "9ba3a9a65d45e415d4c1d04761a51def1a8b62c7",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "31eb761ef37419125f52ebae3fa86a06cb5acd24",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C192/vm/manifest.json"
+    },
+    {
+      "case_id": "C193",
+      "project": "zauberzeug/nicegui",
+      "fixed_commit": "d38a702e3af2da5b0708f689be8d71413fc77056",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "2580928afff6e34d31b77ff22769d773feb817a8",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C193/vm/manifest.json"
+    },
+    {
+      "case_id": "C194",
+      "project": "bigcat88/pillow_heif",
+      "fixed_commit": "8305a15d3780c533b762578cbe987d27a2c59c7a",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "d9f773a6444ff4cb4807b0a9e1c8d3ff575e32f8",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C194/vm/manifest.json"
+    },
+    {
+      "case_id": "C195",
+      "project": "usebruno/bruno",
+      "fixed_commit": "07baa63e9d8548173cd9078483c059eaf279caa8",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "938e0560a20777bf3476ffb87072ec21594f079f",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C195/vm/manifest.json"
+    },
+    {
+      "case_id": "C196",
+      "project": "bytecodealliance/wasmtime",
+      "fixed_commit": "0c935308e8c742f27d5a9798e62bc49e00b5bd16",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "a5ed9fb40f3d395b8d595908311aee0d085ae74a",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C196/vm/manifest.json"
+    },
+    {
+      "case_id": "C197",
+      "project": "tauri-apps/tauri",
+      "fixed_commit": "4cbdf0fb1c0de5004eab51c36d5843a9816f18af",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "f756cd5e7ecc86f178f8d602eded1e1b6ecb51f3",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C197/vm/manifest.json"
+    },
+    {
+      "case_id": "C198",
+      "project": "bytecodealliance/wasmtime",
+      "fixed_commit": "d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
+      "case_platform": "Linux",
+      "status": "passed",
+      "in_release": true,
+      "base_commit": "db1c043b526578fb55633debe17d558b2c07c47d",
+      "target_os_tier": "tier1_linux_native",
+      "linux_guest_verifiable": true,
+      "platform_caveat": "可在 Debian Linux amd64 客机原生编译并执行真实运行时验证",
+      "has_real_env_verifier": true,
+      "manifest": "cases/C198/vm/manifest.json"
     }
   ]
 }

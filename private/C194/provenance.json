@@ -1,0 +1,58 @@
+{
+  "case_id": "C194",
+  "group": 317,
+  "title": "修复 pillow_heif C 扩展编码平面校验中的 32 位整数溢出导致的越界读与段错误",
+  "description": "pillow_heif 的 C 扩展 `pillow_heif/_pillow_heif.c` 在 `_CtxWriteImage_add_plane`、`_CtxWriteImage_add_plane_la` 与 `_CtxWriteImage_add_plane_l` 中使用 32 位有符号整数计算 `stride_in * height > buffer.len`，当超大 `stride` 或尺寸使乘积溢出为负值时会绕过缓冲区长度校验并在随后的 `memcpy` 中触发越界内存读取与 SIGSEGV。",
+  "repo": "bigcat88/pillow_heif",
+  "upstream_repo": "bigcat88/pillow_heif",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "原生函数接口与 ABI",
+  "platform": "Linux",
+  "interaction": "Python 到 C 扩展（libheif 原生绑定）缓冲区尺寸校验整数溢出边界",
+  "verification_scope": "在离线 Debian amd64 环境中从源码构建 `libheif` 并编译 `pillow_heif/_pillow_heif.c` 为真实 Python C 扩展模块 `_pillow_heif.so`，在真实 Python 3.13 进程中调用 `CtxWriteImage` 的 `add_plane`、`add_plane_la` 与 `add_plane_l`，验证合法尺寸与缓冲区正常添加平面，同时 `stride=2147483647, height=100` 及大尺寸溢出参数在修复前触发越界/崩溃而修复后稳定抛出 `ValueError`。",
+  "identifiers": [
+    "CVE-2026-28231",
+    "GHSA-5gjj-6r7v-ph3x"
+  ],
+  "sources": [
+    "https://github.com/bigcat88/pillow_heif/security/advisories/GHSA-5gjj-6r7v-ph3x",
+    "https://github.com/bigcat88/pillow_heif/blob/8305a15d3780c533b762578cbe987d27a2c59c7a/pillow_heif/_pillow_heif.c#L144",
+    "https://github.com/bigcat88/pillow_heif/commit/8305a15d3780c533b762578cbe987d27a2c59c7a"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "d9f773a6444ff4cb4807b0a9e1c8d3ff575e32f8",
+  "fixed_commit": "8305a15d3780c533b762578cbe987d27a2c59c7a",
+  "upstream_commit_subject": "fix: raise proper ValueError instead of SIGSEGV (#411)",
+  "files": {
+    "base": {
+      "pillow_heif/_pillow_heif.c": {
+        "git_blob": "1dfb5129256a07fdb85279ce66bdabdc48213b4e",
+        "sha256": "9425901082815bf7912b028633ffb943f9027ba60b2b14c8d03d8a85094da3de"
+      }
+    },
+    "fixed": {
+      "pillow_heif/_pillow_heif.c": {
+        "git_blob": "f289ef046916c9e68aad027989bd616b84761e2f",
+        "sha256": "edeb71f8db5dce11b2cc4973d8dd8e4417576153b26e1fe3df4f4a14f64208be"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.txt",
+    "LICENSES_bundled.txt"
+  ],
+  "license_sources": {
+    "LICENSE.txt": {
+      "path": "LICENSE.txt",
+      "base_git_blob": "d48cb0e85c59a3a2f6646b44d238899df52f848f",
+      "sha256": "9e2635f155b00af5a46cb2f2c9b052072ec546d59837ee74efc9cba2cbb83f3d"
+    },
+    "LICENSES_bundled.txt": {
+      "path": "LICENSES_bundled.txt",
+      "base_git_blob": "5c670b74972539a0a86d56ea5658d73e77d06a83",
+      "sha256": "200ce164421a7ec6f0742dcacf100551847ad7b16ac58e6f30dd0f36fd8fcf7e"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

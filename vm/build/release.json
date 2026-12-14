@@ -94,6 +94,11 @@
       "tag": "vm-deps-tier1-wave7-v12",
       "repository": "https://github.com/Soap630/vulnbench.git",
       "asset_commit": "bb853da95599024ba5d62c8130b1d8fc9b3bcd3b"
+    },
+    "vm-deps-tier1-wave8-v13": {
+      "tag": "vm-deps-tier1-wave8-v13",
+      "repository": "https://github.com/Soap630/vulnbench.git",
+      "asset_commit": "c34204f014c90925b1cf84545c7820e3293c1ae1"
     }
   }
 }

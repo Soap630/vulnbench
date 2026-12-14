@@ -1,0 +1,19 @@
+{
+  "case_id": "C197",
+  "fixed_commit": "4cbdf0fb1c0de5004eab51c36d5843a9816f18af",
+  "scope": "Offline Rust 1.100 Cargo build of tauri core (no-default-features) and FsScope glob-character escaping verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "ee7f8c87e6a8ae7ef2c1d9f6ac059f828eb946854f42d4001f79b1d5c5129505",
+  "dependencies_sha256": "10dcad92d270be86301d28e5a14aefe0e251c4e6dad52c101eb4029a7c4d420c",
+  "recipe_sha256": "aee491e1ae744a5c4fcf6cc145c90f3a67469922e72af0540502f2722de47f2b",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "148dd2d435e697c032d3dac3219ce91772240b2d07ad66c64c3dde22a54ea793"
+}

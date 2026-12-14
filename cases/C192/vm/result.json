@@ -1,0 +1,19 @@
+{
+  "case_id": "C192",
+  "fixed_commit": "9ba3a9a65d45e415d4c1d04761a51def1a8b62c7",
+  "scope": "Offline Go 1.25 build of SiYuan kernel/bazaar and package author HTML escaping verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "e7e032a0b4a62292d1a0cf205d0e20f321cd9884a62425959a80e9a9ee86261e",
+  "dependencies_sha256": "3076b4089b9998be7c999b9c5c73fe6189a41ff0831d2ea94678172f452d8f9a",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "7aafebd5619e73ec368edca3d712e90ac584e83654751009105bc56a6136e483"
+}

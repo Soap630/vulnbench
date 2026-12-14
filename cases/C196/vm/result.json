@@ -1,0 +1,19 @@
+{
+  "case_id": "C196",
+  "fixed_commit": "0c935308e8c742f27d5a9798e62bc49e00b5bd16",
+  "scope": "Offline Rust 1.100 Cargo build of wasmtime-wasi (preview1) and WASIp1 fd_renumber host-panic verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "1a8e248f5e84b0bd626affc272f30a958ae6fd4630838cc702b7a6b15400ddf8",
+  "dependencies_sha256": "bf08a46f84b32a9ef5bc3dd82d84798af47bdcb39decc67afd5dbe78be6a64f1",
+  "recipe_sha256": "aee491e1ae744a5c4fcf6cc145c90f3a67469922e72af0540502f2722de47f2b",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "95866f8b41e2d0d52c3aca6d8239f0d9279193701aa8b50a74ff704d2a238896"
+}

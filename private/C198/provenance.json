@@ -1,0 +1,139 @@
+{
+  "case_id": "C198",
+  "group": 146,
+  "title": "为 Wasmtime WASI 宿主读取与随机数接口实施单次分配上限以阻断客户机触发的宿主内存耗尽",
+  "description": "Wasmtime 的 `crates/wasi` 中多个 WASI 宿主接口（如 `HostDescriptor::read`、`FileInputStream::blocking_read`、`wasi:random` 的 `get_random_bytes` / `get_insecure_random_bytes` 等）直接按照客户机传入的任意长度在宿主侧分配缓冲区，未施加上限（`MAX_READ_SIZE_ALLOC` / `max_size`），导致恶意 Wasm 客户机单次调用即可耗尽宿主内存并引发 OOM/DoS。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Rust 宿主与 WASI 客户机 I/O 及随机数调用内存分配上限边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `wasmtime-wasi`（`--no-default-features --features p2`），通过真实 Rust 集成测试调用 `wasi:random`（`get_random_bytes` / `get_insecure_random_bytes`）与 `wasi:filesystem`（`HostDescriptor::read`）宿主实现，验证小尺寸文件读取（如 4 KiB）与小尺寸随机字节生成正常返回预期数据，同时超大单次文件读取（如 256 KiB）被宿主按单次分配上限（`<= 65536` 字节）截断且超大随机数请求（超过默认上限）返回错误而非放任无界分配。",
+  "identifiers": [
+    "CVE-2026-27204",
+    "GHSA-852m-cvvp-9p4w"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-852m-cvvp-9p4w",
+    "https://github.com/bytecodealliance/wasmtime/commit/d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "db1c043b526578fb55633debe17d558b2c07c47d",
+  "fixed_commit": "d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
+  "upstream_commit_subject": "[41.0.x] Backport fixes for security advisories (#12650)",
+  "files": {
+    "base": {
+      "crates/wasi/src/lib.rs": {
+        "git_blob": "0c83b2aacd0a8a23ad93bde779cbca34caa7803f",
+        "sha256": "be19c6f3fce4abac693f81eb45d24840d5ffdf3d4c6689da252c49bfbc2d0077"
+      },
+      "crates/wasi/src/ctx.rs": {
+        "git_blob": "b74df57dd0f17d63fbea8eaa06dd4fc67c468d01",
+        "sha256": "24d5db27de2f693a7eeac811f48d8096c0329ad97f8284730403d8cc3ff89617"
+      },
+      "crates/wasi/src/random.rs": {
+        "git_blob": "16292352dc04a5d818b15f36f28d7c56a87ec1e7",
+        "sha256": "7715190a7632428c92897d1bfb2ec3b306d2f31d302e3557a3bfc143c522e652"
+      },
+      "crates/wasi/src/cli/file.rs": {
+        "git_blob": "9cbd702601fda0ef76a31ca0c6163146a64cf36b",
+        "sha256": "f1783df8f9dd6a5b5a89a7459f09f97e2b9359369cd229424f1188ce004328ef"
+      },
+      "crates/wasi/src/p2/filesystem.rs": {
+        "git_blob": "608349dcbeebd73029791c96808edf6c452020e8",
+        "sha256": "ab50fc59083243988282163be953db66c7d2d595889c13aa80aa188b513ff413"
+      },
+      "crates/wasi/src/p2/host/filesystem.rs": {
+        "git_blob": "1943826f4a40db86c9a434c7e858e55607600c95",
+        "sha256": "05b0750cf943ab8c1334c3aff2c1dfd968f7fb6f647c6d02b54cdd41e333b9b6"
+      },
+      "crates/wasi/src/p2/host/random.rs": {
+        "git_blob": "aac8457a9fa332fb918d288b0e6ea3b94cb47cb9",
+        "sha256": "71f5b3fb40fe53d87d355d882434d5bf515f8b3e896c97925f60f7ef41126ccb"
+      },
+      "crates/wasi/src/p2/host/udp.rs": {
+        "git_blob": "23a3b53c1ea4a22e9a4e509bf53e86e58de5f075",
+        "sha256": "dc3b43b127c60d9405dd81bea77dbba8172e571e6dec5c8339413d1712ccf505"
+      },
+      "crates/wasi/src/p2/pipe.rs": {
+        "git_blob": "96b94f40cb36d90ca3a9ed97d53b9932ae980351",
+        "sha256": "f1530bda3cc0afb9e797882768672bc71ce5819c86b3baa6b1339897bb06ff5a"
+      },
+      "crates/wasi/src/p2/tcp.rs": {
+        "git_blob": "019c3c6b1f000545d033717e119dd5226a36ac01",
+        "sha256": "95ee7f870e3d745eddefedfe3bf0532439fcd61ffcd285b3f755f4ed5c848e2b"
+      },
+      "crates/wasi/src/p0.rs": {
+        "git_blob": "48c82a48cdc70243c7e8ad5cf1366d8de2a3c7cb",
+        "sha256": "7c9ac6d54a5696f2d8d20ebc13c0559ac1a77ca0840bacb108d42c7b9b8f52cb"
+      },
+      "crates/wasi/src/p1.rs": {
+        "git_blob": "0eea9cd8979a66d72a22a259a9a4af189dbe221e",
+        "sha256": "c14dbcbb3b7c8f2efc8ff4f20429639c46848e98cdf216105d93b8d6bd6915b2"
+      }
+    },
+    "fixed": {
+      "crates/wasi/src/lib.rs": {
+        "git_blob": "84aa2697097b5b63594ecb71f027169f9b7fc5ea",
+        "sha256": "89d406841f994e263cb0731ec268b4e138f7ff2bf6d924a266f6e67238ecb16c"
+      },
+      "crates/wasi/src/ctx.rs": {
+        "git_blob": "98bb80a171d7d5783d7b0f141ced4dc82a21a512",
+        "sha256": "a67bd05a4e41c117ce028d658acfec88d66d5e2c2064ab07ced5a0bee859e774"
+      },
+      "crates/wasi/src/random.rs": {
+        "git_blob": "288695e7368de7bc64daa0fa188d8a5715f67ad6",
+        "sha256": "dfffc4c833db58e0bb45ce9b0cd1a1d24555517d6e43e005475f5fd129d4b43c"
+      },
+      "crates/wasi/src/cli/file.rs": {
+        "git_blob": "3e53f0ff60f9d62a9ccea83a08dfa817c46653ff",
+        "sha256": "bdef2fdfbdf6629dbe236dadfa22deac2b8fc36a841571055b12fd4638d41501"
+      },
+      "crates/wasi/src/p2/filesystem.rs": {
+        "git_blob": "14b6ef62958dfd2a1b7f3f741637fbc3a2f069d6",
+        "sha256": "b9e7a4ba047d5080dfde695318fc413bd760b0cbe39ed8a52696c22c438908a8"
+      },
+      "crates/wasi/src/p2/host/filesystem.rs": {
+        "git_blob": "0f564e28ad60cbf75a24a927438b601df4fe6d88",
+        "sha256": "8d53aa2008bc4b09ce1af0a0263a26528be4250bad79667cdaed320e4fff0a66"
+      },
+      "crates/wasi/src/p2/host/random.rs": {
+        "git_blob": "c09db23c21e08f8195d8c43b0b462bd4d144eca1",
+        "sha256": "ea807b40661112b2883f3237846f452f2f9c28436eb2e810c4e4e17b224e1a35"
+      },
+      "crates/wasi/src/p2/host/udp.rs": {
+        "git_blob": "b2cd854b459c625cb8af3c4b2e4110fe229098f4",
+        "sha256": "b4988076d2a8a64037118233568a9b39cd3a60e651a4542cdf4d52557dcd96e5"
+      },
+      "crates/wasi/src/p2/pipe.rs": {
+        "git_blob": "ea35ac128e102bddef3c3f54a4345d8a4e64fff3",
+        "sha256": "465610276da6fe160385d1979d1991abd9c369fc7e82d4db1349714378c1db8c"
+      },
+      "crates/wasi/src/p2/tcp.rs": {
+        "git_blob": "80fe0952c61c8c4bb6f688e8d1f3da9978ff8fb6",
+        "sha256": "8b6ba9df22f6be6b562beb12b0e6619651ac37f0098c6ff35095fdc9de930d63"
+      },
+      "crates/wasi/src/p0.rs": {
+        "git_blob": "32b46027ebc2cfcc693d82dc31614f1b6f51c9bb",
+        "sha256": "902f07cafcdb269f07db9135fa81290bdf254a3cb1b11db7fa6996eada567ac6"
+      },
+      "crates/wasi/src/p1.rs": {
+        "git_blob": "a4d146c5e4d386c131b4f2df87615854a6d73f7a",
+        "sha256": "b5eddf91c43c859c3034ecb519a765f002fc0515e3ad6f6f8b298584a42b8aee"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

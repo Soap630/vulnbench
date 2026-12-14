@@ -1,0 +1,22 @@
+{
+  "case_id": "C198",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
+  "base_commit": "db1c043b526578fb55633debe17d558b2c07c47d",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
+  "dependencies_sha256": "62f73ea96d0b19604d2ac36ae76f173720d201e4a3b904a9af238017b32ba3a2",
+  "scope": "Offline Rust 1.100 Cargo build of wasmtime-wasi (p2) and WASI host read/random allocation-cap verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave8-v13",
+    "name": "C198.tar",
+    "sha256": "6919a17cc1936a6e537f4dd47d612f8527e027a750cc51d3c395fc3d545d43cc",
+    "size": 125030400
+  }
+}

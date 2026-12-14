@@ -1,0 +1,51 @@
+{
+  "case_id": "C192",
+  "group": 276,
+  "title": "在 SiYuan 集市包展示字段清洗中对包作者名执行 HTML 转义以阻断 XSS",
+  "description": "SiYuan 内核 `kernel/bazaar/package.go` 的 `sanitizePackageDisplayStrings` 仅对 `DisplayName`、`Description` 等字段执行 `html.EscapeString`，遗漏了 `pkg.Author`，导致集市包元数据中恶意的作者名在桌面端以未转义 HTML 渲染并触发 XSS。",
+  "repo": "siyuan-note/siyuan",
+  "upstream_repo": "siyuan-note/siyuan",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Go 内核集市元数据清洗与 Electron 桌面端 HTML 渲染安全边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `siyuan` 的 `kernel/bazaar` Go 包，并通过真实 `go test` 调用 `sanitizePackageDisplayStrings` 验证常规作者名与多语言标题/描述保持可读输出，同时包含 `<img src=x onerror=...>` 的恶意 `Author` 字段被严格 HTML 转义（不包含原始尖括号或未转义属性）。",
+  "identifiers": [
+    "CVE-2026-44586",
+    "GHSA-x6wf-w2rg-2gw9"
+  ],
+  "sources": [
+    "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x6wf-w2rg-2gw9",
+    "https://github.com/siyuan-note/siyuan/commit/9ba3a9a65d45e415d4c1d04761a51def1a8b62c7"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "31eb761ef37419125f52ebae3fa86a06cb5acd24",
+  "fixed_commit": "9ba3a9a65d45e415d4c1d04761a51def1a8b62c7",
+  "upstream_commit_subject": ":art: Escape marketplace package author name (#17457)",
+  "files": {
+    "base": {
+      "kernel/bazaar/package.go": {
+        "git_blob": "295359a27b081ffd92d2a97aedc6ba9737137c50",
+        "sha256": "758e0a88d9507207fb1a5ae074864c6d4f3cebe747ef9607d3e5d92466461523"
+      }
+    },
+    "fixed": {
+      "kernel/bazaar/package.go": {
+        "git_blob": "85a9958ff1f9a1f04e76086db873dfe5e892a954",
+        "sha256": "51ce4a222093858eb757256ca91fcc3324938ddc15183f4b9c98777dbd9f2e36"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "bae94e189e62df1b8d5bd11435d954b25bee9d7b",
+      "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C195",
+  "fixed_commit": "07baa63e9d8548173cd9078483c059eaf279caa8",
+  "scope": "Offline Node.js packaging of bruno-electron and Electron setWindowOpenHandler protocol allowlist verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "da52109a05761c2b884762bb508b4c51b34afce185448a7444af0b24e492042f",
+  "dependencies_sha256": "545da3c75929863b3a817e360bdeff3134d15cc6c4c7b1a2203e0ac6eb2393aa",
+  "recipe_sha256": "8220a17bcc4bc840461681ca2c7ecc9b7b27b1a02c73f546a3a97d0721ac4ba5",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "09e8297704252a98be43e25915d6749edb14569c25aafa09c23a3d6a65f5c64e"
+}

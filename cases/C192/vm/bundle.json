@@ -1,0 +1,8 @@
+{
+  "case_id": "C192",
+  "fixed_commit": "9ba3a9a65d45e415d4c1d04761a51def1a8b62c7",
+  "files": {
+    "go.tar.gz": "00859d7bd6defe8bf84d9db9e57b9a4467b2887c18cd93ae7460e713db774bc1",
+    "gomodcache.tar.gz": "2dca02b20e71b2ed8c4afab77fb8369f52d1b9330a493fbff74086390ff5e711"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C193",
+  "fixed_commit": "d38a702e3af2da5b0708f689be8d71413fc77056",
+  "scope": "Offline Python 3.13 bytecode compilation of NiceGUI upload_files and cross-platform filename path-traversal sanitization verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "377b1b2a3783a338955520c8879ffa71becdda70ec98ea745d727bfcad5c508e",
+  "dependencies_sha256": "84197c3e4f233845567de3976a28fc74d1a2d0712edaa8cbc916ae7e1b562d41",
+  "recipe_sha256": "4d29e2d69a474420bea51f7fe4fc9d84d10848888655e39874a1455164de2e75",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "886e8d16044a2f940e9efde945431fd469759e9795a965a2f22629333d5588d6"
+}

@@ -1,0 +1,7 @@
+{
+  "case_id": "C194",
+  "fixed_commit": "8305a15d3780c533b762578cbe987d27a2c59c7a",
+  "files": {
+    "deps.tar.gz": "c631a3e8790f06d256ffa9d151fd304ef3e6c86515bc0fa70d8f5e0fc4c71a94"
+  }
+}

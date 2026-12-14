@@ -1,0 +1,11 @@
+{
+  "case_id": "C197",
+  "fixed_commit": "4cbdf0fb1c0de5004eab51c36d5843a9816f18af",
+  "files": {
+    "Cargo.lock": "a8782b7201d5fe39694a189a30b3beab9ba9706a560ce39c834c92fa4ecda8d5",
+    "pkgconfig/javascriptcoregtk-4.0.pc": "3581632f5982bafa5e2716347e17171e9ec0dae6fffec88f402bec1740e41df9",
+    "pkgconfig/libsoup-2.4.pc": "7b38d00afb5a07865ca78120c137376deaffae039e116885c98949bfbcb52089",
+    "pkgconfig/webkit2gtk-4.0.pc": "2882b2895852c8dd9791aae4b24d7f7ebe9345e073729c68117e3ab7147e5a66",
+    "vendor.tar.gz": "f5cf8a07e72869539cbbf7fc28884180b8fcbf7cec5899a24fb33af3cee82767"
+  }
+}

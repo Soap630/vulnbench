@@ -1,0 +1,22 @@
+{
+  "case_id": "C196",
+  "project": "bytecodealliance/wasmtime",
+  "fixed_commit": "0c935308e8c742f27d5a9798e62bc49e00b5bd16",
+  "base_commit": "a5ed9fb40f3d395b8d595908311aee0d085ae74a",
+  "source_url": "https://github.com/bytecodealliance/wasmtime/tree/0c935308e8c742f27d5a9798e62bc49e00b5bd16",
+  "dependencies_sha256": "bf08a46f84b32a9ef5bc3dd82d84798af47bdcb39decc67afd5dbe78be6a64f1",
+  "scope": "Offline Rust 1.100 Cargo build of wasmtime-wasi (preview1) and WASIp1 fd_renumber host-panic verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave8-v13",
+    "name": "C196.tar",
+    "sha256": "0961164572ec18703e59f9a6f7eb2ac712deb20f21e86551a79b2a3ab44425ac",
+    "size": 122920960
+  }
+}

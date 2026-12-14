@@ -1,0 +1,22 @@
+{
+  "case_id": "C195",
+  "project": "usebruno/bruno",
+  "fixed_commit": "07baa63e9d8548173cd9078483c059eaf279caa8",
+  "base_commit": "938e0560a20777bf3476ffb87072ec21594f079f",
+  "source_url": "https://github.com/usebruno/bruno/tree/07baa63e9d8548173cd9078483c059eaf279caa8",
+  "dependencies_sha256": "545da3c75929863b3a817e360bdeff3134d15cc6c4c7b1a2203e0ac6eb2393aa",
+  "scope": "Offline Node.js packaging of bruno-electron and Electron setWindowOpenHandler protocol allowlist verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave8-v13",
+    "name": "C195.tar",
+    "sha256": "d4526a9d1288b6a5aed316a95b977b7d67afcfaf89ef4155cc1e0768ce878fbe",
+    "size": 10240
+  }
+}

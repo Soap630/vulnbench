@@ -1,0 +1,51 @@
+{
+  "case_id": "C196",
+  "group": 163,
+  "title": "修复 Wasmtime WASIp1 fd_renumber 重复分配或 u32::MAX 重编号引发的宿主 Panic 漏洞",
+  "description": "Wasmtime 的 `crates/wasi/src/preview1.rs` 中 `Descriptors` 使用未去重的 `free: Vec<u32>` 并在分配新描述符时直接 `max + 1`，导致 WASIp1 客户机执行 `fd_renumber(0, 0)` 或 `fd_renumber(fd, u32::MAX)` 后后续打开/插入描述符触发重复 FD 分配断言失败或整数溢出，使宿主进程 panic（DoS）。",
+  "repo": "bytecodealliance/wasmtime",
+  "upstream_repo": "bytecodealliance/wasmtime",
+  "category": "仅跨语言",
+  "platform_mechanism": "",
+  "language_mechanism": "多语言运行时与组件接口",
+  "platform": "Linux",
+  "interaction": "Rust 宿主与 WASIp1 客户机文件描述符表重编号边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `wasmtime-wasi`（`--no-default-features --features preview1`），通过集成测试调用真实 WASIp1 `fd_renumber` 与描述符分配路径，验证常规描述符打开、读写与有效 `fd_renumber` 正常执行，同时 `fd_renumber(0, 0)` 后重新分配及 `fd_renumber(fd, u32::MAX)` 后继续分配均不再触发宿主 panic 或返回重复/越界描述符。",
+  "identifiers": [
+    "CVE-2025-53901",
+    "GHSA-fm79-3f68-h2fc"
+  ],
+  "sources": [
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-fm79-3f68-h2fc",
+    "https://github.com/bytecodealliance/wasmtime/commit/0c935308e8c742f27d5a9798e62bc49e00b5bd16"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "a5ed9fb40f3d395b8d595908311aee0d085ae74a",
+  "fixed_commit": "0c935308e8c742f27d5a9798e62bc49e00b5bd16",
+  "upstream_commit_subject": "fix(wasip1): `fd_renumber` panic in the host (#11276)",
+  "files": {
+    "base": {
+      "crates/wasi/src/preview1.rs": {
+        "git_blob": "cc124f0b2f40ce4d0bc5240f0a24578a3809bcbd",
+        "sha256": "f84fa3e03f515dfb8400fd7d2d56bfcb541b6ae8f9292f842958c27b4fe670db"
+      }
+    },
+    "fixed": {
+      "crates/wasi/src/preview1.rs": {
+        "git_blob": "2bcd1d2482c9d826742aedfdd06e421db60ac308",
+        "sha256": "347ca98550d7b820f1a5f28a21c1a0af2cfd525acd55f6dfbb6f3981a04eacbd"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

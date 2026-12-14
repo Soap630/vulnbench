@@ -1,0 +1,58 @@
+{
+  "case_id": "C195",
+  "group": 253,
+  "title": "限制 Bruno Electron 主进程窗口打开处理器仅对 http/https 协议调用 shell.openExternal",
+  "description": "Bruno 桌面客户端 `packages/bruno-electron/src/index.js` 的 `mainWindow.webContents.setWindowOpenHandler` 未校验目标 URL 协议即直接调用 `electron.shell.openExternal(details.url)`，允许集合文档中的恶意 Markdown 链接（如 `file://`、自定义危险 URI scheme）直接交由操作系统打开从而引发本地文件执行或命令执行风险。",
+  "repo": "usebruno/bruno",
+  "upstream_repo": "usebruno/bruno",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 渲染进程新窗口打开事件到主进程 shell.openExternal 协议校验边界",
+  "verification_scope": "在离线 Debian amd64 环境中打包 `packages/bruno-electron` 并在真实 Node.js 运行时加载 `packages/bruno-electron/src/index.js`（注入轻量 Electron `app`/`BrowserWindow`/`shell` 宿主桥接），触发 `app` `ready` 回调并调用已注册的 `setWindowOpenHandler`，验证 `https://` 与 `http://` 链接正常调用 `shell.openExternal` 且返回 `{ action: 'deny' }`，同时 `file:///etc/passwd`、`javascript:alert(1)`、`smb://evil/share` 与非法 URL 均被阻断且不会触发 `shell.openExternal`。",
+  "identifiers": [
+    "CVE-2024-48463"
+  ],
+  "sources": [
+    "https://github.com/usebruno/bruno/pull/3122",
+    "https://github.com/usebruno/bruno/commit/07baa63e9d8548173cd9078483c059eaf279caa8"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "938e0560a20777bf3476ffb87072ec21594f079f",
+  "fixed_commit": "07baa63e9d8548173cd9078483c059eaf279caa8",
+  "upstream_commit_subject": "fix: validate docs links (#3122)",
+  "files": {
+    "base": {
+      "packages/bruno-electron/src/index.js": {
+        "git_blob": "db5deecae5cd037048d9fcf1b06157fe17817386",
+        "sha256": "b0c9629d2bd66b276a4da6db3c17b845771f3c04a0ceead9f1cbd36bf961a6d0"
+      },
+      "packages/bruno-app/src/components/MarkDown/index.jsx": {
+        "git_blob": "3c778c5a61044771396a63aed9077029da8a98d6",
+        "sha256": "797464adbd8af86d7940275a764e997b3ebb5adc40ee0bc6bbb4b538cb397060"
+      }
+    },
+    "fixed": {
+      "packages/bruno-electron/src/index.js": {
+        "git_blob": "6efc531c0c24affe4aa39fbd37cf9de29c5717e0",
+        "sha256": "6514fc62c8659a53cbefc0cd858beeedfb959ed120af9bbbf69dfac22cd0a209"
+      },
+      "packages/bruno-app/src/components/MarkDown/index.jsx": {
+        "git_blob": "e6582a8b62a78a31a02a97924ccc955b11ccb409",
+        "sha256": "d82bb25339af63ee878538e37ab34ba99d0a8c8c399144c47bd4ad7f22edf62b"
+      }
+    }
+  },
+  "licenses": [
+    "license.md"
+  ],
+  "license_sources": {
+    "license.md": {
+      "path": "license.md",
+      "base_git_blob": "f88e206bb5a65c8b70693152a14a678fba471707",
+      "sha256": "8891070a847e5047bf77d38d88d7dfbab1beab41e37c802b9f5b23f2bbb9c7be"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "C191",
+  "fixed_commit": "3146e0b55270562836aa73ae82b13d410068f52d",
+  "scope": "Offline Go 1.25 build and Linux tar.gz extraction path-traversal / permission-normalization verification of Checkmarx/ast-cli on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "5e3e7db084f4b08ffb5ff9076094afdd766ae7975e57a5b345da321b46a489b4",
+  "dependencies_sha256": "6c0a06ce3fb3f0d74647b7dc764dfa93de6cd165513a7ba5379fdb4731feac90",
+  "recipe_sha256": "89f62e6c7ebf66f7502ad691e9807c59040b7478c3e811e25b7f34c560799d69",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "0c1b004036f990d22e001d2a5aa0c78774a6bde1d56c60be83d82c74a4e23063"
+}

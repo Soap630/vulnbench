@@ -328,6 +328,34 @@ PUBLISHED_TIER1_L2_83 = tuple(
 
 PUBLISHED_TIER1_LINUX_136 = tuple(sorted(PUBLISHED_TIER1_L1_53 + PUBLISHED_TIER1_L2_83))
 
+PUBLISHED_TIER1_L1_55 = tuple(
+    sorted(
+        PUBLISHED_TIER1_L1_53
+        + (
+            # v13 Wave 8 L1 (2)
+            "C191",
+            "C194",
+        )
+    )
+)
+
+PUBLISHED_TIER1_L2_89 = tuple(
+    sorted(
+        PUBLISHED_TIER1_L2_83
+        + (
+            # v13 Wave 8 L2 (6)
+            "C192",
+            "C193",
+            "C195",
+            "C196",
+            "C197",
+            "C198",
+        )
+    )
+)
+
+PUBLISHED_TIER1_LINUX_144 = tuple(sorted(PUBLISHED_TIER1_L1_55 + PUBLISHED_TIER1_L2_89))
+
 RESERVED_INPUT_NAMES = {
     "project.tar.gz",
     "build.sh",

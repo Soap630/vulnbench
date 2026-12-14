@@ -1,0 +1,63 @@
+{
+  "case_id": "C197",
+  "group": 348,
+  "title": "在 Tauri 文件系统作用域授权中转义路径内的 glob 通配符以阻断作用域扩大越权访问",
+  "description": "Tauri 的 `core/tauri/src/scope/fs.rs` 在 `allow_file`、`allow_directory` 与 `forbid_file` 中直接将真实文件系统路径作为 `glob::Pattern` 插入白名单而未转义 `*`、`?`、`[`、`]` 等通配符字符，导致当用户通过对话框或拖拽授权一个名称包含 glob 特殊字符的文件或目录时，作用域会意外放行同目录下其他未授权敏感文件。",
+  "repo": "tauri-apps/tauri",
+  "upstream_repo": "tauri-apps/tauri",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Rust 桌面框架文件系统访问作用域白名单与 glob 模式匹配安全边界",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `core/tauri`（`--no-default-features`），通过真实 Rust 集成测试调用 `tauri::scope::fs::Scope` 的 `allow_file`、`allow_directory` 与 `is_allowed`，验证常规文件/目录授权及显式 glob 配置继续正常生效，同时包含通配符的文件名（如 `/tmp/.../file*.txt`、`dir[1]/note?.txt`）授权后仅允许该字面路径本身，不再误放行 `/tmp/.../file_secret.txt` 或 `/tmp/.../dir1/noteX.txt`。",
+  "identifiers": [
+    "CVE-2022-41874",
+    "GHSA-q9wv-22m9-vhqh"
+  ],
+  "sources": [
+    "https://github.com/tauri-apps/tauri/security/advisories/GHSA-q9wv-22m9-vhqh",
+    "https://github.com/tauri-apps/tauri/commit/4cbdf0fb1c0de5004eab51c36d5843a9816f18af"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "f756cd5e7ecc86f178f8d602eded1e1b6ecb51f3",
+  "fixed_commit": "4cbdf0fb1c0de5004eab51c36d5843a9816f18af",
+  "upstream_commit_subject": "fix(core): escape glob characters in drop/dialogs , closes #5234 (#5237)",
+  "files": {
+    "base": {
+      "core/tauri/src/scope/fs.rs": {
+        "git_blob": "44f4e2e25b089f78527d3fcd65b97dfee740e866",
+        "sha256": "a24b97a9c6b0f504e18a1cdc53d67eba267f116c9f3c2d40644ea62b703dddef"
+      }
+    },
+    "fixed": {
+      "core/tauri/src/scope/fs.rs": {
+        "git_blob": "66d8188c748ca1b2a75bd5b4f3fc07f326b2d276",
+        "sha256": "a1ef11dcb02d33ad9ccbd744d25ec6a5f37f25a57fc3391ef4ae99b2faa73a84"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE.spdx",
+    "LICENSE_APACHE-2.0",
+    "LICENSE_MIT"
+  ],
+  "license_sources": {
+    "LICENSE.spdx": {
+      "path": "LICENSE.spdx",
+      "base_git_blob": "7e8f2bfad23f45dd0861fd1839719ba6d6a26f71",
+      "sha256": "9c1db6b7e7eb83e1cb2af973b5df2bdc63651ede0f38506ab98dfa0940487759"
+    },
+    "LICENSE_APACHE-2.0": {
+      "path": "LICENSE_APACHE-2.0",
+      "base_git_blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "LICENSE_MIT": {
+      "path": "LICENSE_MIT",
+      "base_git_blob": "b08530d59433b3060f4fad8751ac2610c0b0aff3",
+      "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C194",
+  "project": "bigcat88/pillow_heif",
+  "fixed_commit": "8305a15d3780c533b762578cbe987d27a2c59c7a",
+  "base_commit": "d9f773a6444ff4cb4807b0a9e1c8d3ff575e32f8",
+  "source_url": "https://github.com/bigcat88/pillow_heif/tree/8305a15d3780c533b762578cbe987d27a2c59c7a",
+  "dependencies_sha256": "1302e98de6b8b8b67f9c0477bb3c55389a7825278ec3464b1e5106816058e191",
+  "scope": "Offline CMake build of libheif and gcc compilation of pillow_heif C extension with real stride*height integer-overflow SIGSEGV/ValueError verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L1_full_project",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave8-v13",
+    "name": "C194.tar",
+    "sha256": "452b1d2e5978a935a7e3722bb17bca8510d1fc88657a0cb6cba18e96bf3916cc",
+    "size": 2437120
+  }
+}

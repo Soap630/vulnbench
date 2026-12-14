@@ -1,0 +1,19 @@
+{
+  "case_id": "C194",
+  "fixed_commit": "8305a15d3780c533b762578cbe987d27a2c59c7a",
+  "scope": "Offline CMake build of libheif and gcc compilation of pillow_heif C extension with real stride*height integer-overflow SIGSEGV/ValueError verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "e8ffbbcdc91421b2adca0452e69b109871a39fd058e40e91480fbc0f9c519115",
+  "dependencies_sha256": "1302e98de6b8b8b67f9c0477bb3c55389a7825278ec3464b1e5106816058e191",
+  "recipe_sha256": "1b0eb55120c1935c7b7616d6b2cc17fc4d3b3060da82c3d27b27ebe24799ac38",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "b82b21195a86165d443887a5bbd7fda9d4c20a19742bf3becda641ebb79413fb"
+}

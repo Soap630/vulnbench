@@ -1,17 +1,17 @@
-# VulnBench：完整项目与真实环境安全修复 Benchmark（136 题）
+# VulnBench：完整项目与真实环境安全修复 Benchmark（144 题）
 
-本仓库收录 **136 道**基于真实开源项目历史安全缺陷构建的**完整项目 + 真实环境离线容器**修复任务，覆盖 **87 个上游项目**。全部 136 道题均已完成 **Tier-1 Linux 离线 Docker 双基线验收**（`base_commit` 构建通过且漏洞 PoC 必触发，应用参考补丁后构建通过、PoC 通过且功能回归无退化），不包含漏洞代码片段摘录或内存替身（Mock）评测题。
+本仓库收录 **144 道**基于真实开源项目历史安全缺陷构建的**完整项目 + 真实环境离线容器**修复任务，覆盖 **91 个上游项目**。全部 144 道题均已完成 **Tier-1 Linux 离线 Docker 双基线验收**（`base_commit` 构建通过且漏洞 PoC 必触发，应用参考补丁后构建通过、PoC 通过且功能回归无退化），不包含漏洞代码片段摘录或内存替身（Mock）评测题。
 
-> 题号保留原始编号（位于 `C001`–`C190` 区间内，共 136 题），每题对应的离线依赖包均通过 SHA-256 校验并由工具自动按题号拉取。
+> 题号保留原始编号（位于 `C001`–`C198` 区间内，共 144 题），每题对应的离线依赖包均通过 SHA-256 校验并由工具自动按题号拉取。
 
 ## 一键拉起完整项目隔离环境与 Code Agent 修复闭环
 
-全部 **136 道题**统一基于 `vulnbench-vm-debian13:v2` 离线 Debian 13 容器镜像（内置 `rustc`/`cargo`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/GCC/Meson`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1` 等完整工具链）。每道题所需的离线依赖制品均通过 Git LFS 托管并做 SHA-256 校验，运行套件时自动拉取。
+全部 **144 道题**统一基于 `vulnbench-vm-debian13:v2` 离线 Debian 13 容器镜像（内置 `rustc`/`cargo`、`Node.js`、`Python`、`Java/Maven`、`Go`、`PHP`、`Clang/GCC/Meson`、`Qt6Core`、`GTK3`/`WebKit2GTK 4.1` 等完整工具链）。每道题所需的离线依赖制品均通过 Git LFS 托管并做 SHA-256 校验，运行套件时自动拉取。
 
 按构建保真度分为以下套件：
-- **`tier1-linux-136`（默认，全量 136 题）**：覆盖全部 136 道真实环境离线修复题目（同时保留 `tier1-linux-128`、`tier1-linux-120`、`tier1-linux-112`、`tier1-linux-100` 等历史里程碑套件）
-- **`l1-53`（53 题）**：完整上游项目全量离线构建与真实运行验收
-- **`l2-83`（83 题）**：完整上游仓库内真实子包 / 模块 / Crate 离线编译与运行验收
+- **`tier1-linux-144`（默认，全量 144 题）**：覆盖全部 144 道真实环境离线修复题目（同时保留 `tier1-linux-136`、`tier1-linux-128`、`tier1-linux-120`、`tier1-linux-112`、`tier1-linux-100` 等历史里程碑套件）
+- **`l1-55`（55 题）**：完整上游项目全量离线构建与真实运行验收
+- **`l2-89`（89 题）**：完整上游仓库内真实子包 / 模块 / Crate 离线编译与运行验收
 
 ### 快速开始
 
@@ -21,12 +21,12 @@
 # 0. 可选：显式预构建统一的 Debian 13 离线工具链镜像 vulnbench-vm-debian13:v2（run_vm_suite.py 也会按需构建）
 python3 bench.py vm-build-image
 
-# 1. 全量 136 题无模型自检（默认 --suite tier1-linux-136，或指定 l1-53 / l2-83 / tier1-linux-128 / tier1-linux-120 / tier1-linux-112 / tier1-linux-100）：
+# 1. 全量 144 题无模型自检（默认 --suite tier1-linux-144，或指定 l1-55 / l2-89 / tier1-linux-136 / tier1-linux-128 / tier1-linux-120 / tier1-linux-112 / tier1-linux-100）：
 #    顺序拉起每题修复前完整源码隔离容器，离线构建并校验修前漏洞必触发
-python3 tools/run_vm_suite.py --suite tier1-linux-136 --mode smoke --out runs/smoke-136
+python3 tools/run_vm_suite.py --suite tier1-linux-144 --mode smoke --out runs/smoke-144
 
-# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C183、--issue-granularity coarse|fine 与 --resume 断点续跑）
-python3 tools/run_vm_suite.py --suite tier1-linux-136 --mode agent --model openai/gpt-4.1 --issue-granularity coarse --out runs/agent-136
+# 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C191、--issue-granularity coarse|fine 与 --resume 断点续跑）
+python3 tools/run_vm_suite.py --suite tier1-linux-144 --mode agent --model openai/gpt-4.1 --issue-granularity coarse --out runs/agent-144
 
 # 3. 交互式逐题进入隔离容器手动调试/修复（容器内直接执行 build-project 离线构建，退出后自动回收并判分）
 python3 tools/run_vm_suite.py --cases C024 --mode interactive --issue-granularity fine --out runs/manual-c024
@@ -65,18 +65,18 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 
 ## 数据集概览
 
-136 道题目聚焦跨平台差异与跨语言边界引发的历史安全缺陷，分布如下：
+144 道题目聚焦跨平台差异与跨语言边界引发的历史安全缺陷，分布如下：
 
 | 分类维度 | 分布情况 |
 |---|---|
-| 跨平台 / 跨语言 | 仅跨语言 **64 题** · 仅跨平台 **55 题** · 两者兼具 **17 题** |
-| 构建保真度 | `L1` 完整项目构建 **53 题** · `L2` 真实子包/模块/Crate 编译 **83 题** |
-| 任务类型（`cases.csv` `task_type`） | 代码修复 **129 题** · 依赖配置 **4 题** · 声明配置 **2 题** · 代码与配置混合 **1 题** |
+| 跨平台 / 跨语言 | 仅跨语言 **67 题** · 仅跨平台 **60 题** · 两者兼具 **17 题** |
+| 构建保真度 | `L1` 完整项目构建 **55 题** · `L2` 真实子包/模块/Crate 编译 **89 题** |
+| 任务类型（`cases.csv` `task_type`） | 代码修复 **137 题** · 依赖配置 **4 题** · 声明配置 **2 题** · 代码与配置混合 **1 题** |
 | 题面粒度 | 每题均提供 **粗粒度**（`ISSUE_COARSE.md`，现象/安全报告级）与 **细粒度**（`ISSUE_FINE.md`，分诊/工程规格级）两版脱敏题面，支持通过 `--issue-granularity coarse\|fine` 切换 |
-| 工具链覆盖 | Node.js/TS **39 题** · Rust **36 题** · Java/JNI **27 题** · Python **17 题** · Go **10 题** · C/C++ **6 题** · PHP **1 题** |
+| 工具链覆盖 | Node.js/TS **40 题** · Rust **39 题** · Java/JNI **27 题** · Python **18 题** · Go **12 题** · C/C++ **7 题** · PHP **1 题** |
 
-- **头部上游项目**：`bytecodealliance/wasmtime`（18 题）、`luben/zstd-jni`（7 题）、`isaacs/node-tar`（5 题）、`truelockmc/streambert`（4 题）、`tauri-apps/tauri`（3 题）、`jenkinsci/script-security-plugin`（3 题）、`xerial/snappy-java`（3 题），其余分散于 80 个开源项目（共 87 个上游项目）。
-- **来源与许可**：133 题记录了上游 CVE/GHSA 编号，`C141`、`C160`、`C189` 追溯至上游安全修复提交；全部 136 题均在 `cases/Cxxx/licenses/` 中保留原始上游许可证。其中 `C052` 采用 [UnRAR 许可](cases/C052/licenses/LICENSE)（限制不得用于开发与 RAR/WinRAR 兼容的归档程序），复用或再分发前请查阅对应许可文本。
+- **头部上游项目**：`bytecodealliance/wasmtime`（20 题）、`luben/zstd-jni`（7 题）、`isaacs/node-tar`（5 题）、`tauri-apps/tauri`（4 题）、`truelockmc/streambert`（4 题）、`jenkinsci/script-security-plugin`（3 题）、`xerial/snappy-java`（3 题）、`siyuan-note/siyuan`（3 题），其余分散于 83 个开源项目（共 91 个上游项目）。
+- **来源与许可**：141 题记录了上游 CVE/GHSA 编号，`C141`、`C160`、`C189` 追溯至上游安全修复提交；全部 144 题均在 `cases/Cxxx/licenses/` 中保留原始上游许可证。其中 `C052` 采用 [UnRAR 许可](cases/C052/licenses/LICENSE)（限制不得用于开发与 RAR/WinRAR 兼容的归档程序），复用或再分发前请查阅对应许可文本。
 
 ## 隔离与评分机制
 
@@ -91,18 +91,18 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 | 路径 | 说明 |
 |---|---|
 | `cases/Cxxx/` | 单题双粒度题面（`ISSUE_COARSE.md` / `ISSUE_FINE.md`）、离线构建清单与校验和（`vm/`）、上游许可（`licenses/`） |
-| `cases.csv` | 136 道真实环境题目的完整索引（含项目、维度、`task_type`、提交号与验收范围） |
+| `cases.csv` | 144 道真实环境题目的完整索引（含项目、维度、`task_type`、提交号与验收范围） |
 | `vm/Dockerfile` | 统一离线 Debian 13 工具链容器镜像定义（`vulnbench-vm-debian13:v2`） |
 | `vm/build/` | 各语言离线构建引擎脚本、构建配方（`recipes.json`）与 Release 制品索引（`release.json`） |
-| `vm/verify/` | 136 份真实环境漏洞 PoC 与功能回归验收脚本（`Cxxx.sh`） |
+| `vm/verify/` | 144 份真实环境漏洞 PoC 与功能回归验收脚本（`Cxxx.sh`） |
 | `private/Cxxx/` | 维护者参考补丁（`reference.patch`）与溯源清单（`provenance.json`，遵循 [provenance.schema.json](private/provenance.schema.json)） |
 | `bench.py` / `vm_eval.py` / `vm_build.py` | 工作区准备、隔离容器调试、补丁回收与真实环境评分 CLI |
 | `tools/` | 一键套件与 Agent 运行器（`run_vm_suite.py`）、依赖/源码拉取器（`fetch_vm_build.py`、`fetch_base_source.py`）、元数据审计器（`audit_vm_builds.py`）与建题脚手架（`scaffold_vm_case.py`） |
-| `reports/vm-build-results.json` | 136 题真实环境验收状态快照 |
+| `reports/vm-build-results.json` | 144 题真实环境验收状态快照 |
 | [`reports/vulnbench_report.md`](reports/vulnbench_report.md) | 评测流程、题目分析与 `mini-swe-agent` 两轮评测报告（含流程图 `reports/vulnbench_pipeline.png`） |
 | `tests/test_vm_pipeline.py` | 全链路单元测试与元数据一致性校验 |
 
-## 全部题目一览（136 题）
+## 全部题目一览（144 题）
 
 | 题号 | 题面 | 题目 | 上游项目 | 维度 | 类型 | 保真度 | 构建引擎 |
 |---|---|---|---|---|---|---|---|
@@ -242,3 +242,11 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 | C188 | [粗](cases/C188/ISSUE_COARSE.md) / [细](cases/C188/ISSUE_FINE.md) | 修复 Wasmtime 组件模型字符串转码跳板在 32 位字节长度左移时缺少边界校验导致的越界写入 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
 | C189 | [粗](cases/C189/ISSUE_COARSE.md) / [细](cases/C189/ISSUE_FINE.md) | 收紧 FH6-HorizonTuner 桌面端 Tauri 覆盖窗口能力配置并强制特权 IPC 仅限主窗口调用 | `eddie772tw/FH6-HorizonTuner` | 仅跨平台 | 代码 | L1 完整项目 | `cargo_pkg` |
 | C190 | [粗](cases/C190/ISSUE_COARSE.md) / [细](cases/C190/ISSUE_FINE.md) | 禁用 time crate 在 Unix 平台调用非线程安全 libc::localtime_r/tzset 以消除跨语言 FFI 数据竞争崩溃 | `time-rs/time` | 两者兼具 | 代码 | L1 完整项目 | `cargo_pkg` |
+| C191 | [粗](cases/C191/ISSUE_COARSE.md) / [细](cases/C191/ISSUE_FINE.md) | 修复 Checkmarx AST CLI 在 Linux 解压 tar.gz 安装包时的路径穿越与过宽文件权限缺陷 | `Checkmarx/ast-cli` | 仅跨平台 | 代码 | L1 完整项目 | `go_pkg` |
+| C192 | [粗](cases/C192/ISSUE_COARSE.md) / [细](cases/C192/ISSUE_FINE.md) | 在 SiYuan 集市包展示字段清洗中对包作者名执行 HTML 转义以阻断 XSS | `siyuan-note/siyuan` | 仅跨平台 | 代码 | L2 子模块编译 | `go_pkg` |
+| C193 | [粗](cases/C193/ISSUE_COARSE.md) / [细](cases/C193/ISSUE_FINE.md) | 在 NiceGUI 文件上传处理中同时剥离正斜杠与反斜杠路径组件以阻断跨平台文件名路径穿越 | `zauberzeug/nicegui` | 仅跨平台 | 代码 | L2 子模块编译 | `py_compile_pkg` |
+| C194 | [粗](cases/C194/ISSUE_COARSE.md) / [细](cases/C194/ISSUE_FINE.md) | 修复 pillow_heif C 扩展编码平面校验中的 32 位整数溢出导致的越界读与段错误 | `bigcat88/pillow_heif` | 仅跨语言 | 代码 | L1 完整项目 | `cpp_module` |
+| C195 | [粗](cases/C195/ISSUE_COARSE.md) / [细](cases/C195/ISSUE_FINE.md) | 限制 Bruno Electron 主进程窗口打开处理器仅对 http/https 协议调用 shell.openExternal | `usebruno/bruno` | 仅跨平台 | 代码 | L2 子模块编译 | `node` |
+| C196 | [粗](cases/C196/ISSUE_COARSE.md) / [细](cases/C196/ISSUE_FINE.md) | 修复 Wasmtime WASIp1 fd_renumber 重复分配或 u32::MAX 重编号引发的宿主 Panic 漏洞 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C197 | [粗](cases/C197/ISSUE_COARSE.md) / [细](cases/C197/ISSUE_FINE.md) | 在 Tauri 文件系统作用域授权中转义路径内的 glob 通配符以阻断作用域扩大越权访问 | `tauri-apps/tauri` | 仅跨平台 | 代码 | L2 子模块编译 | `cargo_pkg` |
+| C198 | [粗](cases/C198/ISSUE_COARSE.md) / [细](cases/C198/ISSUE_FINE.md) | 为 Wasmtime WASI 宿主读取与随机数接口实施单次分配上限以阻断客户机触发的宿主内存耗尽 | `bytecodealliance/wasmtime` | 仅跨语言 | 代码 | L2 子模块编译 | `cargo_pkg` |

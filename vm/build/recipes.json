@@ -685,5 +685,47 @@
     "engine": "cargo_pkg",
     "target": "--lib",
     "scope": "Offline Rust 1.100 Cargo full build and Unix localtime_r FFI soundness verification of time-rs/time on Debian amd64"
+  },
+  "C191": {
+    "engine": "go_pkg",
+    "target": "./internal/services/osinstaller",
+    "scope": "Offline Go 1.25 build and Linux tar.gz extraction path-traversal / permission-normalization verification of Checkmarx/ast-cli on Debian amd64"
+  },
+  "C192": {
+    "engine": "go_pkg",
+    "module": "kernel",
+    "target": "./bazaar",
+    "scope": "Offline Go 1.25 build of SiYuan kernel/bazaar and package author HTML escaping verification on Debian amd64"
+  },
+  "C193": {
+    "engine": "py_compile_pkg",
+    "target": "nicegui/elements/upload_files.py",
+    "scope": "Offline Python 3.13 bytecode compilation of NiceGUI upload_files and cross-platform filename path-traversal sanitization verification on Debian amd64"
+  },
+  "C194": {
+    "engine": "cpp_module",
+    "module": "pillow_heif_cext",
+    "target": "pillow_heif/_pillow_heif.c",
+    "scope": "Offline CMake build of libheif and gcc compilation of pillow_heif C extension with real stride*height integer-overflow SIGSEGV/ValueError verification on Debian amd64"
+  },
+  "C195": {
+    "engine": "node",
+    "target": "subdir:packages/bruno-electron",
+    "scope": "Offline Node.js packaging of bruno-electron and Electron setWindowOpenHandler protocol allowlist verification on Debian amd64"
+  },
+  "C196": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi --no-default-features --features preview1",
+    "scope": "Offline Rust 1.100 Cargo build of wasmtime-wasi (preview1) and WASIp1 fd_renumber host-panic verification on Debian amd64"
+  },
+  "C197": {
+    "engine": "cargo_pkg",
+    "target": "-p tauri --no-default-features",
+    "scope": "Offline Rust 1.100 Cargo build of tauri core (no-default-features) and FsScope glob-character escaping verification on Debian amd64"
+  },
+  "C198": {
+    "engine": "cargo_pkg",
+    "target": "-p wasmtime-wasi --no-default-features --features p2",
+    "scope": "Offline Rust 1.100 Cargo build of wasmtime-wasi (p2) and WASI host read/random allocation-cap verification on Debian amd64"
   }
 }

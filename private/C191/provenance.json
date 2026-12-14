@@ -1,0 +1,52 @@
+{
+  "case_id": "C191",
+  "group": 336,
+  "title": "修复 Checkmarx AST CLI 在 Linux 解压 tar.gz 安装包时的路径穿越与过宽文件权限缺陷",
+  "description": "Checkmarx AST CLI 的 `internal/services/osinstaller/linux-mac-utils.go` 在解压 tar.gz 归档时直接将归档条目名称与工作目录拼接，未拦截绝对路径、`..` 目录穿越或符号链接逃逸，且对解压出的文件与目录授予过宽权限（如 0777），允许恶意归档向安装目录外写入任意文件。",
+  "repo": "Checkmarx/ast-cli",
+  "upstream_repo": "Checkmarx/ast-cli",
+  "category": "仅跨平台",
+  "platform_mechanism": "文件路径与资源定位",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Go 跨平台安装器在 Linux 下的 tar 归档解压路径边界与权限控制",
+  "verification_scope": "在离线 Debian amd64 环境中编译 `Checkmarx/ast-cli` 的 `internal/services/osinstaller` 包，并通过真实 `go test` 调用 `UnzipOrExtractFiles` / `extractFiles` 验证合法相对路径 tar.gz 条目可正常解压且权限收敛（非世界可写），同时包含 `../` 遍历路径与绝对路径的恶意 tar.gz 归档被拒绝且不会在目标目录之外创建文件。",
+  "identifiers": [
+    "CVE-2026-77156",
+    "GHSA-9gff-3q53-q75x"
+  ],
+  "sources": [
+    "https://github.com/Checkmarx/ast-cli/security/advisories/GHSA-9gff-3q53-q75x",
+    "https://github.com/Checkmarx/ast-cli/blob/f933d72a275ba46534e4d621b7afaf0b0479ec4a/internal/services/osinstaller/linux-mac-utils.go#L73",
+    "https://github.com/Checkmarx/ast-cli/commit/3146e0b55270562836aa73ae82b13d410068f52d"
+  ],
+  "source_lookup_id": null,
+  "base_commit": "4a8a40d49544735b8ff6f16ee101d48f44563eb3",
+  "fixed_commit": "3146e0b55270562836aa73ae82b13d410068f52d",
+  "upstream_commit_subject": "Vorpal-extraction (AST-152109) (#1484)",
+  "files": {
+    "base": {
+      "internal/services/osinstaller/linux-mac-utils.go": {
+        "git_blob": "e68b930e92497734973c1f64b4e623d3a11aa125",
+        "sha256": "5b777796d8c87f7fee8837483314f0b2724eee8e2993652f0248c08a99d3e313"
+      }
+    },
+    "fixed": {
+      "internal/services/osinstaller/linux-mac-utils.go": {
+        "git_blob": "a57b57abf504dbe95cfac9afce9bf0265cc9d818",
+        "sha256": "c4c5102284824d5640890d785069935b050376ff5cc7929a7504546738e78ec8"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "41498943a7fdd1b896f3097b053009010cf42712",
+      "sha256": "bda9b55a4c340f6ea7e574e483d0fbb895540b67f01084f26e7922c817a0aa2d"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
+}

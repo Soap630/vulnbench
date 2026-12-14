@@ -1,0 +1,19 @@
+{
+  "case_id": "C198",
+  "fixed_commit": "d86b00736b9ece60b3c81e52f7a7e4cdd9f7d895",
+  "scope": "Offline Rust 1.100 Cargo build of wasmtime-wasi (p2) and WASI host read/random allocation-cap verification on Debian amd64",
+  "backend": "docker",
+  "guest": "Debian GNU/Linux 13 (trixie) (x86_64)",
+  "kernel": "6.18.65",
+  "kernel_sha256": "docker-host",
+  "rootfs_file": "debian-build.ext4",
+  "memory_mib": 3072,
+  "vm_exit_code": 0,
+  "build_exit_code": 0,
+  "build_status": "passed",
+  "source_sha256": "6d60ca6df0736b71eccb1b2969691f4e403821e89991a2f7cede19ff596d884e",
+  "dependencies_sha256": "62f73ea96d0b19604d2ac36ae76f173720d201e4a3b904a9af238017b32ba3a2",
+  "recipe_sha256": "aee491e1ae744a5c4fcf6cc145c90f3a67469922e72af0540502f2722de47f2b",
+  "boot_script_sha256": "922925330d42672ab0f914bd505886533590a5c20c6a5357403d722b5a2766fc",
+  "artifact_sha256": "1b48c175c274db1e429b9740288c9419647af53eb5c56adeaf78797d763a13e7"
+}

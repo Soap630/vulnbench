@@ -1,0 +1,22 @@
+{
+  "case_id": "C192",
+  "project": "siyuan-note/siyuan",
+  "fixed_commit": "9ba3a9a65d45e415d4c1d04761a51def1a8b62c7",
+  "base_commit": "31eb761ef37419125f52ebae3fa86a06cb5acd24",
+  "source_url": "https://github.com/siyuan-note/siyuan/tree/9ba3a9a65d45e415d4c1d04761a51def1a8b62c7",
+  "dependencies_sha256": "3076b4089b9998be7c999b9c5c73fe6189a41ff0831d2ea94678172f452d8f9a",
+  "scope": "Offline Go 1.25 build of SiYuan kernel/bazaar and package author HTML escaping verification on Debian amd64",
+  "case_platform": "Linux",
+  "image": {
+    "backend": "docker",
+    "rootfs": "debian-build.ext4",
+    "rootfs_sha256": "9470c8139101b29550c71867f041f31919a4c1fb3f49481a040a7282412932e1"
+  },
+  "vm_fidelity": "L2_subsystem_compile",
+  "release_asset": {
+    "tag": "vm-deps-tier1-wave8-v13",
+    "name": "C192.tar",
+    "sha256": "c302929ef0da1a89b8493d02e06d568961a2c5050c579b1a4639d2113416bdb9",
+    "size": 237445120
+  }
+}

@@ -79,6 +79,29 @@ CPP
         cp /build/cpp-work/build/iwasm /build/output/iwasm
         test -x /build/output/iwasm
         ;;
+    pillow_heif_cext)
+        cmake -S /build/deps/libheif -B /build/cpp-work/heif-build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX=/build/cpp-work/heif-install \
+            -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF \
+            -DWITH_UNCOMPRESSED_CODEC=ON \
+            -DWITH_EXAMPLES=OFF -DWITH_GDK_PIXBUF=OFF \
+            -DWITH_LIBDE265=OFF -DWITH_X265=OFF -DWITH_AOM_DECODER=OFF -DWITH_AOM_ENCODER=OFF \
+            -DWITH_DAV1D=OFF -DWITH_RAV1E=OFF -DWITH_SvtEnc=OFF -DWITH_LIBSHARPYUV=OFF \
+            -DWITH_JPEG_DECODER=OFF -DWITH_JPEG_ENCODER=OFF -DWITH_OpenJPEG_DECODER=OFF -DWITH_OpenJPEG_ENCODER=OFF \
+            -DWITH_KVAZAAR=OFF -DWITH_UVG266=OFF -DWITH_VVDEC=OFF -DWITH_VVENC=OFF -DWITH_FFMPEG_DECODER=OFF
+        cmake --build /build/cpp-work/heif-build -j2
+        cmake --install /build/cpp-work/heif-build
+        mkdir -p /build/output/lib
+        cp -a /build/cpp-work/heif-install/lib*/libheif.so* /build/output/lib/
+        PY_INC="$(python3 -c 'import sysconfig; print(sysconfig.get_path("include"))')"
+        gcc -O2 -shared -fPIC \
+            -I "$PY_INC" -I /build/cpp-work/heif-install/include -I pillow_heif \
+            pillow_heif/_pillow_heif.c \
+            -L /build/output/lib -lheif -Wl,-rpath,'$ORIGIN/lib' \
+            -o /build/output/_pillow_heif.so
+        test -s /build/output/_pillow_heif.so
+        ;;
     *)
         tar -czf /build/output/cpp-sources.tar.gz -C /build/output/src .
         test -s /build/output/cpp-sources.tar.gz
