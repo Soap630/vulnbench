@@ -70,7 +70,8 @@ def fetch_https_asset(case_asset, cache_dir):
         return archive
     tmp_path = archive.with_suffix(archive.suffix + ".part")
     try:
-        urllib.request.urlretrieve(case_asset["url"], tmp_path)
+        with urllib.request.urlopen(case_asset["url"], timeout=120) as resp, tmp_path.open("wb") as handle:
+            shutil.copyfileobj(resp, handle)
         if sha256(tmp_path) != expected:
             raise ValueError(f"Downloaded asset checksum mismatch for {case_asset['name']}")
         tmp_path.replace(archive)

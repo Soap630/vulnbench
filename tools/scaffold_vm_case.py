@@ -49,19 +49,29 @@ def fetch_commit_diff(repo, base_commit, fixed_commit, include_files=None):
     wanted = set(include_files)
     chunks = []
     cur = []
-    cur_path = None
+    cur_paths = set()
     for line in raw.splitlines(keepends=True):
         if line.startswith("diff --git "):
-            if cur and cur_path in wanted:
+            if cur and (cur_paths & wanted):
                 chunks.append("".join(cur))
             cur = [line]
-            parts = line.strip().split()
-            # diff --git a/path b/path
-            b_part = parts[3] if len(parts) >= 4 else ""
-            cur_path = b_part[2:] if b_part.startswith("b/") else b_part
+            rest = line[len("diff --git ") :].strip()
+            parts = rest.split()
+            if len(parts) == 2:
+                a_part, b_part = parts
+            elif rest.startswith("a/") and " b/" in rest:
+                idx = rest.find(" b/")
+                a_part, b_part = rest[:idx], rest[idx + 1 :]
+            else:
+                a_part, b_part = "", ""
+            cur_paths = {
+                p[2:] if p.startswith(("a/", "b/")) else p
+                for p in (a_part.strip('"'), b_part.strip('"'))
+                if p
+            }
         else:
             cur.append(line)
-    if cur and cur_path in wanted:
+    if cur and (cur_paths & wanted):
         chunks.append("".join(cur))
     return "".join(chunks)
 

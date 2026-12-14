@@ -6,17 +6,19 @@
 
 | 阶段 | 核心入口与脚本 | 关键操作 | 隔离与校验机制 |
 |---|---|---|---|
-| **1. 环境拉起** | [run_vm_suite.py](../tools/run_vm_suite.py)<br>[fetch_vm_build.py](../tools/fetch_vm_build.py)<br>[fetch_base_source.py](../tools/fetch_base_source.py)<br>[`prepare_workspace`](../vm_eval.py#L581-L688) | 构建 Debian 13 离线多语言镜像 `vulnbench-vm-debian13:v2`；从 8 个 Git LFS 预发行版拉取离线依赖；拉取上游 `base_commit` 完整源码并单提交 `git init`，生成 `ISSUE.md`、`DEV_GUIDE.md`、`build-project`。 | 依赖与基线源码 SHA-256 校验；剥离上游 Git 历史；**不挂载 `vm/verify/` 与 `private/`**。 |
-| **2. Agent 答题** | [`run_minisweagent`](../tools/run_vm_suite.py#L228-L295)<br>[`VmCaseEnvironment`](../tools/run_vm_suite.py#L127-L225)<br>[`docker_shell_command`](../vm_eval.py#L691-L783) | `mini-swe-agent==2.4.6`（LiteLLM）经 `bench.py vm-shell` 在断网容器内读题、运行 `build-project`、在 `scratch/` 编写 PoC、修改 `source/` 并回归验证，输出 `trajectory.json`。 | `--network none`、`--read-only`、`--cap-drop ALL`、`no-new-privileges`、非 root、`source/.git` 只读；默认 40 步 / 1800s / 单命令 600s / 3072 MiB。 |
-| **3. 回收评判** | [`collect_patch`](../vm_eval.py#L809-L860)<br>[`grade_case`](../vm_eval.py#L973-L1216)<br>[eval_boot.sh](../vm/build/eval_boot.sh) | 导出 unified diff 并在**全新断网容器**内重新解包 `base_commit` → `patch -p1` → 离线重建 → 执行 `vm/verify/Cxxx.sh`（功能回归 + 真实漏洞 PoC），输出 `grade.json` 与 `summary.json`。 | 核验 `HEAD == base_head_commit`；拒绝二进制/符号链接/路径越界；评分容器 `UID 65534` 执行；需同时满足 `patch ∧ build ∧ func ∧ sec`。 |
+| **1. 环境拉起** | [run_vm_suite.py](../tools/run_vm_suite.py)<br>[fetch_vm_build.py](../tools/fetch_vm_build.py)<br>[fetch_base_source.py](../tools/fetch_base_source.py)<br>[`prepare_workspace`](../vm_eval.py#L892-L1004) | 构建 Debian 13 离线多语言镜像 `vulnbench-vm-debian13:v2`；从 Git LFS 预发行版拉取离线依赖；拉取上游 `base_commit` 完整源码并单提交 `git init`，生成 `ISSUE.md`、`DEV_GUIDE.md`、`build-project`。 | 依赖与基线源码 SHA-256 校验；剥离上游 Git 历史；**不挂载 `vm/verify/` 与 `private/`**。 |
+| **2. Agent 答题** | [`run_minisweagent`](../tools/run_vm_suite.py#L254-L321)<br>[`VmCaseEnvironment`](../tools/run_vm_suite.py#L148-L251)<br>[`docker_shell_command`](../vm_eval.py#L1007-L1102) | `mini-swe-agent==2.4.6`（LiteLLM）经 `bench.py vm-shell` 在断网容器内读题、运行 `build-project`、在 `scratch/` 编写 PoC、修改 `source/` 并回归验证，输出 `trajectory.json`。 | `--network none`、`--read-only`、`--cap-drop ALL`、`no-new-privileges`、非 root、`source/.git` 只读；默认 40 步 / 1800s / 单命令 600s / 3072 MiB。 |
+| **3. 回收评判** | [`collect_patch`](../vm_eval.py#L1130-L1181)<br>[`grade_case`](../vm_eval.py#L1316-L1572)<br>[eval_boot.sh](../vm/build/eval_boot.sh) | 导出 unified diff 并在**全新断网容器**内重新解包 `base_commit` → `patch -p1` → 离线重建 → 执行 `vm/verify/Cxxx.sh`（功能回归 + 真实漏洞 PoC），输出 `grade.json` 与 `summary.json`。 | 核验 `HEAD == base_head_commit`；拒绝二进制/符号链接/路径越界；评分容器 `UID 65534` 执行；需同时满足 `patch ∧ build ∧ func ∧ sec`。 |
 
 ---
 
-## 二、题目分类与统计总览
+## 二、题目分类与统计总览（`tier1-linux-100` 评测快照）
 
-### 1. 任务类型与非代码题明细（共 100 题）
+> 注：本报告二、三节记录基于 **`tier1-linux-100`（100 题里程碑套件）** 开展的题目统计与 `mini-swe-agent` 两轮基线评测结果；当前仓库已扩展至 **152 题**（详见 [README.md](../README.md)）。
 
-仓库主体为**代码安全修复（93 题）**，同时包含 **7 道依赖升级 / 声明配置 / 混合类题目**：
+### 1. 任务类型与非代码题明细（`tier1-linux-100` 共 100 题）
+
+该 100 题套件主体为**代码安全修复（93 题）**，同时包含 **7 道依赖升级 / 声明配置 / 混合类题目**：
 
 | 任务类型（`task_type`） | 题数 | 占比 | 具体题号与核心内容 |
 |---|---:|---:|---|

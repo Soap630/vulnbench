@@ -213,9 +213,9 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 | C159 | [粗](cases/C159/ISSUE_COARSE.md) / [细](cases/C159/ISSUE_FINE.md) | 强化 Dulwich NTFS 路径校验并在全平台默认启用 protectNTFS 防护 | `jelmer/dulwich` | 仅跨平台 | 代码 | L2 子模块编译 | `py_compile_pkg` |
 | C160 | [粗](cases/C160/ISSUE_COARSE.md) / [细](cases/C160/ISSUE_FINE.md) | 修复 pam-rs 中 PamHandle::get_user 向 C FFI 传入不可变引用导致的未定义行为 | `lvkv/pam-rs` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
 | C161 | [粗](cases/C161/ISSUE_COARSE.md) / [细](cases/C161/ISSUE_FINE.md) | 在 aws-lambda-nodejs 本地打包中改用参数数组直接执行以消除命令注入 | `aws/aws-cdk` | 仅跨语言 | 代码 | L2 子模块编译 | `ts_transpile` |
-| C162 | [粗](cases/C162/ISSUE_COARSE.md) / [细](cases/C162/ISSUE_FINE.md) | 防止 JupyterLab Desktop 向非当前会话源泄露远程服务器访问令牌 | `jupyterlab/jupyterlab-desktop` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
-| C163 | [粗](cases/C163/ISSUE_COARSE.md) / [细](cases/C163/ISSUE_FINE.md) | 修复 OpenAM Groovy 沙箱中通过字符数组绕过字符串禁止规则的逃逸缺陷 | `OpenIdentityPlatform/OpenAM` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
-| C164 | [粗](cases/C164/ISSUE_COARSE.md) / [细](cases/C164/ISSUE_FINE.md) | 在 rustls-ffi 客户端连接构造中复制调用方传入的 server_name 以消除释放后使用 | `rustls/rustls-ffi` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
+| C162 | [粗](cases/C162/ISSUE_COARSE.md) / [细](cases/C162/ISSUE_FINE.md) | 校验 JupyterLab Desktop 服务器信息 IPC 请求来源并限制 LabView 跨源导航 | `jupyterlab/jupyterlab-desktop` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
+| C163 | [粗](cases/C163/ISSUE_COARSE.md) / [细](cases/C163/ISSUE_FINE.md) | 在 OpenAM Groovy 沙箱值过滤器中前置拦截进程执行扩展方法 | `OpenIdentityPlatform/OpenAM` | 仅跨语言 | 代码 | L2 子模块编译 | `javac_jar` |
+| C164 | [粗](cases/C164/ISSUE_COARSE.md) / [细](cases/C164/ISSUE_FINE.md) | 在 rustls-ffi 创建客户端连接时复制 server_name 消除跨语言 FFI 释放后使用 | `rustls/rustls-ffi` | 仅跨语言 | 代码 | L1 完整项目 | `cargo_pkg` |
 | C165 | [粗](cases/C165/ISSUE_COARSE.md) / [细](cases/C165/ISSUE_FINE.md) | 加固 Legcord 主题管理路径边界校验与附加启动参数/配置键白名单过滤 | `Legcord/Legcord` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |
 | C166 | [粗](cases/C166/ISSUE_COARSE.md) / [细](cases/C166/ISSUE_FINE.md) | 在未配置 AppManifest 时仍对远程来源的 Tauri 自定义 IPC 命令强制执行 ACL 校验 | `tauri-apps/tauri` | 两者兼具 | 代码 | L2 子模块编译 | `cargo_pkg` |
 | C167 | [粗](cases/C167/ISSUE_COARSE.md) / [细](cases/C167/ISSUE_FINE.md) | 对 JupyterLab Desktop 远程服务器连接对话框与欢迎页模板中的用户输入执行 HTML 转义 | `jupyterlab/jupyterlab-desktop` | 仅跨平台 | 代码 | L2 子模块编译 | `ts_transpile` |

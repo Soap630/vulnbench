@@ -116,47 +116,68 @@ SUBMODULE_REQUIRED_CASES = {
 }
 
 
+def _download_with_timeout(url, destination, timeout=120):
+    with urllib.request.urlopen(url, timeout=timeout) as resp, destination.open("wb") as out:
+        shutil.copyfileobj(resp, out)
+
+
 def normalize_tarball(raw_tar, out_tar_gz, case_id, root=ROOT, repo=None, base_commit=None, git_mirror=None):
+    out_tar_gz = Path(out_tar_gz)
     with tempfile.TemporaryDirectory(prefix="vb-base-") as tmp:
         stage = Path(tmp) / "src"
         stage.mkdir()
+        stage_resolved = stage.resolve()
         with tarfile.open(raw_tar, "r:*") as archive:
             members = [m for m in archive.getmembers() if m.name not in (".", "./")]
             if not members:
                 raise ValueError("Downloaded archive is empty")
-            tops = {Path(m.name).parts[0] for m in members}
-            strip = next(iter(tops)) if len(tops) == 1 else None
             for member in members:
+                if member.isdev() or member.isfifo():
+                    raise ValueError(f"Device/FIFO archive member rejected: {member.name}")
                 rel = Path(member.name)
                 if rel.is_absolute() or ".." in rel.parts:
                     raise ValueError(f"Unsafe archive path: {member.name}")
+            tops = {Path(m.name).parts[0] for m in members}
+            has_nested = any(len(Path(m.name).parts) > 1 for m in members)
+            strip = next(iter(tops)) if (len(tops) == 1 and has_nested and next(iter(tops)) != ".git") else None
+            for member in members:
+                rel = Path(member.name)
                 if strip is not None:
                     if len(rel.parts) == 1:
                         continue
                     rel = Path(*rel.parts[1:])
                 if not rel.parts or ".git" in rel.parts:
                     continue
-                target = stage / rel
+                parent_resolved = (stage_resolved / rel.parent).resolve()
+                if parent_resolved != stage_resolved and not parent_resolved.is_relative_to(stage_resolved):
+                    raise ValueError(f"Unsafe archive path escapes stage: {member.name}")
+                target = parent_resolved / rel.name
                 if member.isdir():
+                    if target.is_symlink():
+                        raise ValueError(f"Archive directory collides with symlink: {member.name}")
                     target.mkdir(parents=True, exist_ok=True)
                 elif member.isfile():
-                    target.parent.mkdir(parents=True, exist_ok=True)
+                    parent_resolved.mkdir(parents=True, exist_ok=True)
+                    if target.is_symlink():
+                        target.unlink()
                     stream = archive.extractfile(member)
                     if stream is not None:
                         with stream, target.open("wb") as handle:
-                            handle.write(stream.read())
+                            shutil.copyfileobj(stream, handle)
                         if member.mode & 0o111:
                             target.chmod(0o755)
                 elif member.issym():
                     link_target = Path(member.linkname)
-                    if link_target.is_absolute():
+                    if link_target.is_absolute() or "\x00" in member.linkname:
                         continue
                     try:
-                        resolved_link = (target.parent / link_target).resolve()
-                        resolved_link.relative_to(stage.resolve())
+                        resolved_link = (parent_resolved / link_target).resolve()
+                        resolved_link.relative_to(stage_resolved)
                     except ValueError:
                         continue
-                    target.parent.mkdir(parents=True, exist_ok=True)
+                    parent_resolved.mkdir(parents=True, exist_ok=True)
+                    if target.is_symlink() or target.exists():
+                        target.unlink()
                     target.symlink_to(member.linkname)
 
         if (
@@ -168,11 +189,18 @@ def normalize_tarball(raw_tar, out_tar_gz, case_id, root=ROOT, repo=None, base_c
 
         prov_check = verify_base_provenance(case_id, stage, root=root)
         out_tar_gz.parent.mkdir(parents=True, exist_ok=True)
-        with tarfile.open(out_tar_gz, "w:gz") as out_archive:
-            for item in sorted(stage.rglob("*")):
-                out_archive.add(
-                    item, arcname=item.relative_to(stage).as_posix(), recursive=False
-                )
+        tmp_out = out_tar_gz.with_suffix(out_tar_gz.suffix + ".part")
+        try:
+            with tarfile.open(tmp_out, "w:gz") as out_archive:
+                for item in sorted(stage.rglob("*")):
+                    out_archive.add(
+                        item, arcname=item.relative_to(stage).as_posix(), recursive=False
+                    )
+            tmp_out.replace(out_tar_gz)
+        except Exception:
+            if tmp_out.exists():
+                tmp_out.unlink()
+            raise
     return prov_check
 
 
@@ -202,7 +230,7 @@ def fetch_base_source(case_id, destination, git_mirror=None, root=ROOT):
             )
         else:
             url = f"https://github.com/{repo}/archive/{base_commit}.tar.gz"
-            urllib.request.urlretrieve(url, raw_tar)
+            _download_with_timeout(url, raw_tar)
         prov_check = normalize_tarball(
             raw_tar, out, case_id, root=root, repo=repo, base_commit=base_commit, git_mirror=git_mirror
         )

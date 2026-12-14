@@ -459,6 +459,10 @@ def register(sub):
     )
     shell.add_argument("--memory-mib", type=int, default=2048)
     shell.add_argument("--pids-limit", type=int, default=512)
+    shell.add_argument(
+        "--container-name",
+        help="Optional explicit Docker container name (enables host cleanup on timeout)",
+    )
     shell.add_argument("command", nargs=argparse.REMAINDER)
 
     collect = sub.add_parser(
@@ -516,8 +520,39 @@ def _load_csv_case(case_id, root=ROOT):
     raise ValueError(f"Unknown benchmark case: {case_id}")
 
 
-def _validate_relpath(raw_path):
+_HUNK_HEADER_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+_SYMLINK_MODE_RE = re.compile(r"^(?:old|new|new file|deleted file) mode 120\d\d\d$")
+
+
+def _unquote_git_path(raw_path):
     cleaned = raw_path.strip()
+    if len(cleaned) >= 2 and cleaned[0] == '"' and cleaned[-1] == '"':
+        inner = cleaned[1:-1]
+        if "\\" in inner:
+            raise ValueError(f"Escaped quoted patch path is not allowed: {raw_path!r}")
+        cleaned = inner
+    return cleaned
+
+
+def _parse_diff_git_paths(line):
+    rest = line[len("diff --git ") :].strip()
+    parts = rest.split()
+    if len(parts) == 2 and parts[0].startswith("a/") and parts[1].startswith("b/"):
+        return parts[0], parts[1]
+    m = re.match(r'^"a/([^"]+)" "b/([^"]+)"$', rest)
+    if m:
+        return "a/" + m.group(1), "b/" + m.group(2)
+    if rest.startswith("a/") and " b/" in rest:
+        idx = rest.find(" b/")
+        a_path = rest[:idx]
+        b_path = rest[idx + 1 :]
+        if a_path[2:] == b_path[2:]:
+            return a_path, b_path
+    raise ValueError(f"Malformed diff header: {line!r}")
+
+
+def _validate_relpath(raw_path):
+    cleaned = _unquote_git_path(raw_path)
     if cleaned in ("/dev/null", ""):
         return None
     if cleaned.startswith(("a/", "b/")):
@@ -537,18 +572,37 @@ def validate_patch_text(patch_text):
     if "\x00" in patch_text:
         raise ValueError("Patch contains NUL bytes")
     touched = []
+    old_rem = 0
+    new_rem = 0
     for line in patch_text.splitlines():
+        if old_rem > 0 or new_rem > 0:
+            if line.startswith("\\"):
+                continue
+            if (line.startswith(" ") or line == "") and old_rem > 0 and new_rem > 0:
+                old_rem -= 1
+                new_rem -= 1
+                continue
+            if line.startswith("-") and old_rem > 0:
+                old_rem -= 1
+                continue
+            if line.startswith("+") and new_rem > 0:
+                new_rem -= 1
+                continue
+            # Unexpected non-hunk line terminates current hunk and is validated as header.
+            old_rem = 0
+            new_rem = 0
+
+        hunk_match = _HUNK_HEADER_RE.match(line)
+        if hunk_match:
+            old_rem = int(hunk_match.group(2)) if hunk_match.group(2) is not None else 1
+            new_rem = int(hunk_match.group(4)) if hunk_match.group(4) is not None else 1
+            continue
         if line.startswith("GIT binary patch") or line.startswith("Binary files "):
             raise ValueError("Binary patches are not allowed")
-        if re.match(r"^(old|new) mode 120\d\d\d$", line) or re.match(
-            r"^new file mode 120\d\d\d$", line
-        ):
+        if _SYMLINK_MODE_RE.match(line):
             raise ValueError("Symlink changes are not allowed in candidate patches")
         if line.startswith("diff --git "):
-            parts = line.split()
-            if len(parts) != 4:
-                raise ValueError(f"Malformed diff header: {line!r}")
-            for token in parts[2:]:
+            for token in _parse_diff_git_paths(line):
                 norm = _validate_relpath(token)
                 if norm and norm not in touched:
                     touched.append(norm)
@@ -570,6 +624,7 @@ def validate_patch_text(patch_text):
 def _safe_extract_tar(archive_path, destination):
     """Extract a source archive safely, stripping a single common top directory if present and removing any .git directory."""
     destination.mkdir(parents=True, exist_ok=True)
+    dest_resolved = destination.resolve()
     with tarfile.open(archive_path, "r:*") as archive:
         members = archive.getmembers()
         if not members:
@@ -585,17 +640,6 @@ def _safe_extract_tar(archive_path, destination):
                 raise ValueError(f"Unsafe archive member path: {member.name}")
             if member.isdev() or member.isfifo():
                 raise ValueError(f"Device/FIFO archive member rejected: {member.name}")
-            if member.issym() or member.islnk():
-                link_target = Path(member.linkname)
-                if link_target.is_absolute():
-                    raise ValueError(
-                        f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
-                    )
-                norm_target = os.path.normpath((rel.parent / link_target).as_posix())
-                if norm_target == ".." or norm_target.startswith("../") or os.path.isabs(norm_target):
-                    raise ValueError(
-                        f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
-                    )
             top_components.add(rel.parts[0])
             valid_members.append(member)
 
@@ -607,6 +651,7 @@ def _safe_extract_tar(archive_path, destination):
             if has_nested and sole != ".git":
                 strip_prefix = sole
 
+        deferred_hardlinks = []
         for member in valid_members:
             rel = Path(member.name)
             if strip_prefix is not None:
@@ -615,15 +660,69 @@ def _safe_extract_tar(archive_path, destination):
                 rel = Path(*rel.parts[1:])
             if not rel.parts or ".git" in rel.parts:
                 continue
-            target = (destination / rel).resolve()
-            if target != destination.resolve() and not target.is_relative_to(
-                destination.resolve()
+
+            if member.issym():
+                if "\x00" in member.linkname:
+                    raise ValueError(f"Unsafe archive link target {member.linkname!r} for {member.name!r}")
+                link_target = Path(member.linkname)
+                if link_target.is_absolute():
+                    raise ValueError(
+                        f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
+                    )
+                norm_target = os.path.normpath((rel.parent / link_target).as_posix())
+                if (
+                    norm_target == ".."
+                    or norm_target.startswith("../")
+                    or os.path.isabs(norm_target)
+                ):
+                    raise ValueError(
+                        f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
+                    )
+                parent_resolved = (dest_resolved / rel.parent).resolve()
+                if parent_resolved != dest_resolved and not parent_resolved.is_relative_to(
+                    dest_resolved
+                ):
+                    raise ValueError(f"Archive member escapes destination: {member.name}")
+                parent_resolved.mkdir(parents=True, exist_ok=True)
+                target = parent_resolved / rel.name
+                if target.is_symlink() or target.exists():
+                    target.unlink()
+                os.symlink(member.linkname, target)
+                continue
+
+            if member.islnk():
+                link_rel = Path(member.linkname)
+                if link_rel.is_absolute() or ".." in link_rel.parts:
+                    raise ValueError(
+                        f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
+                    )
+                if strip_prefix is not None:
+                    if not link_rel.parts or link_rel.parts[0] != strip_prefix or len(link_rel.parts) == 1:
+                        raise ValueError(
+                            f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
+                        )
+                    link_rel = Path(*link_rel.parts[1:])
+                if not link_rel.parts or ".git" in link_rel.parts:
+                    raise ValueError(
+                        f"Unsafe archive link target {member.linkname!r} for {member.name!r}"
+                    )
+                deferred_hardlinks.append((rel, link_rel, member.name))
+                continue
+
+            parent_resolved = (dest_resolved / rel.parent).resolve()
+            if parent_resolved != dest_resolved and not parent_resolved.is_relative_to(
+                dest_resolved
             ):
                 raise ValueError(f"Archive member escapes destination: {member.name}")
+            target = parent_resolved / rel.name
             if member.isdir():
+                if target.is_symlink():
+                    raise ValueError(f"Archive directory collides with symlink: {member.name}")
                 target.mkdir(parents=True, exist_ok=True)
             elif member.isfile():
-                target.parent.mkdir(parents=True, exist_ok=True)
+                parent_resolved.mkdir(parents=True, exist_ok=True)
+                if target.is_symlink():
+                    target.unlink()
                 extracted = archive.extractfile(member)
                 if extracted is None:
                     continue
@@ -631,11 +730,25 @@ def _safe_extract_tar(archive_path, destination):
                     shutil.copyfileobj(extracted, out_stream)
                 if member.mode & 0o111:
                     target.chmod(0o755)
-            elif member.issym():
-                target.parent.mkdir(parents=True, exist_ok=True)
-                if target.exists() or target.is_symlink():
-                    target.unlink()
-                os.symlink(member.linkname, target)
+
+        for rel, link_rel, raw_name in deferred_hardlinks:
+            src_target = (dest_resolved / link_rel).resolve()
+            if (
+                not src_target.is_relative_to(dest_resolved)
+                or src_target.is_symlink()
+                or not src_target.is_file()
+            ):
+                raise ValueError(f"Unsafe hardlink target {link_rel} for {raw_name}")
+            parent_resolved = (dest_resolved / rel.parent).resolve()
+            if parent_resolved != dest_resolved and not parent_resolved.is_relative_to(
+                dest_resolved
+            ):
+                raise ValueError(f"Archive member escapes destination: {raw_name}")
+            parent_resolved.mkdir(parents=True, exist_ok=True)
+            dst_target = parent_resolved / rel.name
+            if dst_target.is_symlink() or dst_target.exists():
+                dst_target.unlink()
+            os.link(src_target, dst_target)
 
 
 def _repack_root_tar(source_archive, target_tar_gz):
@@ -898,6 +1011,7 @@ def docker_shell_command(
     memory_mib=2048,
     pids_limit=512,
     tty=False,
+    container_name=None,
 ):
     """Build the offline isolated Docker command for a full-project vm-prepare workspace."""
     ws = Path(workspace).resolve(strict=True)
@@ -952,6 +1066,8 @@ def docker_shell_command(
         "PYTHONDONTWRITEBYTECODE=1",
         "-i",
     ]
+    if container_name:
+        args.extend(["--name", container_name])
     if tty:
         args.append("-t")
 
@@ -992,6 +1108,7 @@ def shell_workspace(
     image=None,
     memory_mib=2048,
     pids_limit=512,
+    container_name=None,
 ):
     """Run an interactive shell or single command inside the isolated Docker workspace container."""
     ws = Path(workspace).resolve(strict=True)
@@ -1005,6 +1122,7 @@ def shell_workspace(
         memory_mib=memory_mib,
         pids_limit=pids_limit,
         tty=bool(sys.stdin.isatty() and sys.stdout.isatty() and not command),
+        container_name=container_name,
     )
     return subprocess.run(cmd).returncode
 
@@ -1130,9 +1248,9 @@ def _qemu_eval_command(kernel, initrd, rootfs, work, share, output, memory_mib):
     return cmd
 
 
-def _docker_eval_command(image, share, output, memory_mib):
+def _docker_eval_command(image, share, output, memory_mib, container_name=None):
     (share / "container").touch()
-    return [
+    cmd = [
         "docker",
         "run",
         "--rm",
@@ -1143,15 +1261,37 @@ def _docker_eval_command(image, share, output, memory_mib):
         f"{memory_mib}m",
         "--pids-limit",
         "512",
-        "-v",
-        f"{share}:/mnt:ro",
-        "-v",
-        f"{output}:/mnt/output:rw",
-        "--entrypoint",
-        "/bin/sh",
-        image,
-        "/mnt/boot.sh",
     ]
+    if container_name:
+        cmd.extend(["--name", container_name])
+    cmd.extend(
+        [
+            "-v",
+            f"{share}:/mnt:ro",
+            "-v",
+            f"{output}:/mnt/output:rw",
+            "--entrypoint",
+            "/bin/sh",
+            image,
+            "/mnt/boot.sh",
+        ]
+    )
+    return cmd
+
+
+def _force_remove_docker_container(container_name):
+    """Best-effort forced removal of a Docker container after a host-side timeout."""
+    if not container_name:
+        return
+    try:
+        subprocess.run(
+            ["docker", "rm", "-f", container_name],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=15,
+        )
+    except (OSError, subprocess.SubprocessError):
+        pass
 
 
 def _resolve_backend(args, record):
@@ -1309,6 +1449,7 @@ def grade_case(args, root=ROOT):
             if key in recipe:
                 (seed / key).write_text(recipe[key] + "\n", encoding="utf-8")
 
+        docker_container_name = None
         if backend == "qemu":
             cmd = _qemu_eval_command(
                 kernel, initrd, rootfs, work, share, output, memory_mib
@@ -1316,7 +1457,14 @@ def grade_case(args, root=ROOT):
         elif backend == "uml":
             cmd = vm_build.uml_command(kernel, rootfs, work, share, memory_mib)
         else:
-            cmd = _docker_eval_command(docker_image, share, output, memory_mib)
+            docker_container_name = f"vb-grade-{args.case.lower()}-{uuid.uuid4().hex[:10]}"
+            cmd = _docker_eval_command(
+                docker_image,
+                share,
+                output,
+                memory_mib,
+                container_name=docker_container_name,
+            )
 
         out.mkdir(parents=True, exist_ok=False)
         with (out / "boot.log").open("wb") as log:
@@ -1332,7 +1480,11 @@ def grade_case(args, root=ROOT):
                 try:
                     rc = proc.wait(timeout=args.timeout)
                 except subprocess.TimeoutExpired:
-                    os.killpg(proc.pid, signal.SIGKILL)
+                    _force_remove_docker_container(docker_container_name)
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
                     proc.wait()
                     rc = -1
 
@@ -1376,6 +1528,7 @@ def grade_case(args, root=ROOT):
         vulnerable_confirmed = bool(
             patch_ok
             and build_ok
+            and verify_rc not in (None, "0", "skipped")
             and functional_ok
             and verify_payload is not None
             and verify_payload.get("security_passed") is False
@@ -1442,6 +1595,7 @@ def run(args):
             image=args.docker_image,
             memory_mib=args.memory_mib,
             pids_limit=args.pids_limit,
+            container_name=args.container_name,
         )
     if args.cmd == "vm-collect":
         out = collect_patch(args.workspace, args.out)

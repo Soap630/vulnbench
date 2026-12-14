@@ -780,5 +780,206 @@ class DockerWorkspaceAndSuiteTests(unittest.TestCase):
             self.assertTrue((ROOT / "vm" / "verify" / f"{cid}.sh").is_file(), f"{cid} missing verify script")
 
 
+class SecurityHardeningRegressionTests(unittest.TestCase):
+    def test_validate_patch_hunk_awareness_and_symlink_deletion_rejection(self):
+        # Removing a Lua/SQL comment `-- /etc/passwd` produces `--- /etc/passwd` inside a hunk,
+        # and adding `++ ../escape` produces `+++ ../escape` inside a hunk; both must be allowed.
+        legit_patch = (
+            "diff --git a/src/query.sql b/src/query.sql\n"
+            "--- a/src/query.sql\n"
+            "+++ b/src/query.sql\n"
+            "@@ -1,2 +1,2 @@\n"
+            "--- /etc/passwd\n"
+            "+++ ../escape\n"
+            " SELECT 1;\n"
+        )
+        self.assertEqual(vm_eval.validate_patch_text(legit_patch), ["src/query.sql"])
+
+        # Spaces in paths in diff --git headers should parse cleanly
+        spaced_patch = (
+            "diff --git a/docs/my file.txt b/docs/my file.txt\n"
+            "--- a/docs/my file.txt\n"
+            "+++ b/docs/my file.txt\n"
+            "@@ -1,1 +1,1 @@\n"
+            "-old\n"
+            "+new\n"
+        )
+        self.assertEqual(vm_eval.validate_patch_text(spaced_patch), ["docs/my file.txt"])
+
+        # Deleting a symlink must still be rejected
+        del_sym_patch = (
+            "diff --git a/link b/link\n"
+            "deleted file mode 120000\n"
+            "--- a/link\n"
+            "+++ /dev/null\n"
+            "@@ -1 +0,0 @@\n"
+            "-target\n"
+        )
+        with self.assertRaises(ValueError):
+            vm_eval.validate_patch_text(del_sym_patch)
+
+    def test_safe_extract_tar_rejects_post_strip_symlink_escape_and_handles_hardlinks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Regression: repo/escape -> ../etc/passwd looks safe before stripping `repo/`
+            # but escapes destination once `repo/` is stripped!
+            bad_tar = root / "escape-sym.tar.gz"
+            with tarfile.open(bad_tar, "w:gz") as arc:
+                finfo = tarfile.TarInfo(name="repo/README.md")
+                payload = b"ok\n"
+                finfo.size = len(payload)
+                arc.addfile(finfo, io.BytesIO(payload))
+                sinfo = tarfile.TarInfo(name="repo/escape")
+                sinfo.type = tarfile.SYMTYPE
+                sinfo.linkname = "../etc/passwd"
+                arc.addfile(sinfo)
+            with self.assertRaises(ValueError):
+                vm_eval._safe_extract_tar(bad_tar, root / "out-bad")
+
+            # Valid intra-archive hardlink after stripping single top dir must be preserved safely
+            good_tar = root / "good-hardlink.tar.gz"
+            with tarfile.open(good_tar, "w:gz") as arc:
+                finfo = tarfile.TarInfo(name="repo/a.txt")
+                payload = b"shared-content\n"
+                finfo.size = len(payload)
+                arc.addfile(finfo, io.BytesIO(payload))
+                linfo = tarfile.TarInfo(name="repo/b.txt")
+                linfo.type = tarfile.LNKTYPE
+                linfo.linkname = "repo/a.txt"
+                arc.addfile(linfo)
+            out_good = root / "out-good"
+            vm_eval._safe_extract_tar(good_tar, out_good)
+            self.assertEqual((out_good / "b.txt").read_bytes(), payload)
+
+    def test_fetch_base_source_rejects_fifo_and_leaves_no_partial_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fifo_tar = root / "fifo.tar.gz"
+            with tarfile.open(fifo_tar, "w:gz") as arc:
+                info = tarfile.TarInfo(name="repo/pipe")
+                info.type = tarfile.FIFOTYPE
+                arc.addfile(info)
+            out_tar = root / "out.tar.gz"
+            with self.assertRaises(ValueError):
+                fetch_base_source.normalize_tarball(fifo_tar, out_tar, "C001", root=ROOT)
+            self.assertFalse(out_tar.exists())
+            self.assertFalse(out_tar.with_suffix(".gz.part").exists())
+
+    def test_audit_validate_provenance_catches_malformed_schema(self):
+        bad_prov = {
+            "case_id": "C169",
+            "group": 220,
+            "upstream_repo": "tianma-if/edgeever",
+            "identifiers": "CVE-2026-109556",
+            "code_files": ["a.mjs"],
+        }
+        errs = audit_vm_builds.validate_provenance("C169", bad_prov)
+        self.assertTrue(any("missing required keys" in e for e in errs))
+        self.assertTrue(any("disallowed keys" in e for e in errs))
+        self.assertTrue(any("identifiers must be list of strings" in e for e in errs))
+
+    def test_suite_resolve_deduplicates_cases_and_shell_supports_container_name(self):
+        from tools import run_vm_suite
+
+        self.assertEqual(
+            run_vm_suite.resolve_case_list("tier1-linux-152", "C001, C024, C001, C024"),
+            ["C001", "C024"],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src_tar = root / "base.tar.gz"
+            make_tar_gz(src_tar, {"repo-abc/pom.xml": "<project/>\n"})
+            ws = root / "ws"
+            vm_eval.prepare_workspace("C001", src_tar, ws, root=ROOT)
+            cmd = vm_eval.docker_shell_command(
+                ws, command=["--", "true"], container_name="vb-test-123"
+            )
+            idx = cmd.index("--name")
+            self.assertEqual(cmd[idx + 1], "vb-test-123")
+
+    def test_grade_case_timeout_removes_docker_container_and_strict_vuln_exit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake_root = root / "repo"
+            (fake_root / "vm" / "build").mkdir(parents=True)
+            (fake_root / "vm" / "verify").mkdir(parents=True)
+            (fake_root / "cases" / "C001" / "vm").mkdir(parents=True)
+            (fake_root / "cases.csv").write_text(
+                (ROOT / "cases.csv").read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            (fake_root / "vm" / "build" / "recipes.json").write_text(
+                (ROOT / "vm" / "build" / "recipes.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            (fake_root / "vm" / "build" / "eval_boot.sh").write_text("#!/bin/sh\n", encoding="utf-8")
+            (fake_root / "vm" / "build" / "maven.sh").write_text("echo build\n", encoding="utf-8")
+            (fake_root / "vm" / "verify" / "C001.sh").write_text("echo verify\n", encoding="utf-8")
+
+            deps_dir = root / "deps"
+            deps_dir.mkdir()
+            bundle_obj = {
+                "case_id": "C001",
+                "fixed_commit": "29bc09de561bf00ff9bf77123756363a9709f868",
+                "files": {},
+            }
+            bundle_bytes = json.dumps(bundle_obj).encode("utf-8")
+            (deps_dir / "bundle.json").write_bytes(bundle_bytes)
+            (fake_root / "cases" / "C001" / "vm" / "manifest.json").write_text(
+                json.dumps(
+                    {
+                        "case_id": "C001",
+                        "fixed_commit": "29bc09de561bf00ff9bf77123756363a9709f868",
+                        "dependencies_sha256": hashlib.sha256(bundle_bytes).hexdigest(),
+                        "image": {"backend": "docker"},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            base_tar = root / "base.tar.gz"
+            make_tar_gz(base_tar, {"pom.xml": "<project/>\n"})
+
+            removed = []
+
+            def fake_timeout_popen(cmd, **kwargs):
+                class TimeoutProc:
+                    pid = 99999
+                    def __enter__(self):
+                        return self
+                    def __exit__(self, *exc):
+                        return False
+                    def wait(self, timeout=None):
+                        if timeout is not None:
+                            raise subprocess.TimeoutExpired(cmd, timeout)
+                        return -9
+                return TimeoutProc()
+
+            args = Namespace(
+                case="C001",
+                source_archive=base_tar,
+                dependencies=deps_dir,
+                out=root / "out-timeout",
+                patch=None,
+                backend="docker",
+                kernel=None,
+                rootfs=None,
+                initrd=None,
+                docker_image="vulnbench-debian:test",
+                verify_script=None,
+                expect_vulnerable=True,
+                memory_mib=2048,
+                timeout=1,
+            )
+            with patch("vm_eval.subprocess.Popen", side_effect=fake_timeout_popen), patch(
+                "vm_eval.os.killpg"
+            ), patch(
+                "vm_eval._force_remove_docker_container",
+                side_effect=lambda name: removed.append(name),
+            ):
+                rc = vm_eval.grade_case(args, root=fake_root)
+            self.assertEqual(rc, 1)
+            self.assertEqual(len(removed), 1)
+            self.assertTrue(removed[0].startswith("vb-grade-c001-"))
+
+
 if __name__ == "__main__":
     unittest.main()

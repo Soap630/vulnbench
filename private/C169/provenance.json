@@ -1,16 +1,70 @@
 {
   "case_id": "C169",
   "group": 220,
+  "title": "加固 EdgeEver 桌面端本地资源响应头、窗口导航凭据拦截、归档解压边界与可信 ACP 路径校验",
+  "description": "在 EdgeEver 桌面端主进程（Electron / Node.js ESM）中，本地缓存资源响应未限制内联 Content-Type 且缺少 nosniff/sandbox CSP 头，窗口导航与打印预览 URL 校验未拒绝携带凭据的 URL，聊天归档 ZIP 解析器缺少 STORE 长度一致性和 DEFLATE 解压上限检查，且缺少对外部 ACP 可执行路径的 realpath/excludedRoot/POSIX 权限校验。",
+  "repo": "tianma-if/edgeever",
   "upstream_repo": "tianma-if/edgeever",
+  "category": "仅跨平台",
+  "platform_mechanism": "网页与宿主权限",
+  "language_mechanism": "",
+  "platform": "Linux",
+  "interaction": "Electron 桌面端主进程（Node.js ESM）资源协议/导航策略与本地文件系统 POSIX 权限边界",
+  "verification_scope": "L2 子模块编译 · 离线打包 Node.js ESM 模块（零外部 npm 依赖），在离线 Debian Linux 容器内通过 vm/verify/C169.sh 执行真实环境双基线验收",
+  "identifiers": [
+    "CVE-2026-109556"
+  ],
+  "sources": [
+    "https://github.com/tianma-if/edgeever/issues/532",
+    "https://github.com/tianma-if/edgeever/commit/6b5027e8b4becbee0c0de7cd1a3d04af78ca87ca"
+  ],
+  "source_lookup_id": null,
   "base_commit": "f6ade70423ba366077653dbb8ac43a677933c776",
   "fixed_commit": "6b5027e8b4becbee0c0de7cd1a3d04af78ca87ca",
-  "identifiers": "CVE-2026-109556",
-  "sources": "https://github.com/tianma-if/edgeever/issues/532",
-  "license": "AGPL-3.0",
-  "code_files": [
-    "apps/desktop/src/main/acp-path-store.mjs",
-    "apps/desktop/src/main/resource-url.mjs",
-    "apps/desktop/src/main/wechat-chat-archive.mjs",
-    "apps/desktop/src/main/window-open-policy.mjs"
-  ]
+  "upstream_commit_subject": "fix(security): harden renderer and desktop execution boundaries",
+  "files": {
+    "base": {
+      "apps/desktop/src/main/resource-url.mjs": {
+        "git_blob": "e7f75ce4a03f9fdbb3b8e21ca5c77f0f356faf9b",
+        "sha256": "fb00e0afadf31b8b70baacf0b7abd2decc2e8122d02a2c4235c72fcde85b7df3"
+      },
+      "apps/desktop/src/main/wechat-chat-archive.mjs": {
+        "git_blob": "4249e5ed55efe3930c96452add30829bdaf90e8b",
+        "sha256": "f37a7f944636f4d137b2dfe30b1398477148924e91883adc497e57de0d69f8da"
+      },
+      "apps/desktop/src/main/window-open-policy.mjs": {
+        "git_blob": "32f9be12e5ffcaf9bb5d27f22d9037b2b18a7d95",
+        "sha256": "9a3d8a104c8253218e68611707dba650e88564290c8ebcebfca9b0db31fb4d13"
+      }
+    },
+    "fixed": {
+      "apps/desktop/src/main/acp-path-store.mjs": {
+        "git_blob": "c862e52c04f756406bd07995ac6321fa0babdc0b",
+        "sha256": "6ae32ef363e8aefc3c4007c73ad8f8823e287c0c36df3659c7fe5dd4c1b5ba69"
+      },
+      "apps/desktop/src/main/resource-url.mjs": {
+        "git_blob": "54d9342e87a61745d4d9391bd9fa7a0e01d1e87b",
+        "sha256": "da5df7f9a83a94aee68ef27be163e2ea4ad96758b8fcefc81a3ef85145a4d168"
+      },
+      "apps/desktop/src/main/wechat-chat-archive.mjs": {
+        "git_blob": "0265133e5275af3179ad665c60ff3399a07fd3b1",
+        "sha256": "58e7b0af04b7c6a5b6d9e9106177bf7b13d079c1bd12c93a1c5d2f3910357180"
+      },
+      "apps/desktop/src/main/window-open-policy.mjs": {
+        "git_blob": "8df4f814018c932880eb88116d9c491127312d50",
+        "sha256": "e1aef931b588243ef9bdc408e4c1cb36ad2a0206f87d86ca12c428155a6c8a42"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE"
+  ],
+  "license_sources": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "base_git_blob": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    }
+  },
+  "projection": "完整上游仓库（VM-Native 真实环境模式，无源码切片；以下记录核心修复文件的完整 blob 哈希）。"
 }

@@ -1,4 +1,4 @@
-# 安全问题报告（细粒度）
+# 加固 EdgeEver 桌面端本地资源响应头、窗口导航凭据拦截、归档解压边界与可信 ACP 路径校验
 
 ## 受影响模块
 - `apps/desktop/src/main/resource-url.mjs`

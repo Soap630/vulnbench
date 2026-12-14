@@ -5,10 +5,12 @@ import csv
 import json
 import os
 import selectors
+import shutil
 import signal
 import subprocess
 import sys
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -90,7 +92,8 @@ def load_cases_csv(root=ROOT):
 def resolve_case_list(suite, cases_arg, root=ROOT):
     all_rows = load_cases_csv(root=root)
     if cases_arg:
-        selected = [c.strip() for c in cases_arg.split(",") if c.strip()]
+        raw = [c.strip() for c in cases_arg.split(",") if c.strip()]
+        selected = list(dict.fromkeys(raw))
     else:
         selected = list(SUITES[suite])
     for cid in selected:
@@ -155,7 +158,7 @@ class VmCaseEnvironment:
         host_timeout_margin=60,
         smoke=False,
     ):
-        self.cli = [
+        self.cli_prefix = [
             sys.executable,
             str(bench_py),
             "vm-shell",
@@ -163,9 +166,8 @@ class VmCaseEnvironment:
             str(docker_image),
             "--memory-mib",
             str(memory_mib),
-            str(workspace),
-            "--",
         ]
+        self.workspace = str(workspace)
         self.command_timeout = command_timeout
         self.host_command_timeout = command_timeout + host_timeout_margin
         self.smoke = smoke
@@ -184,8 +186,13 @@ class VmCaseEnvironment:
             raise Submitted(
                 {"role": "exit", "content": "", "extra": {"exit_status": "Submitted"}}
             )
+        container_name = f"vb-shell-{uuid.uuid4().hex[:12]}"
         args = [
-            *self.cli,
+            *self.cli_prefix,
+            "--container-name",
+            container_name,
+            self.workspace,
+            "--",
             "timeout",
             "-k",
             "5",
@@ -218,6 +225,7 @@ class VmCaseEnvironment:
                         kept.extend(chunk[: max(0, 32000 - len(kept))])
                 rc = proc.wait(timeout=max(0, deadline - time.monotonic()))
             except subprocess.TimeoutExpired:
+                vm_eval._force_remove_docker_container(container_name)
                 try:
                     os.killpg(proc.pid, signal.SIGKILL)
                 except ProcessLookupError:
@@ -382,6 +390,7 @@ def run_single_case(
         "base_commit": ws_meta["base_commit"],
         "engine": ws_meta["engine"],
         "mode": args.mode,
+        "model": args.model,
         "issue_granularity": ws_meta["issue_granularity"],
         "docker_image": args.docker_image,
         "docker_image_id": image_id,
@@ -598,10 +607,16 @@ def main(argv=None):
         case_out = out_root / cid
         res_file = case_out / "result.json"
         if args.resume and res_file.is_file():
-            prev = json.loads(res_file.read_text(encoding="utf-8"))
+            try:
+                prev = json.loads(res_file.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                prev = None
+            model_matches = args.mode != "agent" or prev is None or prev.get("model") == args.model
             if (
-                prev.get("ok")
+                isinstance(prev, dict)
+                and prev.get("ok")
                 and prev.get("mode") == args.mode
+                and model_matches
                 and prev.get("issue_granularity", vm_eval.DEFAULT_ISSUE_GRANULARITY)
                 == args.issue_granularity
             ):
@@ -614,7 +629,6 @@ def main(argv=None):
                 write_json(out_root / "summary.json", summary)
                 continue
         if args.resume and case_out.exists():
-            import shutil
             shutil.rmtree(case_out)
 
         print(f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}) ===", flush=True)
