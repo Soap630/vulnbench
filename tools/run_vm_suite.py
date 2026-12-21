@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import vm_eval
-from tools import fetch_base_source, fetch_vm_build
+from tools import agent_runners, fetch_base_source, fetch_vm_build
 
 SUITES = {
     "tier1-linux-152": list(vm_eval.PUBLISHED_TIER1_LINUX_152),
@@ -110,6 +110,31 @@ def ensure_docker_image(image_tag, auto_build=True, ca_file=None, root=ROOT):
             raise
         print(f"[image] Building offline Debian 13 Docker image {image_tag} ...", flush=True)
         return vm_eval.build_vm_image(tag=image_tag, ca_file=ca_file, root=root)
+
+
+def ensure_agents_docker_image(
+    image_tag,
+    base_image,
+    auto_build=True,
+    ca_file=None,
+    root=ROOT,
+):
+    try:
+        return vm_eval.inspect_vm_image(image_tag)
+    except RuntimeError:
+        if not auto_build:
+            raise
+        print(
+            f"[image] Building agent-overlay Docker image {image_tag} from {base_image} ...",
+            flush=True,
+        )
+        return vm_eval.build_agents_image(
+            tag=image_tag,
+            base_image=base_image,
+            agents=vm_eval.SUPPORTED_CONTAINER_AGENTS,
+            ca_file=ca_file,
+            root=root,
+        )
 
 
 def ensure_case_inputs(case_id, cache_dir, root=ROOT):
@@ -359,6 +384,7 @@ def run_single_case(
     args,
     image_id,
     out_root,
+    agent_image_id=None,
     root=ROOT,
 ):
     started = time.monotonic()
@@ -370,6 +396,7 @@ def run_single_case(
     issue_granularity = getattr(
         args, "issue_granularity", vm_eval.DEFAULT_ISSUE_GRANULARITY
     )
+    selected_agent = getattr(args, "agent", "mini-swe-agent")
     print(
         f"[{case_id}] Preparing isolated full-project vuln workspace (issue={issue_granularity})...",
         flush=True,
@@ -390,12 +417,18 @@ def run_single_case(
         "base_commit": ws_meta["base_commit"],
         "engine": ws_meta["engine"],
         "mode": args.mode,
+        "agent": selected_agent if args.mode in ("smoke", "agent") else None,
         "model": args.model,
         "issue_granularity": ws_meta["issue_granularity"],
         "docker_image": args.docker_image,
         "docker_image_id": image_id,
         "workspace": str(workspace),
     }
+    if agent_image_id is not None:
+        result["agent_docker_image"] = getattr(
+            args, "agent_docker_image", vm_eval.DEFAULT_AGENTS_DOCKER_IMAGE
+        )
+        result["agent_docker_image_id"] = agent_image_id
 
     if args.mode == "verify-base":
         print(f"[{case_id}] Running isolated vuln baseline verification...", flush=True)
@@ -442,23 +475,48 @@ def run_single_case(
         result["grade"] = report
         result["ok"] = bool(rc == 0 and report.get("fixed"))
     else:
-        # smoke or agent mode via mini-swe-agent
-        print(
-            f"[{case_id}] Launching mini-swe-agent ({args.mode}) inside offline Docker container...",
-            flush=True,
-        )
-        agent_info = run_minisweagent(
-            workspace=workspace,
-            out_dir=case_out,
-            docker_image=image_id,
-            mode=args.mode,
-            model_name=args.model,
-            memory_mib=args.memory_mib,
-            step_limit=args.step_limit,
-            wall_time_limit=args.wall_time_limit,
-            command_timeout=args.command_timeout,
-            root=root,
-        )
+        # smoke (always mini-swe-agent) or agent mode (mini-swe-agent / codex / antigravity / opencode)
+        if args.mode == "agent" and selected_agent in agent_runners.CONTAINER_CLI_AGENTS:
+            effective_agent_image = agent_image_id or getattr(
+                args, "agent_docker_image", vm_eval.DEFAULT_AGENTS_DOCKER_IMAGE
+            )
+            pids_limit = getattr(args, "pids_limit", None) or 1536
+            print(
+                f"[{case_id}] Launching {selected_agent} CLI inside air-gapped Docker container (UDS LLM proxy)...",
+                flush=True,
+            )
+            agent_info = agent_runners.run_container_cli_agent(
+                agent=selected_agent,
+                workspace=workspace,
+                out_dir=case_out,
+                agent_docker_image=effective_agent_image,
+                model_name=args.model,
+                memory_mib=args.memory_mib,
+                pids_limit=pids_limit,
+                wall_time_limit=args.wall_time_limit,
+                api_base=getattr(args, "api_base", None),
+                api_key_env=getattr(args, "api_key_env", None),
+                effort=getattr(args, "effort", None),
+                wire_api=getattr(args, "codex_wire_api", "responses"),
+                ca_file=getattr(args, "ca_file", None),
+            )
+        else:
+            print(
+                f"[{case_id}] Launching mini-swe-agent ({args.mode}) inside offline Docker container...",
+                flush=True,
+            )
+            agent_info = run_minisweagent(
+                workspace=workspace,
+                out_dir=case_out,
+                docker_image=image_id,
+                mode=args.mode,
+                model_name=args.model,
+                memory_mib=args.memory_mib,
+                step_limit=args.step_limit,
+                wall_time_limit=args.wall_time_limit,
+                command_timeout=args.command_timeout,
+                root=root,
+            )
         patch_path = case_out / "submission.patch"
         vm_eval.collect_patch(workspace, patch_path)
         expect_vuln = args.mode == "smoke"
@@ -516,8 +574,44 @@ def build_parser():
         help="Execution mode (inferred as 'agent' if --model is given, otherwise 'smoke')",
     )
     parser.add_argument(
+        "--agent",
+        choices=agent_runners.SUPPORTED_AGENTS,
+        default="mini-swe-agent",
+        help=(
+            "Code Agent harness to evaluate in agent mode "
+            f"(default: mini-swe-agent; options: {', '.join(agent_runners.SUPPORTED_AGENTS)})"
+        ),
+    )
+    parser.add_argument(
         "--model",
-        help="LiteLLM provider/model ID for mini-swe-agent (e.g. openai/gpt-4.1, anthropic/claude-sonnet-4-20250514)",
+        help=(
+            "Model identifier: LiteLLM provider/model for mini-swe-agent, OpenAI model ID for codex, "
+            "Gemini/Antigravity model slug for antigravity, or provider/model for opencode"
+        ),
+    )
+    parser.add_argument(
+        "--api-base",
+        help=(
+            "Optional upstream LLM API base URL for the host-side air-gapped reverse proxy "
+            "(used by codex, antigravity, opencode)"
+        ),
+    )
+    parser.add_argument(
+        "--api-key-env",
+        help=(
+            "Optional host environment variable name holding the API key for the host-side reverse proxy "
+            "(overrides default OPENAI_API_KEY / GEMINI_API_KEY / provider-specific key env)"
+        ),
+    )
+    parser.add_argument(
+        "--effort",
+        help="Optional reasoning effort level for codex or antigravity (e.g. low, medium, high, xhigh)",
+    )
+    parser.add_argument(
+        "--codex-wire-api",
+        choices=("responses", "chat"),
+        default="responses",
+        help="Wire API protocol for Codex CLI custom provider proxy (default: responses)",
     )
     parser.add_argument(
         "--issue-granularity",
@@ -540,15 +634,29 @@ def build_parser():
     parser.add_argument(
         "--docker-image",
         default=vm_eval.DEFAULT_DOCKER_IMAGE,
-        help=f"Offline Debian 13 Docker image tag (default: {vm_eval.DEFAULT_DOCKER_IMAGE})",
+        help=f"Offline Debian 13 Docker image tag used for build/grading (default: {vm_eval.DEFAULT_DOCKER_IMAGE})",
+    )
+    parser.add_argument(
+        "--agent-docker-image",
+        default=vm_eval.DEFAULT_AGENTS_DOCKER_IMAGE,
+        help=(
+            "Overlay Docker image tag containing container CLI agents (codex, antigravity, opencode); "
+            f"grading still uses --docker-image (default: {vm_eval.DEFAULT_AGENTS_DOCKER_IMAGE})"
+        ),
     )
     parser.add_argument(
         "--no-build-image",
         action="store_true",
-        help="Fail instead of automatically building --docker-image if missing",
+        help="Fail instead of automatically building missing Docker images",
     )
-    parser.add_argument("--ca-file", type=Path, help="Optional CA certificate for docker build")
+    parser.add_argument("--ca-file", type=Path, help="Optional CA certificate for docker build and LLM proxy")
     parser.add_argument("--memory-mib", type=int, default=3072)
+    parser.add_argument(
+        "--pids-limit",
+        type=int,
+        default=None,
+        help="Optional container PIDs limit (defaults to 512 for mini-swe-agent, 1536 for container CLI agents)",
+    )
     parser.add_argument("--step-limit", type=int, default=40)
     parser.add_argument("--wall-time-limit", type=int, default=1800)
     parser.add_argument("--command-timeout", type=int, default=600)
@@ -573,6 +681,8 @@ def main(argv=None):
         args.mode = "agent" if args.model else "smoke"
     if args.mode == "agent" and not args.model:
         parser.error("--model is required when --mode agent")
+    if args.mode != "agent" and args.agent != "mini-swe-agent":
+        parser.error(f"--agent {args.agent} is only supported with --mode agent")
 
     cases = resolve_case_list(args.suite, args.cases)
     out_root = args.out.resolve()
@@ -586,15 +696,26 @@ def main(argv=None):
         auto_build=not args.no_build_image,
         ca_file=args.ca_file,
     )
+    agent_image_id = None
+    if args.mode == "agent" and args.agent in agent_runners.CONTAINER_CLI_AGENTS:
+        agent_image_id = ensure_agents_docker_image(
+            args.agent_docker_image,
+            base_image=args.docker_image,
+            auto_build=not args.no_build_image,
+            ca_file=args.ca_file,
+        )
 
     summary = {
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "mode": args.mode,
+        "agent": args.agent if args.mode in ("smoke", "agent") else None,
         "model": args.model,
         "issue_granularity": args.issue_granularity,
         "suite": args.suite if not args.cases else "custom",
         "docker_image": args.docker_image,
         "docker_image_id": image_id,
+        "agent_docker_image": args.agent_docker_image if agent_image_id else None,
+        "agent_docker_image_id": agent_image_id,
         "total_cases": len(cases),
         "completed": 0,
         "passed": 0,
@@ -612,15 +733,24 @@ def main(argv=None):
             except (json.JSONDecodeError, OSError):
                 prev = None
             model_matches = args.mode != "agent" or prev is None or prev.get("model") == args.model
+            agent_matches = (
+                args.mode != "agent"
+                or prev is None
+                or prev.get("agent", "mini-swe-agent") == args.agent
+            )
             if (
                 isinstance(prev, dict)
                 and prev.get("ok")
                 and prev.get("mode") == args.mode
                 and model_matches
+                and agent_matches
                 and prev.get("issue_granularity", vm_eval.DEFAULT_ISSUE_GRANULARITY)
                 == args.issue_granularity
             ):
-                print(f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}) [SKIPPED: already passed] ===", flush=True)
+                print(
+                    f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}/{args.agent}) [SKIPPED: already passed] ===",
+                    flush=True,
+                )
                 summary["results"].append(prev)
                 summary["completed"] = len(summary["results"])
                 summary["passed"] = sum(1 for r in summary["results"] if r.get("ok"))
@@ -631,13 +761,20 @@ def main(argv=None):
         if args.resume and case_out.exists():
             shutil.rmtree(case_out)
 
-        print(f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}) ===", flush=True)
+        print(f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}/{args.agent}) ===", flush=True)
         try:
-            res = run_single_case(cid, args, image_id, out_root)
+            res = run_single_case(
+                cid,
+                args,
+                image_id,
+                out_root,
+                agent_image_id=agent_image_id,
+            )
         except Exception as exc:
             res = {
                 "case_id": cid,
                 "mode": args.mode,
+                "agent": args.agent if args.mode in ("smoke", "agent") else None,
                 "ok": False,
                 "error": f"{type(exc).__name__}: {exc}",
             }
@@ -657,7 +794,7 @@ def main(argv=None):
             break
 
     print(
-        f"\nSummary ({args.mode}): {summary['passed']}/{summary['total_cases']} passed -> {out_root / 'summary.json'}",
+        f"\nSummary ({args.mode}/{args.agent}): {summary['passed']}/{summary['total_cases']} passed -> {out_root / 'summary.json'}",
         flush=True,
     )
     return 0 if summary["passed"] == summary["total_cases"] else 1

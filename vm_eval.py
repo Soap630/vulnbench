@@ -22,7 +22,9 @@ BUILD = ROOT / "vm" / "build"
 VERIFY = ROOT / "vm" / "verify"
 
 DEFAULT_DOCKER_IMAGE = "vulnbench-vm-debian13:v2"
+DEFAULT_AGENTS_DOCKER_IMAGE = "vulnbench-vm-debian13-agents:v2"
 VM_IMAGE_ROLE_LABEL = "vm-debian-build-v2"
+SUPPORTED_CONTAINER_AGENTS = ("codex", "antigravity", "opencode")
 
 ISSUE_GRANULARITIES = ("coarse", "fine")
 DEFAULT_ISSUE_GRANULARITY = "coarse"
@@ -424,6 +426,49 @@ def register(sub):
         help="Optional custom CA certificate bundle for corporate HTTPS proxies",
     )
 
+    build_agents_img = sub.add_parser(
+        "vm-build-agents-image",
+        help="Build the agent-overlay Docker image (Codex CLI, Antigravity CLI, OpenCode) on top of vulnbench-vm-debian13:v2",
+    )
+    build_agents_img.add_argument(
+        "--tag",
+        default=DEFAULT_AGENTS_DOCKER_IMAGE,
+        help=f"Overlay Docker image tag to build (default: {DEFAULT_AGENTS_DOCKER_IMAGE})",
+    )
+    build_agents_img.add_argument(
+        "--base-image",
+        default=DEFAULT_DOCKER_IMAGE,
+        help=f"Base offline toolchain image tag (default: {DEFAULT_DOCKER_IMAGE})",
+    )
+    build_agents_img.add_argument(
+        "--agents",
+        default=",".join(SUPPORTED_CONTAINER_AGENTS),
+        help=(
+            "Comma-separated subset of container CLIs to install "
+            f"(default: {','.join(SUPPORTED_CONTAINER_AGENTS)})"
+        ),
+    )
+    build_agents_img.add_argument(
+        "--codex-version",
+        default="latest",
+        help="npm version tag for @openai/codex (default: latest)",
+    )
+    build_agents_img.add_argument(
+        "--opencode-pkg",
+        default="@opencode/cli",
+        help="npm package name for OpenCode (default: @opencode/cli; use opencode-ai for v1)",
+    )
+    build_agents_img.add_argument(
+        "--opencode-version",
+        default="latest",
+        help="npm version tag for OpenCode (default: latest)",
+    )
+    build_agents_img.add_argument(
+        "--ca-file",
+        type=Path,
+        help="Optional custom CA certificate bundle for corporate HTTPS proxies",
+    )
+
     prep = sub.add_parser(
         "vm-prepare",
         help="Prepare an isolated full-project base_commit workspace for a model/agent",
@@ -807,6 +852,67 @@ def build_vm_image(tag=DEFAULT_DOCKER_IMAGE, ca_file=None, root=ROOT):
     return inspect_vm_image(tag)
 
 
+def build_agents_image(
+    tag=DEFAULT_AGENTS_DOCKER_IMAGE,
+    base_image=DEFAULT_DOCKER_IMAGE,
+    agents=SUPPORTED_CONTAINER_AGENTS,
+    codex_version="latest",
+    opencode_pkg="@opencode/cli",
+    opencode_version="latest",
+    ca_file=None,
+    root=ROOT,
+):
+    """Build the agent-overlay Docker image from vm/Dockerfile.agents."""
+    dockerfile = root / "vm" / "Dockerfile.agents"
+    if not dockerfile.is_file():
+        raise FileNotFoundError(f"Missing agents Dockerfile: {dockerfile}")
+    if isinstance(agents, str):
+        selected = [a.strip() for a in agents.split(",") if a.strip()]
+    else:
+        selected = list(agents)
+    unknown = sorted(set(selected) - set(SUPPORTED_CONTAINER_AGENTS))
+    if unknown:
+        raise ValueError(
+            f"Unsupported container agents: {', '.join(unknown)} "
+            f"(expected subset of {', '.join(SUPPORTED_CONTAINER_AGENTS)})"
+        )
+    if not selected:
+        raise ValueError("At least one container agent must be selected")
+
+    # Ensure base offline toolchain image exists locally before layering agent CLIs.
+    inspect_vm_image(base_image)
+
+    cmd = [
+        "docker",
+        "build",
+        "--platform",
+        "linux/amd64",
+        "-f",
+        str(dockerfile),
+        "-t",
+        tag,
+        "--build-arg",
+        f"BASE_IMAGE={base_image}",
+        "--build-arg",
+        f"INSTALL_CODEX={'1' if 'codex' in selected else '0'}",
+        "--build-arg",
+        f"CODEX_VERSION={codex_version}",
+        "--build-arg",
+        f"INSTALL_ANTIGRAVITY={'1' if 'antigravity' in selected else '0'}",
+        "--build-arg",
+        f"INSTALL_OPENCODE={'1' if 'opencode' in selected else '0'}",
+        "--build-arg",
+        f"OPENCODE_NPM_PKG={opencode_pkg}",
+        "--build-arg",
+        f"OPENCODE_VERSION={opencode_version}",
+    ]
+    if ca_file is not None:
+        cmd += ["--secret", f"id=build-ca,src={Path(ca_file).resolve(strict=True)}"]
+    cmd.append(str(root / "vm"))
+    subprocess.run(cmd, check=True)
+    return inspect_vm_image(tag)
+
+
 def inspect_vm_image(image=DEFAULT_DOCKER_IMAGE):
     """Verify the VM Docker image exists locally and return its digest ID."""
     proc = subprocess.run(
@@ -1012,6 +1118,8 @@ def docker_shell_command(
     pids_limit=512,
     tty=False,
     container_name=None,
+    extra_mounts=None,
+    extra_env=None,
 ):
     """Build the offline isolated Docker command for a full-project vm-prepare workspace."""
     ws = Path(workspace).resolve(strict=True)
@@ -1066,6 +1174,11 @@ def docker_shell_command(
         "PYTHONDONTWRITEBYTECODE=1",
         "-i",
     ]
+    if extra_env:
+        for key, val in extra_env.items():
+            if not key or "=" in key or "\n" in key or "\x00" in key:
+                raise ValueError(f"Unsupported container env var name: {key!r}")
+            args.extend(["-e", f"{key}={val}"])
     if container_name:
         args.extend(["--name", container_name])
     if tty:
@@ -1095,6 +1208,18 @@ def docker_shell_command(
                 f"type=bind,src={path},dst={dst}" + ("" if writable else ",readonly"),
             ]
         )
+
+    if extra_mounts:
+        for src_raw, dst, writable in extra_mounts:
+            src_path = Path(src_raw).resolve(strict=True)
+            if "," in str(src_path) or "," in dst or not dst.startswith("/"):
+                raise ValueError(f"Unsupported extra mount: {src_path} -> {dst}")
+            args.extend(
+                [
+                    "--mount",
+                    f"type=bind,src={src_path},dst={dst}" + ("" if writable else ",readonly"),
+                ]
+            )
 
     cmd_args = list(command or [])
     if cmd_args[:1] == ["--"]:
@@ -1575,6 +1700,18 @@ def grade_case(args, root=ROOT):
 def run(args):
     if args.cmd == "vm-build-image":
         img_id = build_vm_image(tag=args.tag, ca_file=args.ca_file)
+        print(json.dumps({"tag": args.tag, "image_id": img_id}, ensure_ascii=False))
+        return 0
+    if args.cmd == "vm-build-agents-image":
+        img_id = build_agents_image(
+            tag=args.tag,
+            base_image=args.base_image,
+            agents=args.agents,
+            codex_version=args.codex_version,
+            opencode_pkg=args.opencode_pkg,
+            opencode_version=args.opencode_version,
+            ca_file=args.ca_file,
+        )
         print(json.dumps({"tag": args.tag, "image_id": img_id}, ensure_ascii=False))
         return 0
     if args.cmd == "vm-prepare":

@@ -1,0 +1,49 @@
+# Overlay image on top of vulnbench-vm-debian13:v2 adding container-side Code Agent CLIs
+# (OpenAI Codex CLI, Google Antigravity CLI, OpenCode) without modifying any offline
+# project build toolchains in the base image.
+#
+# Build example:
+#   python3 bench.py vm-build-agents-image
+# Or selectively install a subset:
+#   python3 bench.py vm-build-agents-image --agents codex,opencode
+
+ARG BASE_IMAGE=vulnbench-vm-debian13:v2
+FROM ${BASE_IMAGE}
+
+LABEL org.vulnbench.role="vm-debian-agents-v2"
+
+ARG INSTALL_CODEX=1
+ARG CODEX_VERSION=latest
+ARG INSTALL_OPENCODE=1
+ARG OPENCODE_NPM_PKG=@opencode/cli
+ARG OPENCODE_VERSION=latest
+ARG INSTALL_ANTIGRAVITY=1
+
+# 1. OpenAI Codex CLI (@openai/codex)
+RUN if [ "${INSTALL_CODEX}" = "1" ]; then \
+      npm install -g --no-audit --no-fund "@openai/codex@${CODEX_VERSION}" && \
+      npm cache clean --force && \
+      command -v codex && codex --version; \
+    fi
+
+# 2. OpenCode CLI (@opencode/cli by default; set OPENCODE_NPM_PKG=opencode-ai for v1)
+RUN if [ "${INSTALL_OPENCODE}" = "1" ]; then \
+      npm install -g --no-audit --no-fund "${OPENCODE_NPM_PKG}@${OPENCODE_VERSION}" && \
+      npm cache clean --force && \
+      command -v opencode && opencode --version; \
+    fi
+
+# 3. Google Antigravity CLI (agy) installed into /usr/local so non-root UIDs can run under --read-only
+RUN if [ "${INSTALL_ANTIGRAVITY}" = "1" ]; then \
+      mkdir -p /opt/antigravity-cli-home && \
+      HOME=/opt/antigravity-cli-home curl -fsSL https://antigravity.google/cli/install.sh | \
+        HOME=/opt/antigravity-cli-home bash -s -- --skip-path --skip-aliases && \
+      AGY_BIN="$(find /opt/antigravity-cli-home -maxdepth 5 -type f -name agy -perm -u+x | head -n 1)" && \
+      test -n "${AGY_BIN}" && \
+      chmod -R a+rX /opt/antigravity-cli-home && \
+      ln -sf "${AGY_BIN}" /usr/local/bin/agy && \
+      agy --version; \
+    fi
+
+WORKDIR /task
+CMD ["/bin/bash"]

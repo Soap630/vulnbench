@@ -28,7 +28,20 @@ python3 tools/run_vm_suite.py --suite tier1-linux-152 --mode smoke --out runs/sm
 # 2. 对接 mini-swe-agent 自动顺序修复并离线验收（支持 --cases C001,C117,C199、--issue-granularity coarse|fine 与 --resume 断点续跑）
 python3 tools/run_vm_suite.py --suite tier1-linux-152 --mode agent --model openai/gpt-4.1 --issue-granularity coarse --out runs/agent-152
 
-# 3. 交互式逐题进入隔离容器手动调试/修复（容器内直接执行 build-project 离线构建，退出后自动回收并判分）
+# 3. 对接容器内主流 Code Agent（OpenAI Codex CLI / Google Antigravity CLI / OpenCode）
+#    容器保持 --network none 与 --read-only，仅通过宿主机 UDS 反向代理访问单一 LLM 端点（真实 API Key 不进入容器）
+python3 bench.py vm-build-agents-image   # 基于 vulnbench-vm-debian13:v2 构建 vulnbench-vm-debian13-agents:v2（支持 --agents codex,antigravity,opencode）
+
+# 3a. OpenAI Codex CLI（宿主机导出 OPENAI_API_KEY 或 CODEX_API_KEY）
+python3 tools/run_vm_suite.py --suite published-15 --mode agent --agent codex --model gpt-5.2 --effort high --memory-mib 4096 --out runs/codex-15
+
+# 3b. Google Antigravity CLI（宿主机导出 GEMINI_API_KEY；也支持 --api-base 指定自定义 Gemini 兼容网关）
+python3 tools/run_vm_suite.py --suite published-15 --mode agent --agent antigravity --model gemini-2.5-pro --effort high --memory-mib 4096 --out runs/antigravity-15
+
+# 3c. OpenCode（支持 openai/、anthropic/、google/、deepseek/、openrouter/ 及自定义 OpenAI 兼容网关）
+python3 tools/run_vm_suite.py --suite published-15 --mode agent --agent opencode --model deepseek/deepseek-reasoner --memory-mib 4096 --out runs/opencode-15
+
+# 4. 交互式逐题进入隔离容器手动调试/修复（容器内直接执行 build-project 离线构建，退出后自动回收并判分）
 python3 tools/run_vm_suite.py --cases C024 --mode interactive --issue-granularity fine --out runs/manual-c024
 ```
 
@@ -60,7 +73,7 @@ python3 bench.py vm-grade C024 --patch runs/C024.patch \
 
 ```sh
 python3 tools/audit_vm_builds.py
-python3 -m unittest -v tests/test_vm_pipeline.py
+python3 -m unittest -v tests/test_vm_pipeline.py tests/test_agent_runners.py
 ```
 
 ## 数据集概览
@@ -92,15 +105,15 @@ python3 -m unittest -v tests/test_vm_pipeline.py
 |---|---|
 | `cases/Cxxx/` | 单题双粒度题面（`ISSUE_COARSE.md` / `ISSUE_FINE.md`）、离线构建清单与校验和（`vm/`）、上游许可（`licenses/`） |
 | `cases.csv` | 152 道真实环境题目的完整索引（含项目、维度、`task_type`、提交号与验收范围） |
-| `vm/Dockerfile` | 统一离线 Debian 13 工具链容器镜像定义（`vulnbench-vm-debian13:v2`） |
+| `vm/Dockerfile` / `vm/Dockerfile.agents` | 统一离线 Debian 13 工具链镜像（`vulnbench-vm-debian13:v2`）与容器内 Agent CLI 叠加镜像（Codex / Antigravity / OpenCode） |
 | `vm/build/` | 各语言离线构建引擎脚本、构建配方（`recipes.json`）与 Release 制品索引（`release.json`） |
 | `vm/verify/` | 152 份真实环境漏洞 PoC 与功能回归验收脚本（`Cxxx.sh`） |
 | `private/Cxxx/` | 维护者参考补丁（`reference.patch`）与溯源清单（`provenance.json`，遵循 [provenance.schema.json](private/provenance.schema.json)） |
 | `bench.py` / `vm_eval.py` / `vm_build.py` | 工作区准备、隔离容器调试、补丁回收与真实环境评分 CLI |
-| `tools/` | 一键套件与 Agent 运行器（`run_vm_suite.py`）、依赖/源码拉取器（`fetch_vm_build.py`、`fetch_base_source.py`）、元数据审计器（`audit_vm_builds.py`）与建题脚手架（`scaffold_vm_case.py`） |
+| `tools/` | 一键套件与多 Agent 运行器（`run_vm_suite.py`、`agent_runners.py`、`llm_proxy.py`）、依赖/源码拉取器（`fetch_vm_build.py`、`fetch_base_source.py`）、元数据审计器（`audit_vm_builds.py`）与建题脚手架（`scaffold_vm_case.py`） |
 | `reports/vm-build-results.json` | 152 题真实环境验收状态快照 |
 | [`reports/vulnbench_report.md`](reports/vulnbench_report.md) | 评测流程、题目分析与 `mini-swe-agent` 两轮评测报告（含流程图 `reports/vulnbench_pipeline.png`） |
-| `tests/test_vm_pipeline.py` | 全链路单元测试与元数据一致性校验 |
+| `tests/` | 全链路与多 Agent 适配器单元测试（`test_vm_pipeline.py`、`test_agent_runners.py`） |
 
 ## 全部题目一览（152 题）
 

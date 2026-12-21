@@ -16,7 +16,14 @@ def main():
     args = parser.parse_args()
     if args.cmd == "vm-build":
         return vm_build.run(args)
-    if args.cmd in {"vm-build-image", "vm-prepare", "vm-shell", "vm-collect", "vm-grade"}:
+    if args.cmd in {
+        "vm-build-image",
+        "vm-build-agents-image",
+        "vm-prepare",
+        "vm-shell",
+        "vm-collect",
+        "vm-grade",
+    }:
         return vm_eval.run(args)
     parser.error(f"Unknown command: {args.cmd}")
     return 2
