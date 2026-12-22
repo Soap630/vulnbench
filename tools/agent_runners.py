@@ -282,9 +282,10 @@ def build_opencode_spec(
     *,
     api_base: str | None = None,
     api_key_env: str | None = None,
+    step_limit: int | None = None,
     env: dict[str, str] | None = None,
 ) -> AgentContainerSpec:
-    """Build container spec for OpenCode CLI (`opencode run --format json`)."""
+    """Build container spec for OpenCode CLI (`opencode run --standalone --auto --format json`)."""
     source = env if env is not None else os.environ
     if "/" in model_name:
         provider, model_id = model_name.split("/", 1)
@@ -344,11 +345,15 @@ def build_opencode_spec(
             "models": {
                 model_id: {
                     "name": model_id,
+                    "limit": {
+                        "context": 128000,
+                        "output": 16384,
+                    },
                 }
             },
         }
 
-    opencode_config = {
+    opencode_config: dict[str, Any] = {
         "$schema": "https://opencode.ai/config.json",
         "autoupdate": False,
         "share": "disabled",
@@ -357,6 +362,7 @@ def build_opencode_spec(
             "*": "allow",
             "webfetch": "deny",
             "websearch": "deny",
+            "question": "deny",
         },
         "model": full_model,
         "small_model": full_model,
@@ -364,6 +370,12 @@ def build_opencode_spec(
             provider: provider_cfg,
         },
     }
+    if step_limit is not None and int(step_limit) > 0:
+        opencode_config["agent"] = {
+            "build": {
+                "steps": int(step_limit),
+            }
+        }
 
     container_env = {
         "XDG_CONFIG_HOME": "/tmp/.config",
@@ -379,6 +391,8 @@ def build_opencode_spec(
     cli_cmd = [
         "opencode",
         "run",
+        "--standalone",
+        "--auto",
         "--format",
         "json",
         "-m",
@@ -409,6 +423,7 @@ def build_agent_spec(
     effort: str | None = None,
     wire_api: str = "responses",
     wall_time_limit: int = 1800,
+    step_limit: int | None = None,
     env: dict[str, str] | None = None,
 ) -> AgentContainerSpec:
     if agent == "codex":
@@ -434,6 +449,7 @@ def build_agent_spec(
             model_name,
             api_base=api_base,
             api_key_env=api_key_env,
+            step_limit=step_limit,
             env=env,
         )
     raise ValueError(
@@ -721,6 +737,7 @@ def run_container_cli_agent(
     memory_mib: int = 4096,
     pids_limit: int = 1536,
     wall_time_limit: int = 1800,
+    step_limit: int | None = None,
     api_base: str | None = None,
     api_key_env: str | None = None,
     effort: str | None = None,
@@ -739,6 +756,7 @@ def run_container_cli_agent(
         effort=effort,
         wire_api=wire_api,
         wall_time_limit=wall_time_limit,
+        step_limit=step_limit,
     )
 
     trajectory_path = out_dir / "trajectory.jsonl"

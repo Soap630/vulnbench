@@ -1,6 +1,7 @@
 """One-command full-project Docker offline launcher, mini-SWE-agent runner, and real-env grader."""
 
 import argparse
+import concurrent.futures
 import csv
 import json
 import os
@@ -9,6 +10,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 import uuid
 from datetime import datetime, timezone
@@ -20,6 +22,8 @@ if str(ROOT) not in sys.path:
 
 import vm_eval
 from tools import agent_runners, fetch_base_source, fetch_vm_build
+
+_CACHE_LOCK = threading.Lock()
 
 SUITES = {
     "tier1-linux-152": list(vm_eval.PUBLISHED_TIER1_LINUX_152),
@@ -143,29 +147,31 @@ def ensure_case_inputs(case_id, cache_dir, root=ROOT):
     release_checkout = cache_dir / "release-checkouts"
     asset_dir = cache_dir / "assets" / case_id
     deps_dir = asset_dir / "dependencies"
-    if not (deps_dir / "bundle.json").is_file():
-        if asset_dir.exists():
-            raise RuntimeError(
-                f"Incomplete cached asset directory at {asset_dir}; remove it and retry"
-            )
-        print(f"[{case_id}] Fetching published offline dependencies (deps-only)...", flush=True)
-        fetch_vm_build.fetch_case(
-            case_id,
-            asset_dir,
-            deps_only=True,
-            release_checkout=release_checkout,
-            root=root,
-        )
-
     row = load_cases_csv(root=root)[case_id]
     base_commit = row["base_commit"]
     base_tar = cache_dir / "base-sources" / f"{case_id}-{base_commit[:12]}.tar.gz"
-    if not base_tar.is_file():
-        print(
-            f"[{case_id}] Fetching upstream base_commit source ({row['upstream_repo']}@{base_commit[:12]})...",
-            flush=True,
-        )
-        fetch_base_source.fetch_base_source(case_id, base_tar, root=root)
+    if (deps_dir / "bundle.json").is_file() and base_tar.is_file():
+        return base_tar, deps_dir
+
+    with _CACHE_LOCK:
+        if not (deps_dir / "bundle.json").is_file():
+            if asset_dir.exists():
+                shutil.rmtree(asset_dir)
+            print(f"[{case_id}] Fetching published offline dependencies (deps-only)...", flush=True)
+            fetch_vm_build.fetch_case(
+                case_id,
+                asset_dir,
+                deps_only=True,
+                release_checkout=release_checkout,
+                root=root,
+            )
+
+        if not base_tar.is_file():
+            print(
+                f"[{case_id}] Fetching upstream base_commit source ({row['upstream_repo']}@{base_commit[:12]})...",
+                flush=True,
+            )
+            fetch_base_source.fetch_base_source(case_id, base_tar, root=root)
 
     return base_tar, deps_dir
 
@@ -494,6 +500,7 @@ def run_single_case(
                 memory_mib=args.memory_mib,
                 pids_limit=pids_limit,
                 wall_time_limit=args.wall_time_limit,
+                step_limit=args.step_limit,
                 api_base=getattr(args, "api_base", None),
                 api_key_env=getattr(args, "api_key_env", None),
                 effort=getattr(args, "effort", None),
@@ -537,6 +544,7 @@ def run_single_case(
             root=root,
         )
         result.update(agent_info)
+        result["step_limit"] = args.step_limit
         result["patch_bytes"] = patch_path.stat().st_size
         result["grade"] = report
         if args.mode == "smoke":
@@ -550,6 +558,10 @@ def run_single_case(
             )
         else:
             result["ok"] = bool(rc == 0 and report.get("fixed") is True)
+
+    if getattr(args, "cleanup_workspace", False) and workspace.exists():
+        shutil.rmtree(workspace, ignore_errors=True)
+        result["workspace_cleaned"] = True
 
     result["elapsed_sec"] = round(time.monotonic() - started, 2)
     write_json(case_out / "result.json", result)
@@ -662,6 +674,17 @@ def build_parser():
     parser.add_argument("--command-timeout", type=int, default=600)
     parser.add_argument("--grade-timeout", type=int, default=1800)
     parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="Number of cases to run concurrently (default: 1; ignored in interactive mode)",
+    )
+    parser.add_argument(
+        "--cleanup-workspace",
+        action="store_true",
+        help="Remove each case's workspace/ directory after grading (keeps patch, logs, trajectory, and grade.json)",
+    )
+    parser.add_argument(
         "--fail-fast",
         action="store_true",
         help="Stop immediately on the first failed case instead of running remaining cases",
@@ -670,6 +693,11 @@ def build_parser():
         "--resume",
         action="store_true",
         help="Reuse an existing --out directory, skipping cases that already passed and retrying incomplete/failed ones",
+    )
+    parser.add_argument(
+        "--skip-completed",
+        action="store_true",
+        help="With --resume, skip any case that already finished grading cleanly (even if ok=false) and only run unfinished/errored cases",
     )
     return parser
 
@@ -683,6 +711,9 @@ def main(argv=None):
         parser.error("--model is required when --mode agent")
     if args.mode != "agent" and args.agent != "mini-swe-agent":
         parser.error(f"--agent {args.agent} is only supported with --mode agent")
+    if args.workers < 1:
+        parser.error("--workers must be >= 1")
+    effective_workers = 1 if args.mode == "interactive" else args.workers
 
     cases = resolve_case_list(args.suite, args.cases)
     out_root = args.out.resolve()
@@ -710,8 +741,11 @@ def main(argv=None):
         "mode": args.mode,
         "agent": args.agent if args.mode in ("smoke", "agent") else None,
         "model": args.model,
+        "step_limit": args.step_limit,
+        "wall_time_limit": args.wall_time_limit,
         "issue_granularity": args.issue_granularity,
         "suite": args.suite if not args.cases else "custom",
+        "workers": effective_workers,
         "docker_image": args.docker_image,
         "docker_image_id": image_id,
         "agent_docker_image": args.agent_docker_image if agent_image_id else None,
@@ -724,6 +758,26 @@ def main(argv=None):
     }
     write_json(out_root / "summary.json", summary)
 
+    case_order = {cid: i for i, cid in enumerate(cases)}
+    results_by_case = {}
+    summary_lock = threading.Lock()
+    stop_event = threading.Event()
+
+    def _record_result(res):
+        with summary_lock:
+            results_by_case[res["case_id"]] = res
+            ordered = [
+                results_by_case[c]
+                for c in sorted(results_by_case, key=lambda x: case_order[x])
+            ]
+            summary["results"] = ordered
+            summary["completed"] = len(ordered)
+            summary["passed"] = sum(1 for r in ordered if r.get("ok"))
+            summary["failed"] = summary["completed"] - summary["passed"]
+            summary["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
+            write_json(out_root / "summary.json", summary)
+
+    pending = []
     for idx, cid in enumerate(cases, 1):
         case_out = out_root / cid
         res_file = case_out / "result.json"
@@ -738,29 +792,43 @@ def main(argv=None):
                 or prev is None
                 or prev.get("agent", "mini-swe-agent") == args.agent
             )
+            step_matches = (
+                args.mode != "agent"
+                or prev is None
+                or prev.get("step_limit") in (None, args.step_limit)
+            )
+            already_done = isinstance(prev, dict) and (
+                bool(prev.get("ok"))
+                or (
+                    args.skip_completed
+                    and isinstance(prev.get("grade"), dict)
+                    and not prev.get("error")
+                )
+            )
             if (
-                isinstance(prev, dict)
-                and prev.get("ok")
+                already_done
                 and prev.get("mode") == args.mode
                 and model_matches
                 and agent_matches
+                and step_matches
                 and prev.get("issue_granularity", vm_eval.DEFAULT_ISSUE_GRANULARITY)
                 == args.issue_granularity
             ):
+                label = "already passed" if prev.get("ok") else "already completed"
                 print(
-                    f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}/{args.agent}) [SKIPPED: already passed] ===",
+                    f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}/{args.agent}) [SKIPPED: {label}] ===",
                     flush=True,
                 )
-                summary["results"].append(prev)
-                summary["completed"] = len(summary["results"])
-                summary["passed"] = sum(1 for r in summary["results"] if r.get("ok"))
-                summary["failed"] = summary["completed"] - summary["passed"]
-                summary["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
-                write_json(out_root / "summary.json", summary)
+                _record_result(prev)
                 continue
         if args.resume and case_out.exists():
             shutil.rmtree(case_out)
+        pending.append((idx, cid))
 
+    def _run_one(item):
+        idx, cid = item
+        if stop_event.is_set():
+            return
         print(f"\n=== [{idx}/{len(cases)}] {cid} ({args.mode}/{args.agent}) ===", flush=True)
         try:
             res = run_single_case(
@@ -779,19 +847,25 @@ def main(argv=None):
                 "error": f"{type(exc).__name__}: {exc}",
             }
             print(f"[{cid}] ERROR: {res['error']}", file=sys.stderr, flush=True)
-        summary["results"].append(res)
-        summary["completed"] = len(summary["results"])
-        summary["passed"] = sum(1 for r in summary["results"] if r.get("ok"))
-        summary["failed"] = summary["completed"] - summary["passed"]
-        summary["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
-        write_json(out_root / "summary.json", summary)
+        _record_result(res)
         status_label = "PASS" if res.get("ok") else "FAIL"
         print(
             f"[{cid}] {status_label} (elapsed={res.get('elapsed_sec', '?')}s)",
             flush=True,
         )
         if not res.get("ok") and args.fail_fast:
-            break
+            stop_event.set()
+
+    if effective_workers == 1:
+        for item in pending:
+            _run_one(item)
+            if stop_event.is_set():
+                break
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=effective_workers) as pool:
+            futs = [pool.submit(_run_one, item) for item in pending]
+            for fut in concurrent.futures.as_completed(futs):
+                fut.result()
 
     print(
         f"\nSummary ({args.mode}/{args.agent}): {summary['passed']}/{summary['total_cases']} passed -> {out_root / 'summary.json'}",

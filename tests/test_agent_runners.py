@@ -321,16 +321,20 @@ class AgentSpecAndParserTests(unittest.TestCase):
         )
         self.assertNotIn("ds-secret", json.dumps(spec_ds.container_env))
 
-        # Custom OpenAI-compatible provider (e.g. local vLLM without API key)
+        # Custom OpenAI-compatible provider (e.g. local vLLM without API key) with native step_limit
         spec_vllm = agent_runners.build_opencode_spec(
             "vllm/qwen3-coder-32b",
             api_base="http://127.0.0.1:8000/v1",
+            step_limit=60,
             env={},
         )
         self.assertEqual(spec_vllm.auth_mode, "none")
         cfg_vllm = json.loads(spec_vllm.home_files[".config/opencode/opencode.json"])
         self.assertEqual(cfg_vllm["provider"]["vllm"]["npm"], "@ai-sdk/openai-compatible")
         self.assertIn("qwen3-coder-32b", cfg_vllm["provider"]["vllm"]["models"])
+        self.assertEqual(cfg_vllm["agent"]["build"]["steps"], 60)
+        self.assertIn("--standalone", spec_vllm.cli_command)
+        self.assertIn("--auto", spec_vllm.cli_command)
 
         # Custom provider without --api-base must fail loudly
         with self.assertRaises(ValueError):
